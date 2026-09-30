@@ -158,6 +158,40 @@ class StubApiClient implements ApiClient {
     return true;
   }
 
+  static const List<ReviewCard> _exercises = [
+    ReviewCard(
+      id: 'demo-1',
+      hallSlug: 'demo.hall.1',
+      prompt: 'Demo card for hall one — not real museum material. '
+          'Stub answer: 1700.',
+      answerYear: 1700,
+      rangeStart: 1600,
+      rangeEnd: 1800,
+    ),
+    ReviewCard(
+      id: 'demo-2',
+      hallSlug: 'demo.hall.2',
+      prompt: 'Demo card for hall two — not real museum material. '
+          'Stub answer: 1650.',
+      answerYear: 1650,
+      rangeStart: 1600,
+      rangeEnd: 1800,
+    ),
+    ReviewCard(
+      id: 'demo-3',
+      hallSlug: 'demo.hall.3',
+      prompt: 'Demo card for hall three — not real museum material. '
+          'Stub answer: 1750.',
+      answerYear: 1750,
+      rangeStart: 1600,
+      rangeEnd: 1800,
+    ),
+  ];
+
+  @override
+  Future<List<ReviewCard>> getExercises(String courseSlug) =>
+      _delayed(_exercises);
+
   ShopState get _shop => ShopState(
         items: [
           for (final entry in _catalogue.entries)

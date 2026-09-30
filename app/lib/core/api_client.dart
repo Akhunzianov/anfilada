@@ -25,6 +25,9 @@ abstract interface class ApiClient {
   /// Flushes the local outbox. Safe to call repeatedly with the same events.
   Future<Map<String, bool>> syncVisits(List<OutboxEvent> events);
 
+  /// Guess-the-year exercises for a course. Not served by the backend yet (slice 4).
+  Future<List<ReviewCard>> getExercises(String courseSlug);
+
   Future<ShopState> getShop();
 
   /// Safe to retry with the same [idempotencyKey]: it charges once.
@@ -108,6 +111,17 @@ class HttpApiClient implements ApiClient {
           for (final item in results.cast<Map<String, Object?>>())
             item['idempotency_key']! as String: item['accepted']! as bool,
         };
+      });
+
+  @override
+  Future<List<ReviewCard>> getExercises(String courseSlug) => _guard(() async {
+        final r = await _dio.get<List<Object?>>(
+          '/courses/$courseSlug/exercises',
+          options: _options,
+        );
+        return (r.data ?? const [])
+            .map((e) => ReviewCard.fromJson(e! as Map<String, Object?>))
+            .toList();
       });
 
   @override

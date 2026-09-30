@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/review/review_screen.dart';
 import '../features/shop/shop_screen.dart';
 import '../features/visit/course_intro_screen.dart';
 import '../features/visit/course_screen.dart';
@@ -26,6 +27,10 @@ GoRouter buildRouter() {
             builder: (context, state) => const ProfileScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/review',
+        builder: (context, state) => const ReviewScreen(),
       ),
       GoRoute(
         path: '/shop',

@@ -212,3 +212,35 @@ class ShopState {
   final String equipped;
   final int coins;
 }
+
+/// A "guess the year" exercise about one hall. The deck is built only from halls the
+/// user actually visited — see content/schema/exercise.schema.json.
+class ReviewCard {
+  const ReviewCard({
+    required this.id,
+    required this.hallSlug,
+    required this.prompt,
+    required this.answerYear,
+    required this.rangeStart,
+    required this.rangeEnd,
+    this.verified = false,
+  });
+
+  factory ReviewCard.fromJson(Map<String, Object?> json) => ReviewCard(
+        id: json['id']! as String,
+        hallSlug: json['hall_slug']! as String,
+        prompt: json['prompt']! as String,
+        answerYear: json['answer_year']! as int,
+        rangeStart: json['range_start']! as int,
+        rangeEnd: json['range_end']! as int,
+        verified: json['verified'] as bool? ?? false,
+      );
+
+  final String id;
+  final String hallSlug;
+  final String prompt;
+  final int answerYear;
+  final int rangeStart;
+  final int rangeEnd;
+  final bool verified;
+}
