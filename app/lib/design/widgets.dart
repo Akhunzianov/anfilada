@@ -18,7 +18,8 @@ class AppCard extends StatelessWidget {
       child: InkWell(
         borderRadius: AppRadius.all,
         onTap: onTap,
-        child: Padding(padding: const EdgeInsets.all(AppSpacing.md), child: child),
+        child:
+            Padding(padding: const EdgeInsets.all(AppSpacing.md), child: child),
       ),
     );
   }
@@ -44,7 +45,11 @@ class AppProgressBar extends StatelessWidget {
 }
 
 class CurrencyChip extends StatelessWidget {
-  const CurrencyChip({required this.icon, required this.amount, required this.label, super.key});
+  const CurrencyChip(
+      {required this.icon,
+      required this.amount,
+      required this.label,
+      super.key});
 
   final IconData icon;
   final int amount;
@@ -69,7 +74,8 @@ class CurrencyChip extends StatelessWidget {
 /// Shown when a screen has nothing to display. Never leave a bare error string on
 /// screen: the app is the graded demo.
 class AppEmptyState extends StatelessWidget {
-  const AppEmptyState({required this.message, this.onRetry, this.retryLabel, super.key});
+  const AppEmptyState(
+      {required this.message, this.onRetry, this.retryLabel, super.key});
 
   final String message;
   final VoidCallback? onRetry;
@@ -88,7 +94,8 @@ class AppEmptyState extends StatelessWidget {
             Text(message, textAlign: TextAlign.center),
             if (onRetry != null) ...[
               const SizedBox(height: AppSpacing.md),
-              FilledButton(onPressed: onRetry, child: Text(retryLabel ?? 'Retry')),
+              FilledButton(
+                  onPressed: onRetry, child: Text(retryLabel ?? 'Retry')),
             ],
           ],
         ),
@@ -112,9 +119,12 @@ class UnverifiedContentBanner extends StatelessWidget {
       color: AppColors.danger.withValues(alpha: 0.1),
       child: Row(
         children: [
-          const Icon(Icons.warning_amber_rounded, size: 18, color: AppColors.danger),
+          const Icon(Icons.warning_amber_rounded,
+              size: 18, color: AppColors.danger),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(message, style: const TextStyle(color: AppColors.danger))),
+          Expanded(
+              child: Text(message,
+                  style: const TextStyle(color: AppColors.danger))),
         ],
       ),
     );

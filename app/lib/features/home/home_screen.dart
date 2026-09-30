@@ -50,7 +50,10 @@ class HomeScreen extends StatelessWidget {
           Center(
             child: Text(
               l10n.homeMorePlacesSoon,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.muted),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: AppColors.muted),
             ),
           ),
         ],

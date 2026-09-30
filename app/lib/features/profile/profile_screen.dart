@@ -33,7 +33,8 @@ class ProfileScreen extends ConsumerWidget {
                 children: [
                   const Text('🐈', style: TextStyle(fontSize: 72)),
                   const SizedBox(height: AppSpacing.sm),
-                  Text(data.displayName, style: Theme.of(context).textTheme.headlineSmall),
+                  Text(data.displayName,
+                      style: Theme.of(context).textTheme.headlineSmall),
                 ],
               ),
             ),

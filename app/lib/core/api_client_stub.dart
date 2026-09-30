@@ -38,7 +38,9 @@ class StubApiClient implements ApiClient {
         title: 'Demo course',
         summary: 'A stub course so the app runs with no backend.',
         estimatedMinutes: 45,
-        halls: _halls.map((h) => h.copyWith(visited: _visited.contains(h.slug))).toList(),
+        halls: _halls
+            .map((h) => h.copyWith(visited: _visited.contains(h.slug)))
+            .toList(),
       );
 
   Future<T> _delayed<T>(T value) async {

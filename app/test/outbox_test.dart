@@ -58,7 +58,8 @@ void main() {
 
     expect(drained, 0);
     expect(client.syncAttempts, 1);
-    expect(outbox.pending, hasLength(1), reason: 'a lost action would lose user progress');
+    expect(outbox.pending, hasLength(1),
+        reason: 'a lost action would lose user progress');
   });
 
   test('a successful flush drains the queue', () async {

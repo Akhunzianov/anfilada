@@ -29,13 +29,19 @@ void main() {
       title: 't',
       summary: 's',
       estimatedMinutes: 30,
-      halls: [_hall('a', visited: true), _hall('b'), _hall('c', visited: true), _hall('d')],
+      halls: [
+        _hall('a', visited: true),
+        _hall('b'),
+        _hall('c', visited: true),
+        _hall('d')
+      ],
     );
     expect(course.visitedCount, 2);
     expect(course.progress, 0.5);
   });
 
-  test('an empty course reports zero progress rather than dividing by zero', () {
+  test('an empty course reports zero progress rather than dividing by zero',
+      () {
     const course = Course(
       slug: 'c',
       place: 'hermitage',
@@ -88,7 +94,8 @@ void main() {
     expect(explicit.verified, isTrue);
   });
 
-  test('a course flags unverified content if any single hall is unverified', () {
+  test('a course flags unverified content if any single hall is unverified',
+      () {
     expect(_course([_hall('a'), _hall('b')]).hasUnverifiedContent, isFalse);
     expect(
       _course([_hall('a'), _hall('b', verified: false)]).hasUnverifiedContent,

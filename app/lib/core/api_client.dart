@@ -62,7 +62,8 @@ class HttpApiClient implements ApiClient {
 
   @override
   Future<Course> getCourse(String slug) => _guard(() async {
-        final r = await _dio.get<Map<String, Object?>>('/courses/$slug', options: _options);
+        final r = await _dio.get<Map<String, Object?>>('/courses/$slug',
+            options: _options);
         return Course.fromJson(r.data!);
       });
 
@@ -77,12 +78,14 @@ class HttpApiClient implements ApiClient {
 
   @override
   Future<Profile> getProfile() => _guard(() async {
-        final r = await _dio.get<Map<String, Object?>>('/profile', options: _options);
+        final r =
+            await _dio.get<Map<String, Object?>>('/profile', options: _options);
         return Profile.fromJson(r.data!);
       });
 
   @override
-  Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) => _guard(() async {
+  Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) =>
+      _guard(() async {
         final r = await _dio.post<Map<String, Object?>>(
           '/visits/sync',
           data: {'events': events.map((e) => e.toJson()).toList()},

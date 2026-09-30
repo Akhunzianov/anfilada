@@ -32,7 +32,8 @@ class HermitageScreen extends ConsumerWidget {
             : ListView.separated(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 itemCount: list.length,
-                separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
+                separatorBuilder: (_, __) =>
+                    const SizedBox(height: AppSpacing.md),
                 itemBuilder: (context, i) => _CourseCard(course: list[i]),
               ),
       ),
@@ -58,7 +59,10 @@ class _CourseCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(
             course.summary,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium
+                ?.copyWith(color: AppColors.muted),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -73,7 +77,8 @@ class _CourseCard extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: FilledButton(
               onPressed: () => context.push('/course/${course.slug}'),
-              child: Text(started ? l10n.visitContinueCourse : l10n.visitStartCourse),
+              child: Text(
+                  started ? l10n.visitContinueCourse : l10n.visitStartCourse),
             ),
           ),
         ],

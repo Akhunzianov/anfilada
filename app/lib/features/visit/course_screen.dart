@@ -22,7 +22,8 @@ class CourseScreen extends ConsumerWidget {
     final course = ref.watch(courseProvider(slug));
 
     return Scaffold(
-      appBar: AppBar(title: Text(course.valueOrNull?.title ?? l10n.commonLoading)),
+      appBar:
+          AppBar(title: Text(course.valueOrNull?.title ?? l10n.commonLoading)),
       body: course.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => AppEmptyState(
@@ -80,7 +81,8 @@ class _HallTile extends ConsumerWidget {
 
   final Hall hall;
 
-  Future<void> _checkIn(BuildContext context, WidgetRef ref, VisitMode mode) async {
+  Future<void> _checkIn(
+      BuildContext context, WidgetRef ref, VisitMode mode) async {
     String? answer;
     if (mode == VisitMode.physical) {
       answer = await _askCheckinQuestion(context, ref);
@@ -89,8 +91,10 @@ class _HallTile extends ConsumerWidget {
     await ref.read(checkInProvider)(hall.slug, mode, answer: answer);
   }
 
-  Future<String?> _askCheckinQuestion(BuildContext context, WidgetRef ref) async {
-    final prompt = await ref.read(apiClientProvider).getCheckinQuestion(hall.slug);
+  Future<String?> _askCheckinQuestion(
+      BuildContext context, WidgetRef ref) async {
+    final prompt =
+        await ref.read(apiClientProvider).getCheckinQuestion(hall.slug);
     if (!context.mounted) return null;
     final controller = TextEditingController();
     return showDialog<String>(
@@ -135,13 +139,17 @@ class _HallTile extends ConsumerWidget {
                 ),
               ),
               if (hall.visited)
-                const Icon(Icons.check_circle, color: AppColors.visited, size: 20),
+                const Icon(Icons.check_circle,
+                    color: AppColors.visited, size: 20),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             hall.blurb,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.muted),
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: AppColors.muted),
           ),
           if (!hall.visited) ...[
             const SizedBox(height: AppSpacing.sm),

@@ -21,6 +21,33 @@ docs/       ADRs, agent guides, demo script
 
 ## Getting started
 
+### One-time: prerequisites
+
+You need **uv** (Python), **Docker**, and the **Flutter SDK**. Flutter is not in apt in a
+usable version — clone it and put it on your PATH:
+
+```bash
+git clone https://github.com/flutter/flutter.git -b stable --depth 1 ~/development/flutter
+echo 'export PATH="$HOME/development/flutter/bin:$PATH"' >> ~/.zshrc   # or ~/.bashrc
+exec $SHELL
+flutter --version        # expect 3.47.x or newer
+```
+
+The app is developed against **Flutter 3.47.5 / Dart 3.13.4**. Older versions will fail
+to compile: the code uses `Color.withValues()` and `CardThemeData`, which are recent.
+
+`flutter doctor` will complain about Android, Chrome and Linux desktop. You do not need
+any of them to start — the web target works with nothing else installed. When you do want
+them:
+
+```bash
+sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev  # Linux desktop
+sudo snap install chromium                                                    # flutter run -d chrome
+# Android: install Android Studio, then set ANDROID_HOME
+```
+
+### Day to day
+
 ```bash
 # Infrastructure
 docker compose up -d
@@ -42,9 +69,14 @@ uv run python ../tools/validate_content.py
 # App — runs against the stub client with no backend needed
 cd ../app
 flutter pub get
-flutter gen-l10n
-flutter run
+flutter gen-l10n        # required: lib/l10n/app_localizations.dart is generated, not committed
+flutter analyze && flutter test
+flutter run -d web-server --web-port 8088    # then open http://localhost:8088
 ```
+
+`flutter gen-l10n` is not optional — the generated localisation files are deliberately
+gitignored so that six people editing `.arb` files do not collide. If you see
+`Target of URI doesn't exist: 'l10n/app_localizations.dart'`, you skipped this step.
 
 To point the app at a real backend, set `kUseStubApi = false` in
 `app/lib/core/providers.dart`. On the Android emulator the host is `10.0.2.2`, not

@@ -29,7 +29,8 @@ final apiClientProvider = Provider<ApiClient>((ref) {
   return HttpApiClient(dio: dio, locale: ref.watch(localeProvider));
 });
 
-final outboxProvider = Provider<Outbox>((ref) => Outbox(ref.watch(apiClientProvider)));
+final outboxProvider =
+    Provider<Outbox>((ref) => Outbox(ref.watch(apiClientProvider)));
 
 final coursesProvider = FutureProvider<List<Course>>(
   (ref) => ref.watch(apiClientProvider).listCourses(place: 'hermitage'),
@@ -45,7 +46,8 @@ final profileProvider = FutureProvider<Profile>(
 
 /// Records a check-in locally, then tries to sync. The UI is refreshed from the local
 /// write, so it updates instantly and correctly with no network.
-final checkInProvider = Provider<Future<void> Function(String, VisitMode, {String? answer})>(
+final checkInProvider =
+    Provider<Future<void> Function(String, VisitMode, {String? answer})>(
   (ref) => (hallSlug, mode, {answer}) async {
     final outbox = ref.read(outboxProvider);
     outbox.record(hallSlug: hallSlug, mode: mode, answer: answer);
