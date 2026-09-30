@@ -1,8 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anfilada/core/models.dart';
 import 'package:anfilada/core/providers.dart';
 import 'package:anfilada/features/review/review_providers.dart';
+import 'package:anfilada/features/review/review_screen.dart';
+import 'package:anfilada/l10n/app_localizations.dart';
 
 import 'fixtures.dart';
 
@@ -84,5 +87,32 @@ void main() {
       expect(state().learned, 1);
       expect(state().queue, [_other]);
     });
+  });
+
+  testWidgets('Check stays disabled until the slider is moved', (tester) async {
+    final container = ProviderContainer(overrides: fixtureOverrides);
+    addTearDown(container.dispose);
+    await container.read(checkInProvider)('demo.hall.1', VisitMode.virtual);
+    container.read(reviewSessionProvider.notifier).start([_card]);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(
+          locale: Locale('en'),
+          localizationsDelegates: AppL10n.localizationsDelegates,
+          supportedLocales: AppL10n.supportedLocales,
+          home: ReviewScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    FilledButton check() =>
+        tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Check'));
+    expect(check().onPressed, isNull);
+
+    container.read(reviewGuessProvider.notifier).state = 1700;
+    await tester.pump();
+    expect(check().onPressed, isNotNull);
   });
 }

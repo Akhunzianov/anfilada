@@ -1,86 +1,165 @@
-# TEMPLATE — NOT REAL CONTENT YET.
+# The Dutch Golden Age — a route through the New Hermitage, second floor.
 #
-# Every hall below has `verified: false`, and `tools/validate_content.py` will report it
-# as unverified. The structure, slugs and field shapes are correct and ready to build
-# against; the *facts* are placeholders and must be replaced by a human working from the
-# museum's own published virtual visit, then flipped to `verified: true`.
+# Every fact below comes from the museum's own site (hermitagemuseum.org): the hall
+# pages room_1837 (248), room_1838 (249), room_1839 (254), the permanent-exhibition page
+# exh_7, the New Hermitage building page, "facts and figures", and the digital-collection
+# catalogue page of each painting named. Each hall's `source_url` is the page its facts
+# came from. Nothing here is marked verified: a human must re-check each fact against
+# its source, and confirm every check-in answer against the panorama or in the room,
+# before any `verified` flag is flipped.
 #
-# Do not guess a hall number, a date or an attribution to make this look finished.
-# See docs/agents/05-content-authoring.md.
+# Known gaps, deliberately left empty rather than guessed:
+# - Hall 251 is not in the route: no name, description or painting could be sourced.
+# - Halls 250, 252 and 253 have no official hall page; their titles are the museum's
+#   trip-planner titles, and their blurbs name only paintings whose catalogue page
+#   places them in that hall.
+# - Check-in questions rest on what the hall pages describe (the Tent-Roofed Hall's
+#   ceiling and partitions, what hangs by the door in the Rembrandt Hall) or on which
+#   catalogued paintings hang there. Paintings can be rehung, so those questions are
+#   the least stable and must be re-checked in the room.
+# - The museum's own pages contain errors (Hoogstraten "1627–1772", Bol "1606–1680",
+#   Danaë "brought by Peter I" against its catalogue's "acquired 1772"). None are used.
 
 slug: hermitage.dutch-golden-age
 place: hermitage
-estimated_minutes: 75
+estimated_minutes: 60
 
 title:
   ru: "Голландский золотой век"
   en: "The Dutch Golden Age"
 
 summary:
-  ru: "PLACEHOLDER — короткий маршрут по залам голландской живописи XVII века."
-  en: "PLACEHOLDER — a short route through the halls of 17th-century Dutch painting."
+  ru: "Маршрут по залам голландской живописи XVII века в Новом Эрмитаже — от переходного зала 248 до зала Рембрандта."
+  en: "A route through the halls of 17th-century Dutch painting in the New Hermitage, from transitional Hall 248 to the Rembrandt Hall."
 
 intro:
   - heading:
-      ru: "PLACEHOLDER — Что такое золотой век?"
-      en: "PLACEHOLDER — What was the Golden Age?"
+      ru: "С чего начался Эрмитаж"
+      en: "How the Hermitage began"
     body:
-      ru: "PLACEHOLDER — заменить проверенным текстом с указанием источника."
-      en: "PLACEHOLDER — replace with sourced, verified text."
+      ru: "Эрмитаж считается основанным в 1764 году, когда Екатерина II приобрела собрание берлинского купца Иоганна Эрнста Гоцковского. Картины из этой покупки вы увидите на маршруте: две композиции Хендрика Голциуса в зале 248, «Гуляки» Яна Стена и портрет работы Франса Халса в зале 249."
+      en: "The Hermitage is considered to have been founded in 1764, when Catherine the Great acquired the collection of the Berlin merchant Johann Ernst Gotzkowsky. You will see paintings from that purchase on this route: two compositions by Hendrick Goltzius in Hall 248, and Jan Steen's Idlers and a portrait by Frans Hals in Hall 249."
   - heading:
-      ru: "PLACEHOLDER — На что смотреть"
-      en: "PLACEHOLDER — What to look for"
+      ru: "Голландская коллекция"
+      en: "The Dutch collection"
     body:
-      ru: "PLACEHOLDER — заменить проверенным текстом с указанием источника."
-      en: "PLACEHOLDER — replace with sourced, verified text."
+      ru: "Эрмитажная коллекция голландской живописи насчитывает свыше 1000 картин. Творчество Рембрандта представляют 24 картины, которым отведён отдельный зал — последний на этом маршруте."
+      en: "The Hermitage collection of Dutch painting numbers more than 1,000 pictures. Rembrandt is represented by 24 paintings with a hall of their own — the last stop on this route."
+  - heading:
+      ru: "Новый Эрмитаж"
+      en: "The New Hermitage"
+    body:
+      ru: "Новый Эрмитаж — первое в России здание, построенное специально для музейных коллекций. Его спроектировал Лео фон Кленце по приглашению Николая I, строили в 1842–1851 годах, а торжественное открытие состоялось 5 февраля 1852 года."
+      en: "The New Hermitage was the first building in Russia constructed specially to house museum collections. Leo von Klenze designed it at the invitation of Nicholas I; it was built in 1842–1851 and ceremonially opened on 5 February 1852."
 
 halls:
-  - slug: hermitage.hall.placeholder-a
-    number: "000"
+  - slug: hermitage.hall.248
+    number: "248"
     verified: false
-    source_url: "https://www.hermitagemuseum.org/"
+    source_url: "https://hermitagemuseum.org/explore/buildings/rooms/room_1837?lng=ru"
+    panorama_url: "https://pano.hermitagemuseum.org/newpano/ru/main/#node263"
     title:
-      ru: "PLACEHOLDER — название зала"
-      en: "PLACEHOLDER — hall name"
+      ru: "Зал фламандской и голландской живописи"
+      en: "Netherlandish Art of the Late 16th and 17th Centuries"
     blurb:
-      ru: "PLACEHOLDER — 2–3 предложения о зале, со ссылкой на источник."
-      en: "PLACEHOLDER — 2–3 sentences about the hall, with a source."
+      ru: "По первоначальному проекту Нового Эрмитажа этот зал предназначался для работы копиистов. Во второй половине XIX века здесь разместили картины голландской и фламандской школ, а нынешняя экспозиция показывает, как эти школы складывались на рубеже XVII века."
+      en: "In the original design of the New Hermitage this room was meant for copyists to work in. Dutch and Flemish paintings were installed here in the second half of the 19th century, and today the display shows how these schools took shape around the turn of the 17th century."
     checkin_questions:
-      # Good questions are countable, stable and visible from the middle of the room.
-      # Avoid anything seasonal, moveable, or that changes when a display is rotated.
       - prompt:
-          ru: "PLACEHOLDER — сколько окон на дальней стене?"
-          en: "PLACEHOLDER — how many windows are on the far wall?"
-        answer: "0"
+          ru: "Сколько картин Хендрика Голциуса висит в этом зале?"
+          en: "How many paintings by Hendrick Goltzius hang in this room?"
+        answer: "2"
       - prompt:
-          ru: "PLACEHOLDER — второй вариант вопроса"
-          en: "PLACEHOLDER — second alternative question"
-        answer: "0"
-      - prompt:
-          ru: "PLACEHOLDER — третий вариант вопроса"
-          en: "PLACEHOLDER — third alternative question"
-        answer: "0"
+          ru: "Какая картина Голциуса висит в этом зале? 1 — «Даная», 2 — «Флора», 3 — «Крещение». Введите номер."
+          en: "Which painting by Goltzius hangs in this room? 1 — Danaë, 2 — Flora, 3 — The Baptism. Enter the number."
+        answer: "3"
 
-  - slug: hermitage.hall.placeholder-b
-    number: "000"
+  - slug: hermitage.hall.249
+    number: "249"
     verified: false
-    source_url: "https://www.hermitagemuseum.org/"
+    source_url: "https://hermitagemuseum.org/explore/buildings/rooms/room_1838?lng=ru"
+    panorama_url: "https://pano.hermitagemuseum.org/newpano/ru/main/#node158"
     title:
-      ru: "PLACEHOLDER — название зала"
-      en: "PLACEHOLDER — hall name"
+      ru: "Шатровый зал"
+      en: "The Tent-Roofed Hall"
     blurb:
-      ru: "PLACEHOLDER — 2–3 предложения о зале, со ссылкой на источник."
-      en: "PLACEHOLDER — 2–3 sentences about the hall, with a source."
+      ru: "Самый большой по площади зал голландской живописи представляет жанровое многообразие искусства Голландии XVII века. Здесь в основном работы «малых голландцев», писавших картины для небольших комнат бюргерских домов. Перекрытие зала — двускатное, с открытыми стропилами, кессонами и росписью."
+      en: "The largest of the Dutch halls shows the variety of genres in 17th-century Dutch art — mostly works by the 'Small Dutch Masters', who painted for the compact rooms of burghers' houses. The hall has a two-pitched, tent-like roof with exposed rafters, coffers and ornamental painting."
     checkin_questions:
       - prompt:
-          ru: "PLACEHOLDER — сколько фигур на центральной картине?"
-          en: "PLACEHOLDER — how many figures are in the central painting?"
-        answer: "0"
+          ru: "Посмотрите на потолок. Какое здесь перекрытие? 1 — плоский расписной плафон, 2 — купол, 3 — двускатное, с открытыми стропилами. Введите номер."
+          en: "Look at the ceiling. What kind is it? 1 — a flat painted ceiling, 2 — a dome, 3 — two-pitched, with exposed rafters. Enter the number."
+        answer: "3"
       - prompt:
-          ru: "PLACEHOLDER — второй вариант вопроса"
-          en: "PLACEHOLDER — second alternative question"
-        answer: "0"
+          ru: "Чем разделён этот зал? 1 — перегородками на отсеки, 2 — колоннадой, 3 — ничем, это одно открытое пространство. Введите номер."
+          en: "What divides this hall? 1 — partitions into compartments, 2 — a colonnade, 3 — nothing, it is one open space. Enter the number."
+        answer: "1"
+
+  - slug: hermitage.hall.250
+    number: "250"
+    verified: false
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45876?lng=ru"
+    title:
+      ru: "Голландская живопись XVII века"
+      en: "17th-Century Dutch Painting"
+    blurb:
+      ru: "В этом зале — картины Герарда Доу, среди них «Старушка за чтением» (1660–1665), и «Весеннее утро» Филипса Ваувермана."
+      en: "This room holds paintings by Gerard Dou, among them Old Woman Reading a Book (1660–1665), and Philips Wouwerman's A Spring Morning."
+    checkin_questions:
       - prompt:
-          ru: "PLACEHOLDER — третий вариант вопроса"
-          en: "PLACEHOLDER — third alternative question"
-        answer: "0"
+          ru: "Какая из этих картин висит в этом зале? 1 — «Даная» Рембрандта, 2 — «Старушка за чтением» Герарда Доу, 3 — «Десерт» Виллема Калфа. Введите номер."
+          en: "Which of these paintings hangs in this room? 1 — Rembrandt's Danaë, 2 — Gerard Dou's Old Woman Reading a Book, 3 — Willem Kalf's Dessert. Enter the number."
+        answer: "2"
+
+  - slug: hermitage.hall.252
+    number: "252"
+    verified: false
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45242?lng=ru"
+    title:
+      ru: "Голландская живопись XVII века: Хонтхорст и Тербрюгген"
+      en: "17th-Century Dutch Painting: Honthorst and Terbrugghen"
+    blurb:
+      ru: "Здесь висят «Детство Христа» Герарда ван Хонтхорста (около 1620 года) и «Концерт» Хендрика Тербрюггена (1626)."
+      en: "Here hang Gerard van Honthorst's Childhood of Christ (circa 1620) and Hendrick Terbrugghen's Concert (1626)."
+    checkin_questions:
+      - prompt:
+          ru: "Какая из этих картин висит в этом зале? 1 — «Флора» Рембрандта, 2 — «Бокал лимонада» Герарда тер Борха, 3 — «Концерт» Хендрика Тербрюггена. Введите номер."
+          en: "Which of these paintings hangs in this room? 1 — Rembrandt's Flora, 2 — Gerard ter Borch's Glass of Lemonade, 3 — Hendrick Terbrugghen's Concert. Enter the number."
+        answer: "3"
+
+  - slug: hermitage.hall.253
+    number: "253"
+    verified: false
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45812?lng=ru"
+    title:
+      ru: "Школа Рембрандта"
+      en: "The School of Rembrandt"
+    blurb:
+      ru: "Узкая галерея рядом с залом Рембрандта. Здесь висит «Портрет супружеской четы в образах Медеи и Ясона» Фердинанда Бола (1664)."
+      en: "A narrow gallery next to the Rembrandt Hall. Here hangs Ferdinand Bol's Portrait of a Married Couple as Medea and Jason (1664)."
+    checkin_questions:
+      - prompt:
+          ru: "Какая из этих картин висит в этом зале? 1 — «Портрет супружеской четы в образах Медеи и Ясона» Фердинанда Бола, 2 — «Завтрак с крабом» Виллема Хеды, 3 — «Даная» Рембрандта. Введите номер."
+          en: "Which of these paintings hangs in this room? 1 — Ferdinand Bol's Portrait of a Married Couple as Medea and Jason, 2 — Willem Heda's Breakfast with a Crab, 3 — Rembrandt's Danaë. Enter the number."
+        answer: "1"
+
+  - slug: hermitage.hall.254
+    number: "254"
+    verified: false
+    source_url: "https://hermitagemuseum.org/explore/buildings/rooms/room_1839?lng=ru"
+    panorama_url: "https://pano.hermitagemuseum.org/newpano/ru/main/#node172"
+    title:
+      ru: "Зал Рембрандта"
+      en: "The Rembrandt Hall"
+    blurb:
+      ru: "Зал посвящён живописи Рембрандта ван Рейна (1606–1669); на длинной стене — работы его учеников и последователей. На перегородке висит «Возвращение блудного сына», а у двери на Советскую лестницу — монументальное «Жертвоприношение Авраама»."
+      en: "This hall is devoted to the paintings of Rembrandt van Rijn (1606–1669); the long wall holds works by his pupils and followers. The Return of the Prodigal Son hangs on the partition, and the monumental Sacrifice of Isaac by the door to the Council Staircase."
+    checkin_questions:
+      - prompt:
+          ru: "Какая картина висит у двери на Советскую лестницу? 1 — «Даная», 2 — «Жертвоприношение Авраама», 3 — «Флора». Введите номер."
+          en: "Which painting hangs by the door to the Council Staircase? 1 — Danaë, 2 — The Sacrifice of Isaac, 3 — Flora. Enter the number."
+        answer: "2"
+      - prompt:
+          ru: "Где висит «Возвращение блудного сына»? 1 — на перегородке, 2 — между окнами, 3 — у двери на лестницу. Введите номер."
+          en: "Where does The Return of the Prodigal Son hang? 1 — on the partition, 2 — between the windows, 3 — by the door to the staircase. Enter the number."
+        answer: "1"

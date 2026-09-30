@@ -135,7 +135,8 @@ class _QuestionCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final middle = (card.rangeStart + card.rangeEnd) ~/ 2;
-    final guess = ref.watch(reviewGuessProvider) ?? middle;
+    final moved = ref.watch(reviewGuessProvider);
+    final guess = moved ?? middle;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -161,9 +162,12 @@ class _QuestionCard extends ConsumerWidget {
                 ref.read(reviewGuessProvider.notifier).state = value.round(),
           ),
           const SizedBox(height: AppSpacing.sm),
+          // Disabled until the slider is moved: otherwise its starting point in the
+          // middle of the range would score as a guess.
           FilledButton(
-            onPressed: () =>
-                ref.read(reviewSessionProvider.notifier).answer(guess),
+            onPressed: moved == null
+                ? null
+                : () => ref.read(reviewSessionProvider.notifier).answer(moved),
             child: Text(l10n.reviewCheck),
           ),
         ],

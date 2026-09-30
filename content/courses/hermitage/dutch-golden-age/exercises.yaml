@@ -1,0 +1,172 @@
+# Exercises for "The Dutch Golden Age". Every year and attribution is copied from the
+# painting's own page in the Hermitage digital collection (source_url), not from memory
+# or a search summary. Only paintings the museum dates to an exact year are used for
+# guess_year: a "circa" or decade date would make the quiz more precise than the source.
+# Acquisition years are from the "Поступил в …" line of the same catalogue pages.
+#
+# Not verified: re-derive every answer from its source before flipping `verified`.
+
+course_slug: hermitage.dutch-golden-age
+
+exercises:
+  - id: goltzius-adam-and-eve-year
+    type: guess_year
+    hall_slug: hermitage.hall.248
+    prompt:
+      ru: "В каком году Хендрик Голциус написал «Адама и Еву (Грехопадение)»?"
+      en: "In which year did Hendrick Goltzius paint Adam and Eve (The Fall of Man)?"
+    answer_year: 1608
+    range_start: 1550
+    range_end: 1700
+    source_url: "https://www.hermitagemuseum.org/digital-collection/43255?lng=ru"
+    verified: false
+
+  - id: goltzius-acquired-year
+    type: guess_year
+    hall_slug: hermitage.hall.248
+    prompt:
+      ru: "В каком году «Адам и Ева» Голциуса поступили в Эрмитаж из собрания Гоцковского?"
+      en: "In which year did Goltzius's Adam and Eve enter the Hermitage from the Gotzkowsky collection?"
+    answer_year: 1764
+    range_start: 1700
+    range_end: 1900
+    source_url: "https://www.hermitagemuseum.org/digital-collection/43255?lng=ru"
+    verified: false
+
+  - id: heda-breakfast-with-a-crab-year
+    type: guess_year
+    hall_slug: hermitage.hall.249
+    prompt:
+      ru: "В каком году Виллем Клас Хеда написал «Завтрак с крабом»?"
+      en: "In which year did Willem Claesz. Heda paint Breakfast with a Crab?"
+    answer_year: 1648
+    range_start: 1550
+    range_end: 1750
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45257?lng=ru"
+    verified: false
+
+  - id: goyen-boats-year
+    type: guess_year
+    hall_slug: hermitage.hall.250
+    prompt:
+      ru: "В каком году Ян ван Гойен написал «Лодки на морском берегу»?"
+      en: "In which year did Jan van Goyen paint Boats on a Sea Shore?"
+    answer_year: 1641
+    range_start: 1550
+    range_end: 1750
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45856?lng=ru"
+    verified: false
+
+  - id: terbrugghen-concert-year
+    type: guess_year
+    hall_slug: hermitage.hall.252
+    prompt:
+      ru: "В каком году Хендрик Тербрюгген написал «Концерт»?"
+      en: "In which year did Hendrick Terbrugghen paint the Concert?"
+    answer_year: 1626
+    range_start: 1550
+    range_end: 1750
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45242?lng=ru"
+    verified: false
+
+  - id: bol-medea-and-jason-year
+    type: guess_year
+    hall_slug: hermitage.hall.253
+    prompt:
+      ru: "В каком году Фердинанд Бол написал «Портрет супружеской четы в образах Медеи и Ясона»?"
+      en: "In which year did Ferdinand Bol paint the Portrait of a Married Couple as Medea and Jason?"
+    answer_year: 1664
+    range_start: 1550
+    range_end: 1750
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45812?lng=ru"
+    verified: false
+
+  - id: rembrandt-flora-year
+    type: guess_year
+    hall_slug: hermitage.hall.254
+    prompt:
+      ru: "В каком году Рембрандт написал «Флору»?"
+      en: "In which year did Rembrandt paint Flora?"
+    answer_year: 1634
+    range_start: 1550
+    range_end: 1750
+    source_url: "https://www.hermitagemuseum.org/digital-collection/43371?lng=ru"
+    verified: false
+
+  - id: rembrandt-danae-year
+    type: guess_year
+    hall_slug: hermitage.hall.254
+    prompt:
+      ru: "В каком году Рембрандт написал «Данаю»?"
+      en: "In which year did Rembrandt paint Danaë?"
+    answer_year: 1636
+    range_start: 1550
+    range_end: 1750
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45708?lng=ru"
+    verified: false
+
+  - id: rembrandt-danae-acquired-year
+    type: guess_year
+    hall_slug: hermitage.hall.254
+    prompt:
+      ru: "В каком году «Даная» Рембрандта поступила в Эрмитаж из собрания барона Кроза де Тьера?"
+      en: "In which year did Rembrandt's Danaë enter the Hermitage from the collection of Baron Crozat de Thiers?"
+    answer_year: 1772
+    range_start: 1700
+    range_end: 1900
+    source_url: "https://www.hermitagemuseum.org/digital-collection/45708?lng=ru"
+    verified: false
+
+  - id: rembrandt-holy-family-year
+    type: guess_year
+    hall_slug: hermitage.hall.254
+    prompt:
+      ru: "В каком году Рембрандт написал «Святое семейство»?"
+      en: "In which year did Rembrandt paint the Holy Family?"
+    answer_year: 1645
+    range_start: 1550
+    range_end: 1750
+    source_url: "https://www.hermitagemuseum.org/digital-collection/43400?lng=ru"
+    verified: false
+
+  - id: rembrandt-sacrifice-acquired-year
+    type: guess_year
+    hall_slug: hermitage.hall.254
+    prompt:
+      ru: "В каком году «Жертвоприношение Авраама» поступило в Эрмитаж из собрания Р. Уолпола в замке Хоутон-Холл?"
+      en: "In which year did The Sacrifice of Isaac enter the Hermitage from the collection of R. Walpole at Houghton Hall?"
+    answer_year: 1779
+    range_start: 1700
+    range_end: 1900
+    source_url: "https://www.hermitagemuseum.org/digital-collection/43367?lng=ru"
+    verified: false
+
+  - id: dutch-route-timeline
+    type: timeline_sort
+    hall_slug: hermitage.hall.254
+    prompt:
+      ru: "Расставьте картины с этого маршрута в том порядке, в каком они были написаны."
+      en: "Put these paintings from the route in the order they were painted."
+    items:
+      - label:
+          ru: "Голциус, «Адам и Ева»"
+          en: "Goltzius, Adam and Eve"
+        year: 1608
+      - label:
+          ru: "Тербрюгген, «Концерт»"
+          en: "Terbrugghen, Concert"
+        year: 1626
+      - label:
+          ru: "Рембрандт, «Флора»"
+          en: "Rembrandt, Flora"
+        year: 1634
+      - label:
+          ru: "Хеда, «Завтрак с крабом»"
+          en: "Heda, Breakfast with a Crab"
+        year: 1648
+      - label:
+          ru: "Бол, «Медея и Ясон»"
+          en: "Bol, Medea and Jason"
+        year: 1664
+    source_url: "https://www.hermitagemuseum.org/digital-collection/43371?lng=ru"
+    verified: false

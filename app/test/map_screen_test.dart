@@ -49,4 +49,23 @@ void main() {
     expect(find.text('Hall 999'), findsOneWidget);
     expect(find.text('No course visits this hall yet.'), findsOneWidget);
   });
+
+  testWidgets(
+      'a physical check-in from the map asks the question and records it',
+      (tester) async {
+    await _pumpMap(tester);
+
+    await tester.tap(find.text('254'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Check in'));
+    await tester.pumpAndSettle();
+    expect(find.text('How many windows?'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '3');
+    await tester.tap(find.widgetWithText(FilledButton, 'Check in'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('How many windows?'), findsNothing);
+    expect(find.text('Checked in'), findsOneWidget);
+  });
 }

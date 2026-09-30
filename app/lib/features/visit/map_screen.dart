@@ -10,8 +10,9 @@ import 'check_in_flow.dart';
 
 enum _HallState { visited, pending, inCourse, other }
 
-/// Pixels per grid cell before the user zooms. Large enough for a hall number to fit.
-const double _cellSize = 44;
+/// Smallest cell before the user zooms: still wide enough for a three-digit hall
+/// number. Below this the map scrolls sideways instead of shrinking further.
+const double _minCellSize = 22;
 
 /// Schematic floor map: which halls the user has visited, and a tap target for checking
 /// in. Renders from the bundle, so it works inside the museum with no signal.
@@ -55,48 +56,77 @@ class MapScreen extends ConsumerWidget {
             ),
           ),
           Expanded(
-            child: InteractiveViewer(
-              constrained: false,
-              minScale: 0.5,
-              maxScale: 3,
-              boundaryMargin: const EdgeInsets.all(AppSpacing.xl),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: SizedBox(
-                  width: map.width * _cellSize,
-                  height: map.height * _cellSize,
-                  child: Stack(
-                    children: [
-                      for (final label in map.labels)
-                        Positioned(
-                          left: label.x * _cellSize,
-                          top: label.y * _cellSize,
-                          child: Text(
-                            label.text,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(color: AppColors.muted),
-                          ),
-                        ),
-                      for (final box in map.halls)
-                        Positioned(
-                          left: box.x * _cellSize,
-                          top: box.y * _cellSize,
-                          width: box.w * _cellSize,
-                          height: box.h * _cellSize,
-                          child: _HallBox(
-                            box: box,
-                            hall: hallsByNumber[box.number],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Fit the whole floor to the screen width; pinch to zoom in.
+                final fitted =
+                    (constraints.maxWidth - 2 * AppSpacing.md) / map.width;
+                final cell = fitted < _minCellSize ? _minCellSize : fitted;
+                return _MapCanvas(
+                  map: map,
+                  cell: cell,
+                  hallsByNumber: hallsByNumber,
+                );
+              },
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _MapCanvas extends StatelessWidget {
+  const _MapCanvas({
+    required this.map,
+    required this.cell,
+    required this.hallsByNumber,
+  });
+
+  final PlaceMap map;
+  final double cell;
+  final Map<String, Hall> hallsByNumber;
+
+  @override
+  Widget build(BuildContext context) {
+    return InteractiveViewer(
+      constrained: false,
+      minScale: 1,
+      maxScale: 4,
+      boundaryMargin: const EdgeInsets.all(AppSpacing.xl),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: SizedBox(
+          width: map.width * cell,
+          height: map.height * cell,
+          child: Stack(
+            children: [
+              for (final label in map.labels)
+                Positioned(
+                  left: label.x * cell,
+                  top: label.y * cell,
+                  child: Text(
+                    label.text,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: AppColors.muted),
+                  ),
+                ),
+              for (final box in map.halls)
+                Positioned(
+                  left: box.x * cell,
+                  top: box.y * cell,
+                  width: box.w * cell,
+                  height: box.h * cell,
+                  child: _HallBox(
+                    box: box,
+                    hall: hallsByNumber[box.number],
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -140,13 +170,18 @@ class _HallBox extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  box.number,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: state == _HallState.visited
-                            ? AppColors.surface
-                            : AppColors.ink,
-                      ),
+                // Shrinks instead of wrapping in the one-cell-wide halls.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    box.number,
+                    maxLines: 1,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: state == _HallState.visited
+                              ? AppColors.surface
+                              : AppColors.ink,
+                        ),
+                  ),
                 ),
                 if (state == _HallState.pending)
                   const Icon(Icons.cloud_upload_outlined,
@@ -174,33 +209,28 @@ class _HallBox extends ConsumerWidget {
       };
 }
 
-void _showHall(BuildContext context, WidgetRef ref, MapHall box, Hall? hall) {
-  showModalBottomSheet<void>(
+/// The sheet closes with the chosen visit mode and the check-in starts from the map,
+/// so the result message is shown on a screen that is still there.
+Future<void> _showHall(
+  BuildContext context,
+  WidgetRef ref,
+  MapHall box,
+  Hall? hall,
+) async {
+  final mode = await showModalBottomSheet<VisitMode>(
     context: context,
     showDragHandle: true,
-    builder: (sheetContext) => _HallSheet(
-      box: box,
-      hall: hall,
-      // Checks in from the map's context: the sheet closes first, so its own context
-      // is gone by the time the result message is shown.
-      onCheckIn: (course, mode) {
-        Navigator.of(sheetContext).pop();
-        checkInWithFeedback(context, ref, course, mode);
-      },
-    ),
+    builder: (_) => _HallSheet(box: box, hall: hall),
   );
+  if (mode == null || hall == null || !context.mounted) return;
+  await checkInWithFeedback(context, ref, hall, mode);
 }
 
 class _HallSheet extends ConsumerWidget {
-  const _HallSheet({
-    required this.box,
-    required this.hall,
-    required this.onCheckIn,
-  });
+  const _HallSheet({required this.box, required this.hall});
 
   final MapHall box;
   final Hall? hall;
-  final void Function(Hall, VisitMode) onCheckIn;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -258,11 +288,13 @@ class _HallSheet extends ConsumerWidget {
                   spacing: AppSpacing.sm,
                   children: [
                     FilledButton(
-                      onPressed: () => onCheckIn(course, VisitMode.physical),
+                      onPressed: () =>
+                          Navigator.of(context).pop(VisitMode.physical),
                       child: Text(l10n.visitCheckIn),
                     ),
                     OutlinedButton(
-                      onPressed: () => onCheckIn(course, VisitMode.virtual),
+                      onPressed: () =>
+                          Navigator.of(context).pop(VisitMode.virtual),
                       child: Text(l10n.visitCheckInVirtual),
                     ),
                   ],

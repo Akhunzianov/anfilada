@@ -1,0 +1,217 @@
+# Our own schematic redrawing of the Hermitage second floor around the Dutch and Flemish
+# halls: the New Hermitage plus the Neva enfilade of the Old Hermitage. NOT a copy of the
+# museum's plan image.
+#
+# How it was made: hall positions and sizes are the museum's own trip-planner hotspots
+# (hermitagemuseum.org/api/other/load/trip-planner, floor 2, plan pixels), scaled to
+# 20 px per grid cell, with small overlaps between hotspots resolved by hand. Adjacency
+# was cross-checked against the links between panoramas in the museum's virtual tour
+# (pano.hermitagemuseum.org/newpano/ru/main/pano.xml) and the door descriptions in its
+# texts. North (the Neva) is at the top; the Winter Canal is on the right.
+#
+# Known gaps: hall 240 has no planner hotspot and is placed from the tour; halls
+# 208–213 and 231–236 are drawn as one box each; the empty block south of the
+# skylight halls is presumed to be courtyards (unsourced). Verify against the plan
+# before flipping `verified`.
+
+place: hermitage
+title:
+  ru: "Эрмитаж, 2-й этаж: Новый Эрмитаж"
+  en: "Hermitage, 2nd floor: New Hermitage"
+source_url: "https://www.hermitagemuseum.org/panorama/pano_1/?floorNum=2"
+verified: false
+width: 16
+height: 22
+
+labels:
+  - text: { ru: "↑ Нева", en: "↑ Neva" }
+    x: 6
+    y: 0
+
+halls:
+  # Old Hermitage, Neva enfilade
+  - number: "206"
+    name: { ru: "Советская лестница", en: "Council Staircase" }
+    x: 0
+    y: 1
+    w: 2
+    h: 1
+  - number: "207"
+    x: 2
+    y: 1
+    w: 2
+    h: 1
+  - number: "208–213"
+    name: { ru: "Итальянское Возрождение", en: "Italian Renaissance" }
+    x: 4
+    y: 1
+    w: 6
+    h: 1
+  - number: "214"
+    name: { ru: "Зал Леонардо да Винчи", en: "Leonardo da Vinci Hall" }
+    x: 10
+    y: 1
+    w: 4
+    h: 1
+  - number: "215"
+    x: 14
+    y: 1
+    w: 1
+    h: 1
+  - number: "216"
+    x: 15
+    y: 1
+    w: 1
+    h: 2
+  - number: "224"
+    x: 15
+    y: 3
+    w: 1
+    h: 2
+
+  # New Hermitage, west strip: the Dutch halls
+  - number: "254"
+    name: { ru: "Зал Рембрандта", en: "Rembrandt Hall" }
+    x: 0
+    y: 4
+    w: 2
+    h: 6
+  - number: "253"
+    name: { ru: "Школа Рембрандта", en: "School of Rembrandt" }
+    x: 2
+    y: 4
+    w: 1
+    h: 6
+  - number: "252"
+    x: 0
+    y: 10
+    w: 2
+    h: 1
+  - number: "251"
+    x: 0
+    y: 11
+    w: 2
+    h: 2
+  - number: "250"
+    x: 0
+    y: 13
+    w: 2
+    h: 1
+  - number: "249"
+    name: { ru: "Шатровый зал", en: "Tent-Roofed Hall" }
+    x: 0
+    y: 14
+    w: 2
+    h: 5
+
+  # South row: Flemish halls
+  - number: "248"
+    x: 0
+    y: 19
+    w: 3
+    h: 3
+  - number: "247"
+    name: { ru: "Зал Рубенса", en: "Rubens Hall" }
+    x: 3
+    y: 20
+    w: 3
+    h: 2
+  - number: "246"
+    name: { ru: "Зал Ван Дейка", en: "Van Dyck Hall" }
+    x: 6
+    y: 20
+    w: 3
+    h: 2
+  - number: "245"
+    name: { ru: "Зал Снейдерса", en: "Snyders Hall" }
+    x: 9
+    y: 20
+    w: 3
+    h: 2
+  - number: "244"
+    name: { ru: "Двенадцатиколонный зал", en: "Twelve-Column Hall" }
+    x: 12
+    y: 20
+    w: 3
+    h: 2
+
+  # Middle band: cabinets and the three skylit halls
+  - number: "240"
+    name: { ru: "Испанский кабинет", en: "Spanish Cabinet" }
+    x: 2
+    y: 10
+    w: 2
+    h: 1
+  - number: "231–236"
+    name: { ru: "Итальянские кабинеты", en: "Italian Cabinets" }
+    x: 4
+    y: 10
+    w: 7
+    h: 1
+  - number: "230"
+    x: 11
+    y: 10
+    w: 2
+    h: 1
+  - number: "239"
+    name: { ru: "Испанский просвет", en: "Spanish Skylight" }
+    x: 2
+    y: 11
+    w: 3
+    h: 2
+  - number: "238"
+    name: { ru: "Большой итальянский просвет", en: "Large Italian Skylight" }
+    x: 5
+    y: 11
+    w: 6
+    h: 2
+  - number: "237"
+    name: { ru: "Малый итальянский просвет", en: "Small Italian Skylight" }
+    x: 11
+    y: 11
+    w: 4
+    h: 2
+  - number: "241"
+    name: { ru: "Галерея истории древней живописи", en: "Gallery of the History of Ancient Painting" }
+    x: 3
+    y: 13
+    w: 10
+    h: 1
+  - number: "242"
+    name: { ru: "Парадная лестница", en: "Main Staircase" }
+    x: 13
+    y: 13
+    w: 2
+    h: 1
+  - number: "243"
+    name: { ru: "Рыцарский зал", en: "Knights' Hall" }
+    x: 13
+    y: 14
+    w: 2
+    h: 4
+
+  # East strip along the Winter Canal
+  - number: "229"
+    name: { ru: "Зал Рафаэля", en: "Raphael Hall" }
+    x: 13
+    y: 5
+    w: 2
+    h: 5
+  - number: "226"
+    name: { ru: "Северный кабинет", en: "Northern Cabinet" }
+    x: 15
+    y: 5
+    w: 1
+    h: 2
+  - number: "227"
+    name: { ru: "Лоджии Рафаэля", en: "Raphael Loggias" }
+    x: 15
+    y: 7
+    w: 1
+    h: 10
+  - number: "228"
+    name: { ru: "Южный кабинет", en: "Southern Cabinet" }
+    x: 15
+    y: 17
+    w: 1
+    h: 2
