@@ -102,13 +102,17 @@ void _showSyncResult(
   FlushResult result,
 ) {
   if (result.rejected.isNotEmpty) {
-    messenger.showSnackBar(SnackBar(
-      content: Text(l10n.visitSyncRejected(result.rejected.length)),
-    ));
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(l10n.visitSyncRejected(result.rejected.length)),
+      ));
   } else if (result.accepted > 0) {
-    messenger.showSnackBar(SnackBar(
-      content: Text(l10n.visitSynced(result.accepted)),
-    ));
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(l10n.visitSynced(result.accepted)),
+      ));
   }
 }
 
@@ -164,7 +168,11 @@ class _HallTile extends ConsumerWidget {
       CheckInOutcome.pending => l10n.commonOffline,
       CheckInOutcome.rejected => l10n.visitCheckInWrongAnswer,
     };
-    messenger.showSnackBar(SnackBar(content: Text(message)));
+    // Replace rather than queue: after a wrong answer the retry's result must show at
+    // once, not after the old message times out.
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<String?> _askCheckinQuestion(

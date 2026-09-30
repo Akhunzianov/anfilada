@@ -38,6 +38,7 @@ class StubApiClient implements ApiClient {
 
   static const String _checkinAnswer = '3';
 
+  // Three halls, one per check-in in the demo script: virtual, physical, offline.
   static final List<Hall> _halls = [
     const Hall(
       slug: 'demo.hall.1',
@@ -53,6 +54,15 @@ class StubApiClient implements ApiClient {
       number: '255',
       position: 2,
       title: 'Demo hall two',
+      blurb: 'Stub content for offline demos. Not real museum material.',
+      visited: false,
+      sourceUrl: 'https://www.hermitagemuseum.org/',
+    ),
+    const Hall(
+      slug: 'demo.hall.3',
+      number: '256',
+      position: 3,
+      title: 'Demo hall three',
       blurb: 'Stub content for offline demos. Not real museum material.',
       visited: false,
       sourceUrl: 'https://www.hermitagemuseum.org/',
