@@ -33,7 +33,7 @@ final apiClientProvider = Provider<ApiClient>((ref) {
       receiveTimeout: const Duration(seconds: 10),
     ),
   );
-  return HttpApiClient(dio: dio, locale: ref.watch(localeProvider));
+  return HttpApiClient(dio: dio, locale: () => ref.read(localeProvider));
 });
 
 final outboxProvider =
@@ -49,6 +49,16 @@ final courseProvider = FutureProvider.family<Course, String>(
 
 final profileProvider = FutureProvider<Profile>(
   (ref) => ref.watch(apiClientProvider).getProfile(),
+);
+
+/// Switches the app language live. Course text is resolved per request on the server,
+/// so it is refetched in the new language.
+final setLocaleProvider = Provider<void Function(String)>(
+  (ref) => (locale) {
+    ref.read(localeProvider.notifier).state = locale;
+    ref.invalidate(coursesProvider);
+    ref.invalidate(courseProvider);
+  },
 );
 
 /// Check-ins recorded on this device that the server has not answered yet. Kept in

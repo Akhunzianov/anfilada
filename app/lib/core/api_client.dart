@@ -27,12 +27,17 @@ abstract interface class ApiClient {
 }
 
 class HttpApiClient implements ApiClient {
-  HttpApiClient({required Dio dio, required this.locale}) : _dio = dio;
+  HttpApiClient({required Dio dio, required String Function() locale})
+      : _dio = dio,
+        _locale = locale;
 
   final Dio _dio;
-  final String locale;
 
-  Options get _options => Options(headers: {'Accept-Language': locale});
+  /// Read per request rather than fixed at construction, so switching language does
+  /// not rebuild the client — and with it the outbox and its unsynced check-ins.
+  final String Function() _locale;
+
+  Options get _options => Options(headers: {'Accept-Language': _locale()});
 
   Future<T> _guard<T>(Future<T> Function() call) async {
     try {

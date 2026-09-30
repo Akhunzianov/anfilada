@@ -69,8 +69,38 @@ class ProfileScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            const SizedBox(height: AppSpacing.md),
+            const _LanguageCard(),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _LanguageCard extends ConsumerWidget {
+  const _LanguageCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final locale = ref.watch(localeProvider);
+    return AppCard(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(l10n.profileLanguage),
+          SegmentedButton<String>(
+            segments: [
+              ButtonSegment(value: 'ru', label: Text(l10n.profileLanguageRu)),
+              ButtonSegment(value: 'en', label: Text(l10n.profileLanguageEn)),
+            ],
+            selected: {locale},
+            showSelectedIcon: false,
+            onSelectionChanged: (selection) =>
+                ref.read(setLocaleProvider)(selection.first),
+          ),
+        ],
       ),
     );
   }
