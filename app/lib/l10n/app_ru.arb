@@ -59,7 +59,7 @@
   "mapTitle": "Карта",
   "mapOpen": "Карта залов",
   "mapUnavailable": "Карта пока недоступна",
-  "mapNotVerified": "Схема, без соблюдения масштаба. Расположение ещё не сверено с планом музея.",
+  "mapNotVerified": "Расположение залов на карте ещё не проверено.",
   "mapNotInCourse": "Этот зал пока не входит ни в один курс.",
   "mapHallNumber": "Зал {number}",
   "mapLegendVisited": "Посещён",

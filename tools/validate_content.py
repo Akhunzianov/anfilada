@@ -9,7 +9,7 @@ Checks, in order of how much damage they prevent:
    than failing the build, because nobody notices until a demo.
 3. Slug uniqueness across all courses, since user progress references slugs.
 4. Internal references (exercise -> hall, course hall -> map box) resolve.
-5. Map boxes do not overlap and stay inside the grid.
+5. Map boxes stay on the map and do not mostly cover each other; a plan image exists.
 6. Unverified content, reported as a warning, or an error under --strict.
 
 Exit codes: 0 ok, 1 errors found.
@@ -219,23 +219,32 @@ def validate_maps(course_hall_numbers: set[str], report: Report) -> None:
         if not doc["verified"]:
             report.warn(where, "map layout is not verified")
 
-        cells: dict[tuple[int, int], str] = {}
         numbers: set[str] = set()
+        boxes: list[tuple[str, int, int, int, int]] = []
         for box in doc["halls"]:
             number = box["number"]
             if number in numbers:
                 report.error(where, f"hall {number} appears twice")
             numbers.add(number)
-            if box["x"] + box["w"] > doc["width"] or box["y"] + box["h"] > doc["height"]:
+            x, y, w, h = box["x"], box["y"], box["w"], box["h"]
+            if x + w > doc["width"] or y + h > doc["height"]:
                 report.error(
-                    where, f"hall {number} extends outside the {doc['width']}x{doc['height']} grid"
+                    where, f"hall {number} extends outside the {doc['width']}x{doc['height']} map"
                 )
-            for x in range(box["x"], box["x"] + box["w"]):
-                for y in range(box["y"], box["y"] + box["h"]):
-                    if (x, y) in cells:
-                        report.error(where, f"hall {number} overlaps hall {cells[(x, y)]}")
-                        break
-                    cells[(x, y)] = number
+            boxes.append((number, x, y, w, h))
+
+        # Tap targets traced from a plan may touch or overlap slightly; only flag boxes
+        # that mostly cover each other, which would make one of them hard to tap.
+        for i, (a, ax, ay, aw, ah) in enumerate(boxes):
+            for b, bx, by, bw, bh in boxes[i + 1 :]:
+                overlap_w = min(ax + aw, bx + bw) - max(ax, bx)
+                overlap_h = min(ay + ah, by + bh) - max(ay, by)
+                overlaps = overlap_w > 0 and overlap_h > 0
+                if overlaps and overlap_w * overlap_h > 0.5 * min(aw * ah, bw * bh):
+                    report.warn(where, f"halls {a} and {b} mostly overlap")
+
+        if "image" in doc and not (path.parent / doc["image"]["file"]).exists():
+            report.error(where, f"plan image {doc['image']['file']} not found next to map.yaml")
 
         for number in sorted(course_hall_numbers - numbers):
             report.warn(where, f"course hall {number} has no box on the map")

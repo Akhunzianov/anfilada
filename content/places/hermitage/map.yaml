@@ -1,217 +1,827 @@
-# Our own schematic redrawing of the Hermitage second floor around the Dutch and Flemish
-# halls: the New Hermitage plus the Neva enfilade of the Old Hermitage. NOT a copy of the
-# museum's plan image.
+# The Hermitage second floor, drawn over the museum's own plan image.
 #
-# How it was made: hall positions and sizes are the museum's own trip-planner hotspots
-# (hermitagemuseum.org/api/other/load/trip-planner, floor 2, plan pixels), scaled to
-# 20 px per grid cell, with small overlaps between hotspots resolved by hand. Adjacency
-# was cross-checked against the links between panoramas in the museum's virtual tour
-# (pano.hermitagemuseum.org/newpano/ru/main/pano.xml) and the door descriptions in its
-# texts. North (the Neva) is at the top; the Winter Canal is on the right.
+# Bundling the museum's plan was a team decision (2026-09-30), overriding the earlier
+# rule of redrawing it ourselves; the image is credited on the map screen. It and the
+# hall boxes come from the museum's own trip planner
+# (https://hermitagemuseum.org/api/other/load/trip-planner, floor 2): plan-2.jpg is the
+# planner's map image (uploads/files/trip-planner/map/2.jpg, 1350x661), and each box is
+# the planner's clickable hotspot for that hall, in the image's pixels. Hall names are
+# from the planner's room API, fetched only for the Small, Old and New Hermitage;
+# Winter Palace halls are shown by number only.
 #
-# Known gaps: hall 240 has no planner hotspot and is placed from the tour; halls
-# 208–213 and 231–236 are drawn as one box each; the empty block south of the
-# skylight halls is presumed to be courtyards (unsourced). Verify against the plan
-# before flipping `verified`.
+# Not verified: a human should spot-check that the boxes sit on the right halls.
 
 place: hermitage
 title:
-  ru: "Эрмитаж, 2-й этаж: Новый Эрмитаж"
-  en: "Hermitage, 2nd floor: New Hermitage"
-source_url: "https://www.hermitagemuseum.org/panorama/pano_1/?floorNum=2"
+  ru: "Эрмитаж, 2-й этаж"
+  en: "Hermitage, 2nd floor"
+source_url: "https://www.hermitagemuseum.org/visit/trip-planner"
 verified: false
-width: 16
-height: 22
-
-labels:
-  - text: { ru: "↑ Нева", en: "↑ Neva" }
-    x: 6
-    y: 0
+width: 1350
+height: 661
+image:
+  file: plan-2.jpg
+  source_url: "https://hermitagemuseum.org/uploads/files/trip-planner/map/2.jpg"
+  attribution:
+    ru: "План: © Государственный Эрмитаж"
+    en: "Plan © The State Hermitage Museum"
 
 halls:
-  # Old Hermitage, Neva enfilade
-  - number: "206"
-    name: { ru: "Советская лестница", en: "Council Staircase" }
-    x: 0
-    y: 1
-    w: 2
-    h: 1
-  - number: "207"
-    x: 2
-    y: 1
-    w: 2
-    h: 1
-  - number: "208–213"
-    name: { ru: "Итальянское Возрождение", en: "Italian Renaissance" }
-    x: 4
-    y: 1
-    w: 6
-    h: 1
-  - number: "214"
-    name: { ru: "Зал Леонардо да Винчи", en: "Leonardo da Vinci Hall" }
-    x: 10
-    y: 1
-    w: 4
-    h: 1
-  - number: "215"
-    x: 14
-    y: 1
-    w: 1
-    h: 1
-  - number: "216"
-    x: 15
-    y: 1
-    w: 1
-    h: 2
-  - number: "224"
-    x: 15
-    y: 3
-    w: 1
-    h: 2
-
-  # New Hermitage, west strip: the Dutch halls
-  - number: "254"
-    name: { ru: "Зал Рембрандта", en: "Rembrandt Hall" }
-    x: 0
-    y: 4
-    w: 2
-    h: 6
-  - number: "253"
-    name: { ru: "Школа Рембрандта", en: "School of Rembrandt" }
-    x: 2
-    y: 4
-    w: 1
-    h: 6
-  - number: "252"
-    x: 0
-    y: 10
-    w: 2
-    h: 1
-  - number: "251"
-    x: 0
-    y: 11
-    w: 2
-    h: 2
-  - number: "250"
-    x: 0
-    y: 13
-    w: 2
-    h: 1
-  - number: "249"
-    name: { ru: "Шатровый зал", en: "Tent-Roofed Hall" }
-    x: 0
-    y: 14
-    w: 2
-    h: 5
-
-  # South row: Flemish halls
-  - number: "248"
-    x: 0
-    y: 19
-    w: 3
-    h: 3
-  - number: "247"
-    name: { ru: "Зал Рубенса", en: "Rubens Hall" }
-    x: 3
-    y: 20
-    w: 3
-    h: 2
-  - number: "246"
-    name: { ru: "Зал Ван Дейка", en: "Van Dyck Hall" }
-    x: 6
-    y: 20
-    w: 3
-    h: 2
-  - number: "245"
-    name: { ru: "Зал Снейдерса", en: "Snyders Hall" }
+  - number: "143"
+    x: 649
+    y: 167
+    w: 24
+    h: 21
+  - number: "144"
+    x: 649
+    y: 189
+    w: 24
+    h: 23
+  - number: "145"
+    x: 649
+    y: 214
+    w: 24
+    h: 20
+  - number: "146"
+    x: 649
+    y: 236
+    w: 24
+    h: 17
+  - number: "147"
+    x: 634
+    y: 255
+    w: 19
+    h: 22
+  - number: "148"
+    x: 619
+    y: 255
+    w: 14
+    h: 22
+  - number: "149"
+    x: 599
+    y: 255
+    w: 19
+    h: 22
+  - number: "150"
+    x: 585
+    y: 255
+    w: 13
+    h: 22
+  - number: "151"
+    x: 328
+    y: 193
+    w: 132
+    h: 14
+  - number: "152"
+    x: 296
+    y: 208
+    w: 54
+    h: 35
+  - number: "153"
+    x: 161
+    y: 193
+    w: 167
+    h: 14
+  - number: "155"
+    x: 126
+    y: 155
+    w: 34
+    h: 50
+  - number: "156"
+    x: 107
+    y: 207
+    w: 53
+    h: 50
+  - number: "157"
+    x: 129
+    y: 258
+    w: 31
+    h: 15
+  - number: "158"
+    x: 129
+    y: 274
+    w: 31
+    h: 27
+  - number: "159"
+    x: 129
+    y: 303
+    w: 31
+    h: 26
+  - number: "160"
+    x: 129
+    y: 331
+    w: 31
+    h: 27
+  - number: "161"
+    x: 139
+    y: 359
+    w: 21
+    h: 42
+  - number: "162"
+    x: 129
+    y: 402
+    w: 31
+    h: 27
+  - number: "163"
+    x: 129
+    y: 431
+    w: 31
+    h: 27
+  - number: "164"
+    x: 129
+    y: 459
+    w: 31
+    h: 13
+  - number: "165"
+    x: 129
+    y: 474
+    w: 31
+    h: 13
+  - number: "166"
+    x: 129
+    y: 488
+    w: 31
+    h: 16
+  - number: "167"
+    x: 110
+    y: 506
+    w: 52
+    h: 29
+  - number: "168"
+    x: 73
+    y: 506
+    w: 35
+    h: 20
+  - number: "169"
+    x: 66
+    y: 481
+    w: 41
+    h: 23
+  - number: "175"
+    x: 94
+    y: 282
+    w: 13
+    h: 23
+  - number: "176"
+    x: 66
+    y: 282
+    w: 26
+    h: 23
+  - number: "177"
+    x: 66
+    y: 257
+    w: 26
+    h: 23
+  - number: "178"
+    x: 73
+    y: 226
+    w: 34
+    h: 29
+  - number: "179"
+    x: 74
+    y: 208
+    w: 13
+    h: 16
+  - number: "181"
     x: 9
-    y: 20
-    w: 3
-    h: 2
-  - number: "244"
-    name: { ru: "Двенадцатиколонный зал", en: "Twelve-Column Hall" }
-    x: 12
-    y: 20
-    w: 3
-    h: 2
-
-  # Middle band: cabinets and the three skylit halls
-  - number: "240"
-    name: { ru: "Испанский кабинет", en: "Spanish Cabinet" }
-    x: 2
-    y: 10
-    w: 2
-    h: 1
-  - number: "231–236"
-    name: { ru: "Итальянские кабинеты", en: "Italian Cabinets" }
-    x: 4
-    y: 10
-    w: 7
-    h: 1
-  - number: "230"
-    x: 11
-    y: 10
-    w: 2
-    h: 1
-  - number: "239"
-    name: { ru: "Испанский просвет", en: "Spanish Skylight" }
-    x: 2
-    y: 11
-    w: 3
-    h: 2
-  - number: "238"
-    name: { ru: "Большой итальянский просвет", en: "Large Italian Skylight" }
-    x: 5
-    y: 11
-    w: 6
-    h: 2
-  - number: "237"
-    name: { ru: "Малый итальянский просвет", en: "Small Italian Skylight" }
-    x: 11
-    y: 11
-    w: 4
-    h: 2
-  - number: "241"
-    name: { ru: "Галерея истории древней живописи", en: "Gallery of the History of Ancient Painting" }
-    x: 3
-    y: 13
-    w: 10
-    h: 1
-  - number: "242"
-    name: { ru: "Парадная лестница", en: "Main Staircase" }
-    x: 13
-    y: 13
-    w: 2
-    h: 1
-  - number: "243"
-    name: { ru: "Рыцарский зал", en: "Knights' Hall" }
-    x: 13
-    y: 14
-    w: 2
-    h: 4
-
-  # East strip along the Winter Canal
-  - number: "229"
-    name: { ru: "Зал Рафаэля", en: "Raphael Hall" }
-    x: 13
-    y: 5
-    w: 2
-    h: 5
+    y: 208
+    w: 42
+    h: 16
+  - number: "182"
+    x: 9
+    y: 194
+    w: 30
+    h: 12
+  - number: "185"
+    x: 9
+    y: 122
+    w: 30
+    h: 28
+  - number: "186"
+    x: 42
+    y: 122
+    w: 29
+    h: 31
+  - number: "187"
+    x: 73
+    y: 122
+    w: 22
+    h: 31
+  - number: "188"
+    x: 97
+    y: 155
+    w: 28
+    h: 20
+  - number: "189"
+    x: 97
+    y: 122
+    w: 62
+    h: 32
+  - number: "190"
+    x: 161
+    y: 138
+    w: 66
+    h: 54
+  - number: "191"
+    x: 229
+    y: 138
+    w: 187
+    h: 54
+  - number: "192"
+    x: 418
+    y: 138
+    w: 61
+    h: 54
+  - number: "193"
+    x: 436
+    y: 208
+    w: 104
+    h: 51
+  - number: "194"
+    x: 477
+    y: 260
+    w: 58
+    h: 47
+  - number: "195"
+    x: 455
+    y: 305
+    w: 61
+    h: 155
+  - number: "196"
+    x: 482
+    y: 461
+    w: 34
+    h: 65
+  - number: "197"
+    x: 517
+    y: 299
+    w: 24
+    h: 186
+  - number: "198"
+    x: 543
+    y: 351
+    w: 120
+    h: 63
+  - number: "200"
+    x: 543
+    y: 241
+    w: 104
+    h: 12
+  - number: "202"
+    x: 649
+    y: 155
+    w: 44
+    h: 11
+  - number: "204"
+    name: { ru: "Павильонный зал", en: "Pavilion Hall" }
+    x: 691
+    y: 119
+    w: 97
+    h: 66
+  - number: "206"
+    name: { ru: "Верхняя площадка Советской лестницы", en: "Upper Landing of the Council Staircase" }
+    x: 806
+    y: 122
+    w: 36
+    h: 23
+  - number: "207"
+    name: { ru: "Зал искусства Италии эпохи Возрождения XIII -XVвв.", en: "Room of Italian Art of the 13th to Early 15th Century" }
+    x: 844
+    y: 122
+    w: 44
+    h: 28
+  - number: "208"
+    name: { ru: "Зал искусства Италии эпохи Возрождения XIV-XV вв.", en: "Hall of Italian Renaissance Art of the 14th and 15th Centuries" }
+    x: 889
+    y: 122
+    w: 14
+    h: 14
+  - number: "209"
+    name: { ru: "Искусство эпохи модерна", en: "Art of the Art Nouveau Era" }
+    x: 904
+    y: 122
+    w: 22
+    h: 20
+  - number: "210"
+    name: { ru: "Искусство эпохи модерна", en: "Art of the Art Nouveau Era" }
+    x: 927
+    y: 122
+    w: 21
+    h: 20
+  - number: "211"
+    name: { ru: "Зал Министерства финансов Российской империи", en: "Hall of the Ministry of Finance of the Russian Empire" }
+    x: 949
+    y: 122
+    w: 13
+    h: 20
+  - number: "212"
+    name: { ru: "Зал Министерства финансов Российской империи", en: "Hall of the Ministry of Finance of the Russian Empire" }
+    x: 963
+    y: 122
+    w: 22
+    h: 25
+  - number: "213"
+    name: { ru: "Зал Министерства финансов Российской империи", en: "Hall of the Ministry of Finance of the Russian Empire" }
+    x: 986
+    y: 122
+    w: 20
+    h: 27
+  - number: "214"
+    name: { ru: "Зал Леонардо да Винчи", en: "The Leonardo da Vinci Room" }
+    x: 1007
+    y: 122
+    w: 71
+    h: 27
+  - number: "215"
+    name: { ru: "Зал школы Леонардо да Винчи", en: "Hall of the School of Leonardo da Vinci" }
+    x: 1079
+    y: 122
+    w: 25
+    h: 27
+  - number: "216"
+    name: { ru: "Шпалерное ткачество в эпоху историзма", en: "Tapestry-Weaving in the Era of Historicism" }
+    x: 1105
+    y: 122
+    w: 22
+    h: 45
+  - number: "217"
+    name: { ru: "Зал искусства Венеции XV&ndash;XVI вв.", en: "Room of Italian Art of the 16th Century" }
+    x: 890
+    y: 152
+    w: 36
+    h: 19
+  - number: "218"
+    name: { ru: "Шпалера &laquo;Поклонение волхвов&raquo;", en: "The Adoration of the Magi Tapestry" }
+    x: 927
+    y: 152
+    w: 34
+    h: 19
+  - number: "219"
+    name: { ru: "Зал искусства Венеции XVI в.", en: "Hall of 16th-Century Venetian Art" }
+    x: 962
+    y: 148
+    w: 17
+    h: 23
+  - number: "220"
+    name: { ru: "Зал искусства Венеции XVI в.", en: "Hall of 16th-Century Venetian Art" }
+    x: 980
+    y: 152
+    w: 26
+    h: 19
+  - number: "221"
+    name: { ru: "Зал Тициана", en: "The Titian Room" }
+    x: 1007
+    y: 152
+    w: 32
+    h: 19
+  - number: "222"
+    name: { ru: "Зал искусства Венеции XVI в.", en: "Hall of 16th-Century Venetian Art" }
+    x: 1040
+    y: 157
+    w: 25
+    h: 25
+  - number: "223"
+    x: 1067
+    y: 150
+    w: 16
+    h: 17
+  - number: "224"
+    name: { ru: "Контроль Эрмитажного театра", en: "Ticket-Check Hall" }
+    x: 1114
+    y: 168
+    w: 13
+    h: 32
+  - number: "225"
+    x: 1128
+    y: 169
+    w: 41
+    h: 31
   - number: "226"
-    name: { ru: "Северный кабинет", en: "Northern Cabinet" }
-    x: 15
-    y: 5
-    w: 1
-    h: 2
+    x: 1114
+    y: 201
+    w: 13
+    h: 37
   - number: "227"
-    name: { ru: "Лоджии Рафаэля", en: "Raphael Loggias" }
-    x: 15
-    y: 7
-    w: 1
-    h: 10
+    name: { ru: "Лоджии Рафаэля", en: "The Raphael Loggias" }
+    x: 1114
+    y: 239
+    w: 14
+    h: 209
   - number: "228"
-    name: { ru: "Южный кабинет", en: "Southern Cabinet" }
-    x: 15
-    y: 17
-    w: 1
-    h: 2
+    x: 1114
+    y: 449
+    w: 14
+    h: 31
+  - number: "229"
+    name: { ru: "Зал Рафаэля", en: "The Majolica Room" }
+    x: 1065
+    y: 200
+    w: 53
+    h: 129
+  - number: "230"
+    name: { ru: "Зал фресок Рафаэля", en: "Italian Cabinet" }
+    x: 1020
+    y: 300
+    w: 55
+    h: 30
+  - number: "231"
+    name: { ru: "Итальянский кабинет", en: "Italian Cabinet" }
+    x: 998
+    y: 302
+    w: 21
+    h: 22
+  - number: "232"
+    name: { ru: "Итальянский кабинет", en: "Italian Cabinet" }
+    x: 977
+    y: 302
+    w: 20
+    h: 22
+  - number: "233"
+    name: { ru: "Итальянский кабинет", en: "Italian Cabinet" }
+    x: 956
+    y: 302
+    w: 20
+    h: 22
+  - number: "234"
+    name: { ru: "Итальянский кабинет", en: "Italian Cabinet" }
+    x: 935
+    y: 302
+    w: 20
+    h: 22
+  - number: "235"
+    name: { ru: "Итальянский кабинет", en: "Italian Cabinet" }
+    x: 914
+    y: 302
+    w: 20
+    h: 22
+  - number: "236"
+    name: { ru: "Итальянский кабинет", en: "Italian Cabinet" }
+    x: 892
+    y: 302
+    w: 21
+    h: 22
+  - number: "237"
+    name: { ru: "Малый итальянский просвет", en: "The Small Italian Skylight Room" }
+    x: 1020
+    y: 326
+    w: 92
+    h: 38
+  - number: "238"
+    name: { ru: "Большой итальянский просвет", en: "The Large Italian Skylight Room" }
+    x: 913
+    y: 326
+    w: 106
+    h: 38
+  - number: "239"
+    name: { ru: "Испанский просвет", en: "The Small Spanish Skylight Room" }
+    x: 852
+    y: 326
+    w: 60
+    h: 38
+  - number: "241"
+    name: { ru: "Галерея истории древней живописи. Экспозиция: Европейская скульптура XIX в.", en: "The Gallery of the History of Ancient Painting" }
+    x: 873
+    y: 366
+    w: 193
+    h: 26
+  - number: "242"
+    name: { ru: "Парадная лестница Нового Эрмитажа", en: "Main Staircase of the New Hermitage" }
+    x: 1068
+    y: 366
+    w: 44
+    h: 26
+  - number: "243"
+    name: { ru: "Третий атриум Новой Большой анфилады", en: "The Third Atrium of the New Great Enfilade" }
+    x: 1068
+    y: 395
+    w: 44
+    h: 85
+  - number: "244"
+    name: { ru: "Двенадцатиколонный зал", en: "The Twelve-Column Hall" }
+    x: 1065
+    y: 512
+    w: 62
+    h: 49
+  - number: "245"
+    name: { ru: "Зал искусства Фландрии XVII в.", en: "Room of Flemish Art" }
+    x: 998
+    y: 513
+    w: 67
+    h: 40
+  - number: "246"
+    name: { ru: "Зал Ван Дейка", en: "The Van Dyck Room" }
+    x: 940
+    y: 513
+    w: 55
+    h: 40
+  - number: "247"
+    name: { ru: "Зал Рубенса", en: "The Rubens Room" }
+    x: 868
+    y: 513
+    w: 69
+    h: 40
+  - number: "248"
+    name: { ru: "Зал фламандской и голландской живописи", en: "Room of Netherlandish Art of the Late 16th and 17th Centuries" }
+    x: 806
+    y: 497
+    w: 65
+    h: 69
+  - number: "249"
+    name: { ru: "Шатровый зал. Голландская живопись XVII в.", en: "Tent-Roofed Hall. 17th-Century Dutch Painting" }
+    x: 814
+    y: 395
+    w: 45
+    h: 103
+  - number: "250"
+    x: 806
+    y: 366
+    w: 45
+    h: 26
+  - number: "251"
+    x: 806
+    y: 326
+    w: 45
+    h: 38
+  - number: "252"
+    x: 806
+    y: 302
+    w: 45
+    h: 22
+  - number: "253"
+    x: 843
+    y: 191
+    w: 16
+    h: 109
+  - number: "254"
+    name: { ru: "Зал Рембрандта", en: "The Rembrandt Room" }
+    x: 814
+    y: 191
+    w: 28
+    h: 109
+  - number: "255"
+    name: { ru: "Искусство Германии XV-XVI вв.", en: "German Art of the 15th&ndash;18th Centuries" }
+    x: 771
+    y: 182
+    w: 14
+    h: 182
+  - number: "256"
+    x: 771
+    y: 365
+    w: 14
+    h: 32
+  - number: "257"
+    x: 771
+    y: 398
+    w: 14
+    h: 128
+  - number: "258"
+    x: 692
+    y: 525
+    w: 96
+    h: 28
+  - number: "259"
+    name: { ru: "Романовская галерея Малого Эрмитажа. Экспозиция: Европейское средневековье", en: "The Romanov Gallery of the Small Hermitage. Display of the European Middle Ages" }
+    x: 695
+    y: 183
+    w: 16
+    h: 181
+  - number: "260"
+    x: 664
+    y: 351
+    w: 33
+    h: 65
+  - number: "261"
+    x: 694
+    y: 366
+    w: 17
+    h: 31
+  - number: "262"
+    x: 695
+    y: 399
+    w: 16
+    h: 127
+  - number: "263"
+    x: 626
+    y: 550
+    w: 22
+    h: 23
+  - number: "264"
+    x: 626
+    y: 574
+    w: 17
+    h: 20
+  - number: "265"
+    x: 614
+    y: 593
+    w: 19
+    h: 13
+  - number: "266"
+    x: 591
+    y: 593
+    w: 22
+    h: 22
+  - number: "267"
+    x: 570
+    y: 593
+    w: 20
+    h: 22
+  - number: "268"
+    x: 546
+    y: 593
+    w: 23
+    h: 22
+  - number: "269"
+    x: 531
+    y: 528
+    w: 28
+    h: 24
+  - number: "270"
+    x: 517
+    y: 487
+    w: 25
+    h: 39
+  - number: "271"
+    x: 543
+    y: 487
+    w: 108
+    h: 39
+  - number: "272"
+    x: 643
+    y: 529
+    w: 27
+    h: 20
+  - number: "273"
+    x: 650
+    y: 550
+    w: 21
+    h: 23
+  - number: "274"
+    x: 644
+    y: 574
+    w: 27
+    h: 15
+  - number: "275"
+    x: 644
+    y: 590
+    w: 27
+    h: 23
+  - number: "276"
+    x: 638
+    y: 617
+    w: 16
+    h: 18
+  - number: "277"
+    x: 614
+    y: 617
+    w: 23
+    h: 18
+  - number: "278"
+    x: 590
+    y: 617
+    w: 23
+    h: 18
+  - number: "279"
+    x: 557
+    y: 617
+    w: 32
+    h: 25
+  - number: "280"
+    x: 530
+    y: 617
+    w: 26
+    h: 25
+  - number: "281"
+    x: 482
+    y: 609
+    w: 47
+    h: 33
+  - number: "282"
+    x: 433
+    y: 507
+    w: 47
+    h: 122
+  - number: "283"
+    x: 395
+    y: 622
+    w: 36
+    h: 32
+  - number: "284"
+    x: 359
+    y: 622
+    w: 35
+    h: 32
+  - number: "285"
+    x: 280
+    y: 622
+    w: 78
+    h: 32
+  - number: "286"
+    x: 244
+    y: 622
+    w: 35
+    h: 32
+  - number: "287"
+    x: 205
+    y: 622
+    w: 38
+    h: 32
+  - number: "288"
+    x: 159
+    y: 608
+    w: 44
+    h: 22
+  - number: "289"
+    x: 51
+    y: 608
+    w: 107
+    h: 34
+  - number: "290"
+    x: 405
+    y: 591
+    w: 26
+    h: 13
+  - number: "291"
+    x: 383
+    y: 591
+    w: 21
+    h: 29
+  - number: "292"
+    x: 359
+    y: 591
+    w: 23
+    h: 29
+  - number: "293"
+    x: 338
+    y: 586
+    w: 20
+    h: 34
+  - number: "294"
+    x: 302
+    y: 586
+    w: 35
+    h: 34
+  - number: "295"
+    x: 280
+    y: 586
+    w: 21
+    h: 34
+  - number: "296"
+    x: 235
+    y: 591
+    w: 44
+    h: 29
+  - number: "297"
+    x: 208
+    y: 591
+    w: 26
+    h: 15
+  - number: "298"
+    x: 179
+    y: 564
+    w: 27
+    h: 35
+  - number: "299"
+    x: 179
+    y: 543
+    w: 27
+    h: 20
+  - number: "300"
+    x: 179
+    y: 506
+    w: 27
+    h: 36
+  - number: "302"
+    x: 149
+    y: 536
+    w: 13
+    h: 38
+  - number: "303"
+    x: 108
+    y: 258
+    w: 20
+    h: 246
+  - number: "304"
+    x: 7
+    y: 575
+    w: 42
+    h: 54
+  - number: "305"
+    x: 7
+    y: 540
+    w: 30
+    h: 34
+  - number: "306"
+    x: 38
+    y: 540
+    w: 21
+    h: 34
+  - number: "307"
+    x: 60
+    y: 540
+    w: 31
+    h: 34
+  - number: "308"
+    x: 128
+    y: 594
+    w: 26
+    h: 12

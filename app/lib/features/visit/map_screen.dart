@@ -10,12 +10,12 @@ import 'check_in_flow.dart';
 
 enum _HallState { visited, pending, inCourse, other }
 
-/// Smallest cell before the user zooms: still wide enough for a three-digit hall
-/// number. Below this the map scrolls sideways instead of shrinking further.
-const double _minCellSize = 22;
+/// Pixels per cell for a schematic map drawn on a grid. A plan image is drawn at its
+/// own pixel size instead.
+const double _gridCell = 22;
 
-/// Schematic floor map: which halls the user has visited, and a tap target for checking
-/// in. Renders from the bundle, so it works inside the museum with no signal.
+/// The floor map: which halls the user has visited, and a tap target for checking in.
+/// Renders from the bundle, so it works inside the museum with no signal.
 class MapScreen extends ConsumerWidget {
   const MapScreen({super.key});
 
@@ -43,7 +43,8 @@ class MapScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -56,89 +57,156 @@ class MapScreen extends ConsumerWidget {
             ),
           ),
           Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                // Fit the whole floor to the screen width; pinch to zoom in.
-                final fitted =
-                    (constraints.maxWidth - 2 * AppSpacing.md) / map.width;
-                final cell = fitted < _minCellSize ? _minCellSize : fitted;
-                return _MapCanvas(
-                  map: map,
-                  cell: cell,
-                  hallsByNumber: hallsByNumber,
-                );
-              },
+            child: ClipRect(
+              child: _MapViewer(map: map, hallsByNumber: hallsByNumber),
             ),
           ),
+          if (map.attribution case final attribution?)
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              child: Text(
+                attribution,
+                textAlign: TextAlign.center,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: AppColors.muted),
+              ),
+            ),
         ],
       ),
     );
   }
 }
 
-class _MapCanvas extends StatelessWidget {
-  const _MapCanvas({
-    required this.map,
-    required this.cell,
-    required this.hallsByNumber,
-  });
+/// Pan and zoom over the floor. Opens framed on the course's halls, since the whole
+/// floor at phone width makes every hall too small to tap; pinch out to see it all.
+class _MapViewer extends StatefulWidget {
+  const _MapViewer({required this.map, required this.hallsByNumber});
 
   final PlaceMap map;
-  final double cell;
   final Map<String, Hall> hallsByNumber;
 
   @override
+  State<_MapViewer> createState() => _MapViewerState();
+}
+
+class _MapViewerState extends State<_MapViewer> {
+  final TransformationController _controller = TransformationController();
+  Size? _framedFor;
+
+  double get _unit => widget.map.imageAsset == null ? _gridCell : 1;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// The course halls' bounding box, or the whole floor if no course hall is drawn.
+  Rect _focus() {
+    final boxes = widget.map.halls
+        .where((box) => widget.hallsByNumber.containsKey(box.number));
+    if (boxes.isEmpty) {
+      return Rect.fromLTWH(
+          0, 0, widget.map.width * _unit, widget.map.height * _unit);
+    }
+    final rect = boxes
+        .map((b) =>
+            Rect.fromLTWH(b.x * _unit, b.y * _unit, b.w * _unit, b.h * _unit))
+        .reduce((a, b) => a.expandToInclude(b));
+    return rect.inflate(AppSpacing.lg);
+  }
+
+  void _frame(Size viewport) {
+    if (_framedFor == viewport) return;
+    _framedFor = viewport;
+    final focus = _focus();
+    final scale = [viewport.width / focus.width, viewport.height / focus.height]
+        .reduce((a, b) => a < b ? a : b);
+    final dx = (viewport.width - focus.width * scale) / 2 - focus.left * scale;
+    final dy = (viewport.height - focus.height * scale) / 2 - focus.top * scale;
+    _controller.value = Matrix4.identity()
+      ..translateByDouble(dx, dy, 0, 1)
+      ..scaleByDouble(scale, scale, 1, 1);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return InteractiveViewer(
-      constrained: false,
-      minScale: 1,
-      maxScale: 4,
-      boundaryMargin: const EdgeInsets.all(AppSpacing.xl),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: SizedBox(
-          width: map.width * cell,
-          height: map.height * cell,
-          child: Stack(
-            children: [
-              for (final label in map.labels)
-                Positioned(
-                  left: label.x * cell,
-                  top: label.y * cell,
-                  child: Text(
-                    label.text,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(color: AppColors.muted),
+    final map = widget.map;
+    final width = map.width * _unit;
+    final height = map.height * _unit;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final viewport = constraints.biggest;
+        _frame(viewport);
+        final fitAll = [viewport.width / width, viewport.height / height]
+            .reduce((a, b) => a < b ? a : b);
+        return InteractiveViewer(
+          transformationController: _controller,
+          constrained: false,
+          // A small map may fit the screen several times over, so the limits follow
+          // its size rather than being fixed.
+          minScale: fitAll < 1 ? fitAll : 1,
+          maxScale: fitAll * 8 > 6 ? fitAll * 8 : 6,
+          boundaryMargin: EdgeInsets.all(viewport.shortestSide / 2),
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: Stack(
+              children: [
+                if (map.imageAsset case final asset?)
+                  Positioned.fill(
+                    child: Image.asset(asset, fit: BoxFit.fill),
                   ),
-                ),
-              for (final box in map.halls)
-                Positioned(
-                  left: box.x * cell,
-                  top: box.y * cell,
-                  width: box.w * cell,
-                  height: box.h * cell,
-                  child: _HallBox(
-                    box: box,
-                    hall: hallsByNumber[box.number],
+                for (final label in map.labels)
+                  Positioned(
+                    left: label.x * _unit,
+                    top: label.y * _unit,
+                    child: Text(
+                      label.text,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(color: AppColors.muted),
+                    ),
                   ),
-                ),
-            ],
+                for (final box in map.halls)
+                  Positioned(
+                    left: box.x * _unit,
+                    top: box.y * _unit,
+                    width: box.w * _unit,
+                    height: box.h * _unit,
+                    child: _HallBox(
+                      box: box,
+                      hall: widget.hallsByNumber[box.number],
+                      onPlan: map.imageAsset != null,
+                    ),
+                  ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
 
 class _HallBox extends ConsumerWidget {
-  const _HallBox({required this.box, required this.hall});
+  const _HallBox({
+    required this.box,
+    required this.hall,
+    required this.onPlan,
+  });
 
   final MapHall box;
 
   /// The course hall drawn here, or null for a hall no course visits yet.
   final Hall? hall;
+
+  /// Drawn over a plan image, which already shows walls and hall numbers: other halls
+  /// are then invisible tap targets, and course halls a tint over the plan.
+  final bool onPlan;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -155,51 +223,37 @@ class _HallBox extends ConsumerWidget {
       state = _HallState.inCourse;
     }
 
+    final hidden = onPlan && state == _HallState.other;
+    final radius = BorderRadius.circular(onPlan ? 2 : AppSpacing.xs);
     return Padding(
-      padding: const EdgeInsets.all(1),
+      padding: EdgeInsets.all(onPlan ? 0 : 1),
       child: Material(
-        color: _fill(state),
+        color: hidden ? Colors.transparent : _fill(state, onPlan: onPlan),
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: _border(state), width: 1.5),
-          borderRadius: BorderRadius.circular(AppSpacing.xs),
+          side: hidden
+              ? BorderSide.none
+              : BorderSide(color: _border(state), width: onPlan ? 1 : 1.5),
+          borderRadius: radius,
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(AppSpacing.xs),
+          borderRadius: radius,
           onTap: () => _showHall(context, ref, box, course),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Shrinks instead of wrapping in the one-cell-wide halls.
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    box.number,
-                    maxLines: 1,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: state == _HallState.visited
-                              ? AppColors.surface
-                              : AppColors.ink,
-                        ),
-                  ),
-                ),
-                if (state == _HallState.pending)
-                  const Icon(Icons.cloud_upload_outlined,
-                      size: 12, color: AppColors.muted),
-              ],
-            ),
-          ),
+          child:
+              Center(child: _HallMark(box: box, state: state, onPlan: onPlan)),
         ),
       ),
     );
   }
 
-  static Color _fill(_HallState state) => switch (state) {
-        _HallState.visited => AppColors.visited,
-        _HallState.pending => AppColors.visited.withValues(alpha: 0.25),
-        _HallState.inCourse => AppColors.palaceGold.withValues(alpha: 0.2),
-        _HallState.other => AppColors.muted.withValues(alpha: 0.08),
-      };
+  static Color _fill(_HallState state, {bool onPlan = false}) {
+    final alpha = onPlan ? 0.45 : 1.0;
+    return switch (state) {
+      _HallState.visited => AppColors.visited.withValues(alpha: 0.85 * alpha),
+      _HallState.pending => AppColors.visited.withValues(alpha: 0.25),
+      _HallState.inCourse => AppColors.palaceGold.withValues(alpha: 0.35),
+      _HallState.other => AppColors.muted.withValues(alpha: 0.08),
+    };
+  }
 
   static Color _border(_HallState state) => switch (state) {
         _HallState.visited => AppColors.visited,
@@ -207,6 +261,57 @@ class _HallBox extends ConsumerWidget {
         _HallState.inCourse => AppColors.palaceGold,
         _HallState.other => AppColors.muted.withValues(alpha: 0.3),
       };
+}
+
+/// What is written inside a hall box. On a plan the number is already printed, so only
+/// the visit status is marked.
+class _HallMark extends StatelessWidget {
+  const _HallMark({
+    required this.box,
+    required this.state,
+    required this.onPlan,
+  });
+
+  final MapHall box;
+  final _HallState state;
+  final bool onPlan;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = switch (state) {
+      _HallState.visited => Icons.check_circle,
+      _HallState.pending => Icons.cloud_upload_outlined,
+      _ => null,
+    };
+    if (onPlan) {
+      if (icon == null) return const SizedBox.shrink();
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Icon(icon, size: 14, color: AppColors.surface),
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Shrinks instead of wrapping in the one-cell-wide halls.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            box.number,
+            maxLines: 1,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: state == _HallState.visited
+                      ? AppColors.surface
+                      : AppColors.ink,
+                ),
+          ),
+        ),
+        if (state == _HallState.pending)
+          const Icon(Icons.cloud_upload_outlined,
+              size: 12, color: AppColors.muted),
+      ],
+    );
+  }
 }
 
 /// The sheet closes with the chosen visit mode and the check-in starts from the map,

@@ -26,3 +26,4 @@ flutter:
   generate: true
   assets:
     - assets/content.json
+    - assets/maps/

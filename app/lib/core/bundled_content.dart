@@ -116,8 +116,11 @@ class BundledContent {
   PlaceMap? map(String place, String locale) {
     for (final json in _list(_json, 'maps')) {
       if (json['place'] != place) continue;
+      final image = json['image'] as Map<String, Object?>?;
       return PlaceMap(
         title: _pick(json['title'], locale),
+        imageAsset: image?['asset'] as String?,
+        attribution: image == null ? null : _pick(image['attribution'], locale),
         width: json['width']! as int,
         height: json['height']! as int,
         verified: json['verified']! as bool,

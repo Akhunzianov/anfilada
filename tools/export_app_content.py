@@ -30,6 +30,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 OUTPUT = ROOT / "app" / "assets" / "content.json"
+MAP_IMAGES = ROOT / "app" / "assets" / "maps"
 
 
 def load(path: Path) -> Any:
@@ -44,8 +45,25 @@ def build() -> dict[str, Any]:
         course["exercises"] = load(exercises_file)["exercises"] if exercises_file.exists() else []
         courses.append(course)
 
-    maps = [load(path) for path in sorted(CONTENT.glob("places/*/map.yaml"))]
+    maps = []
+    for path in sorted(CONTENT.glob("places/*/map.yaml")):
+        place_map = load(path)
+        if "image" in place_map:
+            image = place_map["image"]
+            image["asset"] = f"assets/maps/{place_map['place']}-{image.pop('file')}"
+        maps.append(place_map)
     return {"courses": courses, "maps": maps}
+
+
+def image_copies() -> dict[Path, Path]:
+    """Plan images to copy into the app, source -> destination."""
+    copies = {}
+    for path in sorted(CONTENT.glob("places/*/map.yaml")):
+        place_map = load(path)
+        if "image" in place_map:
+            name = place_map["image"]["file"]
+            copies[path.parent / name] = MAP_IMAGES / f"{place_map['place']}-{name}"
+    return copies
 
 
 def render(bundle: dict[str, Any]) -> str:
@@ -60,10 +78,14 @@ def main() -> int:
     args = parser.parse_args()
 
     text = render(build())
+    copies = image_copies()
     if args.check:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
-        if current != text:
-            print(f"{OUTPUT.relative_to(ROOT)} is out of date; run this tool and commit it")
+        stale = current != text or any(
+            not dst.exists() or dst.read_bytes() != src.read_bytes() for src, dst in copies.items()
+        )
+        if stale:
+            print("app content bundle is out of date; run this tool and commit the result")
             return 1
         print("app content bundle is up to date")
         return 0
@@ -71,6 +93,10 @@ def main() -> int:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(text, encoding="utf-8")
     print(f"wrote {OUTPUT.relative_to(ROOT)}")
+    for src, dst in copies.items():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(src.read_bytes())
+        print(f"copied {dst.relative_to(ROOT)}")
     return 0
 
 

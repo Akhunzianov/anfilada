@@ -71,7 +71,7 @@
   "mapTitle": "Map",
   "mapOpen": "Map of the halls",
   "mapUnavailable": "The map is not available yet",
-  "mapNotVerified": "Schematic, not to scale. The layout has not been checked against the museum's plan yet.",
+  "mapNotVerified": "Hall positions on the map have not been checked yet.",
   "mapNotInCourse": "No course visits this hall yet.",
   "mapHallNumber": "Hall {number}",
   "@mapHallNumber": { "placeholders": { "number": { "type": "String" } } },

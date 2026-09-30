@@ -272,7 +272,8 @@ class MapLabel {
   final int y;
 }
 
-/// Our own simplified redrawing of a floor, not a copy of the museum's plan.
+/// A floor map: hall boxes over our own schematic grid, or over a plan image whose
+/// pixels the boxes are measured in.
 class PlaceMap {
   const PlaceMap({
     required this.title,
@@ -281,11 +282,17 @@ class PlaceMap {
     required this.halls,
     required this.labels,
     required this.verified,
+    this.imageAsset,
+    this.attribution,
   });
 
   final String title;
+
+  /// Grid columns and rows, or the plan image's size in pixels.
   final int width;
   final int height;
+  final String? imageAsset;
+  final String? attribution;
   final List<MapHall> halls;
   final List<MapLabel> labels;
   final bool verified;
