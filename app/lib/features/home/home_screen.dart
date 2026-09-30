@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/providers.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -14,46 +16,138 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.commonAppName)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          children: [
+            const _Hero(),
+            const SizedBox(height: AppSpacing.lg),
+            Text(l10n.homeWhereTo,
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: AppSpacing.md),
+            const _HermitageCard(),
+            const SizedBox(height: AppSpacing.lg),
+            Center(
+              child: Text(
+                l10n.homeMorePlacesSoon,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(color: AppColors.muted),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Hero extends ConsumerWidget {
+  const _Hero();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final skin = ref.watch(profileProvider).valueOrNull?.equippedSkin ??
+        'vasily.default';
+    final text = Theme.of(context).textTheme;
+    return GradientHeader(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppCard(
-            onTap: () => context.push('/hermitage'),
-            child: Row(
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.commonAppName,
+                      style:
+                          text.headlineMedium?.copyWith(color: AppColors.card),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      l10n.homeTagline,
+                      style:
+                          text.bodyMedium?.copyWith(color: AppColors.goldLight),
+                    ),
+                  ],
+                ),
+              ),
+              VasilyAvatar(skin: skin, size: 52),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppSpacing.md - 4),
+            decoration: BoxDecoration(
+              color: AppColors.card.withValues(alpha: 0.12),
+              borderRadius: AppRadius.button,
+            ),
+            child: Text(
+              l10n.homeVasilyGreeting,
+              style: text.bodyMedium?.copyWith(
+                color: AppColors.card,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HermitageCard extends StatelessWidget {
+  const _HermitageCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    return AppCard(
+      padding: EdgeInsets.zero,
+      onTap: () => context.push('/hermitage'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            height: 112,
+            decoration: const BoxDecoration(gradient: AppGradients.gilded),
+            child: Stack(
               children: [
-                const Text('🐈', style: TextStyle(fontSize: 40)),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.homeHermitage,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        l10n.homeHermitageSubtitle,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppColors.muted,
-                            ),
-                      ),
-                    ],
+                Positioned(
+                  right: -AppSpacing.md,
+                  bottom: -AppSpacing.lg,
+                  child: Icon(
+                    Icons.account_balance,
+                    size: 140,
+                    color: AppColors.card.withValues(alpha: 0.35),
                   ),
                 ),
-                const Icon(Icons.chevron_right),
+                Positioned(
+                  left: AppSpacing.md,
+                  bottom: AppSpacing.md,
+                  child: Text(l10n.homeHermitage, style: text.headlineSmall),
+                ),
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          Center(
-            child: Text(
-              l10n.homeMorePlacesSoon,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: AppColors.muted),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.homeHermitageSubtitle,
+                    style: text.bodyMedium?.copyWith(color: AppColors.muted),
+                  ),
+                ),
+                const Icon(Icons.arrow_forward, color: AppColors.palaceGreen),
+              ],
             ),
           ),
         ],

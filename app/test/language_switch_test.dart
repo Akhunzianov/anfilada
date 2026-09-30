@@ -13,6 +13,7 @@ void main() {
 
     await tester.tap(find.text('Профиль'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Язык'), 200);
     expect(find.text('Язык'), findsOneWidget);
 
     await tester.tap(find.text('English'));

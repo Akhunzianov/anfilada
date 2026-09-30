@@ -44,13 +44,15 @@ class CourseScreen extends ConsumerWidget {
           retryLabel: l10n.commonRetry,
           onRetry: () => ref.invalidate(courseProvider(slug)),
         ),
-        data: (data) => ListView.separated(
+        data: (data) => ListView.builder(
           padding: const EdgeInsets.all(AppSpacing.md),
           itemCount: data.halls.length + 1,
-          separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
           itemBuilder: (context, i) {
             if (i == 0) return _CourseHeader(course: data);
-            return _HallTile(hall: data.halls[i - 1]);
+            return _HallTile(
+              hall: data.halls[i - 1],
+              isLast: i == data.halls.length,
+            );
           },
         ),
       ),
@@ -131,22 +133,34 @@ class _CourseHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (course.hasUnverifiedContent) ...[
             UnverifiedContentBanner(message: l10n.commonUnverifiedContent),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
           ],
-          Text(course.summary, style: Theme.of(context).textTheme.bodyMedium),
-          const SizedBox(height: AppSpacing.sm),
-          AppProgressBar(value: course.progress),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            l10n.visitHallsVisited(course.visitedCount, course.halls.length),
-            style: Theme.of(context).textTheme.bodySmall,
+          GradientHeader(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  course.summary,
+                  style: text.bodyMedium?.copyWith(color: AppColors.card),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                AppProgressBar(value: course.progress),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  l10n.visitHallsVisited(
+                      course.visitedCount, course.halls.length),
+                  style: text.labelLarge?.copyWith(color: AppColors.goldLight),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -155,70 +169,132 @@ class _CourseHeader extends StatelessWidget {
 }
 
 class _HallTile extends ConsumerWidget {
-  const _HallTile({required this.hall});
+  const _HallTile({required this.hall, required this.isLast});
 
   final Hall hall;
+  final bool isLast;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
     final pending = ref.watch(pendingHallSlugsProvider).contains(hall.slug);
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${hall.number} · ${hall.title}',
-                  style: Theme.of(context).textTheme.titleSmall,
+          _RouteMarker(hall: hall, pending: pending, isLast: isLast),
+          const SizedBox(width: AppSpacing.md - 4),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: AppCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(hall.title, style: text.titleMedium),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      hall.blurb,
+                      style: text.bodySmall?.copyWith(color: AppColors.muted),
+                    ),
+                    if (pending) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Row(
+                        children: [
+                          const Icon(Icons.cloud_upload_outlined,
+                              color: AppColors.muted, size: 16),
+                          const SizedBox(width: AppSpacing.xs),
+                          Expanded(
+                            child: Text(
+                              l10n.visitPendingSync,
+                              style: text.bodySmall
+                                  ?.copyWith(color: AppColors.muted),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                    if (!hall.visited) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
+                        children: [
+                          FilledButton(
+                            onPressed: () => checkInWithFeedback(
+                                context, ref, hall, VisitMode.physical),
+                            child: Text(l10n.visitCheckIn),
+                          ),
+                          OutlinedButton(
+                            onPressed: () => checkInWithFeedback(
+                                context, ref, hall, VisitMode.virtual),
+                            child: Text(l10n.visitCheckInVirtual),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              if (pending)
-                const Icon(Icons.cloud_upload_outlined,
-                    color: AppColors.muted, size: 20)
-              else if (hall.visited)
-                const Icon(Icons.check_circle,
-                    color: AppColors.visited, size: 20),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            hall.blurb,
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: AppColors.muted),
-          ),
-          if (pending) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.visitPendingSync,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: AppColors.muted),
             ),
-          ],
-          if (!hall.visited) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                FilledButton(
-                  onPressed: () => checkInWithFeedback(
-                      context, ref, hall, VisitMode.physical),
-                  child: Text(l10n.visitCheckIn),
-                ),
-                OutlinedButton(
-                  onPressed: () => checkInWithFeedback(
-                      context, ref, hall, VisitMode.virtual),
-                  child: Text(l10n.visitCheckInVirtual),
-                ),
-              ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The hall's medallion on the route: its museum number, or a check once visited,
+/// joined to the next hall by a line.
+class _RouteMarker extends StatelessWidget {
+  const _RouteMarker({
+    required this.hall,
+    required this.pending,
+    required this.isLast,
+  });
+
+  final Hall hall;
+  final bool pending;
+  final bool isLast;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = hall.visited && !pending;
+    return SizedBox(
+      width: 44,
+      child: Column(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: done ? AppGradients.palace : AppGradients.gilded,
+              border: Border.all(color: AppColors.card, width: 3),
+              boxShadow: AppShadows.card,
             ),
-          ],
+            alignment: Alignment.center,
+            child: done
+                ? const Icon(Icons.check, color: AppColors.card, size: 20)
+                : Text(
+                    hall.number,
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+          ),
+          if (!isLast)
+            Expanded(
+              child: Container(
+                width: 2,
+                margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                color: done
+                    ? AppColors.palaceGreen
+                    : AppColors.palaceGold.withValues(alpha: 0.4),
+              ),
+            ),
         ],
       ),
     );

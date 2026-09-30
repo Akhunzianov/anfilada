@@ -6,20 +6,135 @@ import 'tokens.dart';
 /// people who are new to Flutter are not each inventing their own layout.
 
 class AppCard extends StatelessWidget {
-  const AppCard({required this.child, this.onTap, super.key});
+  const AppCard({required this.child, this.onTap, this.padding, super.key});
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        borderRadius: AppRadius.all,
+        boxShadow: AppShadows.card,
+      ),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: padding ?? const EdgeInsets.all(AppSpacing.md),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A banner in palace green with a gold hairline: screen headers and hero cards.
+class GradientHeader extends StatelessWidget {
+  const GradientHeader({required this.child, this.onTap, super.key});
 
   final Widget child;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: Colors.white,
-      child: InkWell(
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: AppGradients.palace,
         borderRadius: AppRadius.all,
-        onTap: onTap,
-        child:
-            Padding(padding: const EdgeInsets.all(AppSpacing.md), child: child),
+        boxShadow: AppShadows.card,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: AppRadius.all,
+          onTap: onTap,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: AppRadius.all,
+              border: Border.all(
+                  color: AppColors.palaceGold.withValues(alpha: 0.6)),
+            ),
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: DefaultTextStyle.merge(
+              style: const TextStyle(color: AppColors.card),
+              child: IconTheme.merge(
+                data: const IconThemeData(color: AppColors.goldLight),
+                child: child,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// An icon in a tinted circle, used to lead cards and tiles.
+class IconBadge extends StatelessWidget {
+  const IconBadge({
+    required this.icon,
+    this.color = AppColors.palaceGreen,
+    this.size = 44,
+    super.key,
+  });
+
+  final IconData icon;
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, color: color, size: size * 0.5),
+    );
+  }
+}
+
+/// One number with its label, for profile and progress summaries.
+class StatTile extends StatelessWidget {
+  const StatTile({
+    required this.icon,
+    required this.value,
+    required this.label,
+    this.color = AppColors.palaceGreen,
+    super.key,
+  });
+
+  final IconData icon;
+  final String value;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm, vertical: AppSpacing.md),
+      child: Column(
+        children: [
+          IconBadge(icon: icon, color: color, size: 40),
+          const SizedBox(height: AppSpacing.sm),
+          Text(value, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .labelMedium
+                ?.copyWith(color: AppColors.muted),
+          ),
+        ],
       ),
     );
   }
@@ -38,7 +153,8 @@ class AppProgressBar extends StatelessWidget {
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
         minHeight: AppSpacing.sm,
-        backgroundColor: AppColors.palaceGreen.withValues(alpha: 0.12),
+        backgroundColor: AppColors.palaceGold.withValues(alpha: 0.18),
+        color: AppColors.palaceGold,
       ),
     );
   }

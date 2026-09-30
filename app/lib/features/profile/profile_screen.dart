@@ -27,43 +27,73 @@ class ProfileScreen extends ConsumerWidget {
         data: (data) => ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            Center(
+            GradientHeader(
               child: Column(
                 children: [
-                  VasilyAvatar(skin: data.equippedSkin, size: 72),
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(data.displayName,
-                      style: Theme.of(context).textTheme.headlineSmall),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            AppCard(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  CurrencyChip(
-                    icon: Icons.star,
-                    amount: data.xp,
-                    label: l10n.commonXp,
+                  Container(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: AppGradients.gilded,
+                      boxShadow: AppShadows.card,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.surface,
+                      ),
+                      child: VasilyAvatar(skin: data.equippedSkin, size: 64),
+                    ),
                   ),
-                  CurrencyChip(
-                    icon: Icons.monetization_on,
-                    amount: data.coins,
-                    label: l10n.commonCoins,
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    data.displayName,
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineSmall
+                        ?.copyWith(color: AppColors.card),
+                  ),
+                  Text(
+                    l10n.profileVasilyTitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(color: AppColors.goldLight),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            AppCard(
+            IntrinsicHeight(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(l10n.profileHallsVisited),
-                  Text(
-                    '${data.hallsVisited}',
-                    style: Theme.of(context).textTheme.titleMedium,
+                  Expanded(
+                    child: StatTile(
+                      icon: Icons.star_rounded,
+                      value: '${data.xp}',
+                      label: l10n.commonXp,
+                      color: AppColors.palaceGold,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: StatTile(
+                      icon: Icons.monetization_on_outlined,
+                      value: '${data.coins}',
+                      label: l10n.commonCoins,
+                      color: AppColors.palaceGold,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: StatTile(
+                      icon: Icons.meeting_room_outlined,
+                      value: '${data.hallsVisited}',
+                      label: l10n.profileHallsVisited,
+                    ),
                   ),
                 ],
               ),

@@ -27,3 +27,7 @@ flutter:
   assets:
     - assets/content.json
     - assets/maps/
+  fonts:
+    - family: PlayfairDisplay
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay.ttf
