@@ -1,0 +1,9 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppL10n
+
+# `AppL10n.of(context)` returns non-null. Every screen sits under MaterialApp.router,
+# which installs the delegate, so the null case is unreachable — making it nullable
+# would only spread `!` across every widget in the app.
+nullable-getter: false

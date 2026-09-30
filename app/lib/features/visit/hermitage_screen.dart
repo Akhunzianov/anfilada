@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/models.dart';
+import '../../core/providers.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../../l10n/app_localizations.dart';
+
+/// The Hermitage module. Courses today; activities, duels and the shop become further
+/// modes on this screen in later sprints.
+class HermitageScreen extends ConsumerWidget {
+  const HermitageScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final courses = ref.watch(coursesProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.homeHermitage)),
+      body: courses.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, __) => AppEmptyState(
+          message: l10n.commonOffline,
+          retryLabel: l10n.commonRetry,
+          onRetry: () => ref.invalidate(coursesProvider),
+        ),
+        data: (list) => list.isEmpty
+            ? AppEmptyState(message: l10n.visitCourses)
+            : ListView.separated(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                itemCount: list.length,
+                separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
+                itemBuilder: (context, i) => _CourseCard(course: list[i]),
+              ),
+      ),
+    );
+  }
+}
+
+class _CourseCard extends StatelessWidget {
+  const _CourseCard({required this.course});
+
+  final Course course;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    final started = course.visitedCount > 0;
+    return AppCard(
+      onTap: () => context.push('/course/${course.slug}'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(course.title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            course.summary,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            '${l10n.visitMinutes(course.estimatedMinutes)} · '
+            '${l10n.visitHallsVisited(course.visitedCount, course.halls.length)}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppProgressBar(value: course.progress),
+          const SizedBox(height: AppSpacing.md),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(
+              onPressed: () => context.push('/course/${course.slug}'),
+              child: Text(started ? l10n.visitContinueCourse : l10n.visitStartCourse),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

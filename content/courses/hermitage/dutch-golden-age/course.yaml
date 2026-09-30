@@ -1,0 +1,86 @@
+# TEMPLATE — NOT REAL CONTENT YET.
+#
+# Every hall below has `verified: false`, and `tools/validate_content.py` will report it
+# as unverified. The structure, slugs and field shapes are correct and ready to build
+# against; the *facts* are placeholders and must be replaced by a human working from the
+# museum's own published virtual visit, then flipped to `verified: true`.
+#
+# Do not guess a hall number, a date or an attribution to make this look finished.
+# See docs/agents/05-content-authoring.md.
+
+slug: hermitage.dutch-golden-age
+place: hermitage
+estimated_minutes: 75
+
+title:
+  ru: "Голландский золотой век"
+  en: "The Dutch Golden Age"
+
+summary:
+  ru: "PLACEHOLDER — короткий маршрут по залам голландской живописи XVII века."
+  en: "PLACEHOLDER — a short route through the halls of 17th-century Dutch painting."
+
+intro:
+  - heading:
+      ru: "PLACEHOLDER — Что такое золотой век?"
+      en: "PLACEHOLDER — What was the Golden Age?"
+    body:
+      ru: "PLACEHOLDER — заменить проверенным текстом с указанием источника."
+      en: "PLACEHOLDER — replace with sourced, verified text."
+  - heading:
+      ru: "PLACEHOLDER — На что смотреть"
+      en: "PLACEHOLDER — What to look for"
+    body:
+      ru: "PLACEHOLDER — заменить проверенным текстом с указанием источника."
+      en: "PLACEHOLDER — replace with sourced, verified text."
+
+halls:
+  - slug: hermitage.hall.placeholder-a
+    number: "000"
+    verified: false
+    source_url: "https://www.hermitagemuseum.org/"
+    title:
+      ru: "PLACEHOLDER — название зала"
+      en: "PLACEHOLDER — hall name"
+    blurb:
+      ru: "PLACEHOLDER — 2–3 предложения о зале, со ссылкой на источник."
+      en: "PLACEHOLDER — 2–3 sentences about the hall, with a source."
+    checkin_questions:
+      # Good questions are countable, stable and visible from the middle of the room.
+      # Avoid anything seasonal, moveable, or that changes when a display is rotated.
+      - prompt:
+          ru: "PLACEHOLDER — сколько окон на дальней стене?"
+          en: "PLACEHOLDER — how many windows are on the far wall?"
+        answer: "0"
+      - prompt:
+          ru: "PLACEHOLDER — второй вариант вопроса"
+          en: "PLACEHOLDER — second alternative question"
+        answer: "0"
+      - prompt:
+          ru: "PLACEHOLDER — третий вариант вопроса"
+          en: "PLACEHOLDER — third alternative question"
+        answer: "0"
+
+  - slug: hermitage.hall.placeholder-b
+    number: "000"
+    verified: false
+    source_url: "https://www.hermitagemuseum.org/"
+    title:
+      ru: "PLACEHOLDER — название зала"
+      en: "PLACEHOLDER — hall name"
+    blurb:
+      ru: "PLACEHOLDER — 2–3 предложения о зале, со ссылкой на источник."
+      en: "PLACEHOLDER — 2–3 sentences about the hall, with a source."
+    checkin_questions:
+      - prompt:
+          ru: "PLACEHOLDER — сколько фигур на центральной картине?"
+          en: "PLACEHOLDER — how many figures are in the central painting?"
+        answer: "0"
+      - prompt:
+          ru: "PLACEHOLDER — второй вариант вопроса"
+          en: "PLACEHOLDER — second alternative question"
+        answer: "0"
+      - prompt:
+          ru: "PLACEHOLDER — третий вариант вопроса"
+          en: "PLACEHOLDER — third alternative question"
+        answer: "0"

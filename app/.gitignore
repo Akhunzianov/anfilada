@@ -1,0 +1,25 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec.lock.bak
+*.iml
+
+# Generated localizations. Produced by `flutter gen-l10n` from lib/l10n/*.arb, which are
+# the real source. Committing them would guarantee merge conflicts between slices.
+lib/l10n/app_localizations.dart
+lib/l10n/app_localizations_*.dart
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/key.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+.vscode/

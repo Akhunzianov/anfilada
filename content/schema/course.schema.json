@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sainprpg.local/schema/course.schema.json",
+  "title": "Course",
+  "description": "A themed route through a set of halls at one place, plus its priming lesson.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "place", "title", "summary", "estimated_minutes", "intro", "halls"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+      "description": "Stable identifier, e.g. hermitage.dutch-golden-age. Never change it once shipped: user progress references it."
+    },
+    "place": { "type": "string", "enum": ["hermitage"] },
+    "title": { "$ref": "#/$defs/localised" },
+    "summary": { "$ref": "#/$defs/localised" },
+    "estimated_minutes": { "type": "integer", "minimum": 5, "maximum": 300 },
+    "intro": {
+      "description": "The pre-visit priming lesson: a few short cards the user reads before going.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "body"],
+        "properties": {
+          "heading": { "$ref": "#/$defs/localised" },
+          "body": { "$ref": "#/$defs/localised" },
+          "image_url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "halls": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/hall" }
+    }
+  },
+  "$defs": {
+    "localised": {
+      "description": "Every user-visible string is bilingual. A missing locale fails CI.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ru", "en"],
+      "properties": {
+        "ru": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "hall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "number", "title", "blurb", "source_url", "verified", "checkin_questions"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$" },
+        "number": {
+          "type": "string",
+          "description": "The museum's own hall number, as printed on site."
+        },
+        "title": { "$ref": "#/$defs/localised" },
+        "blurb": { "$ref": "#/$defs/localised" },
+        "panorama_url": { "type": "string", "format": "uri" },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Where every fact in this hall came from. Required: no source, no content."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True only once a human has checked every fact here against the source, and confirmed the check-in answers against the panorama or in person. Unverified content must never reach a release build."
+        },
+        "checkin_questions": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Proof-of-presence questions. Three or more is strongly preferred so a repeat visitor is asked something different and one stale question cannot block the hall. See docs/adr/0004.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["prompt", "answer"],
+            "properties": {
+              "prompt": { "$ref": "#/$defs/localised" },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Compared case- and whitespace-insensitively. Prefer countable, stable answers."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

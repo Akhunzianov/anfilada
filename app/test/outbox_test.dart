@@ -1,0 +1,90 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sainprpg/core/api_client.dart';
+import 'package:sainprpg/core/models.dart';
+import 'package:sainprpg/core/outbox.dart';
+
+/// A client that always fails, standing in for "user is inside the Hermitage".
+class _OfflineClient implements ApiClient {
+  int syncAttempts = 0;
+
+  @override
+  Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) async {
+    syncAttempts++;
+    throw const ApiException('offline');
+  }
+
+  @override
+  Future<List<Course>> listCourses({String? place}) async => const [];
+  @override
+  Future<Course> getCourse(String slug) async => throw UnimplementedError();
+  @override
+  Future<String> getCheckinQuestion(String hallSlug) async => '';
+  @override
+  Future<Profile> getProfile() async => throw UnimplementedError();
+}
+
+class _AcceptingClient implements ApiClient {
+  final List<OutboxEvent> received = [];
+
+  @override
+  Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) async {
+    received.addAll(events);
+    return {for (final e in events) e.idempotencyKey: true};
+  }
+
+  @override
+  Future<List<Course>> listCourses({String? place}) async => const [];
+  @override
+  Future<Course> getCourse(String slug) async => throw UnimplementedError();
+  @override
+  Future<String> getCheckinQuestion(String hallSlug) async => '';
+  @override
+  Future<Profile> getProfile() async => throw UnimplementedError();
+}
+
+void main() {
+  test('recording never throws and queues locally when offline', () {
+    final outbox = Outbox(_OfflineClient());
+    outbox.record(hallSlug: 'h1', mode: VisitMode.virtual);
+    expect(outbox.pending, hasLength(1));
+  });
+
+  test('a failed flush keeps events queued for a later retry', () async {
+    final client = _OfflineClient();
+    final outbox = Outbox(client);
+    outbox.record(hallSlug: 'h1', mode: VisitMode.virtual);
+
+    final drained = await outbox.flush();
+
+    expect(drained, 0);
+    expect(client.syncAttempts, 1);
+    expect(outbox.pending, hasLength(1), reason: 'a lost action would lose user progress');
+  });
+
+  test('a successful flush drains the queue', () async {
+    final outbox = Outbox(_AcceptingClient());
+    outbox.record(hallSlug: 'h1', mode: VisitMode.virtual);
+    outbox.record(hallSlug: 'h2', mode: VisitMode.physical, answer: '3');
+
+    expect(await outbox.flush(), 2);
+    expect(outbox.pending, isEmpty);
+  });
+
+  test('flushing twice does not resend accepted events', () async {
+    final client = _AcceptingClient();
+    final outbox = Outbox(client);
+    outbox.record(hallSlug: 'h1', mode: VisitMode.virtual);
+
+    await outbox.flush();
+    await outbox.flush();
+
+    expect(client.received, hasLength(1));
+  });
+
+  test('each event gets a distinct v4 idempotency key', () {
+    final keys = {for (var i = 0; i < 100; i++) Outbox.newIdempotencyKey()};
+    expect(keys, hasLength(100));
+    expect(keys.every((k) => k.length == 36), isTrue);
+    expect(keys.every((k) => k[14] == '4'), isTrue);
+  });
+}

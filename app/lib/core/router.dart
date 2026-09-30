@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/home/home_screen.dart';
+import '../features/profile/profile_screen.dart';
+import '../features/visit/course_screen.dart';
+import '../features/visit/hermitage_screen.dart';
+import 'shell.dart';
+
+/// All routes live here. Slice 1 owns this file; other slices request additions.
+GoRouter buildRouter() {
+  return GoRouter(
+    initialLocation: '/home',
+    routes: [
+      ShellRoute(
+        builder: (context, state, child) => AppShell(child: child),
+        routes: [
+          GoRoute(
+            path: '/home',
+            builder: (context, state) => const HomeScreen(),
+          ),
+          GoRoute(
+            path: '/profile',
+            builder: (context, state) => const ProfileScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/hermitage',
+        builder: (context, state) => const HermitageScreen(),
+      ),
+      GoRoute(
+        path: '/course/:slug',
+        builder: (context, state) =>
+            CourseScreen(slug: state.pathParameters['slug']!),
+      ),
+    ],
+    errorBuilder: (context, state) => Scaffold(
+      body: Center(child: Text('No route for ${state.uri}')),
+    ),
+  );
+}

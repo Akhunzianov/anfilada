@@ -1,0 +1,24 @@
+name: content
+
+on:
+  push:
+    paths: ["content/**", "tools/validate_content.py", ".github/workflows/content.yml"]
+  pull_request:
+    paths: ["content/**", "tools/validate_content.py", ".github/workflows/content.yml"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Validate content
+        working-directory: backend
+        # Default mode: schema errors and missing translations fail; unverified content is
+        # only warned about, so work in progress is not blocked. Release builds add
+        # --strict, which also fails on unverified content.
+        run: |
+          uv sync --frozen
+          uv run python ../tools/validate_content.py

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sainprpg.local/schema/exercise.schema.json",
+  "title": "Exercise set",
+  "description": "Exercises for one course. The four activity types are a closed set: the app has one renderer each. Adding a fifth type is a feature with an ADR, not a content change. Point values live in the backend, never here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["course_slug", "exercises"],
+  "properties": {
+    "course_slug": { "type": "string" },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "hall_slug", "prompt", "source_url", "verified"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "type": {
+            "type": "string",
+            "enum": ["guess_year", "find_detail", "attribution", "timeline_sort"]
+          },
+          "hall_slug": {
+            "type": "string",
+            "description": "Which hall this exercise belongs to. Drives the spaced-repetition deck: a user only reviews halls they actually visited."
+          },
+          "prompt": { "$ref": "#/$defs/localised" },
+          "source_url": { "type": "string", "format": "uri" },
+          "verified": { "type": "boolean" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "type": { "const": "guess_year" } } },
+            "then": {
+              "required": ["answer_year", "range_start", "range_end"],
+              "properties": {
+                "answer_year": { "type": "integer" },
+                "range_start": { "type": "integer" },
+                "range_end": { "type": "integer" }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "type": { "const": "find_detail" } } },
+            "then": {
+              "required": ["detail_image", "options", "answer_index"],
+              "properties": {
+                "detail_image": { "type": "string", "format": "uri" },
+                "options": { "$ref": "#/$defs/options" },
+                "answer_index": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "type": { "const": "attribution" } } },
+            "then": {
+              "required": ["image", "options", "answer_index"],
+              "properties": {
+                "image": { "type": "string", "format": "uri" },
+                "options": { "$ref": "#/$defs/options" },
+                "answer_index": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "type": { "const": "timeline_sort" } } },
+            "then": {
+              "required": ["items"],
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "year"],
+                    "properties": {
+                      "label": { "$ref": "#/$defs/localised" },
+                      "year": { "type": "integer" },
+                      "image_url": { "type": "string", "format": "uri" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "localised": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ru", "en"],
+      "properties": {
+        "ru": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/localised" }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+/// Plain immutable models shared across features. No framework imports here.
+library;
+
+enum VisitMode { physical, virtual }
+
+class Hall {
+  const Hall({
+    required this.slug,
+    required this.number,
+    required this.position,
+    required this.title,
+    required this.blurb,
+    required this.visited,
+    required this.sourceUrl,
+    this.panoramaUrl,
+    this.verified = false,
+  });
+
+  factory Hall.fromJson(Map<String, Object?> json) => Hall(
+        slug: json['slug']! as String,
+        number: json['number']! as String,
+        position: json['position']! as int,
+        title: json['title']! as String,
+        blurb: json['blurb']! as String,
+        visited: json['visited']! as bool,
+        sourceUrl: json['source_url'] as String? ?? '',
+        panoramaUrl: json['panorama_url'] as String?,
+        // Defaults to false: content whose provenance we cannot see is treated as
+        // unverified, never the other way round.
+        verified: json['verified'] as bool? ?? false,
+      );
+
+  final String slug;
+  final String number;
+  final int position;
+  final String title;
+  final String blurb;
+  final bool visited;
+  final String sourceUrl;
+  final String? panoramaUrl;
+
+  /// Whether a human has checked this hall's text against the museum's own published
+  /// sources. False content still renders, but behind a banner — see
+  /// docs/agents/05-content-authoring.md.
+  final bool verified;
+
+  Hall copyWith({bool? visited}) => Hall(
+        slug: slug,
+        number: number,
+        position: position,
+        title: title,
+        blurb: blurb,
+        visited: visited ?? this.visited,
+        sourceUrl: sourceUrl,
+        panoramaUrl: panoramaUrl,
+        verified: verified,
+      );
+}
+
+class Course {
+  const Course({
+    required this.slug,
+    required this.place,
+    required this.title,
+    required this.summary,
+    required this.estimatedMinutes,
+    required this.halls,
+  });
+
+  factory Course.fromJson(Map<String, Object?> json) => Course(
+        slug: json['slug']! as String,
+        place: json['place']! as String,
+        title: json['title']! as String,
+        summary: json['summary']! as String,
+        estimatedMinutes: json['estimated_minutes']! as int,
+        halls: (json['halls'] as List<Object?>? ?? const [])
+            .map((e) => Hall.fromJson(e! as Map<String, Object?>))
+            .toList(),
+      );
+
+  final String slug;
+  final String place;
+  final String title;
+  final String summary;
+  final int estimatedMinutes;
+  final List<Hall> halls;
+
+  int get visitedCount => halls.where((h) => h.visited).length;
+
+  /// True if any hall in the course is still unverified, which is what the UI banners on.
+  bool get hasUnverifiedContent => halls.any((h) => !h.verified);
+
+  double get progress => halls.isEmpty ? 0 : visitedCount / halls.length;
+
+  Course copyWith({List<Hall>? halls}) => Course(
+        slug: slug,
+        place: place,
+        title: title,
+        summary: summary,
+        estimatedMinutes: estimatedMinutes,
+        halls: halls ?? this.halls,
+      );
+}
+
+class Profile {
+  const Profile({
+    required this.displayName,
+    required this.xp,
+    required this.coins,
+    required this.hallsVisited,
+    required this.equippedSkin,
+  });
+
+  factory Profile.fromJson(Map<String, Object?> json) {
+    final balances = json['balances']! as Map<String, Object?>;
+    return Profile(
+      displayName: json['display_name']! as String,
+      xp: balances['xp']! as int,
+      coins: balances['coins']! as int,
+      hallsVisited: json['halls_visited']! as int,
+      equippedSkin: json['equipped_skin']! as String,
+    );
+  }
+
+  final String displayName;
+  final int xp;
+  final int coins;
+  final int hallsVisited;
+  final String equippedSkin;
+}
+
+/// A user action recorded locally first and synced later. The idempotency key is
+/// generated on the device so that a retry after losing signal cannot double-award.
+/// See docs/adr/0002-offline-first.md.
+class OutboxEvent {
+  const OutboxEvent({
+    required this.hallSlug,
+    required this.mode,
+    required this.occurredAt,
+    required this.idempotencyKey,
+    this.answer,
+  });
+
+  final String hallSlug;
+  final VisitMode mode;
+  final DateTime occurredAt;
+  final String idempotencyKey;
+  final String? answer;
+
+  Map<String, Object?> toJson() => {
+        'hall_slug': hallSlug,
+        'mode': mode.name,
+        'answer': answer,
+        'occurred_at': occurredAt.toUtc().toIso8601String(),
+        'idempotency_key': idempotencyKey,
+      };
+}

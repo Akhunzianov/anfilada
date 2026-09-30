@@ -1,0 +1,17 @@
+---
+description: Project rules for SainPRPG draft repo — always applies
+alwaysApply: true
+---
+
+Read `AGENTS.md` in the repository root. It is the single source of truth for all AI
+agents in this repository, regardless of vendor. Then read `docs/agents/00-start-here.md`
+and `docs/agents/02-slices-and-ownership.md` to learn which files you may modify.
+
+Hard rules, repeated here because they are expensive to get wrong:
+
+- Never commit or push to the clean repo (`sainprpg`). Never add AI attribution trailers.
+- Stay inside the slice you were assigned. Report conflicts instead of reaching across.
+- All user-facing strings and content are bilingual (ru + en). Missing translation = build failure.
+- The in-museum code path must work offline.
+- XP and currency are server-authoritative and append-only.
+- Never invent facts about the Hermitage. Cite a source or leave the field empty.

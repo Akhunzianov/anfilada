@@ -1,0 +1,27 @@
+from functools import lru_cache
+from typing import Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="SAINPRPG_", extra="ignore")
+
+    env: Literal["dev", "test", "prod"] = "dev"
+    database_url: str = "postgresql+psycopg://sainprpg:sainprpg@localhost:5432/sainprpg"
+
+    # Override in every non-dev environment.
+    jwt_secret: str = "dev-only-insecure-secret-change-me"
+    jwt_algorithm: str = "HS256"
+    access_token_ttl_minutes: int = 30
+    refresh_token_ttl_days: int = 30
+
+    yandex_client_id: str = ""
+    yandex_client_secret: str = ""
+
+    content_root: str = "../content"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

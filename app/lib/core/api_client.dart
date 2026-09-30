@@ -1,0 +1,97 @@
+import 'package:dio/dio.dart';
+
+import 'models.dart';
+
+/// Thrown for a server-side domain error. `code` is the stable machine-readable string
+/// from the backend, which features map to a localised message.
+class ApiException implements Exception {
+  const ApiException(this.code, [this.statusCode]);
+
+  final String code;
+  final int? statusCode;
+
+  bool get isOffline => code == 'offline';
+
+  @override
+  String toString() => 'ApiException($code, status: $statusCode)';
+}
+
+abstract interface class ApiClient {
+  Future<List<Course>> listCourses({String? place});
+  Future<Course> getCourse(String slug);
+  Future<String> getCheckinQuestion(String hallSlug);
+  Future<Profile> getProfile();
+
+  /// Flushes the local outbox. Safe to call repeatedly with the same events.
+  Future<Map<String, bool>> syncVisits(List<OutboxEvent> events);
+}
+
+class HttpApiClient implements ApiClient {
+  HttpApiClient({required Dio dio, required this.locale}) : _dio = dio;
+
+  final Dio _dio;
+  final String locale;
+
+  Options get _options => Options(headers: {'Accept-Language': locale});
+
+  Future<T> _guard<T>(Future<T> Function() call) async {
+    try {
+      return await call();
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      if (data is Map && data['code'] is String) {
+        throw ApiException(data['code']! as String, e.response?.statusCode);
+      }
+      // No response at all means we could not reach the server. Callers treat this as
+      // "work from the local copy", never as a failure the user has to see.
+      throw ApiException('offline', e.response?.statusCode);
+    }
+  }
+
+  @override
+  Future<List<Course>> listCourses({String? place}) => _guard(() async {
+        final r = await _dio.get<List<Object?>>(
+          '/courses',
+          queryParameters: place == null ? null : {'place': place},
+          options: _options,
+        );
+        return (r.data ?? const [])
+            .map((e) => Course.fromJson(e! as Map<String, Object?>))
+            .toList();
+      });
+
+  @override
+  Future<Course> getCourse(String slug) => _guard(() async {
+        final r = await _dio.get<Map<String, Object?>>('/courses/$slug', options: _options);
+        return Course.fromJson(r.data!);
+      });
+
+  @override
+  Future<String> getCheckinQuestion(String hallSlug) => _guard(() async {
+        final r = await _dio.get<Map<String, Object?>>(
+          '/courses/halls/$hallSlug/checkin-question',
+          options: _options,
+        );
+        return r.data!['prompt']! as String;
+      });
+
+  @override
+  Future<Profile> getProfile() => _guard(() async {
+        final r = await _dio.get<Map<String, Object?>>('/profile', options: _options);
+        return Profile.fromJson(r.data!);
+      });
+
+  @override
+  Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) => _guard(() async {
+        final r = await _dio.post<Map<String, Object?>>(
+          '/visits/sync',
+          data: {'events': events.map((e) => e.toJson()).toList()},
+          options: _options,
+        );
+        final results = r.data!['results']! as List<Object?>;
+        return {
+          for (final item in results.cast<Map<String, Object?>>())
+            item['idempotency_key']! as String: item['accepted']! as bool,
+        };
+      });
+}
