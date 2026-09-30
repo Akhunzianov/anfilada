@@ -8,6 +8,7 @@ import '../features/shop/shop_screen.dart';
 import '../features/visit/course_intro_screen.dart';
 import '../features/visit/course_screen.dart';
 import '../features/visit/hermitage_screen.dart';
+import '../features/visit/map_screen.dart';
 import 'shell.dart';
 
 /// All routes live here. Slice 1 owns this file; other slices request additions.
@@ -27,6 +28,10 @@ GoRouter buildRouter() {
             builder: (context, state) => const ProfileScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/map',
+        builder: (context, state) => const MapScreen(),
       ),
       GoRoute(
         path: '/review',

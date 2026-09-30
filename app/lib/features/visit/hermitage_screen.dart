@@ -31,12 +31,14 @@ class HermitageScreen extends ConsumerWidget {
             ? AppEmptyState(message: l10n.visitCourses)
             : ListView.separated(
                 padding: const EdgeInsets.all(AppSpacing.md),
-                itemCount: list.length + 1,
+                itemCount: list.length + 2,
                 separatorBuilder: (_, __) =>
                     const SizedBox(height: AppSpacing.md),
-                itemBuilder: (context, i) => i == 0
-                    ? const _ReviewEntry()
-                    : _CourseCard(course: list[i - 1]),
+                itemBuilder: (context, i) => switch (i) {
+                  0 => const _MapEntry(),
+                  1 => const _ReviewEntry(),
+                  _ => _CourseCard(course: list[i - 2]),
+                },
               ),
       ),
     );
@@ -108,6 +110,31 @@ class _ReviewEntry extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.reviewOpen,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
+      ),
+    );
+  }
+}
+
+class _MapEntry extends StatelessWidget {
+  const _MapEntry();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    return AppCard(
+      onTap: () => context.push('/map'),
+      child: Row(
+        children: [
+          const Icon(Icons.map_outlined, color: AppColors.palaceGreen),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(
+              l10n.mapOpen,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),

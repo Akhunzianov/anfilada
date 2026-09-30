@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anfilada.local/schema/map.schema.json",
+  "title": "Schematic floor map of a place",
+  "description": "Our own simplified redrawing of a floor: one box per hall on a coarse grid. Never a copy of the museum's plan image. Positions are approximate; the topology (which hall is next to which) is what must be right.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["place", "title", "source_url", "verified", "width", "height", "halls"],
+  "properties": {
+    "place": { "type": "string", "enum": ["hermitage"] },
+    "title": { "$ref": "#/$defs/localised" },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The published plan or pages the layout was redrawn from."
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "True only once a human has compared the layout against the museum's own plan."
+    },
+    "width": { "type": "integer", "minimum": 1, "description": "Grid columns." },
+    "height": { "type": "integer", "minimum": 1, "description": "Grid rows." },
+    "halls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "x", "y", "w", "h"],
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "The museum's own hall number; this is how course halls are matched to boxes."
+          },
+          "name": { "$ref": "#/$defs/localised" },
+          "x": { "type": "integer", "minimum": 0 },
+          "y": { "type": "integer", "minimum": 0 },
+          "w": { "type": "integer", "minimum": 1 },
+          "h": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "description": "Orientation text drawn on the map, e.g. the river or a street.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "x", "y"],
+        "properties": {
+          "text": { "$ref": "#/$defs/localised" },
+          "x": { "type": "integer", "minimum": 0 },
+          "y": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localised": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ru", "en"],
+      "properties": {
+        "ru": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

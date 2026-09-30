@@ -244,3 +244,49 @@ class ReviewCard {
   final int rangeEnd;
   final bool verified;
 }
+
+/// One hall's box on a schematic floor map, in grid units.
+class MapHall {
+  const MapHall({
+    required this.number,
+    required this.x,
+    required this.y,
+    required this.w,
+    required this.h,
+    this.name,
+  });
+
+  final String number;
+  final String? name;
+  final int x;
+  final int y;
+  final int w;
+  final int h;
+}
+
+class MapLabel {
+  const MapLabel({required this.text, required this.x, required this.y});
+
+  final String text;
+  final int x;
+  final int y;
+}
+
+/// Our own simplified redrawing of a floor, not a copy of the museum's plan.
+class PlaceMap {
+  const PlaceMap({
+    required this.title,
+    required this.width,
+    required this.height,
+    required this.halls,
+    required this.labels,
+    required this.verified,
+  });
+
+  final String title;
+  final int width;
+  final int height;
+  final List<MapHall> halls;
+  final List<MapLabel> labels;
+  final bool verified;
+}

@@ -8,8 +8,9 @@ Checks, in order of how much damage they prevent:
    TODO/FIXME/PLACEHOLDER, is almost never a real translation — and shipping one is worse
    than failing the build, because nobody notices until a demo.
 3. Slug uniqueness across all courses, since user progress references slugs.
-4. Internal references (exercise -> hall) resolve.
-5. Unverified content, reported as a warning, or an error under --strict.
+4. Internal references (exercise -> hall, course hall -> map box) resolve.
+5. Map boxes do not overlap and stay inside the grid.
+6. Unverified content, reported as a warning, or an error under --strict.
 
 Exit codes: 0 ok, 1 errors found.
 
@@ -93,15 +94,16 @@ def check_translations(doc: Any, where: str, report: Report) -> None:
             )
 
 
-def validate_courses(report: Report) -> tuple[set[str], set[str]]:
+def validate_courses(report: Report) -> tuple[set[str], set[str], set[str]]:
     schema = load_schema("course.schema.json")
     course_slugs: set[str] = set()
     hall_slugs: set[str] = set()
+    hall_numbers: set[str] = set()
 
     files = sorted(CONTENT.glob("courses/**/course.yaml"))
     if not files:
         report.error("content/courses", "no course.yaml files found")
-        return course_slugs, hall_slugs
+        return course_slugs, hall_slugs, hall_numbers
 
     for path in files:
         where = rel(path)
@@ -126,6 +128,7 @@ def validate_courses(report: Report) -> tuple[set[str], set[str]]:
             if hall["slug"] in hall_slugs:
                 report.error(where, f"duplicate hall slug: {hall['slug']}")
             hall_slugs.add(hall["slug"])
+            hall_numbers.add(hall["number"])
 
             if not hall.get("verified", False):
                 report.warn(where, f"hall {hall['slug']} is not verified")
@@ -142,7 +145,7 @@ def validate_courses(report: Report) -> tuple[set[str], set[str]]:
 
         check_translations(doc, where, report)
 
-    return course_slugs, hall_slugs
+    return course_slugs, hall_slugs, hall_numbers
 
 
 def validate_exercises(course_slugs: set[str], hall_slugs: set[str], report: Report) -> None:
@@ -196,6 +199,50 @@ def validate_exercises(course_slugs: set[str], hall_slugs: set[str], report: Rep
         check_translations(doc, where, report)
 
 
+def validate_maps(course_hall_numbers: set[str], report: Report) -> None:
+    schema = load_schema("map.schema.json")
+    for path in sorted(CONTENT.glob("places/*/map.yaml")):
+        where = rel(path)
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            report.error(where, f"invalid YAML: {exc}")
+            continue
+
+        errors = sorted(schema.iter_errors(doc), key=lambda e: list(e.path))
+        for err in errors:
+            location = ".".join(str(p) for p in err.path) or "<root>"
+            report.error(where, f"{location}: {err.message}")
+        if errors:
+            continue
+
+        if not doc["verified"]:
+            report.warn(where, "map layout is not verified")
+
+        cells: dict[tuple[int, int], str] = {}
+        numbers: set[str] = set()
+        for box in doc["halls"]:
+            number = box["number"]
+            if number in numbers:
+                report.error(where, f"hall {number} appears twice")
+            numbers.add(number)
+            if box["x"] + box["w"] > doc["width"] or box["y"] + box["h"] > doc["height"]:
+                report.error(
+                    where, f"hall {number} extends outside the {doc['width']}x{doc['height']} grid"
+                )
+            for x in range(box["x"], box["x"] + box["w"]):
+                for y in range(box["y"], box["y"] + box["h"]):
+                    if (x, y) in cells:
+                        report.error(where, f"hall {number} overlaps hall {cells[(x, y)]}")
+                        break
+                    cells[(x, y)] = number
+
+        for number in sorted(course_hall_numbers - numbers):
+            report.warn(where, f"course hall {number} has no box on the map")
+
+        check_translations(doc, where, report)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -206,8 +253,9 @@ def main() -> int:
     args = parser.parse_args()
 
     report = Report()
-    course_slugs, hall_slugs = validate_courses(report)
+    course_slugs, hall_slugs, hall_numbers = validate_courses(report)
     validate_exercises(course_slugs, hall_slugs, report)
+    validate_maps(hall_numbers, report)
 
     for warning in report.warnings:
         print(f"warning: {warning}")

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'api_client.dart';
 import 'api_client_stub.dart';
+import 'bundled_content.dart';
 import 'models.dart';
 import 'outbox.dart';
 
@@ -17,6 +18,19 @@ const String kApiBaseUrl = String.fromEnvironment(
 
 final localeProvider = StateProvider<String>((ref) => 'ru');
 
+/// The content bundle, loaded once in main() before the app starts.
+final bundledContentProvider = Provider<BundledContent>(
+  (ref) =>
+      throw UnimplementedError('Override with the bundle loaded in main()'),
+);
+
+/// The schematic floor map. Read from the bundle rather than the server, because it is
+/// needed inside the museum where there is no signal.
+final placeMapProvider = Provider.family<PlaceMap?, String>(
+  (ref, place) =>
+      ref.watch(bundledContentProvider).map(place, ref.watch(localeProvider)),
+);
+
 /// Demo switch that makes the stub behave as if the phone has no signal. Read through a
 /// callback rather than watched, so flipping it does not rebuild the client and wipe
 /// the stub's state and the outbox.
@@ -24,7 +38,11 @@ final demoOfflineProvider = StateProvider<bool>((ref) => false);
 
 final apiClientProvider = Provider<ApiClient>((ref) {
   if (kUseStubApi) {
-    return StubApiClient(isOffline: () => ref.read(demoOfflineProvider));
+    return StubApiClient(
+      content: ref.watch(bundledContentProvider),
+      locale: () => ref.read(localeProvider),
+      isOffline: () => ref.read(demoOfflineProvider),
+    );
   }
   final dio = Dio(
     BaseOptions(

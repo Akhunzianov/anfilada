@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anfilada/app.dart';
 
+import 'fixtures.dart';
+
 void main() {
   testWidgets('switching language on the profile relabels the app live',
       (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: AnfiladaApp()));
+    await tester.pumpWidget(
+        ProviderScope(overrides: fixtureOverrides, child: const AnfiladaApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Профиль'));

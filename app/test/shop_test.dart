@@ -9,6 +9,8 @@ import 'package:anfilada/features/shop/shop_providers.dart';
 import 'package:anfilada/features/shop/shop_screen.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
 
+import 'fixtures.dart';
+
 /// Two physical check-ins: 20 coins.
 Future<void> _earnTwentyCoins(ApiClient api) => api.syncVisits([
       for (final (i, hall) in ['demo.hall.1', 'demo.hall.2'].indexed)
@@ -24,7 +26,7 @@ Future<void> _earnTwentyCoins(ApiClient api) => api.syncVisits([
 void main() {
   group('stub shop rules', () {
     test('buying without enough coins is refused', () async {
-      final api = StubApiClient();
+      final api = StubApiClient(content: fixtureContent());
       expect(
         api.buyItem('vasily.bow', idempotencyKey: 'buy-1'),
         throwsA(isA<ApiException>()
@@ -33,7 +35,7 @@ void main() {
     });
 
     test('a replayed purchase charges once', () async {
-      final api = StubApiClient();
+      final api = StubApiClient(content: fixtureContent());
       await _earnTwentyCoins(api);
 
       await api.buyItem('vasily.bow', idempotencyKey: 'buy-1');
@@ -43,13 +45,13 @@ void main() {
     });
 
     test('an item not owned cannot be equipped', () {
-      expect(StubApiClient().equipItem('vasily.crown'),
+      expect(StubApiClient(content: fixtureContent()).equipItem('vasily.crown'),
           throwsA(isA<ApiException>()));
     });
   });
 
   test('buying and wearing an outfit shows on the profile', () async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(overrides: fixtureOverrides);
     addTearDown(container.dispose);
     await _earnTwentyCoins(container.read(apiClientProvider));
 
@@ -67,8 +69,9 @@ void main() {
 
   testWidgets('the wardrobe lists every outfit with its price', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(
+      ProviderScope(
+        overrides: fixtureOverrides,
+        child: const MaterialApp(
           locale: Locale('en'),
           localizationsDelegates: AppL10n.localizationsDelegates,
           supportedLocales: AppL10n.supportedLocales,

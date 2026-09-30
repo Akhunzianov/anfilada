@@ -1,0 +1,117 @@
+{
+ "courses": [
+  {
+   "estimated_minutes": 75,
+   "exercises": [],
+   "halls": [
+    {
+     "blurb": {
+      "en": "PLACEHOLDER — 2–3 sentences about the hall, with a source.",
+      "ru": "PLACEHOLDER — 2–3 предложения о зале, со ссылкой на источник."
+     },
+     "checkin_questions": [
+      {
+       "answer": "0",
+       "prompt": {
+        "en": "PLACEHOLDER — how many windows are on the far wall?",
+        "ru": "PLACEHOLDER — сколько окон на дальней стене?"
+       }
+      },
+      {
+       "answer": "0",
+       "prompt": {
+        "en": "PLACEHOLDER — second alternative question",
+        "ru": "PLACEHOLDER — второй вариант вопроса"
+       }
+      },
+      {
+       "answer": "0",
+       "prompt": {
+        "en": "PLACEHOLDER — third alternative question",
+        "ru": "PLACEHOLDER — третий вариант вопроса"
+       }
+      }
+     ],
+     "number": "000",
+     "slug": "hermitage.hall.placeholder-a",
+     "source_url": "https://www.hermitagemuseum.org/",
+     "title": {
+      "en": "PLACEHOLDER — hall name",
+      "ru": "PLACEHOLDER — название зала"
+     },
+     "verified": false
+    },
+    {
+     "blurb": {
+      "en": "PLACEHOLDER — 2–3 sentences about the hall, with a source.",
+      "ru": "PLACEHOLDER — 2–3 предложения о зале, со ссылкой на источник."
+     },
+     "checkin_questions": [
+      {
+       "answer": "0",
+       "prompt": {
+        "en": "PLACEHOLDER — how many figures are in the central painting?",
+        "ru": "PLACEHOLDER — сколько фигур на центральной картине?"
+       }
+      },
+      {
+       "answer": "0",
+       "prompt": {
+        "en": "PLACEHOLDER — second alternative question",
+        "ru": "PLACEHOLDER — второй вариант вопроса"
+       }
+      },
+      {
+       "answer": "0",
+       "prompt": {
+        "en": "PLACEHOLDER — third alternative question",
+        "ru": "PLACEHOLDER — третий вариант вопроса"
+       }
+      }
+     ],
+     "number": "000",
+     "slug": "hermitage.hall.placeholder-b",
+     "source_url": "https://www.hermitagemuseum.org/",
+     "title": {
+      "en": "PLACEHOLDER — hall name",
+      "ru": "PLACEHOLDER — название зала"
+     },
+     "verified": false
+    }
+   ],
+   "intro": [
+    {
+     "body": {
+      "en": "PLACEHOLDER — replace with sourced, verified text.",
+      "ru": "PLACEHOLDER — заменить проверенным текстом с указанием источника."
+     },
+     "heading": {
+      "en": "PLACEHOLDER — What was the Golden Age?",
+      "ru": "PLACEHOLDER — Что такое золотой век?"
+     }
+    },
+    {
+     "body": {
+      "en": "PLACEHOLDER — replace with sourced, verified text.",
+      "ru": "PLACEHOLDER — заменить проверенным текстом с указанием источника."
+     },
+     "heading": {
+      "en": "PLACEHOLDER — What to look for",
+      "ru": "PLACEHOLDER — На что смотреть"
+     }
+    }
+   ],
+   "place": "hermitage",
+   "slug": "hermitage.dutch-golden-age",
+   "summary": {
+    "en": "PLACEHOLDER — a short route through the halls of 17th-century Dutch painting.",
+    "ru": "PLACEHOLDER — короткий маршрут по залам голландской живописи XVII века."
+   },
+   "title": {
+    "en": "The Dutch Golden Age",
+    "ru": "Голландский золотой век"
+   }
+  }
+ ],
+ "maps": []
+}

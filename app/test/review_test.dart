@@ -4,6 +4,8 @@ import 'package:anfilada/core/models.dart';
 import 'package:anfilada/core/providers.dart';
 import 'package:anfilada/features/review/review_providers.dart';
 
+import 'fixtures.dart';
+
 const _card = ReviewCard(
   id: 'c1',
   hallSlug: 'h1',
@@ -25,7 +27,7 @@ const _other = ReviewCard(
 void main() {
   test('the deck holds cards only for visited halls, pending ones included',
       () async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(overrides: fixtureOverrides);
     addTearDown(container.dispose);
     expect(await container.read(reviewDeckProvider.future), isEmpty);
 
@@ -41,7 +43,7 @@ void main() {
     late ReviewSessionNotifier session;
 
     setUp(() {
-      container = ProviderContainer();
+      container = ProviderContainer(overrides: fixtureOverrides);
       session = container.read(reviewSessionProvider.notifier);
       session.start([_card, _other]);
     });

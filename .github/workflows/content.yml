@@ -2,9 +2,9 @@ name: content
 
 on:
   push:
-    paths: ["content/**", "tools/validate_content.py", ".github/workflows/content.yml"]
+    paths: ["content/**", "tools/validate_content.py", "tools/export_app_content.py", "app/assets/content.json", ".github/workflows/content.yml"]
   pull_request:
-    paths: ["content/**", "tools/validate_content.py", ".github/workflows/content.yml"]
+    paths: ["content/**", "tools/validate_content.py", "tools/export_app_content.py", "app/assets/content.json", ".github/workflows/content.yml"]
 
 jobs:
   validate:
@@ -22,3 +22,6 @@ jobs:
         run: |
           uv sync --frozen
           uv run python ../tools/validate_content.py
+      - name: App content bundle is up to date
+        working-directory: backend
+        run: uv run python ../tools/export_app_content.py --check

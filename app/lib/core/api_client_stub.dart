@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'api_client.dart';
+import 'bundled_content.dart';
 import 'models.dart';
 
 /// In-memory client used by widget tests and by demo builds with no backend running.
@@ -9,16 +12,28 @@ import 'models.dart';
 /// It stands in for the server, so it follows the server's rules: physical check-ins
 /// need the right answer, and XP is decided here, never by the caller.
 class StubApiClient implements ApiClient {
-  StubApiClient({this.latency = Duration.zero, bool Function()? isOffline})
-      : _isOffline = isOffline ?? _alwaysOnline;
+  StubApiClient({
+    required BundledContent content,
+    String Function()? locale,
+    this.latency = Duration.zero,
+    bool Function()? isOffline,
+  })  : _content = content,
+        _locale = locale ?? _russian,
+        _isOffline = isOffline ?? _alwaysOnline;
 
+  /// The same courses the backend would serve, read from the app's content bundle.
+  final BundledContent _content;
+  final String Function() _locale;
   final Duration latency;
 
   /// Stands in for losing signal. Only [syncVisits] honours it: course content and the
   /// check-in question come from the copy downloaded before the visit, not the network.
   final bool Function() _isOffline;
 
+  static String _russian() => 'ru';
   static bool _alwaysOnline() => false;
+
+  final Random _random = Random();
 
   /// Hall slug to the mode it was visited in.
   final Map<String, VisitMode> _visits = {};
@@ -47,63 +62,12 @@ class StubApiClient implements ApiClient {
   static const int _virtualXp = 15;
   static const int _virtualCoins = 3;
 
-  static const String _checkinAnswer = '3';
-
-  // Three halls, one per check-in in the demo script: virtual, physical, offline.
-  static final List<Hall> _halls = [
-    const Hall(
-      slug: 'demo.hall.1',
-      number: '254',
-      position: 1,
-      title: 'Demo hall one',
-      blurb: 'Stub content for offline demos. Not real museum material.',
-      visited: false,
-      sourceUrl: 'https://www.hermitagemuseum.org/',
-    ),
-    const Hall(
-      slug: 'demo.hall.2',
-      number: '255',
-      position: 2,
-      title: 'Demo hall two',
-      blurb: 'Stub content for offline demos. Not real museum material.',
-      visited: false,
-      sourceUrl: 'https://www.hermitagemuseum.org/',
-    ),
-    const Hall(
-      slug: 'demo.hall.3',
-      number: '256',
-      position: 3,
-      title: 'Demo hall three',
-      blurb: 'Stub content for offline demos. Not real museum material.',
-      visited: false,
-      sourceUrl: 'https://www.hermitagemuseum.org/',
-    ),
-  ];
-
-  static const List<IntroSection> _intro = [
-    IntroSection(
-      heading: 'Demo intro, part one',
-      body:
-          'Stub content for offline demos. The real priming lesson comes from '
-          'content/ once it has been verified.',
-    ),
-    IntroSection(
-      heading: 'Demo intro, part two',
-      body: 'Stub content for offline demos. Not real museum material.',
-    ),
-  ];
-
-  Course get _course => Course(
-        slug: 'demo.course',
-        place: 'hermitage',
-        title: 'Demo course',
-        summary: 'A stub course so the app runs with no backend.',
-        estimatedMinutes: 45,
-        halls: _halls
-            .map((h) => h.copyWith(visited: _visits.containsKey(h.slug)))
-            .toList(),
-        intro: _intro,
-      );
+  List<Course> get _courses => [
+        for (final slug in _content.courseSlugs)
+          if (_content.course(slug, _locale(), _visits.keys.toSet())
+              case final course?)
+            course,
+      ];
 
   Future<T> _delayed<T>(T value) async {
     if (latency > Duration.zero) await Future<void>.delayed(latency);
@@ -111,14 +75,26 @@ class StubApiClient implements ApiClient {
   }
 
   @override
-  Future<List<Course>> listCourses({String? place}) => _delayed([_course]);
+  Future<List<Course>> listCourses({String? place}) => _delayed([
+        for (final course in _courses)
+          if (place == null || course.place == place) course,
+      ]);
 
   @override
-  Future<Course> getCourse(String slug) => _delayed(_course);
+  Future<Course> getCourse(String slug) async {
+    final course = _content.course(slug, _locale(), _visits.keys.toSet());
+    if (course == null) throw const ApiException('not_found', 404);
+    return _delayed(course);
+  }
 
+  /// One of the hall's questions at random, as the server does, so a repeat visitor is
+  /// not asked the same thing twice.
   @override
-  Future<String> getCheckinQuestion(String hallSlug) => _delayed(
-      'How many windows are on the far wall? (stub answer: $_checkinAnswer)');
+  Future<String> getCheckinQuestion(String hallSlug) async {
+    final prompts = _content.checkinPrompts(hallSlug, _locale());
+    if (prompts.isEmpty) throw const ApiException('not_found', 404);
+    return _delayed(prompts[_random.nextInt(prompts.length)]);
+  }
 
   @override
   Future<Profile> getProfile() => _delayed(
@@ -142,9 +118,9 @@ class StubApiClient implements ApiClient {
   }
 
   bool _checkIn(OutboxEvent e) {
-    if (e.mode == VisitMode.physical &&
-        e.answer?.trim().toLowerCase() != _checkinAnswer) {
-      return false;
+    if (e.mode == VisitMode.physical) {
+      final answer = BundledContent.normaliseAnswer(e.answer ?? '');
+      if (!_content.checkinAnswers(e.hallSlug).contains(answer)) return false;
     }
     if (_visits.containsKey(e.hallSlug)) return true;
     _visits[e.hallSlug] = e.mode;
@@ -158,39 +134,9 @@ class StubApiClient implements ApiClient {
     return true;
   }
 
-  static const List<ReviewCard> _exercises = [
-    ReviewCard(
-      id: 'demo-1',
-      hallSlug: 'demo.hall.1',
-      prompt: 'Demo card for hall one — not real museum material. '
-          'Stub answer: 1700.',
-      answerYear: 1700,
-      rangeStart: 1600,
-      rangeEnd: 1800,
-    ),
-    ReviewCard(
-      id: 'demo-2',
-      hallSlug: 'demo.hall.2',
-      prompt: 'Demo card for hall two — not real museum material. '
-          'Stub answer: 1650.',
-      answerYear: 1650,
-      rangeStart: 1600,
-      rangeEnd: 1800,
-    ),
-    ReviewCard(
-      id: 'demo-3',
-      hallSlug: 'demo.hall.3',
-      prompt: 'Demo card for hall three — not real museum material. '
-          'Stub answer: 1750.',
-      answerYear: 1750,
-      rangeStart: 1600,
-      rangeEnd: 1800,
-    ),
-  ];
-
   @override
   Future<List<ReviewCard>> getExercises(String courseSlug) =>
-      _delayed(_exercises);
+      _delayed(_content.exercises(courseSlug, _locale()));
 
   ShopState get _shop => ShopState(
         items: [
