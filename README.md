@@ -1,10 +1,10 @@
-# SainPRPG — draft repository
+# Anfilada — draft repository
 
 Gamified museum visiting in Saint Petersburg: somewhere between an RPG and Duolingo.
 The first module is the State Hermitage Museum.
 
 > **This is the draft repository.** Agents work here, history is allowed to be messy, and
-> all AI guidance lives here. The graded repository is `sainprpg`, which humans commit to
+> all AI guidance lives here. The graded repository is `anfilada`, which humans commit to
 > exclusively. See `docs/adr/0005-two-repo-workflow.md`.
 
 **If you are an AI agent, read [`AGENTS.md`](AGENTS.md) first.**
@@ -55,8 +55,8 @@ docker compose up -d
 # Backend
 cd backend
 uv sync
-cp ../.env.example .env        # then edit SAINPRPG_JWT_SECRET
-uv run uvicorn sainprpg.main:app --reload    # http://localhost:8000/docs
+cp ../.env.example .env        # then edit ANFILADA_JWT_SECRET
+uv run uvicorn anfilada.main:app --reload    # http://localhost:8000/docs
 
 # Tests, lint, types
 uv run pytest -q

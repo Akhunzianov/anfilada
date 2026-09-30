@@ -1,6 +1,6 @@
 # AGENTS.md — read this first
 
-You are working in **sainprpg-draft**, the *draft* repository of the SainPRPG project.
+You are working in **anfilada-draft**, the *draft* repository of the Anfilada project.
 
 This file is the single source of truth for all AI coding agents regardless of vendor
 (Claude Code, Cursor, Copilot, Gemini, Windsurf, Aider, Codex, or anything else).
@@ -41,8 +41,8 @@ There are **two** repositories:
 
 | Repo | Role |
 |---|---|
-| `sainprpg-draft` (this one) | Where agents work. Messy history is fine. All agent guidance lives here. |
-| `sainprpg` (clean) | The graded repository. **Humans only.** Every commit is authored, reviewed and understood by a team member. |
+| `anfilada-draft` (this one) | Where agents work. Messy history is fine. All agent guidance lives here. |
+| `anfilada` (clean) | The graded repository. **Humans only.** Every commit is authored, reviewed and understood by a team member. |
 
 **You never commit to the clean repo. You never push to the clean repo. You do not
 add agent attribution trailers (`Co-Authored-By`, `Generated with …`) to any commit
@@ -83,7 +83,7 @@ cd backend && uv sync                  # install
 uv run pytest                          # tests
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
-uv run uvicorn sainprpg.main:app --reload   # dev server on :8000
+uv run uvicorn anfilada.main:app --reload   # dev server on :8000
 
 # Content
 uv run python tools/validate_content.py     # schema + bilingual completeness

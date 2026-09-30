@@ -1,4 +1,4 @@
-from sainprpg.schemas.common import ApiModel
+from anfilada.schemas.common import ApiModel
 
 
 class HallResponse(ApiModel):

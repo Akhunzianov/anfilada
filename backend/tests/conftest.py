@@ -1,8 +1,8 @@
 import os
 from collections.abc import Iterator
 
-os.environ.setdefault("SAINPRPG_ENV", "test")
-os.environ.setdefault("SAINPRPG_DATABASE_URL", "sqlite+pysqlite:///:memory:")
+os.environ.setdefault("ANFILADA_ENV", "test")
+os.environ.setdefault("ANFILADA_DATABASE_URL", "sqlite+pysqlite:///:memory:")
 
 import pytest
 from fastapi.testclient import TestClient
@@ -10,12 +10,12 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
-import sainprpg.models  # noqa: F401  (registers every table with Base.metadata)
-from sainprpg.db.base import Base
-from sainprpg.db.session import get_session
-from sainprpg.main import app
-from sainprpg.models.content import CheckinQuestion, Course, Hall
-from sainprpg.models.user import User
+import anfilada.models  # noqa: F401  (registers every table with Base.metadata)
+from anfilada.db.base import Base
+from anfilada.db.session import get_session
+from anfilada.main import app
+from anfilada.models.content import CheckinQuestion, Course, Hall
+from anfilada.models.user import User
 
 # Tests run against a real SQLite database rather than a mocked session: mocked-DB tests
 # pass while the schema is broken. CI additionally runs the suite against Postgres.
@@ -60,7 +60,7 @@ def client(session: Session) -> Iterator[TestClient]:
 
 @pytest.fixture
 def user(session: Session) -> User:
-    from sainprpg.core.security import hash_password
+    from anfilada.core.security import hash_password
 
     u = User(
         email="vasily@hermitage.spb.ru",
@@ -74,7 +74,7 @@ def user(session: Session) -> User:
 
 @pytest.fixture
 def auth_headers(user: User) -> dict[str, str]:
-    from sainprpg.core.security import create_token
+    from anfilada.core.security import create_token
 
     return {"Authorization": f"Bearer {create_token(user.id, 'access')}"}
 

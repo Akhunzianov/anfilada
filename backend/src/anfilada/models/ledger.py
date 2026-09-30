@@ -5,7 +5,7 @@ from uuid import UUID
 from sqlalchemy import Enum, ForeignKey, Integer, String, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
-from sainprpg.db.base import Base, TimestampMixin
+from anfilada.db.base import Base, TimestampMixin
 
 
 class Currency(enum.StrEnum):

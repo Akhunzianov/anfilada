@@ -2,12 +2,12 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: sainprpg
-      POSTGRES_PASSWORD: sainprpg
-      POSTGRES_DB: sainprpg
+      POSTGRES_USER: anfilada
+      POSTGRES_PASSWORD: anfilada
+      POSTGRES_DB: anfilada
     ports: ["5432:5432"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sainprpg"]
+      test: ["CMD-SHELL", "pg_isready -U anfilada"]
       interval: 5s
       retries: 10
     volumes:

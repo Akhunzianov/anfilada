@@ -5,8 +5,8 @@ from uuid import UUID
 import bcrypt
 import jwt
 
-from sainprpg.core.config import get_settings
-from sainprpg.core.errors import AuthError
+from anfilada.core.config import get_settings
+from anfilada.core.errors import AuthError
 
 TokenKind = Literal["access", "refresh"]
 

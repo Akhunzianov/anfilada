@@ -1,4 +1,4 @@
-package ru.spbu.sainprpg.sainprpg
+package ru.spbu.anfilada
 
 import io.flutter.embedding.android.FlutterActivity
 

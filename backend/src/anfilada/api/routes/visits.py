@@ -1,10 +1,10 @@
 from fastapi import APIRouter
 
-from sainprpg.api.deps import CurrentUser, SessionDep
-from sainprpg.core.errors import DomainError
-from sainprpg.models.ledger import Currency
-from sainprpg.schemas.visit import EventResult, SyncRequest, SyncResponse
-from sainprpg.services import ledger, visit
+from anfilada.api.deps import CurrentUser, SessionDep
+from anfilada.core.errors import DomainError
+from anfilada.models.ledger import Currency
+from anfilada.schemas.visit import EventResult, SyncRequest, SyncResponse
+from anfilada.services import ledger, visit
 
 router = APIRouter(prefix="/visits", tags=["visits"])
 

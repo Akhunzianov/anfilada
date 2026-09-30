@@ -21,23 +21,23 @@ signature of an existing shared widget requires flagging it in your report.
 
 ### Slice 2 — Auth, profile, XP and currency ledger
 ```
-backend/src/sainprpg/api/routes/auth.py
-backend/src/sainprpg/api/routes/profile.py
-backend/src/sainprpg/models/user.py
-backend/src/sainprpg/models/ledger.py
-backend/src/sainprpg/services/ledger.py
-backend/src/sainprpg/core/security.py
+backend/src/anfilada/api/routes/auth.py
+backend/src/anfilada/api/routes/profile.py
+backend/src/anfilada/models/user.py
+backend/src/anfilada/models/ledger.py
+backend/src/anfilada/services/ledger.py
+backend/src/anfilada/core/security.py
 app/lib/features/auth/**
 app/lib/features/profile/**
 ```
 
 ### Slice 3 — Visit engine: courses, routes, check-in, virtual visit, offline sync
 ```
-backend/src/sainprpg/api/routes/courses.py
-backend/src/sainprpg/api/routes/visits.py
-backend/src/sainprpg/models/content.py
-backend/src/sainprpg/models/visit.py
-backend/src/sainprpg/services/visit.py
+backend/src/anfilada/api/routes/courses.py
+backend/src/anfilada/api/routes/visits.py
+backend/src/anfilada/models/content.py
+backend/src/anfilada/models/visit.py
+backend/src/anfilada/services/visit.py
 app/lib/features/visit/**
 app/lib/core/sync/**
 app/lib/core/storage/**
@@ -45,20 +45,20 @@ app/lib/core/storage/**
 
 ### Slice 4 — Activity engine, the four renderers, spaced-repetition deck
 ```
-backend/src/sainprpg/api/routes/activities.py
-backend/src/sainprpg/models/activity.py
-backend/src/sainprpg/services/srs.py
+backend/src/anfilada/api/routes/activities.py
+backend/src/anfilada/models/activity.py
+backend/src/anfilada/services/srs.py
 app/lib/features/activities/**
 app/lib/features/review/**
 ```
 
 ### Slice 5 — Duels, leaderboards, leagues, push
 ```
-backend/src/sainprpg/api/routes/duels.py
-backend/src/sainprpg/api/routes/leaderboard.py
-backend/src/sainprpg/models/duel.py
-backend/src/sainprpg/services/duel.py
-backend/src/sainprpg/services/leaderboard.py
+backend/src/anfilada/api/routes/duels.py
+backend/src/anfilada/api/routes/leaderboard.py
+backend/src/anfilada/models/duel.py
+backend/src/anfilada/services/duel.py
+backend/src/anfilada/services/leaderboard.py
 app/lib/features/duels/**
 app/lib/features/leaderboard/**
 ```
@@ -80,9 +80,9 @@ requires a change here, make the change **minimal and additive**, and say so exp
 in your report so the human upstreaming it knows to look:
 
 ```
-backend/src/sainprpg/main.py          (router registration)
-backend/src/sainprpg/core/config.py   (settings)
-backend/src/sainprpg/db/base.py       (model registry)
+backend/src/anfilada/main.py          (router registration)
+backend/src/anfilada/core/config.py   (settings)
+backend/src/anfilada/db/base.py       (model registry)
 backend/pyproject.toml                (dependencies — needs approval, see 09-forbidden.md)
 app/pubspec.yaml                      (dependencies — needs approval)
 app/lib/core/api_client.dart          (endpoint methods)

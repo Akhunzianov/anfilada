@@ -3,11 +3,11 @@ from datetime import UTC, datetime
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from sainprpg.models.content import Course
-from sainprpg.models.ledger import Currency
-from sainprpg.models.user import User
-from sainprpg.models.visit import VisitMode
-from sainprpg.services import ledger, visit
+from anfilada.models.content import Course
+from anfilada.models.ledger import Currency
+from anfilada.models.user import User
+from anfilada.models.visit import VisitMode
+from anfilada.services import ledger, visit
 
 
 def _event(key: str, mode: str = "virtual", answer: str | None = None) -> dict[str, object]:
@@ -37,7 +37,7 @@ def test_virtual_checkin_needs_no_answer(session: Session, user: User, course: C
 def test_physical_checkin_rejects_a_wrong_answer(
     session: Session, user: User, course: Course
 ) -> None:
-    from sainprpg.core.errors import WrongCheckinAnswerError
+    from anfilada.core.errors import WrongCheckinAnswerError
 
     try:
         visit.check_in(

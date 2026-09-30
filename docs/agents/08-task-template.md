@@ -36,7 +36,7 @@ End every task with this. The person who upstreams your work reads only this and
 
 ## Out-of-slice edits
 None.
-<or: `backend/src/sainprpg/main.py` — registered the new router, 2 lines added. Slice 6 should be aware.>
+<or: `backend/src/anfilada/main.py` — registered the new router, 2 lines added. Slice 6 should be aware.>
 
 ## Verification
 - `uv run pytest` — 34 passed  ✅ (ran it)

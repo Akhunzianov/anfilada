@@ -17,9 +17,9 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: sainprpg
-          POSTGRES_PASSWORD: sainprpg
-          POSTGRES_DB: sainprpg_test
+          POSTGRES_USER: anfilada
+          POSTGRES_PASSWORD: anfilada
+          POSTGRES_DB: anfilada_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
@@ -38,5 +38,5 @@ jobs:
         # The suite defaults to SQLite for speed; running it again against the real engine
         # is what catches migration and dialect problems before a demo.
         env:
-          SAINPRPG_DATABASE_URL: postgresql+psycopg://sainprpg:sainprpg@localhost:5432/sainprpg_test
+          ANFILADA_DATABASE_URL: postgresql+psycopg://anfilada:anfilada@localhost:5432/anfilada_test
         run: uv run pytest -q

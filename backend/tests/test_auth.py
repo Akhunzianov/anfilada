@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from sainprpg.models.user import User
+from anfilada.models.user import User
 
 
 def test_register_returns_token_pair(client: TestClient) -> None:

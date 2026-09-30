@@ -4,11 +4,11 @@ from fastapi import Depends, Header
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from sainprpg.core.errors import AuthError
-from sainprpg.core.security import decode_token
-from sainprpg.db.session import get_session
-from sainprpg.models.user import User
-from sainprpg.schemas.common import Locale
+from anfilada.core.errors import AuthError
+from anfilada.core.security import decode_token
+from anfilada.db.session import get_session
+from anfilada.models.user import User
+from anfilada.schemas.common import Locale
 
 _bearer = HTTPBearer(auto_error=False)
 

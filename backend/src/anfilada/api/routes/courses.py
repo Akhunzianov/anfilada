@@ -3,16 +3,16 @@ import random
 from fastapi import APIRouter
 from sqlalchemy import select
 
-from sainprpg.api.deps import CurrentUser, LocaleDep, SessionDep
-from sainprpg.core.errors import NotFoundError
-from sainprpg.models.content import CheckinQuestion, Course
-from sainprpg.schemas.content import (
+from anfilada.api.deps import CurrentUser, LocaleDep, SessionDep
+from anfilada.core.errors import NotFoundError
+from anfilada.models.content import CheckinQuestion, Course
+from anfilada.schemas.content import (
     CheckinQuestionResponse,
     CourseDetail,
     CourseSummary,
     HallResponse,
 )
-from sainprpg.services import visit
+from anfilada.services import visit
 
 router = APIRouter(prefix="/courses", tags=["courses"])
 

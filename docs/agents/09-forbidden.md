@@ -4,7 +4,7 @@ Everything here will get work rejected. Grouped by how much damage it does.
 
 ## Will break the team's grade
 
-1. **Committing or pushing to the clean repo (`sainprpg`).** Humans only, always.
+1. **Committing or pushing to the clean repo (`anfilada`).** Humans only, always.
 2. **Adding an AI attribution trailer** to any commit message, in any repo:
    `Co-Authored-By: <AI>`, "Generated with …", or similar.
 3. **Committing agent config into the clean repo**: `AGENTS.md`, `CLAUDE.md`,

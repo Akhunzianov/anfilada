@@ -1,5 +1,5 @@
 ---
-description: Project rules for SainPRPG draft repo — always applies
+description: Project rules for Anfilada draft repo — always applies
 alwaysApply: true
 ---
 
@@ -9,7 +9,7 @@ and `docs/agents/02-slices-and-ownership.md` to learn which files you may modify
 
 Hard rules, repeated here because they are expensive to get wrong:
 
-- Never commit or push to the clean repo (`sainprpg`). Never add AI attribution trailers.
+- Never commit or push to the clean repo (`anfilada`). Never add AI attribution trailers.
 - Stay inside the slice you were assigned. Report conflicts instead of reaching across.
 - All user-facing strings and content are bilingual (ru + en). Missing translation = build failure.
 - The in-museum code path must work offline.

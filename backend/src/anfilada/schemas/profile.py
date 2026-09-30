@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sainprpg.schemas.common import ApiModel
+from anfilada.schemas.common import ApiModel
 
 
 class Balances(ApiModel):

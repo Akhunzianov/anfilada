@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sainprpg/core/models.dart';
+import 'package:anfilada/core/models.dart';
 
 Hall _hall(String slug, {bool visited = false, bool verified = true}) => Hall(
       slug: slug,

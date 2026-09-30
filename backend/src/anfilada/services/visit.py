@@ -4,11 +4,11 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from sainprpg.core.errors import NotFoundError, WrongCheckinAnswerError
-from sainprpg.models.content import CheckinQuestion, Hall
-from sainprpg.models.ledger import EventKind
-from sainprpg.models.visit import HallVisit, VisitMode
-from sainprpg.services import ledger
+from anfilada.core.errors import NotFoundError, WrongCheckinAnswerError
+from anfilada.models.content import CheckinQuestion, Hall
+from anfilada.models.ledger import EventKind
+from anfilada.models.visit import HallVisit, VisitMode
+from anfilada.services import ledger
 
 _AWARD_FOR_MODE = {
     VisitMode.PHYSICAL: EventKind.HALL_CHECKIN_PHYSICAL,

@@ -5,6 +5,6 @@ model missing from this list is silently absent from `create_all` and from Alemb
 autogenerate. Add new model modules here.
 """
 
-from sainprpg.models import content, ledger, user, visit
+from anfilada.models import content, ledger, user, visit
 
 __all__ = ["content", "ledger", "user", "visit"]

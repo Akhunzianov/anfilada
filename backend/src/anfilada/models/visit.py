@@ -6,7 +6,7 @@ from uuid import UUID
 from sqlalchemy import DateTime, Enum, ForeignKey, String, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
-from sainprpg.db.base import Base, TimestampMixin
+from anfilada.db.base import Base, TimestampMixin
 
 
 class VisitMode(enum.StrEnum):

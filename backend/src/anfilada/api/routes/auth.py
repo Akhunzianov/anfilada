@@ -1,11 +1,11 @@
 from fastapi import APIRouter, status
 from sqlalchemy import select
 
-from sainprpg.api.deps import SessionDep
-from sainprpg.core.errors import AuthError, ConflictError
-from sainprpg.core.security import create_token, decode_token, hash_password, verify_password
-from sainprpg.models.user import User
-from sainprpg.schemas.auth import LoginRequest, RefreshRequest, RegisterRequest, TokenPair
+from anfilada.api.deps import SessionDep
+from anfilada.core.errors import AuthError, ConflictError
+from anfilada.core.security import create_token, decode_token, hash_password, verify_password
+from anfilada.models.user import User
+from anfilada.schemas.auth import LoginRequest, RefreshRequest, RegisterRequest, TokenPair
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

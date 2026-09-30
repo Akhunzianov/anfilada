@@ -3,7 +3,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from sainprpg.models.ledger import Currency, EventKind, LedgerEntry
+from anfilada.models.ledger import Currency, EventKind, LedgerEntry
 
 # The single source of truth for reward values. Rebalancing the economy is a change to
 # this table and nothing else. Physical visits are worth more than virtual ones by

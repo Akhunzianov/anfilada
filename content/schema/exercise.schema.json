@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sainprpg.local/schema/exercise.schema.json",
+  "$id": "https://anfilada.local/schema/exercise.schema.json",
   "title": "Exercise set",
   "description": "Exercises for one course. The four activity types are a closed set: the app has one renderer each. Adding a fifth type is a feature with an ADR, not a content change. Point values live in the backend, never here.",
   "type": "object",

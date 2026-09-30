@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sainprpg/core/api_client.dart';
-import 'package:sainprpg/core/models.dart';
-import 'package:sainprpg/core/outbox.dart';
+import 'package:anfilada/core/api_client.dart';
+import 'package:anfilada/core/models.dart';
+import 'package:anfilada/core/outbox.dart';
 
 /// A client that always fails, standing in for "user is inside the Hermitage".
 class _OfflineClient implements ApiClient {

@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 
-from sainprpg.models.ledger import Currency, EventKind
-from sainprpg.models.user import User
-from sainprpg.services import ledger
+from anfilada.models.ledger import Currency, EventKind
+from anfilada.models.user import User
+from anfilada.services import ledger
 
 
 def test_award_adds_xp_and_coins(session: Session, user: User) -> None:

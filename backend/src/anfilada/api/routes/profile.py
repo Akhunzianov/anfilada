@@ -1,9 +1,9 @@
 from fastapi import APIRouter
 
-from sainprpg.api.deps import CurrentUser, SessionDep
-from sainprpg.models.ledger import Currency
-from sainprpg.schemas.profile import Balances, ProfileResponse
-from sainprpg.services import ledger, visit
+from anfilada.api.deps import CurrentUser, SessionDep
+from anfilada.models.ledger import Currency
+from anfilada.schemas.profile import Balances, ProfileResponse
+from anfilada.services import ledger, visit
 
 router = APIRouter(prefix="/profile", tags=["profile"])
 

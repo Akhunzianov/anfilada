@@ -1,11 +1,11 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from sainprpg.api.routes import auth, courses, profile, visits
-from sainprpg.core.errors import DomainError
+from anfilada.api.routes import auth, courses, profile, visits
+from anfilada.core.errors import DomainError
 
 # Slices register their routers here. Keep this file boring — it is shared by everyone.
-app = FastAPI(title="SainPRPG API", version="0.1.0")
+app = FastAPI(title="Anfilada API", version="0.1.0")
 
 app.include_router(auth.router)
 app.include_router(profile.router)

@@ -5,10 +5,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_prefix="SAINPRPG_", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="ANFILADA_", extra="ignore")
 
     env: Literal["dev", "test", "prod"] = "dev"
-    database_url: str = "postgresql+psycopg://sainprpg:sainprpg@localhost:5432/sainprpg"
+    database_url: str = "postgresql+psycopg://anfilada:anfilada@localhost:5432/anfilada"
 
     # Override in every non-dev environment.
     jwt_secret: str = "dev-only-insecure-secret-change-me"

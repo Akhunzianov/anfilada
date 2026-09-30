@@ -8,14 +8,14 @@ import 'core/router.dart';
 import 'design/tokens.dart';
 import 'l10n/app_localizations.dart';
 
-class SainPrpgApp extends ConsumerStatefulWidget {
-  const SainPrpgApp({super.key});
+class AnfiladaApp extends ConsumerStatefulWidget {
+  const AnfiladaApp({super.key});
 
   @override
-  ConsumerState<SainPrpgApp> createState() => _SainPrpgAppState();
+  ConsumerState<AnfiladaApp> createState() => _AnfiladaAppState();
 }
 
-class _SainPrpgAppState extends ConsumerState<SainPrpgApp> {
+class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
   // Built once: recreating the router on every rebuild would reset the navigation stack.
   late final GoRouter _router = buildRouter();
 
@@ -23,7 +23,7 @@ class _SainPrpgAppState extends ConsumerState<SainPrpgApp> {
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
     return MaterialApp.router(
-      title: 'SainPRPG',
+      title: 'Anfilada',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       routerConfig: _router,

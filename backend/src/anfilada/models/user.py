@@ -4,7 +4,7 @@ from uuid import UUID
 from sqlalchemy import String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
-from sainprpg.db.base import Base, TimestampMixin
+from anfilada.db.base import Base, TimestampMixin
 
 
 class User(Base, TimestampMixin):

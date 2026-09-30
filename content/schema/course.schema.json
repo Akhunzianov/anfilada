@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sainprpg.local/schema/course.schema.json",
+  "$id": "https://anfilada.local/schema/course.schema.json",
   "title": "Course",
   "description": "A themed route through a set of halls at one place, plus its priming lesson.",
   "type": "object",

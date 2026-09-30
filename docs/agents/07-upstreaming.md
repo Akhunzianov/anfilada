@@ -17,21 +17,21 @@ and they can explain it. The draft repo is a scratchpad, not a ghostwriter.
 ## One-time setup (in the clean repo)
 
 ```bash
-cd sainprpg
-git remote add draft ../sainprpg-draft      # or the private remote URL
+cd anfilada
+git remote add draft ../anfilada-draft      # or the private remote URL
 git fetch draft
 ```
 
 ## Upstreaming a slice
 
 ```bash
-cd sainprpg
+cd anfilada
 git fetch draft
 git switch -c slice/3-hall-checkin
 
 # Pull across hunk by hunk — this is the chunking mechanism.
 # You are prompted per hunk: y to stage, n to skip, s to split, e to edit.
-git checkout --patch draft/main -- backend/src/sainprpg/services/visit.py
+git checkout --patch draft/main -- backend/src/anfilada/services/visit.py
 
 # Review what you just took, in full, before committing.
 git diff --cached

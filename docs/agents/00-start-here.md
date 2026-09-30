@@ -6,7 +6,7 @@ Read `../../AGENTS.md` first if you have not.
 ## The tree
 
 ```
-sainprpg-draft/
+anfilada-draft/
 ├── AGENTS.md              ← source of truth for agents
 ├── app/                   ← Flutter client
 │   ├── lib/
@@ -16,7 +16,7 @@ sainprpg-draft/
 │   │   └── l10n/          ← ARB translation files (app_en.arb, app_ru.arb)
 │   └── test/
 ├── backend/
-│   ├── src/sainprpg/
+│   ├── src/anfilada/
 │   │   ├── api/routes/    ← FastAPI routers, one module per resource
 │   │   ├── core/          ← config, security, errors
 │   │   ├── db/            ← engine, session, base

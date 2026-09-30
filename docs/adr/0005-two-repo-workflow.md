@@ -13,9 +13,9 @@ but we want no agent-authored commits and no exploratory mess in the graded hist
 
 Two repositories with an identical directory layout:
 
-- `sainprpg-draft` — agents work here. Messy history is expected. All agent guidance
+- `anfilada-draft` — agents work here. Messy history is expected. All agent guidance
   (`AGENTS.md`, `docs/agents/`, vendor pointer files) lives here and only here.
-- `sainprpg` — the graded repo. Humans only. Each of the six owns a vertical slice, and
+- `anfilada` — the graded repo. Humans only. Each of the six owns a vertical slice, and
   the slice owner is the person who reviews, runs, understands and commits that work.
 
 Transfer uses `git checkout --patch draft/main -- <path>` from the clean repo, which gives

@@ -2,8 +2,8 @@ from datetime import datetime
 
 from pydantic import Field
 
-from sainprpg.models.visit import VisitMode
-from sainprpg.schemas.common import ApiModel
+from anfilada.models.visit import VisitMode
+from anfilada.schemas.common import ApiModel
 
 # Deliberately no XP field anywhere in this module: the client reports what happened,
 # the server decides what it is worth. See ADR 0003.

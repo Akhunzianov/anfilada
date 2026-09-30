@@ -1,7 +1,7 @@
 from sqlalchemy import ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from sainprpg.db.base import Base
+from anfilada.db.base import Base
 
 # Content rows are seeded from content/*.yaml, so primary keys are the stable
 # human-readable slugs used in those files rather than generated UUIDs.

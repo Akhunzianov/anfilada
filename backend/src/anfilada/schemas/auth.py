@@ -1,6 +1,6 @@
 from pydantic import EmailStr, Field
 
-from sainprpg.schemas.common import ApiModel
+from anfilada.schemas.common import ApiModel
 
 
 class RegisterRequest(ApiModel):
