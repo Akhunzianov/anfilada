@@ -42,6 +42,22 @@ class _AcceptingClient implements ApiClient {
   Future<Profile> getProfile() async => throw UnimplementedError();
 }
 
+/// Answers every event with "rejected", like the server does for a wrong answer.
+class _RejectingClient implements ApiClient {
+  @override
+  Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) async =>
+      {for (final e in events) e.idempotencyKey: false};
+
+  @override
+  Future<List<Course>> listCourses({String? place}) async => const [];
+  @override
+  Future<Course> getCourse(String slug) async => throw UnimplementedError();
+  @override
+  Future<String> getCheckinQuestion(String hallSlug) async => '';
+  @override
+  Future<Profile> getProfile() async => throw UnimplementedError();
+}
+
 void main() {
   test('recording never throws and queues locally when offline', () {
     final outbox = Outbox(_OfflineClient());
@@ -54,9 +70,9 @@ void main() {
     final outbox = Outbox(client);
     outbox.record(hallSlug: 'h1', mode: VisitMode.virtual);
 
-    final drained = await outbox.flush();
+    final result = await outbox.flush();
 
-    expect(drained, 0);
+    expect(result.accepted, 0);
     expect(client.syncAttempts, 1);
     expect(outbox.pending, hasLength(1),
         reason: 'a lost action would lose user progress');
@@ -67,7 +83,20 @@ void main() {
     outbox.record(hallSlug: 'h1', mode: VisitMode.virtual);
     outbox.record(hallSlug: 'h2', mode: VisitMode.physical, answer: '3');
 
-    expect(await outbox.flush(), 2);
+    expect((await outbox.flush()).accepted, 2);
+    expect(outbox.pending, isEmpty);
+  });
+
+  test('a rejected event is dropped and reported, not retried forever',
+      () async {
+    final outbox = Outbox(_RejectingClient());
+    final wrong =
+        outbox.record(hallSlug: 'h1', mode: VisitMode.physical, answer: 'x');
+
+    final result = await outbox.flush();
+
+    expect(result.accepted, 0);
+    expect(result.rejected, [wrong]);
     expect(outbox.pending, isEmpty);
   });
 

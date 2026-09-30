@@ -3,6 +3,8 @@ import 'dart:math';
 import 'api_client.dart';
 import 'models.dart';
 
+typedef FlushResult = ({int accepted, List<OutboxEvent> rejected});
+
 /// Local-first queue of user actions.
 ///
 /// Slice 3 replaces the in-memory list with a Drift table — the interface is what other
@@ -47,19 +49,28 @@ class Outbox {
     return event;
   }
 
-  /// Attempts to flush. Only removes events the server explicitly accepted, so anything
-  /// unacknowledged is retried on the next flush. Returns the number drained.
-  Future<int> flush() async {
-    if (_pending.isEmpty) return 0;
+  /// Attempts to flush. Removes every event the server answered for: accepted ones are
+  /// done, and rejected ones (a wrong check-in answer) would be rejected again on every
+  /// retry. Anything unanswered stays queued for the next flush.
+  ///
+  /// Returns how many were accepted, and the rejected events so the UI can tell the
+  /// user — a wrong answer given offline is only discovered here.
+  Future<FlushResult> flush() async {
+    if (_pending.isEmpty) return (accepted: 0, rejected: <OutboxEvent>[]);
     final batch = List<OutboxEvent>.unmodifiable(_pending);
     final Map<String, bool> results;
     try {
       results = await _api.syncVisits(batch);
     } on ApiException {
       // Offline or server error: keep everything queued and try again later.
-      return 0;
+      return (accepted: 0, rejected: <OutboxEvent>[]);
     }
-    _pending.removeWhere((e) => results[e.idempotencyKey] ?? false);
-    return results.values.where((accepted) => accepted).length;
+    final rejected =
+        batch.where((e) => results[e.idempotencyKey] == false).toList();
+    _pending.removeWhere((e) => results.containsKey(e.idempotencyKey));
+    return (
+      accepted: results.values.where((accepted) => accepted).length,
+      rejected: rejected,
+    );
   }
 }
