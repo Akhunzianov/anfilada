@@ -69,6 +69,19 @@ final profileProvider = FutureProvider<Profile>(
   (ref) => ref.watch(apiClientProvider).getProfile(),
 );
 
+/// Renames the user. Returns false if the server refused the name or was unreachable.
+final setDisplayNameProvider = Provider<Future<bool> Function(String)>(
+  (ref) => (name) async {
+    try {
+      await ref.read(apiClientProvider).updateDisplayName(name);
+    } on ApiException {
+      return false;
+    }
+    ref.invalidate(profileProvider);
+    return true;
+  },
+);
+
 /// Switches the app language live. Course text is resolved per request on the server,
 /// so it is refetched in the new language.
 final setLocaleProvider = Provider<void Function(String)>(

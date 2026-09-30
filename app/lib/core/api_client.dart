@@ -22,6 +22,9 @@ abstract interface class ApiClient {
   Future<String> getCheckinQuestion(String hallSlug);
   Future<Profile> getProfile();
 
+  /// The name the user is shown by. Trimmed; 1–64 characters, as the server checks.
+  Future<Profile> updateDisplayName(String name);
+
   /// Flushes the local outbox. Safe to call repeatedly with the same events.
   Future<Map<String, bool>> syncVisits(List<OutboxEvent> events);
 
@@ -95,6 +98,16 @@ class HttpApiClient implements ApiClient {
   Future<Profile> getProfile() => _guard(() async {
         final r =
             await _dio.get<Map<String, Object?>>('/profile', options: _options);
+        return Profile.fromJson(r.data!);
+      });
+
+  @override
+  Future<Profile> updateDisplayName(String name) => _guard(() async {
+        final r = await _dio.patch<Map<String, Object?>>(
+          '/profile',
+          data: {'display_name': name},
+          options: _options,
+        );
         return Profile.fromJson(r.data!);
       });
 

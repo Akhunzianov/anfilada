@@ -1,15 +1,16 @@
 from fastapi import APIRouter
+from sqlalchemy.orm import Session
 
 from anfilada.api.deps import CurrentUser, SessionDep
 from anfilada.models.ledger import Currency
-from anfilada.schemas.profile import Balances, ProfileResponse
+from anfilada.models.user import User
+from anfilada.schemas.profile import Balances, ProfileResponse, UpdateProfileRequest
 from anfilada.services import ledger, visit
 
 router = APIRouter(prefix="/profile", tags=["profile"])
 
 
-@router.get("", response_model=ProfileResponse)
-def get_profile(user: CurrentUser, session: SessionDep) -> ProfileResponse:
+def _response(session: Session, user: User) -> ProfileResponse:
     totals = ledger.balances(session, user.id)
     return ProfileResponse(
         id=user.id,
@@ -20,3 +21,17 @@ def get_profile(user: CurrentUser, session: SessionDep) -> ProfileResponse:
         balances=Balances(xp=totals[Currency.XP], coins=totals[Currency.COINS]),
         halls_visited=len(visit.visited_hall_slugs(session, user.id)),
     )
+
+
+@router.get("", response_model=ProfileResponse)
+def get_profile(user: CurrentUser, session: SessionDep) -> ProfileResponse:
+    return _response(session, user)
+
+
+@router.patch("", response_model=ProfileResponse)
+def update_profile(
+    body: UpdateProfileRequest, user: CurrentUser, session: SessionDep
+) -> ProfileResponse:
+    user.display_name = body.display_name
+    session.flush()
+    return _response(session, user)

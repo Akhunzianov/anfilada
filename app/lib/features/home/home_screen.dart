@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../profile/name_dialog.dart';
 
 /// Main menu. One card per place. Today only the Hermitage; when more museums exist this
 /// becomes a map rather than a longer list. See the product notes in AGENTS.md.
@@ -49,8 +50,9 @@ class _Hero extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final skin = ref.watch(profileProvider).valueOrNull?.equippedSkin ??
-        'vasily.default';
+    final profile = ref.watch(profileProvider).valueOrNull;
+    final skin = profile?.equippedSkin ?? 'vasily.default';
+    final name = profile?.displayName ?? '';
     final text = Theme.of(context).textTheme;
     return GradientHeader(
       child: Column(
@@ -87,12 +89,30 @@ class _Hero extends ConsumerWidget {
               color: AppColors.card.withValues(alpha: 0.12),
               borderRadius: AppRadius.button,
             ),
-            child: Text(
-              l10n.homeVasilyGreeting,
-              style: text.bodyMedium?.copyWith(
-                color: AppColors.card,
-                fontStyle: FontStyle.italic,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name.isEmpty
+                      ? l10n.homeVasilyAsksName
+                      : l10n.homeVasilyGreeting(name),
+                  style: text.bodyMedium?.copyWith(
+                    color: AppColors.card,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                if (profile != null && name.isEmpty) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.palaceGold,
+                      foregroundColor: AppColors.ink,
+                    ),
+                    onPressed: () => askForDisplayName(context, ref),
+                    child: Text(l10n.homeIntroduceYourself),
+                  ),
+                ],
+              ],
             ),
           ),
         ],

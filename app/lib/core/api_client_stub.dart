@@ -45,6 +45,9 @@ class StubApiClient implements ApiClient {
   int _xp = 0;
   int _coins = 0;
 
+  /// Empty until the user introduces themselves: the stub stands for a fresh install.
+  String _displayName = '';
+
   // Mirrors backend/src/anfilada/services/shop.py.
   static const Map<String, int> _catalogue = {
     'vasily.bow': 10,
@@ -99,13 +102,23 @@ class StubApiClient implements ApiClient {
   @override
   Future<Profile> getProfile() => _delayed(
         Profile(
-          displayName: 'Vasily',
+          displayName: _displayName,
           xp: _xp,
           coins: _coins,
           hallsVisited: _visits.length,
           equippedSkin: _equipped,
         ),
       );
+
+  @override
+  Future<Profile> updateDisplayName(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty || trimmed.length > 64) {
+      throw const ApiException('validation_error', 422);
+    }
+    _displayName = trimmed;
+    return getProfile();
+  }
 
   @override
   Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) async {

@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import 'name_dialog.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -47,15 +48,31 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  Text(
-                    data.displayName,
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(color: AppColors.card),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          data.displayName.isEmpty
+                              ? l10n.profileNamePrompt
+                              : data.displayName,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(color: AppColors.card),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: l10n.profileEditName,
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: () => askForDisplayName(context, ref,
+                            initial: data.displayName),
+                      ),
+                    ],
                   ),
                   Text(
-                    l10n.profileVasilyTitle,
+                    l10n.profileCompanion,
                     textAlign: TextAlign.center,
                     style: Theme.of(context)
                         .textTheme
