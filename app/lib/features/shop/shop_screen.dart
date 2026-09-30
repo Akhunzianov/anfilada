@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/models.dart';
+import '../../design/tokens.dart';
+import '../../design/widgets.dart';
+import '../../l10n/app_localizations.dart';
+import 'shop_providers.dart';
+
+const String _defaultSkin = 'vasily.default';
+
+String _itemName(AppL10n l10n, String slug) => switch (slug) {
+      'vasily.bow' => l10n.shopItemBow,
+      'vasily.top_hat' => l10n.shopItemTopHat,
+      'vasily.crown' => l10n.shopItemCrown,
+      _ => l10n.shopItemDefault,
+    };
+
+/// Vasily's wardrobe: spend coins earned in the museum on outfits for him.
+class ShopScreen extends ConsumerWidget {
+  const ShopScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final shop = ref.watch(shopProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.shopTitle),
+        actions: [
+          if (shop.valueOrNull case final data?)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              child: CurrencyChip(
+                icon: Icons.monetization_on,
+                amount: data.coins,
+                label: l10n.commonCoins,
+              ),
+            ),
+        ],
+      ),
+      body: shop.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, __) => AppEmptyState(
+          message: l10n.shopFailed,
+          retryLabel: l10n.commonRetry,
+          onRetry: () => ref.invalidate(shopProvider),
+        ),
+        data: (data) => ListView(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          children: [
+            Center(child: VasilyAvatar(skin: data.equipped, size: 72)),
+            const SizedBox(height: AppSpacing.lg),
+            _ItemTile(
+              item: const ShopItem(slug: _defaultSkin, price: 0, owned: true),
+              equipped: data.equipped == _defaultSkin,
+            ),
+            for (final item in data.items) ...[
+              const SizedBox(height: AppSpacing.sm),
+              _ItemTile(item: item, equipped: data.equipped == item.slug),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ItemTile extends ConsumerWidget {
+  const _ItemTile({required this.item, required this.equipped});
+
+  final ShopItem item;
+  final bool equipped;
+
+  Future<void> _act(BuildContext context, WidgetRef ref) async {
+    final l10n = AppL10n.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final outcome = item.owned
+        ? await ref.read(equipItemProvider)(item.slug)
+        : await ref.read(buyItemProvider)(item.slug);
+    final message = switch (outcome) {
+      ShopOutcome.done => null,
+      ShopOutcome.notEnoughCoins => l10n.shopNotEnoughCoins,
+      ShopOutcome.failed => l10n.shopFailed,
+    };
+    if (message == null) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final String label;
+    if (equipped) {
+      label = l10n.shopEquipped;
+    } else if (item.owned) {
+      label = l10n.shopEquip;
+    } else {
+      label = l10n.shopBuy(item.price);
+    }
+    return AppCard(
+      child: Row(
+        children: [
+          VasilyAvatar(skin: item.slug, size: 32),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(
+              _itemName(l10n, item.slug),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          if (item.owned)
+            OutlinedButton(
+              onPressed: equipped ? null : () => _act(context, ref),
+              child: Text(label),
+            )
+          else
+            FilledButton(
+              onPressed: () => _act(context, ref),
+              child: Text(label),
+            ),
+        ],
+      ),
+    );
+  }
+}

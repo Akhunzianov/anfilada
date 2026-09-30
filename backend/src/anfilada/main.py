@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from anfilada.api.routes import auth, courses, profile, visits
+from anfilada.api.routes import auth, courses, profile, shop, visits
 from anfilada.core.errors import DomainError
 
 # Slices register their routers here. Keep this file boring — it is shared by everyone.
@@ -11,6 +11,7 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(courses.router)
 app.include_router(visits.router)
+app.include_router(shop.router)
 
 
 @app.exception_handler(DomainError)

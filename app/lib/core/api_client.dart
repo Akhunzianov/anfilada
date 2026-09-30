@@ -24,6 +24,13 @@ abstract interface class ApiClient {
 
   /// Flushes the local outbox. Safe to call repeatedly with the same events.
   Future<Map<String, bool>> syncVisits(List<OutboxEvent> events);
+
+  Future<ShopState> getShop();
+
+  /// Safe to retry with the same [idempotencyKey]: it charges once.
+  Future<ShopState> buyItem(String item, {required String idempotencyKey});
+
+  Future<ShopState> equipItem(String item);
 }
 
 class HttpApiClient implements ApiClient {
@@ -101,5 +108,33 @@ class HttpApiClient implements ApiClient {
           for (final item in results.cast<Map<String, Object?>>())
             item['idempotency_key']! as String: item['accepted']! as bool,
         };
+      });
+
+  @override
+  Future<ShopState> getShop() => _guard(() async {
+        final r =
+            await _dio.get<Map<String, Object?>>('/shop', options: _options);
+        return ShopState.fromJson(r.data!);
+      });
+
+  @override
+  Future<ShopState> buyItem(String item, {required String idempotencyKey}) =>
+      _guard(() async {
+        final r = await _dio.post<Map<String, Object?>>(
+          '/shop/purchase',
+          data: {'item': item, 'idempotency_key': idempotencyKey},
+          options: _options,
+        );
+        return ShopState.fromJson(r.data!);
+      });
+
+  @override
+  Future<ShopState> equipItem(String item) => _guard(() async {
+        final r = await _dio.post<Map<String, Object?>>(
+          '/shop/equip',
+          data: {'item': item},
+          options: _options,
+        );
+        return ShopState.fromJson(r.data!);
       });
 }

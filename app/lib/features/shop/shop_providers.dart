@@ -1,0 +1,44 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/api_client.dart';
+import '../../core/models.dart';
+import '../../core/outbox.dart';
+import '../../core/providers.dart';
+
+final shopProvider = FutureProvider<ShopState>(
+  (ref) => ref.watch(apiClientProvider).getShop(),
+);
+
+enum ShopOutcome { done, notEnoughCoins, failed }
+
+/// The shop is used at home, not inside the museum, so unlike check-ins it talks to the
+/// server directly rather than through the outbox.
+final buyItemProvider = Provider<Future<ShopOutcome> Function(String)>(
+  (ref) => (item) async {
+    try {
+      await ref
+          .read(apiClientProvider)
+          .buyItem(item, idempotencyKey: Outbox.newIdempotencyKey());
+    } on ApiException catch (e) {
+      return e.code == 'insufficient_coins'
+          ? ShopOutcome.notEnoughCoins
+          : ShopOutcome.failed;
+    }
+    ref.invalidate(shopProvider);
+    ref.invalidate(profileProvider);
+    return ShopOutcome.done;
+  },
+);
+
+final equipItemProvider = Provider<Future<ShopOutcome> Function(String)>(
+  (ref) => (item) async {
+    try {
+      await ref.read(apiClientProvider).equipItem(item);
+    } on ApiException {
+      return ShopOutcome.failed;
+    }
+    ref.invalidate(shopProvider);
+    ref.invalidate(profileProvider);
+    return ShopOutcome.done;
+  },
+);

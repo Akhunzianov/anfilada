@@ -175,3 +175,40 @@ class OutboxEvent {
         'idempotency_key': idempotencyKey,
       };
 }
+
+class ShopItem {
+  const ShopItem(
+      {required this.slug, required this.price, required this.owned});
+
+  factory ShopItem.fromJson(Map<String, Object?> json) => ShopItem(
+        slug: json['slug']! as String,
+        price: json['price']! as int,
+        owned: json['owned']! as bool,
+      );
+
+  final String slug;
+  final int price;
+  final bool owned;
+}
+
+/// The shop as the server sees it. Prices come from the server; the app never decides
+/// what anything costs.
+class ShopState {
+  const ShopState({
+    required this.items,
+    required this.equipped,
+    required this.coins,
+  });
+
+  factory ShopState.fromJson(Map<String, Object?> json) => ShopState(
+        items: (json['items']! as List<Object?>)
+            .map((e) => ShopItem.fromJson(e! as Map<String, Object?>))
+            .toList(),
+        equipped: json['equipped']! as String,
+        coins: json['coins']! as int,
+      );
+
+  final List<ShopItem> items;
+  final String equipped;
+  final int coins;
+}

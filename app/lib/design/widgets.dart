@@ -130,3 +130,38 @@ class UnverifiedContentBanner extends StatelessWidget {
     );
   }
 }
+
+/// Vasily, wearing whatever outfit is equipped. Emoji until the illustration set lands;
+/// the equipped skin slug is what selects the look either way.
+class VasilyAvatar extends StatelessWidget {
+  const VasilyAvatar({required this.skin, required this.size, super.key});
+
+  final String skin;
+  final double size;
+
+  static const Map<String, String> outfits = {
+    'vasily.bow': '🎀',
+    'vasily.top_hat': '🎩',
+    'vasily.crown': '👑',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final outfit = outfits[skin];
+    return SizedBox(
+      width: size * 1.3,
+      height: size * 1.5,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          Text('🐈', style: TextStyle(fontSize: size)),
+          if (outfit != null)
+            Positioned(
+              top: 0,
+              child: Text(outfit, style: TextStyle(fontSize: size * 0.5)),
+            ),
+        ],
+      ),
+    );
+  }
+}

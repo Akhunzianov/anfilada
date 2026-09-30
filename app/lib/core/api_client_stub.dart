@@ -30,6 +30,17 @@ class StubApiClient implements ApiClient {
   int _xp = 0;
   int _coins = 0;
 
+  // Mirrors backend/src/anfilada/services/shop.py.
+  static const Map<String, int> _catalogue = {
+    'vasily.bow': 10,
+    'vasily.top_hat': 20,
+    'vasily.crown': 40,
+  };
+  static const String _defaultSkin = 'vasily.default';
+  final Set<String> _owned = {};
+  final Set<String> _purchaseKeys = {};
+  String _equipped = _defaultSkin;
+
   // Mirrors backend/src/anfilada/services/ledger.py.
   static const int _physicalXp = 50;
   static const int _physicalCoins = 10;
@@ -116,7 +127,7 @@ class StubApiClient implements ApiClient {
           xp: _xp,
           coins: _coins,
           hallsVisited: _visits.length,
-          equippedSkin: 'vasily.default',
+          equippedSkin: _equipped,
         ),
       );
 
@@ -145,5 +156,44 @@ class StubApiClient implements ApiClient {
       _coins += _virtualCoins;
     }
     return true;
+  }
+
+  ShopState get _shop => ShopState(
+        items: [
+          for (final entry in _catalogue.entries)
+            ShopItem(
+              slug: entry.key,
+              price: entry.value,
+              owned: _owned.contains(entry.key),
+            ),
+        ],
+        equipped: _equipped,
+        coins: _coins,
+      );
+
+  @override
+  Future<ShopState> getShop() => _delayed(_shop);
+
+  @override
+  Future<ShopState> buyItem(String item,
+      {required String idempotencyKey}) async {
+    final price = _catalogue[item];
+    if (price == null) throw const ApiException('not_found', 404);
+    if (_purchaseKeys.contains(idempotencyKey)) return _delayed(_shop);
+    if (_owned.contains(item)) throw const ApiException('conflict', 409);
+    if (_coins < price) throw const ApiException('insufficient_coins', 409);
+    _purchaseKeys.add(idempotencyKey);
+    _owned.add(item);
+    _coins -= price;
+    return _delayed(_shop);
+  }
+
+  @override
+  Future<ShopState> equipItem(String item) async {
+    if (item != _defaultSkin && !_owned.contains(item)) {
+      throw const ApiException('item_not_owned', 409);
+    }
+    _equipped = item;
+    return _delayed(_shop);
   }
 }

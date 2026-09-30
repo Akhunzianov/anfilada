@@ -31,3 +31,13 @@ class AuthError(DomainError):
 class WrongCheckinAnswerError(DomainError):
     code = "wrong_checkin_answer"
     status_code = 400
+
+
+class InsufficientCoinsError(DomainError):
+    code = "insufficient_coins"
+    status_code = 409
+
+
+class ItemNotOwnedError(DomainError):
+    code = "item_not_owned"
+    status_code = 409

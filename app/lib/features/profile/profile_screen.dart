@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../design/tokens.dart';
@@ -26,12 +27,10 @@ class ProfileScreen extends ConsumerWidget {
         data: (data) => ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            // Vasily, the mascot. Replaced by a real illustration set in Sprint 2, at
-            // which point the equipped skin selects the asset.
             Center(
               child: Column(
                 children: [
-                  const Text('🐈', style: TextStyle(fontSize: 72)),
+                  VasilyAvatar(skin: data.equippedSkin, size: 72),
                   const SizedBox(height: AppSpacing.sm),
                   Text(data.displayName,
                       style: Theme.of(context).textTheme.headlineSmall),
@@ -68,6 +67,12 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            FilledButton.icon(
+              onPressed: () => context.push('/shop'),
+              icon: const Icon(Icons.checkroom),
+              label: Text(l10n.shopTitle),
             ),
             const SizedBox(height: AppSpacing.md),
             const _LanguageCard(),

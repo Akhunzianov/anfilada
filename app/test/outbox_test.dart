@@ -21,6 +21,14 @@ class _OfflineClient implements ApiClient {
   Future<String> getCheckinQuestion(String hallSlug) async => '';
   @override
   Future<Profile> getProfile() async => throw UnimplementedError();
+  @override
+  Future<ShopState> getShop() async => throw UnimplementedError();
+  @override
+  Future<ShopState> buyItem(String item,
+          {required String idempotencyKey}) async =>
+      throw UnimplementedError();
+  @override
+  Future<ShopState> equipItem(String item) async => throw UnimplementedError();
 }
 
 class _AcceptingClient implements ApiClient {
@@ -40,6 +48,14 @@ class _AcceptingClient implements ApiClient {
   Future<String> getCheckinQuestion(String hallSlug) async => '';
   @override
   Future<Profile> getProfile() async => throw UnimplementedError();
+  @override
+  Future<ShopState> getShop() async => throw UnimplementedError();
+  @override
+  Future<ShopState> buyItem(String item,
+          {required String idempotencyKey}) async =>
+      throw UnimplementedError();
+  @override
+  Future<ShopState> equipItem(String item) async => throw UnimplementedError();
 }
 
 /// Answers every event with "rejected", like the server does for a wrong answer.
@@ -56,6 +72,14 @@ class _RejectingClient implements ApiClient {
   Future<String> getCheckinQuestion(String hallSlug) async => '';
   @override
   Future<Profile> getProfile() async => throw UnimplementedError();
+  @override
+  Future<ShopState> getShop() async => throw UnimplementedError();
+  @override
+  Future<ShopState> buyItem(String item,
+          {required String idempotencyKey}) async =>
+      throw UnimplementedError();
+  @override
+  Future<ShopState> equipItem(String item) async => throw UnimplementedError();
 }
 
 void main() {
