@@ -57,6 +57,19 @@ class Hall {
       );
 }
 
+/// One card of the pre-visit priming lesson.
+class IntroSection {
+  const IntroSection({required this.heading, required this.body});
+
+  factory IntroSection.fromJson(Map<String, Object?> json) => IntroSection(
+        heading: json['heading']! as String,
+        body: json['body']! as String,
+      );
+
+  final String heading;
+  final String body;
+}
+
 class Course {
   const Course({
     required this.slug,
@@ -65,6 +78,7 @@ class Course {
     required this.summary,
     required this.estimatedMinutes,
     required this.halls,
+    this.intro = const [],
   });
 
   factory Course.fromJson(Map<String, Object?> json) => Course(
@@ -76,6 +90,10 @@ class Course {
         halls: (json['halls'] as List<Object?>? ?? const [])
             .map((e) => Hall.fromJson(e! as Map<String, Object?>))
             .toList(),
+        // The backend does not serve the intro yet, so it is optional on the wire.
+        intro: (json['intro'] as List<Object?>? ?? const [])
+            .map((e) => IntroSection.fromJson(e! as Map<String, Object?>))
+            .toList(),
       );
 
   final String slug;
@@ -84,6 +102,7 @@ class Course {
   final String summary;
   final int estimatedMinutes;
   final List<Hall> halls;
+  final List<IntroSection> intro;
 
   int get visitedCount => halls.where((h) => h.visited).length;
 
@@ -99,6 +118,7 @@ class Course {
         summary: summary,
         estimatedMinutes: estimatedMinutes,
         halls: halls ?? this.halls,
+        intro: intro,
       );
 }
 

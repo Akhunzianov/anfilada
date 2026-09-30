@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/visit/course_intro_screen.dart';
 import '../features/visit/course_screen.dart';
 import '../features/visit/hermitage_screen.dart';
 import 'shell.dart';
@@ -33,6 +34,11 @@ GoRouter buildRouter() {
         path: '/course/:slug',
         builder: (context, state) =>
             CourseScreen(slug: state.pathParameters['slug']!),
+      ),
+      GoRoute(
+        path: '/course/:slug/intro',
+        builder: (context, state) =>
+            CourseIntroScreen(slug: state.pathParameters['slug']!),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

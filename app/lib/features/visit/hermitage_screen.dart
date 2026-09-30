@@ -16,7 +16,7 @@ class HermitageScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final courses = ref.watch(coursesProvider);
+    final courses = ref.watch(coursesViewProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.homeHermitage)),
@@ -50,8 +50,12 @@ class _CourseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final started = course.visitedCount > 0;
+    // A new course opens on its priming intro; a started one goes straight to the halls.
+    final target = started || course.intro.isEmpty
+        ? '/course/${course.slug}'
+        : '/course/${course.slug}/intro';
     return AppCard(
-      onTap: () => context.push('/course/${course.slug}'),
+      onTap: () => context.push(target),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -76,7 +80,7 @@ class _CourseCard extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: FilledButton(
-              onPressed: () => context.push('/course/${course.slug}'),
+              onPressed: () => context.push(target),
               child: Text(
                   started ? l10n.visitContinueCourse : l10n.visitStartCourse),
             ),

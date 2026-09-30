@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models.dart';
+import '../../core/outbox.dart';
 import '../../core/providers.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
@@ -19,11 +20,16 @@ class CourseScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final course = ref.watch(courseProvider(slug));
+    final course = ref.watch(courseViewProvider(slug));
 
     return Scaffold(
-      appBar:
-          AppBar(title: Text(course.valueOrNull?.title ?? l10n.commonLoading)),
+      appBar: AppBar(
+        title: Text(course.valueOrNull?.title ?? l10n.commonLoading),
+        actions: const [
+          _XpChip(),
+          if (kUseStubApi) _DemoNetworkSwitch(),
+        ],
+      ),
       body: course.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => AppEmptyState(
@@ -42,6 +48,67 @@ class CourseScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+}
+
+class _XpChip extends ConsumerWidget {
+  const _XpChip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profile = ref.watch(profileProvider).valueOrNull;
+    if (profile == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+      child: CurrencyChip(
+        icon: Icons.star,
+        amount: profile.xp,
+        label: AppL10n.of(context).commonXp,
+      ),
+    );
+  }
+}
+
+/// Demo-only: the stub never touches the network, so turning off the laptop's wifi
+/// would prove nothing. This makes the stub refuse to sync instead.
+class _DemoNetworkSwitch extends ConsumerWidget {
+  const _DemoNetworkSwitch();
+
+  Future<void> _toggle(BuildContext context, WidgetRef ref) async {
+    final l10n = AppL10n.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final goingOffline = !ref.read(demoOfflineProvider);
+    final result = await ref.read(setDemoOfflineProvider)(goingOffline);
+    if (goingOffline) return;
+    _showSyncResult(messenger, l10n, result);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final offline = ref.watch(demoOfflineProvider);
+    return IconButton(
+      tooltip: offline ? l10n.visitRestoreSignal : l10n.visitSimulateNoSignal,
+      icon: Icon(offline ? Icons.wifi_off : Icons.wifi),
+      color: offline ? AppColors.danger : null,
+      onPressed: () => _toggle(context, ref),
+    );
+  }
+}
+
+void _showSyncResult(
+  ScaffoldMessengerState messenger,
+  AppL10n l10n,
+  FlushResult result,
+) {
+  if (result.rejected.isNotEmpty) {
+    messenger.showSnackBar(SnackBar(
+      content: Text(l10n.visitSyncRejected(result.rejected.length)),
+    ));
+  } else if (result.accepted > 0) {
+    messenger.showSnackBar(SnackBar(
+      content: Text(l10n.visitSynced(result.accepted)),
+    ));
   }
 }
 
@@ -83,12 +150,21 @@ class _HallTile extends ConsumerWidget {
 
   Future<void> _checkIn(
       BuildContext context, WidgetRef ref, VisitMode mode) async {
+    final l10n = AppL10n.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     String? answer;
     if (mode == VisitMode.physical) {
       answer = await _askCheckinQuestion(context, ref);
       if (answer == null) return;
     }
-    await ref.read(checkInProvider)(hall.slug, mode, answer: answer);
+    final outcome =
+        await ref.read(checkInProvider)(hall.slug, mode, answer: answer);
+    final message = switch (outcome) {
+      CheckInOutcome.synced => l10n.visitCheckedIn,
+      CheckInOutcome.pending => l10n.commonOffline,
+      CheckInOutcome.rejected => l10n.visitCheckInWrongAnswer,
+    };
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<String?> _askCheckinQuestion(
@@ -126,6 +202,7 @@ class _HallTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
+    final pending = ref.watch(pendingHallSlugsProvider).contains(hall.slug);
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +215,10 @@ class _HallTile extends ConsumerWidget {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
-              if (hall.visited)
+              if (pending)
+                const Icon(Icons.cloud_upload_outlined,
+                    color: AppColors.muted, size: 20)
+              else if (hall.visited)
                 const Icon(Icons.check_circle,
                     color: AppColors.visited, size: 20),
             ],
@@ -151,6 +231,16 @@ class _HallTile extends ConsumerWidget {
                 .bodySmall
                 ?.copyWith(color: AppColors.muted),
           ),
+          if (pending) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              l10n.visitPendingSync,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: AppColors.muted),
+            ),
+          ],
           if (!hall.visited) ...[
             const SizedBox(height: AppSpacing.sm),
             Wrap(

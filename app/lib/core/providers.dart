@@ -17,8 +17,15 @@ const String kApiBaseUrl = String.fromEnvironment(
 
 final localeProvider = StateProvider<String>((ref) => 'ru');
 
+/// Demo switch that makes the stub behave as if the phone has no signal. Read through a
+/// callback rather than watched, so flipping it does not rebuild the client and wipe
+/// the stub's state and the outbox.
+final demoOfflineProvider = StateProvider<bool>((ref) => false);
+
 final apiClientProvider = Provider<ApiClient>((ref) {
-  if (kUseStubApi) return StubApiClient();
+  if (kUseStubApi) {
+    return StubApiClient(isOffline: () => ref.read(demoOfflineProvider));
+  }
   final dio = Dio(
     BaseOptions(
       baseUrl: kApiBaseUrl,
@@ -44,15 +51,81 @@ final profileProvider = FutureProvider<Profile>(
   (ref) => ref.watch(apiClientProvider).getProfile(),
 );
 
-/// Records a check-in locally, then tries to sync. The UI is refreshed from the local
-/// write, so it updates instantly and correctly with no network.
-final checkInProvider =
-    Provider<Future<void> Function(String, VisitMode, {String? answer})>(
+/// Check-ins recorded on this device that the server has not answered yet. Kept in
+/// step with the outbox so screens can show them as visited before they sync.
+final pendingVisitsProvider =
+    StateProvider<List<OutboxEvent>>((ref) => const []);
+
+final pendingHallSlugsProvider = Provider<Set<String>>(
+  (ref) => {for (final e in ref.watch(pendingVisitsProvider)) e.hallSlug},
+);
+
+Course _withPendingVisits(Course course, Set<String> pendingSlugs) {
+  return course.copyWith(
+    halls: [
+      for (final hall in course.halls)
+        pendingSlugs.contains(hall.slug) ? hall.copyWith(visited: true) : hall,
+    ],
+  );
+}
+
+/// What screens show: the server's courses, plus local check-ins that have not synced
+/// yet. XP is not added here — only the server decides what a visit is worth.
+final coursesViewProvider = Provider<AsyncValue<List<Course>>>((ref) {
+  final pending = ref.watch(pendingHallSlugsProvider);
+  return ref.watch(coursesProvider).whenData(
+        (courses) => [for (final c in courses) _withPendingVisits(c, pending)],
+      );
+});
+
+final courseViewProvider =
+    Provider.family<AsyncValue<Course>, String>((ref, slug) {
+  final pending = ref.watch(pendingHallSlugsProvider);
+  return ref
+      .watch(courseProvider(slug))
+      .whenData((course) => _withPendingVisits(course, pending));
+});
+
+/// Flushes the outbox and refreshes whatever the server's answer changed. When the
+/// flush did not reach the server, nothing is refetched: the screens keep showing the
+/// last copy plus the pending check-ins.
+final syncOutboxProvider = Provider<Future<FlushResult> Function()>(
+  (ref) => () async {
+    final outbox = ref.read(outboxProvider);
+    final result = await outbox.flush();
+    ref.read(pendingVisitsProvider.notifier).state = outbox.pending;
+    if (result.accepted > 0 || result.rejected.isNotEmpty) {
+      ref.invalidate(coursesProvider);
+      ref.invalidate(courseProvider);
+      ref.invalidate(profileProvider);
+    }
+    return result;
+  },
+);
+
+enum CheckInOutcome { synced, pending, rejected }
+
+/// Records a check-in locally, then tries to sync. The hall shows as visited from the
+/// local write, so it updates instantly and correctly with no network.
+final checkInProvider = Provider<
+    Future<CheckInOutcome> Function(String, VisitMode, {String? answer})>(
   (ref) => (hallSlug, mode, {answer}) async {
     final outbox = ref.read(outboxProvider);
-    outbox.record(hallSlug: hallSlug, mode: mode, answer: answer);
-    await outbox.flush();
-    ref.invalidate(coursesProvider);
-    ref.invalidate(profileProvider);
+    final event = outbox.record(hallSlug: hallSlug, mode: mode, answer: answer);
+    ref.read(pendingVisitsProvider.notifier).state = outbox.pending;
+
+    final result = await ref.read(syncOutboxProvider)();
+    if (result.rejected.contains(event)) return CheckInOutcome.rejected;
+    if (outbox.pending.contains(event)) return CheckInOutcome.pending;
+    return CheckInOutcome.synced;
+  },
+);
+
+/// Flips the demo network switch. Coming back online flushes the outbox straight away,
+/// which is the "syncs on reconnect" moment of the demo.
+final setDemoOfflineProvider = Provider<Future<FlushResult> Function(bool)>(
+  (ref) => (offline) async {
+    ref.read(demoOfflineProvider.notifier).state = offline;
+    return ref.read(syncOutboxProvider)();
   },
 );
