@@ -145,6 +145,16 @@ class _QuestionCard extends ConsumerWidget {
             UnverifiedContentBanner(message: l10n.commonUnverifiedContent),
             const SizedBox(height: AppSpacing.sm),
           ],
+          if (card.picture case final picture?) ...[
+            // The caption would give the year away, so it is left off here.
+            PictureBanner(
+              picture: picture,
+              height: 220,
+              borderRadius: AppRadius.button,
+              showCaption: false,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
           Text(card.prompt, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: AppSpacing.lg),
           Center(

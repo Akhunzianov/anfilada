@@ -31,10 +31,28 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 OUTPUT = ROOT / "app" / "assets" / "content.json"
 MAP_IMAGES = ROOT / "app" / "assets" / "maps"
+PICTURES = ROOT / "app" / "assets" / "pictures"
 
 
 def load(path: Path) -> Any:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def picture_objects(doc: Any) -> list[dict[str, Any]]:
+    """Every picture object in a course document, wherever it sits."""
+    found: list[dict[str, Any]] = []
+    if isinstance(doc, dict):
+        for key, value in doc.items():
+            if key in {"cover", "picture"} and isinstance(value, dict):
+                found.append(value)
+            elif key == "pictures" and isinstance(value, list):
+                found.extend(v for v in value if isinstance(v, dict))
+            else:
+                found.extend(picture_objects(value))
+    elif isinstance(doc, list):
+        for item in doc:
+            found.extend(picture_objects(item))
+    return found
 
 
 def build() -> dict[str, Any]:
@@ -43,6 +61,8 @@ def build() -> dict[str, Any]:
         course = load(course_file)
         exercises_file = course_file.with_name("exercises.yaml")
         course["exercises"] = load(exercises_file)["exercises"] if exercises_file.exists() else []
+        for picture in picture_objects(course):
+            picture["asset"] = f"assets/pictures/{picture.pop('file')}"
         courses.append(course)
 
     maps = []
@@ -56,8 +76,16 @@ def build() -> dict[str, Any]:
 
 
 def image_copies() -> dict[Path, Path]:
-    """Plan images to copy into the app, source -> destination."""
+    """Plan images and pictures to copy into the app, source -> destination."""
     copies = {}
+    for course_file in sorted(CONTENT.glob("courses/**/course.yaml")):
+        docs = [load(course_file)]
+        exercises_file = course_file.with_name("exercises.yaml")
+        if exercises_file.exists():
+            docs.append(load(exercises_file))
+        for picture in (p for doc in docs for p in picture_objects(doc)):
+            name = picture["file"]
+            copies[course_file.parent / "pictures" / name] = PICTURES / name
     for path in sorted(CONTENT.glob("places/*/map.yaml")):
         place_map = load(path)
         if "image" in place_map:

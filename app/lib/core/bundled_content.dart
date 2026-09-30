@@ -21,6 +21,17 @@ class BundledContent {
   List<Map<String, Object?>> _list(Map<String, Object?> node, String key) =>
       (node[key] as List<Object?>? ?? const []).cast<Map<String, Object?>>();
 
+  static Picture? _picture(Object? json, String locale) {
+    if (json is! Map<String, Object?>) return null;
+    return Picture(
+      asset: json['asset']! as String,
+      caption: _pick(json['caption'], locale),
+      author: json['author']! as String,
+      license: json['license']! as String,
+      sourceUrl: json['source_url']! as String,
+    );
+  }
+
   static String _pick(Object? localised, String locale) {
     final text = localised! as Map<String, Object?>;
     return text[locale]! as String;
@@ -55,11 +66,13 @@ class BundledContent {
       title: _pick(json['title'], locale),
       summary: _pick(json['summary'], locale),
       estimatedMinutes: json['estimated_minutes']! as int,
+      cover: _picture(json['cover'], locale),
       intro: [
         for (final section in _list(json, 'intro'))
           IntroSection(
             heading: _pick(section['heading'], locale),
             body: _pick(section['body'], locale),
+            picture: _picture(section['picture'], locale),
           ),
       ],
       halls: [
@@ -74,6 +87,10 @@ class BundledContent {
             sourceUrl: hall['source_url']! as String,
             panoramaUrl: hall['panorama_url'] as String?,
             verified: hall['verified']! as bool,
+            pictures: [
+              for (final p in _list(hall, 'pictures'))
+                if (_picture(p, locale) case final picture?) picture,
+            ],
           ),
       ],
     );
@@ -109,6 +126,7 @@ class BundledContent {
             rangeStart: ex['range_start']! as int,
             rangeEnd: ex['range_end']! as int,
             verified: ex['verified']! as bool,
+            picture: _picture(ex['picture'], locale),
           ),
     ];
   }

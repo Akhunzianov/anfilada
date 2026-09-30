@@ -3,6 +3,24 @@ library;
 
 enum VisitMode { physical, virtual }
 
+/// A freely licensed image of a work, bundled with the app. Its author and licence
+/// travel with it so every place that shows it can credit it.
+class Picture {
+  const Picture({
+    required this.asset,
+    required this.caption,
+    required this.author,
+    required this.license,
+    required this.sourceUrl,
+  });
+
+  final String asset;
+  final String caption;
+  final String author;
+  final String license;
+  final String sourceUrl;
+}
+
 class Hall {
   const Hall({
     required this.slug,
@@ -14,6 +32,7 @@ class Hall {
     required this.sourceUrl,
     this.panoramaUrl,
     this.verified = false,
+    this.pictures = const [],
   });
 
   factory Hall.fromJson(Map<String, Object?> json) => Hall(
@@ -44,6 +63,9 @@ class Hall {
   /// docs/agents/05-content-authoring.md.
   final bool verified;
 
+  /// Works that hang here; the first leads the hall's card.
+  final List<Picture> pictures;
+
   Hall copyWith({bool? visited}) => Hall(
         slug: slug,
         number: number,
@@ -54,12 +76,13 @@ class Hall {
         sourceUrl: sourceUrl,
         panoramaUrl: panoramaUrl,
         verified: verified,
+        pictures: pictures,
       );
 }
 
 /// One card of the pre-visit priming lesson.
 class IntroSection {
-  const IntroSection({required this.heading, required this.body});
+  const IntroSection({required this.heading, required this.body, this.picture});
 
   factory IntroSection.fromJson(Map<String, Object?> json) => IntroSection(
         heading: json['heading']! as String,
@@ -68,6 +91,7 @@ class IntroSection {
 
   final String heading;
   final String body;
+  final Picture? picture;
 }
 
 class Course {
@@ -79,6 +103,7 @@ class Course {
     required this.estimatedMinutes,
     required this.halls,
     this.intro = const [],
+    this.cover,
   });
 
   factory Course.fromJson(Map<String, Object?> json) => Course(
@@ -103,6 +128,7 @@ class Course {
   final int estimatedMinutes;
   final List<Hall> halls;
   final List<IntroSection> intro;
+  final Picture? cover;
 
   int get visitedCount => halls.where((h) => h.visited).length;
 
@@ -119,6 +145,7 @@ class Course {
         estimatedMinutes: estimatedMinutes,
         halls: halls ?? this.halls,
         intro: intro,
+        cover: cover,
       );
 }
 
@@ -224,6 +251,7 @@ class ReviewCard {
     required this.rangeStart,
     required this.rangeEnd,
     this.verified = false,
+    this.picture,
   });
 
   factory ReviewCard.fromJson(Map<String, Object?> json) => ReviewCard(
@@ -243,6 +271,9 @@ class ReviewCard {
   final int rangeStart;
   final int rangeEnd;
   final bool verified;
+
+  /// The work the question is about.
+  final Picture? picture;
 }
 
 /// One hall's box on a schematic floor map, in grid units.

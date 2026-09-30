@@ -1,12 +1,32 @@
 {
  "courses": [
   {
+   "cover": {
+    "asset": "assets/pictures/rembrandt-prodigal-son.jpg",
+    "author": "Rembrandt",
+    "caption": {
+     "en": "Rembrandt. Return of the Prodigal Son, circa 1668",
+     "ru": "Рембрандт. Возвращение блудного сына, около 1668"
+    },
+    "license": "Public domain (PD-Art), via Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"
+   },
    "estimated_minutes": 60,
    "exercises": [
     {
      "answer_year": 1608,
      "hall_slug": "hermitage.hall.248",
      "id": "goltzius-adam-and-eve-year",
+     "picture": {
+      "asset": "assets/pictures/goltzius-adam-and-eve.jpg",
+      "author": "Hendrick Goltzius",
+      "caption": {
+       "en": "Hendrick Goltzius. Adam and Eve (The Fall of Man), 1608",
+       "ru": "Хендрик Голциус. Адам и Ева (Грехопадение), 1608"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg"
+     },
      "prompt": {
       "en": "In which year did Hendrick Goltzius paint Adam and Eve (The Fall of Man)?",
       "ru": "В каком году Хендрик Голциус написал «Адама и Еву (Грехопадение)»?"
@@ -21,6 +41,16 @@
      "answer_year": 1764,
      "hall_slug": "hermitage.hall.248",
      "id": "goltzius-acquired-year",
+     "picture": {
+      "asset": "assets/pictures/goltzius-adam-and-eve.jpg",
+      "author": "Hendrick Goltzius",
+      "caption": {
+       "en": "Hendrick Goltzius. Adam and Eve (The Fall of Man), 1608",
+       "ru": "Хендрик Голциус. Адам и Ева (Грехопадение), 1608"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg"
+     },
      "prompt": {
       "en": "In which year did Goltzius's Adam and Eve enter the Hermitage from the Gotzkowsky collection?",
       "ru": "В каком году «Адам и Ева» Голциуса поступили в Эрмитаж из собрания Гоцковского?"
@@ -35,6 +65,16 @@
      "answer_year": 1648,
      "hall_slug": "hermitage.hall.249",
      "id": "heda-breakfast-with-a-crab-year",
+     "picture": {
+      "asset": "assets/pictures/heda-breakfast-with-a-crab.jpg",
+      "author": "Willem Claesz. Heda",
+      "caption": {
+       "en": "Willem Claesz. Heda. Breakfast with a Crab, 1648",
+       "ru": "Виллем Клас Хеда. Завтрак с крабом, 1648"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Heda,_Willem_Claesz_-_Breakfast_with_a_Lobster.jpg"
+     },
      "prompt": {
       "en": "In which year did Willem Claesz. Heda paint Breakfast with a Crab?",
       "ru": "В каком году Виллем Клас Хеда написал «Завтрак с крабом»?"
@@ -63,6 +103,16 @@
      "answer_year": 1626,
      "hall_slug": "hermitage.hall.252",
      "id": "terbrugghen-concert-year",
+     "picture": {
+      "asset": "assets/pictures/terbrugghen-concert.jpg",
+      "author": "Hendrick ter Brugghen",
+      "caption": {
+       "en": "Hendrick Terbrugghen. Concert, 1626",
+       "ru": "Хендрик Тербрюгген. Концерт, 1626"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg"
+     },
      "prompt": {
       "en": "In which year did Hendrick Terbrugghen paint the Concert?",
       "ru": "В каком году Хендрик Тербрюгген написал «Концерт»?"
@@ -77,6 +127,16 @@
      "answer_year": 1664,
      "hall_slug": "hermitage.hall.253",
      "id": "bol-medea-and-jason-year",
+     "picture": {
+      "asset": "assets/pictures/bol-medea-and-jason.jpg",
+      "author": "Ferdinand Bol",
+      "caption": {
+       "en": "Ferdinand Bol. Portrait of a Married Couple as Medea and Jason, 1664",
+       "ru": "Фердинанд Бол. Портрет супружеской четы в образах Медеи и Ясона, 1664"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bacchus_and_Ariadne,_by_Ferdinand_Bol.jpg"
+     },
      "prompt": {
       "en": "In which year did Ferdinand Bol paint the Portrait of a Married Couple as Medea and Jason?",
       "ru": "В каком году Фердинанд Бол написал «Портрет супружеской четы в образах Медеи и Ясона»?"
@@ -91,6 +151,16 @@
      "answer_year": 1634,
      "hall_slug": "hermitage.hall.254",
      "id": "rembrandt-flora-year",
+     "picture": {
+      "asset": "assets/pictures/rembrandt-flora.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Flora, 1634",
+       "ru": "Рембрандт. Флора, 1634"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg"
+     },
      "prompt": {
       "en": "In which year did Rembrandt paint Flora?",
       "ru": "В каком году Рембрандт написал «Флору»?"
@@ -105,6 +175,16 @@
      "answer_year": 1636,
      "hall_slug": "hermitage.hall.254",
      "id": "rembrandt-danae-year",
+     "picture": {
+      "asset": "assets/pictures/rembrandt-danae.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Danaë, 1636",
+       "ru": "Рембрандт. Даная, 1636"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg"
+     },
      "prompt": {
       "en": "In which year did Rembrandt paint Danaë?",
       "ru": "В каком году Рембрандт написал «Данаю»?"
@@ -119,6 +199,16 @@
      "answer_year": 1772,
      "hall_slug": "hermitage.hall.254",
      "id": "rembrandt-danae-acquired-year",
+     "picture": {
+      "asset": "assets/pictures/rembrandt-danae.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Danaë, 1636",
+       "ru": "Рембрандт. Даная, 1636"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg"
+     },
      "prompt": {
       "en": "In which year did Rembrandt's Danaë enter the Hermitage from the collection of Baron Crozat de Thiers?",
       "ru": "В каком году «Даная» Рембрандта поступила в Эрмитаж из собрания барона Кроза де Тьера?"
@@ -133,6 +223,16 @@
      "answer_year": 1645,
      "hall_slug": "hermitage.hall.254",
      "id": "rembrandt-holy-family-year",
+     "picture": {
+      "asset": "assets/pictures/rembrandt-holy-family.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Holy Family, 1645",
+       "ru": "Рембрандт. Святое семейство, 1645"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Святое_семейство_-_Google_Art_Project.jpg"
+     },
      "prompt": {
       "en": "In which year did Rembrandt paint the Holy Family?",
       "ru": "В каком году Рембрандт написал «Святое семейство»?"
@@ -147,6 +247,16 @@
      "answer_year": 1779,
      "hall_slug": "hermitage.hall.254",
      "id": "rembrandt-sacrifice-acquired-year",
+     "picture": {
+      "asset": "assets/pictures/rembrandt-sacrifice-of-isaac.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. The Sacrifice of Isaac, 1635",
+       "ru": "Рембрандт. Жертвоприношение Авраама, 1635"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_035.jpg"
+     },
      "prompt": {
       "en": "In which year did The Sacrifice of Isaac enter the Hermitage from the collection of R. Walpole at Houghton Hall?",
       "ru": "В каком году «Жертвоприношение Авраама» поступило в Эрмитаж из собрания Р. Уолпола в замке Хоутон-Холл?"
@@ -230,6 +340,28 @@
      ],
      "number": "248",
      "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node263",
+     "pictures": [
+      {
+       "asset": "assets/pictures/goltzius-adam-and-eve.jpg",
+       "author": "Hendrick Goltzius",
+       "caption": {
+        "en": "Hendrick Goltzius. Adam and Eve (The Fall of Man), 1608",
+        "ru": "Хендрик Голциус. Адам и Ева (Грехопадение), 1608"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg"
+      },
+      {
+       "asset": "assets/pictures/goltzius-baptism.jpg",
+       "author": "Hendrick Goltzius",
+       "caption": {
+        "en": "Hendrick Goltzius. The Baptism, 1608",
+        "ru": "Хендрик Голциус. Крещение, 1608"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_-_De_doop_van_Christus_-_ГЭ-701_-_Hermitage_Museum.jpg"
+      }
+     ],
      "slug": "hermitage.hall.248",
      "source_url": "https://hermitagemuseum.org/explore/buildings/rooms/room_1837?lng=ru",
      "title": {
@@ -261,6 +393,68 @@
      ],
      "number": "249",
      "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node158",
+     "pictures": [
+      {
+       "asset": "assets/pictures/heda-breakfast-with-a-crab.jpg",
+       "author": "Willem Claesz. Heda",
+       "caption": {
+        "en": "Willem Claesz. Heda. Breakfast with a Crab, 1648",
+        "ru": "Виллем Клас Хеда. Завтрак с крабом, 1648"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Heda,_Willem_Claesz_-_Breakfast_with_a_Lobster.jpg"
+      },
+      {
+       "asset": "assets/pictures/kalf-dessert.jpg",
+       "author": "Willem Kalf",
+       "caption": {
+        "en": "Willem Kalf. Dessert, 1653–1654",
+        "ru": "Виллем Калф. Десерт, 1653–1654"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Willem_Kalf_-_Still-Life_-_WGA12090.jpg"
+      },
+      {
+       "asset": "assets/pictures/ter-borch-glass-of-lemonade.jpg",
+       "author": "Gerard ter Borch",
+       "caption": {
+        "en": "Gerard ter Borch. Glass of Lemonade, 1660s",
+        "ru": "Герард тер Борх. Бокал лимонада, 1660-е"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Gerard_ter_Borch_(II)_-_The_Glass_of_Lemonade_-_WGA22118.jpg"
+      },
+      {
+       "asset": "assets/pictures/hals-young-man-with-glove.jpg",
+       "author": "Frans Hals",
+       "caption": {
+        "en": "Frans Hals. Portrait of a Young Man Holding a Glove, circa 1640",
+        "ru": "Франс Халс. Портрет молодого человека с перчаткой в руке, около 1640"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg"
+      },
+      {
+       "asset": "assets/pictures/steen-idlers.jpg",
+       "author": "Jan Steen",
+       "caption": {
+        "en": "Jan Steen. Idlers, circa 1660",
+        "ru": "Ян Стен. Гуляки, около 1660"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Jan_Steen_-_Idlers_-_WGA21742.jpg"
+      },
+      {
+       "asset": "assets/pictures/de-hooch-woman-and-maid.jpg",
+       "author": "Pieter de Hooch",
+       "caption": {
+        "en": "Pieter de Hooch. Woman and a Maid With a Pail, circa 1660",
+        "ru": "Питер де Хох. Хозяйка и служанка, около 1660"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Pieter_de_Hooch_-_Woman_and_a_Maid_With_a_Pail,_circa_1660,_ГЭ-943.jpg"
+      }
+     ],
      "slug": "hermitage.hall.249",
      "source_url": "https://hermitagemuseum.org/explore/buildings/rooms/room_1838?lng=ru",
      "title": {
@@ -284,6 +478,18 @@
       }
      ],
      "number": "250",
+     "pictures": [
+      {
+       "asset": "assets/pictures/dou-old-woman-reading.jpg",
+       "author": "Gerard Dou",
+       "caption": {
+        "en": "Gerard Dou. Old Woman Reading a Book, 1660–1665",
+        "ru": "Герард Доу. Старушка за чтением, 1660–1665"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Book.jpg"
+      }
+     ],
      "slug": "hermitage.hall.250",
      "source_url": "https://www.hermitagemuseum.org/digital-collection/45876?lng=ru",
      "title": {
@@ -307,6 +513,28 @@
       }
      ],
      "number": "252",
+     "pictures": [
+      {
+       "asset": "assets/pictures/honthorst-childhood-of-christ.jpg",
+       "author": "Gerard van Honthorst",
+       "caption": {
+        "en": "Gerard van Honthorst. Childhood of Christ, circa 1620",
+        "ru": "Герард ван Хонтхорст. Детство Христа, около 1620"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Gerrit_van_Honthorst_-_Childhood_of_Christ_-_WGA11656.jpg"
+      },
+      {
+       "asset": "assets/pictures/terbrugghen-concert.jpg",
+       "author": "Hendrick ter Brugghen",
+       "caption": {
+        "en": "Hendrick Terbrugghen. Concert, 1626",
+        "ru": "Хендрик Тербрюгген. Концерт, 1626"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg"
+      }
+     ],
      "slug": "hermitage.hall.252",
      "source_url": "https://www.hermitagemuseum.org/digital-collection/45242?lng=ru",
      "title": {
@@ -330,6 +558,18 @@
       }
      ],
      "number": "253",
+     "pictures": [
+      {
+       "asset": "assets/pictures/bol-medea-and-jason.jpg",
+       "author": "Ferdinand Bol",
+       "caption": {
+        "en": "Ferdinand Bol. Portrait of a Married Couple as Medea and Jason, 1664",
+        "ru": "Фердинанд Бол. Портрет супружеской четы в образах Медеи и Ясона, 1664"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Bacchus_and_Ariadne,_by_Ferdinand_Bol.jpg"
+      }
+     ],
      "slug": "hermitage.hall.253",
      "source_url": "https://www.hermitagemuseum.org/digital-collection/45812?lng=ru",
      "title": {
@@ -361,6 +601,58 @@
      ],
      "number": "254",
      "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node172",
+     "pictures": [
+      {
+       "asset": "assets/pictures/rembrandt-prodigal-son.jpg",
+       "author": "Rembrandt",
+       "caption": {
+        "en": "Rembrandt. Return of the Prodigal Son, circa 1668",
+        "ru": "Рембрандт. Возвращение блудного сына, около 1668"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"
+      },
+      {
+       "asset": "assets/pictures/rembrandt-flora.jpg",
+       "author": "Rembrandt",
+       "caption": {
+        "en": "Rembrandt. Flora, 1634",
+        "ru": "Рембрандт. Флора, 1634"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg"
+      },
+      {
+       "asset": "assets/pictures/rembrandt-sacrifice-of-isaac.jpg",
+       "author": "Rembrandt",
+       "caption": {
+        "en": "Rembrandt. The Sacrifice of Isaac, 1635",
+        "ru": "Рембрандт. Жертвоприношение Авраама, 1635"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_035.jpg"
+      },
+      {
+       "asset": "assets/pictures/rembrandt-danae.jpg",
+       "author": "Rembrandt",
+       "caption": {
+        "en": "Rembrandt. Danaë, 1636",
+        "ru": "Рембрандт. Даная, 1636"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg"
+      },
+      {
+       "asset": "assets/pictures/rembrandt-holy-family.jpg",
+       "author": "Rembrandt",
+       "caption": {
+        "en": "Rembrandt. Holy Family, 1645",
+        "ru": "Рембрандт. Святое семейство, 1645"
+       },
+       "license": "Public domain (PD-Art), via Wikimedia Commons",
+       "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Святое_семейство_-_Google_Art_Project.jpg"
+      }
+     ],
      "slug": "hermitage.hall.254",
      "source_url": "https://hermitagemuseum.org/explore/buildings/rooms/room_1839?lng=ru",
      "title": {
@@ -379,6 +671,16 @@
      "heading": {
       "en": "How the Hermitage began",
       "ru": "С чего начался Эрмитаж"
+     },
+     "picture": {
+      "asset": "assets/pictures/hals-young-man-with-glove.jpg",
+      "author": "Frans Hals",
+      "caption": {
+       "en": "Frans Hals. Portrait of a Young Man Holding a Glove, circa 1640",
+       "ru": "Франс Халс. Портрет молодого человека с перчаткой в руке, около 1640"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg"
      }
     },
     {
@@ -389,6 +691,16 @@
      "heading": {
       "en": "The Dutch collection",
       "ru": "Голландская коллекция"
+     },
+     "picture": {
+      "asset": "assets/pictures/rembrandt-flora.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Flora, 1634",
+       "ru": "Рембрандт. Флора, 1634"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg"
      }
     },
     {

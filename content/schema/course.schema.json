@@ -15,6 +15,7 @@
     "place": { "type": "string", "enum": ["hermitage"] },
     "title": { "$ref": "#/$defs/localised" },
     "summary": { "$ref": "#/$defs/localised" },
+    "cover": { "$ref": "#/$defs/picture" },
     "estimated_minutes": { "type": "integer", "minimum": 5, "maximum": 300 },
     "intro": {
       "description": "The pre-visit priming lesson: a few short cards the user reads before going.",
@@ -27,7 +28,8 @@
         "properties": {
           "heading": { "$ref": "#/$defs/localised" },
           "body": { "$ref": "#/$defs/localised" },
-          "image_url": { "type": "string", "format": "uri" }
+          "image_url": { "type": "string", "format": "uri" },
+          "picture": { "$ref": "#/$defs/picture" }
         }
       }
     },
@@ -38,6 +40,19 @@
     }
   },
   "$defs": {
+    "picture": {
+      "description": "A freely licensed image bundled with the app: public domain or openly licensed files (e.g. Wikimedia Commons, PD-Art), never the museum's own photographs. The app shows the author and licence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "caption", "author", "license", "source_url"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^[a-z0-9-]+\\.(jpg|png)$", "description": "In the course's pictures/ folder; copied into the app by tools/export_app_content.py." },
+        "caption": { "$ref": "#/$defs/localised" },
+        "author": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string", "format": "uri", "description": "The file's own page, where the licence is stated." }
+      }
+    },
     "localised": {
       "description": "Every user-visible string is bilingual. A missing locale fails CI.",
       "type": "object",
@@ -69,6 +84,11 @@
         "verified": {
           "type": "boolean",
           "description": "True only once a human has checked every fact here against the source, and confirmed the check-in answers against the panorama or in person. Unverified content must never reach a release build."
+        },
+        "pictures": {
+          "type": "array",
+          "description": "Works that hang in the hall; the first is shown on the hall's card.",
+          "items": { "$ref": "#/$defs/picture" }
         },
         "checkin_questions": {
           "type": "array",

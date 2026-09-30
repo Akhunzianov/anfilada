@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/models.dart';
 import 'tokens.dart';
 
 /// Shared widget kit. Every other slice builds screens out of these so that five
@@ -276,6 +277,169 @@ class VasilyAvatar extends StatelessWidget {
               top: 0,
               child: Text(outfit, style: TextStyle(fontSize: size * 0.5)),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A painting, cropped to fill its box; tap to see it whole, zoomable, with its
+/// caption and credit. Every bundled picture is shown with its author and licence.
+class PictureBanner extends StatelessWidget {
+  const PictureBanner({
+    required this.picture,
+    this.height = 180,
+    this.borderRadius = BorderRadius.zero,
+    this.showCaption = true,
+    super.key,
+  });
+
+  final Picture picture;
+  final double height;
+  final BorderRadius borderRadius;
+  final bool showCaption;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: borderRadius,
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: Material(
+          color: AppColors.ink,
+          child: InkWell(
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => PictureViewer(picture: picture),
+              ),
+            ),
+            child: Ink.image(
+              image: AssetImage(picture.asset),
+              fit: BoxFit.cover,
+              child: showCaption
+                  ? Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.fromLTRB(AppSpacing.md,
+                            AppSpacing.lg, AppSpacing.md, AppSpacing.sm),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              AppColors.ink.withValues(alpha: 0),
+                              AppColors.ink.withValues(alpha: 0.75),
+                            ],
+                          ),
+                        ),
+                        child: Text(
+                          picture.caption,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(color: AppColors.card),
+                        ),
+                      ),
+                    )
+                  : null,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Full-screen view of one picture.
+class PictureViewer extends StatelessWidget {
+  const PictureViewer({required this.picture, super.key});
+
+  final Picture picture;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Scaffold(
+      backgroundColor: AppColors.ink,
+      appBar: AppBar(
+        backgroundColor: AppColors.ink,
+        foregroundColor: AppColors.card,
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: InteractiveViewer(
+              maxScale: 5,
+              child: Center(child: Image.asset(picture.asset)),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              children: [
+                Text(
+                  picture.caption,
+                  textAlign: TextAlign.center,
+                  style: text.titleMedium?.copyWith(color: AppColors.card),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                PictureCredit(picture: picture, color: AppColors.goldLight),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Author · licence" under a picture.
+class PictureCredit extends StatelessWidget {
+  const PictureCredit({
+    required this.picture,
+    this.color = AppColors.muted,
+    super.key,
+  });
+
+  final Picture picture;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      '${picture.author} · ${picture.license}',
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
+    );
+  }
+}
+
+/// Several pictures, swiped sideways; a single picture is just a banner.
+class PictureGallery extends StatelessWidget {
+  const PictureGallery({
+    required this.pictures,
+    this.height = 180,
+    super.key,
+  });
+
+  final List<Picture> pictures;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    if (pictures.length == 1) {
+      return PictureBanner(picture: pictures.first, height: height);
+    }
+    return SizedBox(
+      height: height,
+      child: PageView(
+        children: [
+          for (final picture in pictures)
+            PictureBanner(picture: picture, height: height),
         ],
       ),
     );

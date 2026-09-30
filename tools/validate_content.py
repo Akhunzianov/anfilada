@@ -94,6 +94,29 @@ def check_translations(doc: Any, where: str, report: Report) -> None:
             )
 
 
+def pictures_in(doc: Any) -> list[dict[str, Any]]:
+    """Every picture object in a course or exercise file, wherever it sits."""
+    found: list[dict[str, Any]] = []
+    if isinstance(doc, dict):
+        for key, value in doc.items():
+            if key in {"cover", "picture"} and isinstance(value, dict):
+                found.append(value)
+            elif key == "pictures" and isinstance(value, list):
+                found.extend(v for v in value if isinstance(v, dict))
+            else:
+                found.extend(pictures_in(value))
+    elif isinstance(doc, list):
+        for item in doc:
+            found.extend(pictures_in(item))
+    return found
+
+
+def check_pictures(doc: Any, path: Path, report: Report) -> None:
+    for picture in pictures_in(doc):
+        if not (path.parent / "pictures" / picture["file"]).exists():
+            report.error(rel(path), f"picture {picture['file']} not found in pictures/")
+
+
 def validate_courses(report: Report) -> tuple[set[str], set[str], set[str]]:
     schema = load_schema("course.schema.json")
     course_slugs: set[str] = set()
@@ -144,6 +167,7 @@ def validate_courses(report: Report) -> tuple[set[str], set[str], set[str]]:
                 report.warn(where, f"hall {hall['slug']} has duplicate check-in answers")
 
         check_translations(doc, where, report)
+        check_pictures(doc, path, report)
 
     return course_slugs, hall_slugs, hall_numbers
 
@@ -197,6 +221,7 @@ def validate_exercises(course_slugs: set[str], hall_slugs: set[str], report: Rep
                     )
 
         check_translations(doc, where, report)
+        check_pictures(doc, path, report)
 
 
 def validate_maps(course_hall_numbers: set[str], report: Report) -> None:

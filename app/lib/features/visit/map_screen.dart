@@ -371,6 +371,14 @@ class _HallSheet extends ConsumerWidget {
                 UnverifiedContentBanner(message: l10n.commonUnverifiedContent),
                 const SizedBox(height: AppSpacing.sm),
               ],
+              if (course.pictures.isNotEmpty) ...[
+                PictureBanner(
+                  picture: course.pictures.first,
+                  height: 140,
+                  borderRadius: AppRadius.button,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
               Text(course.blurb),
               const SizedBox(height: AppSpacing.md),
               if (pending)

@@ -8,6 +8,11 @@
 # its source, and confirm every check-in answer against the panorama or in the room,
 # before any `verified` flag is flipped.
 #
+# Pictures (pictures/) are public-domain photographs of these very paintings from
+# Wikimedia Commons (PD-Art), each file page checked to name the Hermitage and the
+# painting's inventory number; source_url is that page. Never the museum's own photos.
+# Jan van Goyen's Boats on a Sea Shore has no free image and is shown without one.
+#
 # Known gaps, deliberately left empty rather than guessed:
 # - Hall 251 is not in the route: no name, description or painting could be sourced.
 # - Halls 250, 252 and 253 have no official hall page; their titles are the museum's
@@ -24,6 +29,15 @@ slug: hermitage.dutch-golden-age
 place: hermitage
 estimated_minutes: 60
 
+cover:
+  file: rembrandt-prodigal-son.jpg
+  caption:
+    ru: "Рембрандт. Возвращение блудного сына, около 1668"
+    en: "Rembrandt. Return of the Prodigal Son, circa 1668"
+  author: "Rembrandt"
+  license: "Public domain (PD-Art), via Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"
+
 title:
   ru: "Голландский золотой век"
   en: "The Dutch Golden Age"
@@ -39,12 +53,28 @@ intro:
     body:
       ru: "Эрмитаж считается основанным в 1764 году, когда Екатерина II приобрела собрание берлинского купца Иоганна Эрнста Гоцковского. Картины из этой покупки вы увидите на маршруте: две композиции Хендрика Голциуса в зале 248, «Гуляки» Яна Стена и портрет работы Франса Халса в зале 249."
       en: "The Hermitage is considered to have been founded in 1764, when Catherine the Great acquired the collection of the Berlin merchant Johann Ernst Gotzkowsky. You will see paintings from that purchase on this route: two compositions by Hendrick Goltzius in Hall 248, and Jan Steen's Idlers and a portrait by Frans Hals in Hall 249."
+    picture:
+      file: hals-young-man-with-glove.jpg
+      caption:
+        ru: "Франс Халс. Портрет молодого человека с перчаткой в руке, около 1640"
+        en: "Frans Hals. Portrait of a Young Man Holding a Glove, circa 1640"
+      author: "Frans Hals"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg"
   - heading:
       ru: "Голландская коллекция"
       en: "The Dutch collection"
     body:
       ru: "Эрмитажная коллекция голландской живописи насчитывает свыше 1000 картин. Творчество Рембрандта представляют 24 картины, которым отведён отдельный зал — последний на этом маршруте."
       en: "The Hermitage collection of Dutch painting numbers more than 1,000 pictures. Rembrandt is represented by 24 paintings with a hall of their own — the last stop on this route."
+    picture:
+      file: rembrandt-flora.jpg
+      caption:
+        ru: "Рембрандт. Флора, 1634"
+        en: "Rembrandt. Flora, 1634"
+      author: "Rembrandt"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg"
   - heading:
       ru: "Новый Эрмитаж"
       en: "The New Hermitage"
@@ -64,6 +94,21 @@ halls:
     blurb:
       ru: "По первоначальному проекту Нового Эрмитажа этот зал предназначался для работы копиистов. Во второй половине XIX века здесь разместили картины голландской и фламандской школ, а нынешняя экспозиция показывает, как эти школы складывались на рубеже XVII века."
       en: "In the original design of the New Hermitage this room was meant for copyists to work in. Dutch and Flemish paintings were installed here in the second half of the 19th century, and today the display shows how these schools took shape around the turn of the 17th century."
+    pictures:
+      - file: goltzius-adam-and-eve.jpg
+        caption:
+          ru: "Хендрик Голциус. Адам и Ева (Грехопадение), 1608"
+          en: "Hendrick Goltzius. Adam and Eve (The Fall of Man), 1608"
+        author: "Hendrick Goltzius"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg"
+      - file: goltzius-baptism.jpg
+        caption:
+          ru: "Хендрик Голциус. Крещение, 1608"
+          en: "Hendrick Goltzius. The Baptism, 1608"
+        author: "Hendrick Goltzius"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_-_De_doop_van_Christus_-_ГЭ-701_-_Hermitage_Museum.jpg"
     checkin_questions:
       - prompt:
           ru: "Сколько картин Хендрика Голциуса висит в этом зале?"
@@ -85,6 +130,49 @@ halls:
     blurb:
       ru: "Самый большой по площади зал голландской живописи представляет жанровое многообразие искусства Голландии XVII века. Здесь в основном работы «малых голландцев», писавших картины для небольших комнат бюргерских домов. Перекрытие зала — двускатное, с открытыми стропилами, кессонами и росписью."
       en: "The largest of the Dutch halls shows the variety of genres in 17th-century Dutch art — mostly works by the 'Small Dutch Masters', who painted for the compact rooms of burghers' houses. The hall has a two-pitched, tent-like roof with exposed rafters, coffers and ornamental painting."
+    pictures:
+      - file: heda-breakfast-with-a-crab.jpg
+        caption:
+          ru: "Виллем Клас Хеда. Завтрак с крабом, 1648"
+          en: "Willem Claesz. Heda. Breakfast with a Crab, 1648"
+        author: "Willem Claesz. Heda"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Heda,_Willem_Claesz_-_Breakfast_with_a_Lobster.jpg"
+      - file: kalf-dessert.jpg
+        caption:
+          ru: "Виллем Калф. Десерт, 1653–1654"
+          en: "Willem Kalf. Dessert, 1653–1654"
+        author: "Willem Kalf"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Willem_Kalf_-_Still-Life_-_WGA12090.jpg"
+      - file: ter-borch-glass-of-lemonade.jpg
+        caption:
+          ru: "Герард тер Борх. Бокал лимонада, 1660-е"
+          en: "Gerard ter Borch. Glass of Lemonade, 1660s"
+        author: "Gerard ter Borch"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Gerard_ter_Borch_(II)_-_The_Glass_of_Lemonade_-_WGA22118.jpg"
+      - file: hals-young-man-with-glove.jpg
+        caption:
+          ru: "Франс Халс. Портрет молодого человека с перчаткой в руке, около 1640"
+          en: "Frans Hals. Portrait of a Young Man Holding a Glove, circa 1640"
+        author: "Frans Hals"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg"
+      - file: steen-idlers.jpg
+        caption:
+          ru: "Ян Стен. Гуляки, около 1660"
+          en: "Jan Steen. Idlers, circa 1660"
+        author: "Jan Steen"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Jan_Steen_-_Idlers_-_WGA21742.jpg"
+      - file: de-hooch-woman-and-maid.jpg
+        caption:
+          ru: "Питер де Хох. Хозяйка и служанка, около 1660"
+          en: "Pieter de Hooch. Woman and a Maid With a Pail, circa 1660"
+        author: "Pieter de Hooch"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Pieter_de_Hooch_-_Woman_and_a_Maid_With_a_Pail,_circa_1660,_ГЭ-943.jpg"
     checkin_questions:
       - prompt:
           ru: "Посмотрите на потолок. Какое здесь перекрытие? 1 — плоский расписной плафон, 2 — купол, 3 — двускатное, с открытыми стропилами. Введите номер."
@@ -105,6 +193,14 @@ halls:
     blurb:
       ru: "В этом зале — картины Герарда Доу, среди них «Старушка за чтением» (1660–1665), и «Весеннее утро» Филипса Ваувермана."
       en: "This room holds paintings by Gerard Dou, among them Old Woman Reading a Book (1660–1665), and Philips Wouwerman's A Spring Morning."
+    pictures:
+      - file: dou-old-woman-reading.jpg
+        caption:
+          ru: "Герард Доу. Старушка за чтением, 1660–1665"
+          en: "Gerard Dou. Old Woman Reading a Book, 1660–1665"
+        author: "Gerard Dou"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Book.jpg"
     checkin_questions:
       - prompt:
           ru: "Какая из этих картин висит в этом зале? 1 — «Даная» Рембрандта, 2 — «Старушка за чтением» Герарда Доу, 3 — «Десерт» Виллема Калфа. Введите номер."
@@ -121,6 +217,21 @@ halls:
     blurb:
       ru: "Здесь висят «Детство Христа» Герарда ван Хонтхорста (около 1620 года) и «Концерт» Хендрика Тербрюггена (1626)."
       en: "Here hang Gerard van Honthorst's Childhood of Christ (circa 1620) and Hendrick Terbrugghen's Concert (1626)."
+    pictures:
+      - file: honthorst-childhood-of-christ.jpg
+        caption:
+          ru: "Герард ван Хонтхорст. Детство Христа, около 1620"
+          en: "Gerard van Honthorst. Childhood of Christ, circa 1620"
+        author: "Gerard van Honthorst"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Gerrit_van_Honthorst_-_Childhood_of_Christ_-_WGA11656.jpg"
+      - file: terbrugghen-concert.jpg
+        caption:
+          ru: "Хендрик Тербрюгген. Концерт, 1626"
+          en: "Hendrick Terbrugghen. Concert, 1626"
+        author: "Hendrick ter Brugghen"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg"
     checkin_questions:
       - prompt:
           ru: "Какая из этих картин висит в этом зале? 1 — «Флора» Рембрандта, 2 — «Бокал лимонада» Герарда тер Борха, 3 — «Концерт» Хендрика Тербрюггена. Введите номер."
@@ -137,6 +248,14 @@ halls:
     blurb:
       ru: "Узкая галерея рядом с залом Рембрандта. Здесь висит «Портрет супружеской четы в образах Медеи и Ясона» Фердинанда Бола (1664)."
       en: "A narrow gallery next to the Rembrandt Hall. Here hangs Ferdinand Bol's Portrait of a Married Couple as Medea and Jason (1664)."
+    pictures:
+      - file: bol-medea-and-jason.jpg
+        caption:
+          ru: "Фердинанд Бол. Портрет супружеской четы в образах Медеи и Ясона, 1664"
+          en: "Ferdinand Bol. Portrait of a Married Couple as Medea and Jason, 1664"
+        author: "Ferdinand Bol"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Bacchus_and_Ariadne,_by_Ferdinand_Bol.jpg"
     checkin_questions:
       - prompt:
           ru: "Какая из этих картин висит в этом зале? 1 — «Портрет супружеской четы в образах Медеи и Ясона» Фердинанда Бола, 2 — «Завтрак с крабом» Виллема Хеды, 3 — «Даная» Рембрандта. Введите номер."
@@ -154,6 +273,42 @@ halls:
     blurb:
       ru: "Зал посвящён живописи Рембрандта ван Рейна (1606–1669); на длинной стене — работы его учеников и последователей. На перегородке висит «Возвращение блудного сына», а у двери на Советскую лестницу — монументальное «Жертвоприношение Авраама»."
       en: "This hall is devoted to the paintings of Rembrandt van Rijn (1606–1669); the long wall holds works by his pupils and followers. The Return of the Prodigal Son hangs on the partition, and the monumental Sacrifice of Isaac by the door to the Council Staircase."
+    pictures:
+      - file: rembrandt-prodigal-son.jpg
+        caption:
+          ru: "Рембрандт. Возвращение блудного сына, около 1668"
+          en: "Rembrandt. Return of the Prodigal Son, circa 1668"
+        author: "Rembrandt"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"
+      - file: rembrandt-flora.jpg
+        caption:
+          ru: "Рембрандт. Флора, 1634"
+          en: "Rembrandt. Flora, 1634"
+        author: "Rembrandt"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg"
+      - file: rembrandt-sacrifice-of-isaac.jpg
+        caption:
+          ru: "Рембрандт. Жертвоприношение Авраама, 1635"
+          en: "Rembrandt. The Sacrifice of Isaac, 1635"
+        author: "Rembrandt"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_035.jpg"
+      - file: rembrandt-danae.jpg
+        caption:
+          ru: "Рембрандт. Даная, 1636"
+          en: "Rembrandt. Danaë, 1636"
+        author: "Rembrandt"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg"
+      - file: rembrandt-holy-family.jpg
+        caption:
+          ru: "Рембрандт. Святое семейство, 1645"
+          en: "Rembrandt. Holy Family, 1645"
+        author: "Rembrandt"
+        license: "Public domain (PD-Art), via Wikimedia Commons"
+        source_url: "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Святое_семейство_-_Google_Art_Project.jpg"
     checkin_questions:
       - prompt:
           ru: "Какая картина висит у двери на Советскую лестницу? 1 — «Даная», 2 — «Жертвоприношение Авраама», 3 — «Флора». Введите номер."

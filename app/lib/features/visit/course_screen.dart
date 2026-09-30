@@ -176,8 +176,6 @@ class _HallTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppL10n.of(context);
-    final text = Theme.of(context).textTheme;
     final pending = ref.watch(pendingHallSlugsProvider).contains(hall.slug);
     return IntrinsicHeight(
       child: Row(
@@ -189,51 +187,16 @@ class _HallTile extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.md),
               child: AppCard(
+                padding: EdgeInsets.zero,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(hall.title, style: text.titleMedium),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      hall.blurb,
-                      style: text.bodySmall?.copyWith(color: AppColors.muted),
+                    if (hall.pictures.isNotEmpty)
+                      PictureGallery(pictures: hall.pictures, height: 170),
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      child: _HallDetails(hall: hall, pending: pending),
                     ),
-                    if (pending) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      Row(
-                        children: [
-                          const Icon(Icons.cloud_upload_outlined,
-                              color: AppColors.muted, size: 16),
-                          const SizedBox(width: AppSpacing.xs),
-                          Expanded(
-                            child: Text(
-                              l10n.visitPendingSync,
-                              style: text.bodySmall
-                                  ?.copyWith(color: AppColors.muted),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                    if (!hall.visited) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      Wrap(
-                        spacing: AppSpacing.sm,
-                        runSpacing: AppSpacing.sm,
-                        children: [
-                          FilledButton(
-                            onPressed: () => checkInWithFeedback(
-                                context, ref, hall, VisitMode.physical),
-                            child: Text(l10n.visitCheckIn),
-                          ),
-                          OutlinedButton(
-                            onPressed: () => checkInWithFeedback(
-                                context, ref, hall, VisitMode.virtual),
-                            child: Text(l10n.visitCheckInVirtual),
-                          ),
-                        ],
-                      ),
-                    ],
                   ],
                 ),
               ),
@@ -241,6 +204,65 @@ class _HallTile extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _HallDetails extends ConsumerWidget {
+  const _HallDetails({required this.hall, required this.pending});
+
+  final Hall hall;
+  final bool pending;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(hall.title, style: text.titleMedium),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          hall.blurb,
+          style: text.bodySmall?.copyWith(color: AppColors.muted),
+        ),
+        if (pending) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              const Icon(Icons.cloud_upload_outlined,
+                  color: AppColors.muted, size: 16),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  l10n.visitPendingSync,
+                  style: text.bodySmall?.copyWith(color: AppColors.muted),
+                ),
+              ),
+            ],
+          ),
+        ],
+        if (!hall.visited) ...[
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              FilledButton(
+                onPressed: () =>
+                    checkInWithFeedback(context, ref, hall, VisitMode.physical),
+                child: Text(l10n.visitCheckIn),
+              ),
+              OutlinedButton(
+                onPressed: () =>
+                    checkInWithFeedback(context, ref, hall, VisitMode.virtual),
+                child: Text(l10n.visitCheckInVirtual),
+              ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }

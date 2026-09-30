@@ -18,6 +18,14 @@ exercises:
     answer_year: 1608
     range_start: 1550
     range_end: 1700
+    picture:
+      file: goltzius-adam-and-eve.jpg
+      caption:
+        ru: "Хендрик Голциус. Адам и Ева (Грехопадение), 1608"
+        en: "Hendrick Goltzius. Adam and Eve (The Fall of Man), 1608"
+      author: "Hendrick Goltzius"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/43255?lng=ru"
     verified: false
 
@@ -30,6 +38,14 @@ exercises:
     answer_year: 1764
     range_start: 1700
     range_end: 1900
+    picture:
+      file: goltzius-adam-and-eve.jpg
+      caption:
+        ru: "Хендрик Голциус. Адам и Ева (Грехопадение), 1608"
+        en: "Hendrick Goltzius. Adam and Eve (The Fall of Man), 1608"
+      author: "Hendrick Goltzius"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/43255?lng=ru"
     verified: false
 
@@ -42,6 +58,14 @@ exercises:
     answer_year: 1648
     range_start: 1550
     range_end: 1750
+    picture:
+      file: heda-breakfast-with-a-crab.jpg
+      caption:
+        ru: "Виллем Клас Хеда. Завтрак с крабом, 1648"
+        en: "Willem Claesz. Heda. Breakfast with a Crab, 1648"
+      author: "Willem Claesz. Heda"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Heda,_Willem_Claesz_-_Breakfast_with_a_Lobster.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/45257?lng=ru"
     verified: false
 
@@ -66,6 +90,14 @@ exercises:
     answer_year: 1626
     range_start: 1550
     range_end: 1750
+    picture:
+      file: terbrugghen-concert.jpg
+      caption:
+        ru: "Хендрик Тербрюгген. Концерт, 1626"
+        en: "Hendrick Terbrugghen. Concert, 1626"
+      author: "Hendrick ter Brugghen"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/45242?lng=ru"
     verified: false
 
@@ -78,6 +110,14 @@ exercises:
     answer_year: 1664
     range_start: 1550
     range_end: 1750
+    picture:
+      file: bol-medea-and-jason.jpg
+      caption:
+        ru: "Фердинанд Бол. Портрет супружеской четы в образах Медеи и Ясона, 1664"
+        en: "Ferdinand Bol. Portrait of a Married Couple as Medea and Jason, 1664"
+      author: "Ferdinand Bol"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Bacchus_and_Ariadne,_by_Ferdinand_Bol.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/45812?lng=ru"
     verified: false
 
@@ -90,6 +130,14 @@ exercises:
     answer_year: 1634
     range_start: 1550
     range_end: 1750
+    picture:
+      file: rembrandt-flora.jpg
+      caption:
+        ru: "Рембрандт. Флора, 1634"
+        en: "Rembrandt. Flora, 1634"
+      author: "Rembrandt"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/43371?lng=ru"
     verified: false
 
@@ -102,6 +150,14 @@ exercises:
     answer_year: 1636
     range_start: 1550
     range_end: 1750
+    picture:
+      file: rembrandt-danae.jpg
+      caption:
+        ru: "Рембрандт. Даная, 1636"
+        en: "Rembrandt. Danaë, 1636"
+      author: "Rembrandt"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/45708?lng=ru"
     verified: false
 
@@ -114,6 +170,14 @@ exercises:
     answer_year: 1772
     range_start: 1700
     range_end: 1900
+    picture:
+      file: rembrandt-danae.jpg
+      caption:
+        ru: "Рембрандт. Даная, 1636"
+        en: "Rembrandt. Danaë, 1636"
+      author: "Rembrandt"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/45708?lng=ru"
     verified: false
 
@@ -126,6 +190,14 @@ exercises:
     answer_year: 1645
     range_start: 1550
     range_end: 1750
+    picture:
+      file: rembrandt-holy-family.jpg
+      caption:
+        ru: "Рембрандт. Святое семейство, 1645"
+        en: "Rembrandt. Holy Family, 1645"
+      author: "Rembrandt"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Святое_семейство_-_Google_Art_Project.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/43400?lng=ru"
     verified: false
 
@@ -138,6 +210,14 @@ exercises:
     answer_year: 1779
     range_start: 1700
     range_end: 1900
+    picture:
+      file: rembrandt-sacrifice-of-isaac.jpg
+      caption:
+        ru: "Рембрандт. Жертвоприношение Авраама, 1635"
+        en: "Rembrandt. The Sacrifice of Isaac, 1635"
+      author: "Rembrandt"
+      license: "Public domain (PD-Art), via Wikimedia Commons"
+      source_url: "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_035.jpg"
     source_url: "https://www.hermitagemuseum.org/digital-collection/43367?lng=ru"
     verified: false
 

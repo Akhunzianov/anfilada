@@ -26,7 +26,8 @@
           },
           "prompt": { "$ref": "#/$defs/localised" },
           "source_url": { "type": "string", "format": "uri" },
-          "verified": { "type": "boolean" }
+          "verified": { "type": "boolean" },
+          "picture": { "$ref": "#/$defs/picture" }
         },
         "allOf": [
           {
@@ -90,6 +91,19 @@
     }
   },
   "$defs": {
+    "picture": {
+      "description": "A freely licensed image bundled with the app: public domain or openly licensed files (e.g. Wikimedia Commons, PD-Art), never the museum's own photographs. The app shows the author and licence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "caption", "author", "license", "source_url"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^[a-z0-9-]+\\.(jpg|png)$", "description": "In the course's pictures/ folder; copied into the app by tools/export_app_content.py." },
+        "caption": { "$ref": "#/$defs/localised" },
+        "author": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string", "format": "uri", "description": "The file's own page, where the licence is stated." }
+      }
+    },
     "localised": {
       "type": "object",
       "additionalProperties": false,

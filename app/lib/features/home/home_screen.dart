@@ -121,13 +121,15 @@ class _Hero extends ConsumerWidget {
   }
 }
 
-class _HermitageCard extends StatelessWidget {
+class _HermitageCard extends ConsumerWidget {
   const _HermitageCard();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final text = Theme.of(context).textTheme;
+    final courses = ref.watch(coursesViewProvider).valueOrNull ?? const [];
+    final cover = courses.isEmpty ? null : courses.first.cover;
     return AppCard(
       padding: EdgeInsets.zero,
       onTap: () => context.push('/hermitage'),
@@ -135,23 +137,51 @@ class _HermitageCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            height: 112,
-            decoration: const BoxDecoration(gradient: AppGradients.gilded),
+            height: cover == null ? 112 : 180,
+            decoration: BoxDecoration(
+              gradient: AppGradients.gilded,
+              image: cover == null
+                  ? null
+                  : DecorationImage(
+                      image: AssetImage(cover.asset),
+                      fit: BoxFit.cover,
+                    ),
+            ),
             child: Stack(
               children: [
-                Positioned(
-                  right: -AppSpacing.md,
-                  bottom: -AppSpacing.lg,
-                  child: Icon(
-                    Icons.account_balance,
-                    size: 140,
-                    color: AppColors.card.withValues(alpha: 0.35),
+                if (cover == null)
+                  Positioned(
+                    right: -AppSpacing.md,
+                    bottom: -AppSpacing.lg,
+                    child: Icon(
+                      Icons.account_balance,
+                      size: 140,
+                      color: AppColors.card.withValues(alpha: 0.35),
+                    ),
+                  ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.ink.withValues(alpha: 0),
+                          AppColors.ink
+                              .withValues(alpha: cover == null ? 0 : 0.6),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
                 Positioned(
                   left: AppSpacing.md,
                   bottom: AppSpacing.md,
-                  child: Text(l10n.homeHermitage, style: text.headlineSmall),
+                  child: Text(
+                    l10n.homeHermitage,
+                    style: text.headlineSmall?.copyWith(
+                        color: cover == null ? AppColors.ink : AppColors.card),
+                  ),
                 ),
               ],
             ),

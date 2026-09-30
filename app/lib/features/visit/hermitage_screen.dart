@@ -79,8 +79,22 @@ class _CourseCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            decoration: const BoxDecoration(gradient: AppGradients.palace),
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              gradient: AppGradients.palace,
+              // The cover painting, darkened so the title stays readable.
+              image: course.cover == null
+                  ? null
+                  : DecorationImage(
+                      image: AssetImage(course.cover!.asset),
+                      fit: BoxFit.cover,
+                      colorFilter: ColorFilter.mode(
+                        AppColors.palaceGreenDark.withValues(alpha: 0.6),
+                        BlendMode.srcOver,
+                      ),
+                    ),
+            ),
+            padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg, AppSpacing.xl * 2, AppSpacing.lg, AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
