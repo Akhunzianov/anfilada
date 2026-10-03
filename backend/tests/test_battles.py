@@ -112,10 +112,11 @@ def test_create_battle_draws_five_rounds_without_leaking_answers(
         assert rnd["resolved"] is False
         assert rnd["answer"] is None
         assert rnd["answers"] is None
+        assert rnd["answered_by"] == []
         assert rnd["prompt"]["en"] != "Only in the room"
         if rnd["kind"] == "year":
             assert (rnd["range_start"], rnd["range_end"]) == (1600, 1700)
-            assert rnd["picture"].startswith("year-")
+            assert rnd["picture"] == f"year-{rnd['prompt']['en'][5]}.jpg"
         else:
             assert len(rnd["options"]) == 2
 
@@ -184,11 +185,13 @@ def test_round_is_revealed_only_after_both_players_answered(
     mine = submit(auth_headers, "key-round0-me")
     assert mine["rounds"][0]["resolved"] is False
     assert mine["rounds"][0]["answer"] is None
-    assert mine["rounds"][0]["my_value"] == answer
+    assert mine["rounds"][0]["answered_by"] == [mine["me"]]
+    assert "value" not in str(mine["rounds"][0])
     assert all(p["score"] == 0 for p in mine["players"])
 
     theirs = submit(rival_headers, "key-round0-them")
     revealed = theirs["rounds"][0]
+    assert sorted(revealed["answered_by"]) == sorted(p["user_id"] for p in theirs["players"])
     assert revealed["resolved"] is True
     assert revealed["answer"] == answer
     assert {a["points"] for a in revealed["answers"]} == {100}

@@ -140,7 +140,7 @@ def join_battle(session: Session, *, user_id: UUID, code: str) -> Battle:
     return battle
 
 
-def _player(battle: Battle, user_id: UUID) -> BattlePlayer:
+def find_player(battle: Battle, user_id: UUID) -> BattlePlayer:
     for player in battle.players:
         if player.user_id == user_id:
             return player
@@ -157,6 +157,12 @@ def _round_answers(battle: Battle, round_index: int) -> list[BattleAnswer]:
     return [a for a in battle.answers if a.round_index == round_index]
 
 
+def everyone_answered(battle: Battle, round_index: int) -> bool:
+    return len(battle.players) == MAX_PLAYERS and len(_round_answers(battle, round_index)) == len(
+        battle.players
+    )
+
+
 def record_answer(
     session: Session,
     battle: Battle,
@@ -168,7 +174,7 @@ def record_answer(
     now: datetime,
 ) -> None:
     """The one place an answer is scored and stored, for both async and live battles."""
-    player = _player(battle, user_id)
+    player = find_player(battle, user_id)
     rnd = _round(battle, round_index)
     previous = next((a for a in _round_answers(battle, round_index) if a.user_id == user_id), None)
     if previous is not None:
@@ -200,9 +206,7 @@ def record_answer(
     )
     if battle.mode is BattleMode.ASYNC:
         player.finished = sum(a.user_id == user_id for a in battle.answers) == len(battle.rounds)
-    if len(battle.players) == MAX_PLAYERS and len(_round_answers(battle, round_index)) == len(
-        battle.players
-    ):
+    if everyone_answered(battle, round_index):
         resolve_round(session, battle, round_index, now=now)
     session.flush()
 
@@ -239,7 +243,7 @@ def resolve_round(session: Session, battle: Battle, round_index: int, *, now: da
         return
     rnd.resolved_at = now
     for answer in _round_answers(battle, round_index):
-        _player(battle, answer.user_id).score += answer.points
+        find_player(battle, answer.user_id).score += answer.points
     if all(r.resolved_at is not None for r in battle.rounds):
         _finish(session, battle, now=now)
 
@@ -287,7 +291,7 @@ def recent_battles(session: Session, user_id: UUID) -> list[Battle]:
     )
 
 
-def round_state(battle: Battle, rnd: BattleRound, viewer_id: UUID) -> RoundState:
+def round_state(battle: Battle, rnd: BattleRound) -> RoundState:
     answers = _round_answers(battle, rnd.index)
     resolved = rnd.resolved_at is not None
     options = rnd.question.get("options")
@@ -304,7 +308,7 @@ def round_state(battle: Battle, rnd: BattleRound, viewer_id: UUID) -> RoundState
         answers=[RoundAnswer(user_id=a.user_id, value=a.value, points=a.points) for a in answers]
         if resolved
         else None,
-        my_value=next((a.value for a in answers if a.user_id == viewer_id), None),
+        answered_by=[a.user_id for a in answers],
     )
 
 
@@ -331,7 +335,7 @@ def battle_state(session: Session, battle: Battle, viewer_id: UUID) -> BattleSta
         mode=battle.mode,
         status=battle.status,
         course_slug=battle.course_slug,
-        rounds=[round_state(battle, r, viewer_id) for r in battle.rounds],
+        rounds=[round_state(battle, r) for r in battle.rounds],
         players=players,
         me=viewer_id,
         winner_user_id=winner,

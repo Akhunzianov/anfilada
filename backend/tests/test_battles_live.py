@@ -1,0 +1,194 @@
+from collections.abc import Iterator
+from contextlib import AbstractContextManager, nullcontext
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from starlette.websockets import WebSocketDisconnect
+
+from anfilada.core.config import get_settings
+from anfilada.core.security import create_token
+from anfilada.db.session import get_session_factory
+from anfilada.main import app
+from anfilada.models.battle import Battle, BattleRound
+from anfilada.models.content import Course
+from anfilada.models.ledger import Currency, EventKind
+from anfilada.models.user import User
+from anfilada.services import ledger
+from battle_helpers import add_battle_content, add_user, headers_for
+
+ROUND_SECONDS = 0.5
+
+
+@pytest.fixture
+def rival(session: Session) -> User:
+    return add_user(session, "Murka")
+
+
+@pytest.fixture
+def live_client(
+    client: TestClient, session: Session, course: Course, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[TestClient]:
+    add_battle_content(session, course)
+    monkeypatch.setattr(get_settings(), "battle_countdown_seconds", 0.01)
+    monkeypatch.setattr(get_settings(), "battle_round_seconds", ROUND_SECONDS)
+
+    def _factory() -> AbstractContextManager[Session]:
+        return nullcontext(session)
+
+    app.dependency_overrides[get_session_factory] = lambda: _factory
+    yield client
+
+
+def _create_live(client: TestClient, creator: User, rival: User | None) -> str:
+    r = client.post(
+        "/battles",
+        json={"course_slug": "hermitage.dutch-golden-age", "mode": "live"},
+        headers=headers_for(creator),
+    )
+    assert r.status_code == 201, r.text
+    code: str = r.json()["code"]
+    if rival is not None:
+        assert client.post(f"/battles/{code}/join", headers=headers_for(rival)).is_success
+    return code
+
+
+def _round_answers(session: Session, code: str) -> list[BattleRound]:
+    battle = session.scalar(select(Battle).where(Battle.code == code))
+    assert battle is not None
+    return list(battle.rounds)
+
+
+def _url(code: str, user: User) -> str:
+    return f"/battles/{code}/live?token={create_token(user.id, 'access')}"
+
+
+def _wrong(rnd: BattleRound) -> int:
+    return rnd.answer + 30 if rnd.kind == "year" else 1 - rnd.answer
+
+
+def test_live_battle_plays_every_round_and_rewards_the_faster_correct_player(
+    live_client: TestClient, session: Session, user: User, rival: User
+) -> None:
+    code = _create_live(live_client, user, rival)
+    rounds = _round_answers(session, code)
+
+    with live_client.websocket_connect(_url(code, user)) as me:
+        hello = me.receive_json()
+        assert hello["type"] == "state"
+        assert hello["status"] == "active"
+        assert all(r["answer"] is None for r in hello["rounds"])
+
+        with live_client.websocket_connect(_url(code, rival)) as them:
+            assert them.receive_json()["type"] == "state"
+            assert len(me.receive_json()["players"]) == 2
+            assert me.receive_json() == {"type": "countdown", "seconds": 1}
+            assert them.receive_json() == {"type": "countdown", "seconds": 1}
+
+            for rnd in rounds:
+                for socket in (me, them):
+                    message = socket.receive_json()
+                    assert message["type"] == "round"
+                    assert message["index"] == rnd.index
+                    assert message["deadline_ms"] == int(ROUND_SECONDS * 1000)
+                    assert "answer" not in message
+                me.send_json({"type": "answer", "round_index": rnd.index, "value": rnd.answer})
+                them.send_json({"type": "answer", "round_index": rnd.index, "value": _wrong(rnd)})
+
+                result: dict[str, Any] = me.receive_json()
+                assert them.receive_json() == result
+                assert result["type"] == "round_result"
+                assert result["index"] == rnd.index
+                assert result["answer"] == rnd.answer
+                points = {a["user_id"]: a["points"] for a in result["answers"]}
+                assert points[str(user.id)] > 100
+                assert points[str(rival.id)] < points[str(user.id)]
+                assert set(result["totals"]) == {str(user.id), str(rival.id)}
+
+            mine = me.receive_json()
+            theirs = them.receive_json()
+
+    assert mine["type"] == theirs["type"] == "finished"
+    assert mine["status"] == "finished"
+    assert mine["result"] == "won"
+    assert theirs["result"] == "lost"
+    assert mine["winner_user_id"] == str(user.id)
+    assert all(r["resolved"] for r in mine["rounds"])
+
+    won = ledger.AWARDS[EventKind.DUEL_WON][Currency.XP]
+    played = ledger.AWARDS[EventKind.DUEL_PLAYED][Currency.XP]
+    assert ledger.balances(session, user.id)[Currency.XP] == played + won
+    assert ledger.balances(session, rival.id)[Currency.XP] == played
+
+
+def test_a_live_round_resolves_at_the_deadline_without_a_missing_answer(
+    live_client: TestClient, session: Session, user: User, rival: User
+) -> None:
+    code = _create_live(live_client, user, rival)
+    rounds = _round_answers(session, code)
+
+    with (
+        live_client.websocket_connect(_url(code, user)) as me,
+        live_client.websocket_connect(_url(code, rival)) as them,
+    ):
+        for _ in range(2):
+            me.receive_json()
+        them.receive_json()
+        assert me.receive_json()["type"] == them.receive_json()["type"] == "countdown"
+
+        for rnd in rounds:
+            assert me.receive_json()["type"] == them.receive_json()["type"] == "round"
+            me.send_json({"type": "answer", "round_index": rnd.index, "value": rnd.answer})
+            result = me.receive_json()
+            assert them.receive_json() == result
+            assert [a["user_id"] for a in result["answers"]] == [str(user.id)]
+            assert result["totals"][str(rival.id)] == 0
+
+        assert me.receive_json()["result"] == "won"
+        assert them.receive_json()["result"] == "lost"
+
+
+def test_live_socket_reports_bad_messages_and_unopened_rounds(
+    live_client: TestClient, user: User
+) -> None:
+    code = _create_live(live_client, user, None)
+    with live_client.websocket_connect(_url(code, user)) as me:
+        assert me.receive_json()["status"] == "waiting"
+        me.send_text("not json")
+        assert me.receive_json() == {"type": "error", "code": "invalid_message"}
+        me.send_json({"type": "answer", "round_index": 0, "value": 1})
+        assert me.receive_json() == {"type": "error", "code": "battle_round_not_open"}
+
+
+def test_live_socket_rejects_bad_tokens_outsiders_and_async_battles(
+    live_client: TestClient, session: Session, user: User, rival: User
+) -> None:
+    code = _create_live(live_client, user, None)
+
+    with (
+        pytest.raises(WebSocketDisconnect) as bad_token,
+        live_client.websocket_connect(f"/battles/{code}/live?token=nonsense"),
+    ):
+        pass
+    assert bad_token.value.code == 4401
+
+    with (
+        pytest.raises(WebSocketDisconnect) as outsider,
+        live_client.websocket_connect(_url(code, rival)),
+    ):
+        pass
+    assert outsider.value.code == 4403
+
+    async_code = live_client.post(
+        "/battles",
+        json={"course_slug": "hermitage.dutch-golden-age", "mode": "async"},
+        headers=headers_for(user),
+    ).json()["code"]
+    with (
+        pytest.raises(WebSocketDisconnect) as wrong_mode,
+        live_client.websocket_connect(_url(async_code, user)),
+    ):
+        pass
+    assert wrong_mode.value.code == 4409

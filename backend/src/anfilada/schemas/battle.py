@@ -21,6 +21,12 @@ class AnswerRequest(ApiModel):
     idempotency_key: str = Field(min_length=8, max_length=64)
 
 
+class LiveAnswerMessage(ApiModel):
+    type: Literal["answer"]
+    round_index: int = Field(ge=0)
+    value: int
+
+
 class RoundAnswer(ApiModel):
     user_id: UUID
     value: int
@@ -39,8 +45,8 @@ class RoundState(ApiModel):
     # Only once the round is resolved, so a player cannot pass the answer to the other.
     answer: int | None = None
     answers: list[RoundAnswer] | None = None
-    # The viewer's own submitted value, so the app can resume an async battle.
-    my_value: int | None = None
+    # Who has answered, without their values, so the app can resume an async battle.
+    answered_by: list[UUID]
 
 
 class PlayerState(ApiModel):
