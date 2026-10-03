@@ -715,7 +715,654 @@
     }
    ],
    "place": "hermitage",
-   "quests": [],
+   "quests": [
+    {
+     "answer_index": 1,
+     "hall_slug": "hermitage.hall.248",
+     "id": "eve-picks-an-apple",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A pear",
+       "ru": "Грушу"
+      },
+      {
+       "en": "An apple",
+       "ru": "Яблоко"
+      },
+      {
+       "en": "An orange",
+       "ru": "Апельсин"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/goltzius-adam-and-eve.jpg",
+      "author": "Hendrick Goltzius",
+      "caption": {
+       "en": "Hendrick Goltzius. Adam and Eve (The Fall of Man), 1608",
+       "ru": "Хендрик Голциус. Адам и Ева (Грехопадение), 1608"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg"
+     },
+     "prompt": {
+      "en": "Find the painting where Adam and Eve stand under a tree. What is Eve picking from it?",
+      "ru": "Найди картину, где Адам и Ева стоят под деревом. Что Ева срывает с дерева?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_Goltzius_023.jpg",
+     "story": {
+      "en": "When Goltzius was little, he fell into burning coals and hurt his right hand. Even so, he became one of the best engravers in Holland!",
+      "ru": "Когда Голциус был маленьким, он упал в горящие угли и повредил правую руку. И всё равно стал одним из лучших граверов Голландии!"
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/Hendrick_Goltzius",
+     "verified": false
+    },
+    {
+     "answer_index": 2,
+     "hall_slug": "hermitage.hall.249",
+     "id": "crab-for-breakfast",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A cat",
+       "ru": "Кошка"
+      },
+      {
+       "en": "A basket",
+       "ru": "Корзинка"
+      },
+      {
+       "en": "A golden cup",
+       "ru": "Золотой кубок"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/heda-breakfast-with-a-crab.jpg",
+      "author": "Willem Claesz. Heda",
+      "caption": {
+       "en": "Willem Claesz. Heda. Breakfast with a Crab, 1648",
+       "ru": "Виллем Клас Хеда. Завтрак с крабом, 1648"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Heda,_Willem_Claesz_-_Breakfast_with_a_Lobster.jpg"
+     },
+     "prompt": {
+      "en": "Someone laid the table for breakfast and ran off! Find the painting with a crab on a plate. What has fallen over next to it?",
+      "ru": "Кто-то накрыл стол к завтраку и вдруг убежал! Найди картину, где на тарелке лежит краб. Что упало и лежит на боку рядом?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Heda,_Willem_Claesz_-_Breakfast_with_a_Lobster.jpg",
+     "story": {
+      "en": "Heda painted the mess on purpose: knocked-over glasses and crumpled napkins, as if someone had just jumped up from the table.",
+      "ru": "Хеда рисовал «беспорядок» нарочно: опрокинутые бокалы и мятые салфетки — как будто кто-то только что вскочил из-за стола."
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/Willem_Claesz._Heda",
+     "verified": false
+    },
+    {
+     "answer_index": 1,
+     "hall_slug": "hermitage.hall.249",
+     "id": "man-in-the-red-cap",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A violin",
+       "ru": "Скрипку"
+      },
+      {
+       "en": "A long pipe",
+       "ru": "Длинную трубку"
+      },
+      {
+       "en": "A book",
+       "ru": "Книгу"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/steen-idlers.jpg",
+      "author": "Jan Steen",
+      "caption": {
+       "en": "Jan Steen. Idlers, circa 1660",
+       "ru": "Ян Стен. Гуляки, около 1660"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jan_Steen_-_Idlers_-_WGA21742.jpg"
+     },
+     "prompt": {
+      "en": "Find the cheerful man in a red cap next to a sleeping woman. What is he holding?",
+      "ru": "Найди весёлого мужчину в красной шапке рядом со спящей женщиной. Что он держит в руке?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Jan_Steen_-_Idlers_-_WGA21742.jpg",
+     "story": {
+      "en": "Jan Steen painted such noisy, merry homes that \"a Jan Steen household\" became a Dutch saying for a house where everything is upside down!",
+      "ru": "Картины Яна Стена такие шумные и весёлые, что у голландцев появилась поговорка «дом Яна Стена» — так говорят, когда дома всё вверх дном!"
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/Jan_Steen",
+     "verified": false
+    },
+    {
+     "answer_index": 2,
+     "hall_slug": "hermitage.hall.249",
+     "id": "the-tent-roof",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A dome",
+       "ru": "На купол"
+      },
+      {
+       "en": "A flat white ceiling",
+       "ru": "На ровный белый потолок"
+      },
+      {
+       "en": "A tent",
+       "ru": "На шатёр"
+      }
+     ],
+     "prompt": {
+      "en": "Look up! What does the ceiling of this hall look like?",
+      "ru": "Посмотри вверх! На что похож потолок этого зала?"
+     },
+     "source_url": "https://hermitagemuseum.org/explore/buildings/rooms/room_1838?lng=ru",
+     "story": {
+      "en": "That is why it is called the Tent-Roofed Hall. The paintings here are \"Little Dutch Masters\": not little artists, but small paintings of everyday life.",
+      "ru": "Поэтому зал и зовут Шатровым. А картины здесь — «малые голландцы»: не маленькие художники, а небольшие картины про обычную жизнь."
+     },
+     "story_source_url": "https://spb.guide/shatrovyj-zal-malye-gollandcy.htm",
+     "verified": false
+    },
+    {
+     "answer_index": 0,
+     "hall_slug": "hermitage.hall.249",
+     "id": "the-big-yellow-fruit",
+     "mode": "anywhere",
+     "options": [
+      {
+       "en": "A lemon",
+       "ru": "Лимон"
+      },
+      {
+       "en": "A banana",
+       "ru": "Банан"
+      },
+      {
+       "en": "A pineapple",
+       "ru": "Ананас"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/kalf-dessert.jpg",
+      "author": "Willem Kalf",
+      "caption": {
+       "en": "Willem Kalf. Dessert, 1653–1654",
+       "ru": "Виллем Калф. Десерт, 1653–1654"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Willem_Kalf_-_Still-Life_-_WGA12090.jpg"
+     },
+     "prompt": {
+      "en": "Look at this \"Dessert\". What big yellow fruit is in the bowl?",
+      "ru": "Посмотри на этот «Десерт». Какой большой жёлтый фрукт лежит в миске?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Willem_Kalf_-_Still-Life_-_WGA12090.jpg",
+     "story": {
+      "en": "Lemons were very expensive in Holland because they came all the way from Spain or Italy. Painting a lemon was a way to show off!",
+      "ru": "Лимоны в Голландии стоили очень дорого — их везли из Испании и Италии. Нарисовать лимон значило похвастаться богатством!"
+     },
+     "story_source_url": "https://www.dailyartmagazine.com/pieter-de-ring-still-life-with-a-golden-goblet/",
+     "verified": false
+    },
+    {
+     "answer_index": 2,
+     "hall_slug": "hermitage.hall.249",
+     "id": "the-chessboard-floor",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A bunch of flowers",
+       "ru": "Букет цветов"
+      },
+      {
+       "en": "A cat",
+       "ru": "Кошку"
+      },
+      {
+       "en": "A shiny pail",
+       "ru": "Блестящее ведёрко"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/de-hooch-woman-and-maid.jpg",
+      "author": "Pieter de Hooch",
+      "caption": {
+       "en": "Pieter de Hooch. Woman and a Maid With a Pail, circa 1660",
+       "ru": "Питер де Хох. Хозяйка и служанка, около 1660"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pieter_de_Hooch_-_Woman_and_a_Maid_With_a_Pail,_circa_1660,_ГЭ-943.jpg"
+     },
+     "prompt": {
+      "en": "Find the painting with a floor like a chessboard. What is the maid carrying?",
+      "ru": "Найди картину с полом, похожим на шахматную доску. Что несёт служанка?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Pieter_de_Hooch_-_Woman_and_a_Maid_With_a_Pail,_circa_1660,_ГЭ-943.jpg",
+     "story": {
+      "en": "Pictures like this are called genre paintings: they show ordinary people doing ordinary things.",
+      "ru": "Такие картины называют жанровыми: они показывают обычных людей за обычными делами."
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/Genre_painting",
+     "verified": false
+    },
+    {
+     "answer_index": 1,
+     "hall_slug": "hermitage.hall.249",
+     "id": "the-gentlemans-glove",
+     "mode": "anywhere",
+     "options": [
+      {
+       "en": "A sword",
+       "ru": "Шпагу"
+      },
+      {
+       "en": "A glove",
+       "ru": "Перчатку"
+      },
+      {
+       "en": "A flower",
+       "ru": "Цветок"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/hals-young-man-with-glove.jpg",
+      "author": "Frans Hals",
+      "caption": {
+       "en": "Frans Hals. Portrait of a Young Man Holding a Glove, circa 1640",
+       "ru": "Франс Халс. Портрет молодого человека с перчаткой в руке, около 1640"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg"
+     },
+     "prompt": {
+      "en": "What is this gentleman in the big hat holding?",
+      "ru": "Что держит в руке этот господин в большой шляпе?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg",
+     "story": {
+      "en": "Van Gogh loved Frans Hals and wrote to his brother that Hals \"must have had twenty-seven blacks\"! How many shades of black can you find?",
+      "ru": "Ван Гог так любил Франса Халса, что написал брату: у Халса было «двадцать семь чёрных цветов»! Сколько оттенков чёрного найдёшь ты?"
+     },
+     "story_source_url": "https://vangoghletters.org/vg/letters/let536/letter.html",
+     "verified": false
+    },
+    {
+     "answer_index": 2,
+     "hall_slug": "hermitage.hall.250",
+     "id": "grandmas-glasses",
+     "mode": "anywhere",
+     "options": [
+      {
+       "en": "Nothing",
+       "ru": "Ничего"
+      },
+      {
+       "en": "A butterfly",
+       "ru": "Бабочка"
+      },
+      {
+       "en": "Glasses",
+       "ru": "Очки"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/dou-old-woman-reading.jpg",
+      "author": "Gerard Dou",
+      "caption": {
+       "en": "Gerard Dou. Old Woman Reading a Book, 1660–1665",
+       "ru": "Герард Доу. Старушка за чтением, 1660–1665"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Book.jpg"
+     },
+     "prompt": {
+      "en": "The grandmother is reading a big book. What is on her nose?",
+      "ru": "Бабушка читает толстую книгу. Что у неё на носу?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Book.jpg",
+     "story": {
+      "en": "Gerard Dou was Rembrandt's very first pupil. He even made his own paints and brushes, which is how he could paint every wrinkle!",
+      "ru": "Герард Доу был самым первым учеником Рембрандта. Он даже сам делал себе краски и кисти — поэтому мог нарисовать каждую морщинку!"
+     },
+     "story_source_url": "https://www.rijksmuseum.nl/en/stories/dutch-masters/story/gerard-dou-10",
+     "verified": false
+    },
+    {
+     "answer_index": 0,
+     "hall_slug": "hermitage.hall.252",
+     "id": "who-holds-the-candle",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A boy",
+       "ru": "Мальчик"
+      },
+      {
+       "en": "An old man",
+       "ru": "Старик"
+      },
+      {
+       "en": "An angel",
+       "ru": "Ангел"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/honthorst-childhood-of-christ.jpg",
+      "author": "Gerard van Honthorst",
+      "caption": {
+       "en": "Gerard van Honthorst. Childhood of Christ, circa 1620",
+       "ru": "Герард ван Хонтхорст. Детство Христа, около 1620"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gerrit_van_Honthorst_-_Childhood_of_Christ_-_WGA11656.jpg"
+     },
+     "prompt": {
+      "en": "Find the painting that glows as if lit by a candle in a dark workshop. Who is holding the candle?",
+      "ru": "Найди картину, которая светится, будто от свечи в тёмной мастерской. Кто держит свечу?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Gerrit_van_Honthorst_-_Childhood_of_Christ_-_WGA11656.jpg",
+     "story": {
+      "en": "Honthorst was later called \"Gerard of the Nights\" because he loved painting scenes lit by a single candle.",
+      "ru": "Хонтхорста позже прозвали «Герардо ночной», потому что он любил рисовать сцены при свете одной свечи."
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/Gerard_van_Honthorst",
+     "verified": false
+    },
+    {
+     "answer_index": 1,
+     "hall_slug": "hermitage.hall.252",
+     "id": "the-feathered-musician",
+     "mode": "anywhere",
+     "options": [
+      {
+       "en": "A drum",
+       "ru": "На барабане"
+      },
+      {
+       "en": "A violin",
+       "ru": "На скрипке"
+      },
+      {
+       "en": "A trumpet",
+       "ru": "На трубе"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/terbrugghen-concert.jpg",
+      "author": "Hendrick ter Brugghen",
+      "caption": {
+       "en": "Hendrick Terbrugghen. Concert, 1626",
+       "ru": "Хендрик Тербрюгген. Концерт, 1626"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg"
+     },
+     "prompt": {
+      "en": "What instrument is the musician with the feathered hat playing?",
+      "ru": "На каком инструменте играет музыкант в шляпе с пером?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg",
+     "story": {
+      "en": "This is the only painting by Ter Brugghen in the whole Hermitage! He was forgotten for a long time, yet the great Rubens once visited his studio.",
+      "ru": "Это единственная картина Тербрюггена во всём Эрмитаже! Художника надолго забыли, а ведь к нему в мастерскую заходил сам Рубенс."
+     },
+     "story_source_url": "https://ru.wikipedia.org/wiki/Тербрюгген,_Хендрик",
+     "verified": false
+    },
+    {
+     "answer_index": 2,
+     "hall_slug": "hermitage.hall.253",
+     "id": "ships-far-away",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A windmill",
+       "ru": "Мельница"
+      },
+      {
+       "en": "Mountains",
+       "ru": "Горы"
+      },
+      {
+       "en": "Ships",
+       "ru": "Корабли"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/bol-medea-and-jason.jpg",
+      "author": "Ferdinand Bol",
+      "caption": {
+       "en": "Ferdinand Bol. Portrait of a Married Couple as Medea and Jason, 1664",
+       "ru": "Фердинанд Бол. Портрет супружеской четы в образах Медеи и Ясона, 1664"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bacchus_and_Ariadne,_by_Ferdinand_Bol.jpg"
+     },
+     "prompt": {
+      "en": "Find the painting where a dressed-up couple sits under a tree. What can you see far away behind them?",
+      "ru": "Найди картину, где нарядная пара сидит под деревом. Что виднеется вдали за ними?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Bacchus_and_Ariadne,_by_Ferdinand_Bol.jpg",
+     "story": {
+      "en": "Ferdinand Bol was Rembrandt's pupil and copied his style so well that many of his paintings were long thought to be by Rembrandt himself!",
+      "ru": "Фердинанд Бол учился у Рембрандта и так хорошо ему подражал, что многие его картины долго считали работами самого Рембрандта!"
+     },
+     "story_source_url": "https://ru.wikipedia.org/wiki/Бол,_Фердинанд",
+     "verified": false
+    },
+    {
+     "answer_index": 1,
+     "hall_slug": "hermitage.hall.254",
+     "id": "the-lost-shoe",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "A hat",
+       "ru": "Шапка"
+      },
+      {
+       "en": "A shoe",
+       "ru": "Туфля"
+      },
+      {
+       "en": "A belt",
+       "ru": "Пояс"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/rembrandt-prodigal-son.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Return of the Prodigal Son, circa 1668",
+       "ru": "Рембрандт. Возвращение блудного сына, около 1668"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg"
+     },
+     "prompt": {
+      "en": "Find the huge painting where a son has come home and kneels before his father. What has fallen off his foot?",
+      "ru": "Найди огромную картину, где сын вернулся домой и встал на колени перед отцом. Что слетело с ноги сына?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg",
+     "story": {
+      "en": "This is one of Rembrandt's very last paintings, made near the end of his life. It is huge: more than 2.5 metres tall!",
+      "ru": "Это одна из последних картин Рембрандта — он написал её в самом конце жизни. Она огромная: больше 2,5 метров в высоту!"
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/The_Return_of_the_Prodigal_Son_(Rembrandt)",
+     "verified": false
+    },
+    {
+     "answer_index": 2,
+     "hall_slug": "hermitage.hall.254",
+     "id": "floras-staff",
+     "mode": "anywhere",
+     "options": [
+      {
+       "en": "A sword",
+       "ru": "Меч"
+      },
+      {
+       "en": "A little mirror",
+       "ru": "Зеркальце"
+      },
+      {
+       "en": "A staff wound with flowers",
+       "ru": "Посох, увитый цветами"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/rembrandt-flora.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Flora, 1634",
+       "ru": "Рембрандт. Флора, 1634"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg"
+     },
+     "prompt": {
+      "en": "Flora is the goddess of flowers and spring. What is she holding?",
+      "ru": "Флора — богиня цветов и весны. Что она держит в руке?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Флора_-_Google_Art_Project.jpg",
+     "story": {
+      "en": "Rembrandt painted his wife Saskia as Flora. They got married that very same year!",
+      "ru": "Рембрандт нарисовал в образе Флоры свою жену Саскию. В тот же год они поженились!"
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/Flora_(Rembrandt,_Hermitage)",
+     "verified": false
+    },
+    {
+     "answer_index": 0,
+     "hall_slug": "hermitage.hall.254",
+     "id": "who-peeks-behind-the-curtain",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "An old maid",
+       "ru": "Старая служанка"
+      },
+      {
+       "en": "A dog",
+       "ru": "Собака"
+      },
+      {
+       "en": "A knight",
+       "ru": "Рыцарь"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/rembrandt-danae.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Danaë, 1636",
+       "ru": "Рембрандт. Даная, 1636"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg"
+     },
+     "prompt": {
+      "en": "Find the painting protected by special glass: Danaë. Who is peeking from behind the curtain?",
+      "ru": "Найди картину, которую защищает особое стекло, — «Данаю». Кто выглядывает из-за занавески?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_026.jpg",
+     "story": {
+      "en": "In 1985 a visitor damaged the painting with acid. Hermitage restorers spent twelve whole years saving it, and now it is protected by armoured glass.",
+      "ru": "В 1985 году посетитель испортил картину кислотой. Реставраторы Эрмитажа спасали её целых 12 лет, и теперь её защищает бронированное стекло."
+     },
+     "story_source_url": "https://ru.wikipedia.org/wiki/Даная_(картина_Рембрандта)",
+     "verified": false
+    },
+    {
+     "answer_index": 1,
+     "hall_slug": "hermitage.hall.254",
+     "id": "angels-over-the-cradle",
+     "mode": "anywhere",
+     "options": [
+      {
+       "en": "Birds",
+       "ru": "Птицы"
+      },
+      {
+       "en": "Angels",
+       "ru": "Ангелы"
+      },
+      {
+       "en": "Butterflies",
+       "ru": "Бабочки"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/rembrandt-holy-family.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. Holy Family, 1645",
+       "ru": "Рембрандт. Святое семейство, 1645"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Святое_семейство_-_Google_Art_Project.jpg"
+     },
+     "prompt": {
+      "en": "A baby sleeps in a wicker cradle. Who is flying down to him from above?",
+      "ru": "Малыш спит в плетёной колыбели. Кто спускается к нему сверху?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Harmensz_van_Rijn_Rembrandt_-_Святое_семейство_-_Google_Art_Project.jpg",
+     "story": {
+      "en": "Rembrandt painted the Holy Family like an ordinary Dutch family: Joseph works with his axe and the baby sleeps in a cradle. Only the angels give the miracle away!",
+      "ru": "Рембрандт нарисовал Святое семейство как обычную голландскую семью: Иосиф работает топором, а малыш спит в колыбели. И только ангелы выдают чудо!"
+     },
+     "story_source_url": "https://en.wikipedia.org/wiki/Holy_Family_with_Angels_(Rembrandt)",
+     "verified": false
+    },
+    {
+     "answer_index": 2,
+     "hall_slug": "hermitage.hall.254",
+     "id": "the-falling-knife",
+     "mode": "hall",
+     "options": [
+      {
+       "en": "An apple",
+       "ru": "Яблоко"
+      },
+      {
+       "en": "A book",
+       "ru": "Книга"
+      },
+      {
+       "en": "A knife",
+       "ru": "Нож"
+      }
+     ],
+     "picture": {
+      "asset": "assets/pictures/rembrandt-sacrifice-of-isaac.jpg",
+      "author": "Rembrandt",
+      "caption": {
+       "en": "Rembrandt. The Sacrifice of Isaac, 1635",
+       "ru": "Рембрандт. Жертвоприношение Авраама, 1635"
+      },
+      "license": "Public domain (PD-Art), via Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_035.jpg"
+     },
+     "prompt": {
+      "en": "Find the painting where an angel grabs an old man's wrist at the last moment. What is falling from his hand?",
+      "ru": "Найди картину, где ангел в последний миг хватает старика за руку. Что падает из его руки?"
+     },
+     "source_url": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_035.jpg",
+     "story": {
+      "en": "Restorers spent four years gently removing old yellow varnish. Now you can even spot a teardrop in the old man's grey beard!",
+      "ru": "Реставраторы 4 года осторожно снимали с картины старый жёлтый лак. Теперь можно разглядеть даже слезинку в седой бороде старика!"
+     },
+     "story_source_url": "https://www.meer.com/en/102507-rembrandt-the-sacrifice-of-isaac-conservation-completed",
+     "verified": false
+    }
+   ],
    "slug": "hermitage.dutch-golden-age",
    "summary": {
     "en": "A route through the halls of 17th-century Dutch painting in the New Hermitage, from transitional Hall 248 to the Rembrandt Hall.",
