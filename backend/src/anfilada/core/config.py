@@ -21,6 +21,10 @@ class Settings(BaseSettings):
 
     content_root: str = "../content"
 
+    # JSON list in ANFILADA_CORS_ORIGINS. "*" is for dev, where phones on the LAN reach
+    # the laptop by IP; production must list its real origins.
+    cors_origins: list[str] = ["*"]
+
 
 @lru_cache
 def get_settings() -> Settings:
