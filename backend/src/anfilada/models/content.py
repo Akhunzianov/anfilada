@@ -56,3 +56,20 @@ class CheckinQuestion(Base):
     answer: Mapped[str] = mapped_column(String(64))
 
     hall: Mapped[Hall] = relationship(back_populates="checkin_questions")
+
+
+class GuessYearExercise(Base):
+    """The guess_year exercises from content/courses/**/exercises.yaml. Only this type is
+    stored for now because battles draw their year rounds from it."""
+
+    __tablename__ = "guess_year_exercise"
+
+    id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    course_slug: Mapped[str] = mapped_column(ForeignKey("course.slug"), index=True)
+    hall_slug: Mapped[str] = mapped_column(ForeignKey("hall.slug"), index=True)
+    prompt_ru: Mapped[str] = mapped_column(String(500))
+    prompt_en: Mapped[str] = mapped_column(String(500))
+    range_start: Mapped[int] = mapped_column(Integer)
+    range_end: Mapped[int] = mapped_column(Integer)
+    answer_year: Mapped[int] = mapped_column(Integer)
+    picture_file: Mapped[str | None] = mapped_column(String(200), default=None)
