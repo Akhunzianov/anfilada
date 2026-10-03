@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/auth_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quests/quest_play_screen.dart';
@@ -14,10 +15,26 @@ import '../features/visit/map_screen.dart';
 import 'shell.dart';
 
 /// All routes live here. Slice 1 owns this file; other slices request additions.
-GoRouter buildRouter() {
+///
+/// [needsSignIn] is asked on every navigation and whenever [authChanges] fires: a
+/// signed-out user on a server build is sent to /login, and back home after signing in.
+GoRouter buildRouter({
+  required bool Function() needsSignIn,
+  Listenable? authChanges,
+}) {
   return GoRouter(
     initialLocation: '/home',
+    refreshListenable: authChanges,
+    redirect: (context, state) {
+      final atLogin = state.matchedLocation == '/login';
+      if (needsSignIn()) return atLogin ? null : '/login';
+      return atLogin ? '/home' : null;
+    },
     routes: [
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const AuthScreen(),
+      ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [

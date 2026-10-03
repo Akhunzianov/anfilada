@@ -5,16 +5,14 @@ import 'api_client.dart';
 import 'api_client_stub.dart';
 import 'bundled_content.dart';
 import 'models.dart';
+import 'auth_client.dart';
 import 'outbox.dart';
+import 'server_config.dart';
+import 'session.dart';
 
-/// Set to false to run against a real backend. Default is the stub so that `flutter run`
-/// works with nothing else started — the graded demo must never depend on a live server.
-const bool kUseStubApi = true;
-
-const String kApiBaseUrl = String.fromEnvironment(
-  'ANFILADA_API_BASE_URL',
-  defaultValue: 'http://10.0.2.2:8000',
-);
+/// True when the app was built without a server: it then runs on the built-in demo
+/// client and needs no sign-in, so a demo never depends on a live server.
+final bool kUseStubApi = serverBaseUrl() == null;
 
 final localeProvider = StateProvider<String>((ref) => 'ru');
 
@@ -36,6 +34,29 @@ final placeMapProvider = Provider.family<PlaceMap?, String>(
 /// the stub's state and the outbox.
 final demoOfflineProvider = StateProvider<bool>((ref) => false);
 
+final sessionStoreProvider = Provider<SessionStore>((ref) => SessionStore());
+
+/// The signed-in user's tokens, loaded from the device in main(); null when signed
+/// out. Always null in demo mode.
+final sessionProvider = StateProvider<AuthSession?>((ref) => null);
+
+/// Bumped when a different user signs in or out. The API client, and with it the
+/// outbox and every cached screen, is rebuilt on that — but not on a token refresh,
+/// which must keep the outbox and its unsynced check-ins.
+final signedInUserEpochProvider = StateProvider<int>((ref) => 0);
+
+Dio _dio(String baseUrl) => Dio(
+      BaseOptions(
+        baseUrl: baseUrl,
+        connectTimeout: const Duration(seconds: 5),
+        receiveTimeout: const Duration(seconds: 10),
+      ),
+    );
+
+final authClientProvider = Provider<AuthClient>(
+  (ref) => AuthClient(_dio(serverBaseUrl() ?? '')),
+);
+
 final apiClientProvider = Provider<ApiClient>((ref) {
   if (kUseStubApi) {
     return StubApiClient(
@@ -44,15 +65,66 @@ final apiClientProvider = Provider<ApiClient>((ref) {
       isOffline: () => ref.read(demoOfflineProvider),
     );
   }
-  final dio = Dio(
-    BaseOptions(
-      baseUrl: kApiBaseUrl,
-      connectTimeout: const Duration(seconds: 5),
-      receiveTimeout: const Duration(seconds: 10),
-    ),
+  ref.watch(signedInUserEpochProvider);
+  return HttpApiClient(
+    dio: _dio(serverBaseUrl()!),
+    locale: () => ref.read(localeProvider),
+    content: ref.watch(bundledContentProvider),
+    session: () => ref.read(sessionProvider),
+    refreshSession: () => ref.read(refreshSessionProvider)(),
   );
-  return HttpApiClient(dio: dio, locale: () => ref.read(localeProvider));
 });
+
+/// Trades the refresh token for new tokens. If that fails the user is signed out.
+final refreshSessionProvider = Provider<Future<AuthSession?> Function()>(
+  (ref) => () async {
+    final current = ref.read(sessionProvider);
+    if (current == null) return null;
+    try {
+      final fresh =
+          await ref.read(authClientProvider).refresh(current.refreshToken);
+      await ref.read(sessionStoreProvider).save(fresh);
+      ref.read(sessionProvider.notifier).state = fresh;
+      return fresh;
+    } on ApiException catch (e) {
+      // Offline is not a reason to sign out: the tokens may still be good later.
+      if (!e.isOffline) await ref.read(signOutProvider)();
+      return null;
+    }
+  },
+);
+
+Future<void> _startSession(Ref ref, AuthSession? session) async {
+  final store = ref.read(sessionStoreProvider);
+  if (session == null) {
+    await store.clear();
+  } else {
+    await store.save(session);
+  }
+  ref.read(sessionProvider.notifier).state = session;
+  ref.read(pendingVisitsProvider.notifier).state = const [];
+  ref.read(signedInUserEpochProvider.notifier).state++;
+}
+
+final signInProvider = Provider<Future<void> Function(String, String)>(
+  (ref) => (email, password) async => _startSession(
+        ref,
+        await ref.read(authClientProvider).login(email.trim(), password),
+      ),
+);
+
+final signUpProvider = Provider<Future<void> Function(String, String, String)>(
+  (ref) => (email, password, name) async => _startSession(
+        ref,
+        await ref
+            .read(authClientProvider)
+            .register(email.trim(), password, name.trim()),
+      ),
+);
+
+final signOutProvider = Provider<Future<void> Function()>(
+  (ref) => () => _startSession(ref, null),
+);
 
 final outboxProvider =
     Provider<Outbox>((ref) => Outbox(ref.watch(apiClientProvider)));

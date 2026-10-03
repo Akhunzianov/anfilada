@@ -123,6 +123,14 @@ class ProfileScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             const _LanguageCard(),
+            if (!kUseStubApi) ...[
+              const SizedBox(height: AppSpacing.md),
+              OutlinedButton.icon(
+                onPressed: () => ref.read(signOutProvider)(),
+                icon: const Icon(Icons.logout),
+                label: Text(l10n.authSignOut),
+              ),
+            ],
           ],
         ),
       ),

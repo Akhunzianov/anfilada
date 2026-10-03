@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 
+import 'bundled_content.dart';
 import 'models.dart';
+import 'session.dart';
 
 /// Thrown for a server-side domain error. `code` is the stable machine-readable string
 /// from the backend, which features map to a localised message.
@@ -14,6 +16,19 @@ class ApiException implements Exception {
 
   @override
   String toString() => 'ApiException($code, status: $statusCode)';
+}
+
+/// Maps a dio failure to an [ApiException]. A response with a domain `code` keeps it;
+/// any other response is `http_<status>` (e.g. a 422 validation error); no response at
+/// all is `offline`, which callers treat as "work from the local copy".
+ApiException apiExceptionFrom(DioException e) {
+  final response = e.response;
+  if (response == null) return const ApiException('offline');
+  final data = response.data;
+  if (data is Map && data['code'] is String) {
+    return ApiException(data['code']! as String, response.statusCode);
+  }
+  return ApiException('http_${response.statusCode}', response.statusCode);
 }
 
 abstract interface class ApiClient {
@@ -32,7 +47,7 @@ abstract interface class ApiClient {
   /// Quests the server has accepted as solved for this user.
   Future<Set<String>> getSolvedQuestIds();
 
-  /// Guess-the-year exercises for a course. Not served by the backend yet (slice 4).
+  /// Guess-the-year exercises for a course, from the content bundle.
   Future<List<ReviewCard>> getExercises(String courseSlug);
 
   Future<ShopState> getShop();
@@ -43,50 +58,81 @@ abstract interface class ApiClient {
   Future<ShopState> equipItem(String item);
 }
 
+/// Talks to the real server. Course content comes from the app's bundle, as in the
+/// museum it must work offline; the server supplies what is personal — which halls
+/// were visited, quests solved, balances — and decides every reward.
 class HttpApiClient implements ApiClient {
-  HttpApiClient({required Dio dio, required String Function() locale})
-      : _dio = dio,
-        _locale = locale;
+  HttpApiClient({
+    required Dio dio,
+    required String Function() locale,
+    required BundledContent content,
+    required AuthSession? Function() session,
+    required Future<AuthSession?> Function() refreshSession,
+  })  : _dio = dio,
+        _locale = locale,
+        _content = content,
+        _session = session,
+        _refreshSession = refreshSession;
 
   final Dio _dio;
 
   /// Read per request rather than fixed at construction, so switching language does
   /// not rebuild the client — and with it the outbox and its unsynced check-ins.
   final String Function() _locale;
+  final BundledContent _content;
+  final AuthSession? Function() _session;
 
-  Options get _options => Options(headers: {'Accept-Language': _locale()});
+  /// Swaps the refresh token for new tokens; null if the user must sign in again.
+  final Future<AuthSession?> Function() _refreshSession;
 
+  Options get _options => Options(headers: {
+        'Accept-Language': _locale(),
+        if (_session() case final session?)
+          'Authorization': 'Bearer ${session.accessToken}',
+      });
+
+  /// Runs a call; on an expired token, refreshes once and retries.
   Future<T> _guard<T>(Future<T> Function() call) async {
     try {
       return await call();
     } on DioException catch (e) {
-      final data = e.response?.data;
-      if (data is Map && data['code'] is String) {
-        throw ApiException(data['code']! as String, e.response?.statusCode);
+      if (e.response?.statusCode == 401 && await _refreshSession() != null) {
+        try {
+          return await call();
+        } on DioException catch (retry) {
+          throw apiExceptionFrom(retry);
+        }
       }
-      // No response at all means we could not reach the server. Callers treat this as
-      // "work from the local copy", never as a failure the user has to see.
-      throw ApiException('offline', e.response?.statusCode);
+      throw apiExceptionFrom(e);
     }
   }
 
+  Future<Set<String>> _visitedHalls(String courseSlug) async {
+    final r = await _dio.get<Map<String, Object?>>('/courses/$courseSlug',
+        options: _options);
+    return {
+      for (final hall
+          in (r.data!['halls']! as List<Object?>).cast<Map<String, Object?>>())
+        if (hall['visited'] == true) hall['slug']! as String,
+    };
+  }
+
   @override
-  Future<List<Course>> listCourses({String? place}) => _guard(() async {
-        final r = await _dio.get<List<Object?>>(
-          '/courses',
-          queryParameters: place == null ? null : {'place': place},
-          options: _options,
-        );
-        return (r.data ?? const [])
-            .map((e) => Course.fromJson(e! as Map<String, Object?>))
-            .toList();
-      });
+  Future<List<Course>> listCourses({String? place}) async {
+    final courses = <Course>[];
+    for (final slug in _content.courseSlugs) {
+      final course = await getCourse(slug);
+      if (place == null || course.place == place) courses.add(course);
+    }
+    return courses;
+  }
 
   @override
   Future<Course> getCourse(String slug) => _guard(() async {
-        final r = await _dio.get<Map<String, Object?>>('/courses/$slug',
-            options: _options);
-        return Course.fromJson(r.data!);
+        final visited = await _visitedHalls(slug);
+        final course = _content.course(slug, _locale(), visited);
+        if (course == null) throw const ApiException('not_found', 404);
+        return course;
       });
 
   @override
@@ -141,15 +187,8 @@ class HttpApiClient implements ApiClient {
       });
 
   @override
-  Future<List<ReviewCard>> getExercises(String courseSlug) => _guard(() async {
-        final r = await _dio.get<List<Object?>>(
-          '/courses/$courseSlug/exercises',
-          options: _options,
-        );
-        return (r.data ?? const [])
-            .map((e) => ReviewCard.fromJson(e! as Map<String, Object?>))
-            .toList();
-      });
+  Future<List<ReviewCard>> getExercises(String courseSlug) async =>
+      _content.exercises(courseSlug, _locale());
 
   @override
   Future<ShopState> getShop() => _guard(() async {

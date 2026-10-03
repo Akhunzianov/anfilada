@@ -16,11 +16,24 @@ class AnfiladaApp extends ConsumerStatefulWidget {
 }
 
 class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
+  /// Fires when the user signs in or out, so the router re-checks where they belong.
+  final ValueNotifier<int> _authChanges = ValueNotifier(0);
+
   // Built once: recreating the router on every rebuild would reset the navigation stack.
-  late final GoRouter _router = buildRouter();
+  late final GoRouter _router = buildRouter(
+    needsSignIn: () => !kUseStubApi && ref.read(sessionProvider) == null,
+    authChanges: _authChanges,
+  );
+
+  @override
+  void dispose() {
+    _authChanges.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(signedInUserEpochProvider, (_, __) => _authChanges.value++);
     final locale = ref.watch(localeProvider);
     return MaterialApp.router(
       title: 'Anfilada',
