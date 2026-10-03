@@ -21,6 +21,9 @@ app/lib/l10n/app_localizations*.dart
 # Content ingest cache — never commit a mirror of the museum's images
 content/.cache/
 
+# Local LAN dev database created by backend/run_local.py
+backend/local.db
+
 # Secrets
 .env
 *.env
