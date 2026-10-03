@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     # the laptop by IP; production must list its real origins.
     cors_origins: list[str] = ["*"]
 
+    # Live battles. Tests shrink these so a whole battle plays out in well under a second.
+    battle_round_seconds: float = 15.0
+    battle_countdown_seconds: float = 3.0
+
 
 @lru_cache
 def get_settings() -> Settings:
