@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from anfilada.api.routes import auth, courses, profile, visits
+from anfilada.api.routes import auth, courses, profile, quests, visits
 from anfilada.core.config import get_settings
 from anfilada.core.errors import DomainError
 
@@ -20,6 +20,7 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(courses.router)
 app.include_router(visits.router)
+app.include_router(quests.router)
 
 
 @app.exception_handler(DomainError)

@@ -19,6 +19,7 @@ class EventKind(enum.StrEnum):
     HALL_CHECKIN_PHYSICAL = "hall_checkin_physical"
     HALL_CHECKIN_VIRTUAL = "hall_checkin_virtual"
     EXERCISE_CORRECT = "exercise_correct"
+    QUEST_SOLVED = "quest_solved"
     COURSE_COMPLETED = "course_completed"
     DUEL_WON = "duel_won"
     DUEL_PLAYED = "duel_played"

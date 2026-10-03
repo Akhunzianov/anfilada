@@ -1,10 +1,22 @@
 import enum
+import uuid
+from datetime import datetime
 from typing import Any
+from uuid import UUID
 
-from sqlalchemy import JSON, Enum, ForeignKey, Integer, String
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+    Uuid,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
-from anfilada.db.base import Base
+from anfilada.db.base import Base, TimestampMixin
 
 
 class QuestMode(enum.StrEnum):
@@ -29,3 +41,17 @@ class Quest(Base):
     story_ru: Mapped[str] = mapped_column(String(2000))
     story_en: Mapped[str] = mapped_column(String(2000))
     picture_file: Mapped[str | None] = mapped_column(String(200), default=None)
+
+
+class QuestCompletion(Base, TimestampMixin):
+    """One row per (user, quest): a quest pays out the first time it is solved only."""
+
+    __tablename__ = "quest_completion"
+    __table_args__ = (UniqueConstraint("user_id", "quest_id", name="uq_quest_completion"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("user.id"), index=True)
+    quest_id: Mapped[str] = mapped_column(ForeignKey("quest.id"), index=True)
+    idempotency_key: Mapped[str] = mapped_column(String(64))
+    # Client clock. Fine for display and ordering, never trusted for rewards.
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

@@ -31,3 +31,8 @@ class AuthError(DomainError):
 class WrongCheckinAnswerError(DomainError):
     code = "wrong_checkin_answer"
     status_code = 400
+
+
+class WrongQuestAnswerError(DomainError):
+    code = "wrong_quest_answer"
+    status_code = 400
