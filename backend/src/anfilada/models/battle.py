@@ -28,6 +28,7 @@ class BattleStatus(enum.StrEnum):
     WAITING = "waiting"
     ACTIVE = "active"
     FINISHED = "finished"
+    CANCELLED = "cancelled"  # by its creator, before anyone joined
 
 
 class RoundKind(enum.StrEnum):

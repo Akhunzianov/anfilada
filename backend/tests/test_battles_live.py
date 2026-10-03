@@ -34,6 +34,8 @@ def live_client(
     add_battle_content(session, course)
     monkeypatch.setattr(get_settings(), "battle_countdown_seconds", 0.01)
     monkeypatch.setattr(get_settings(), "battle_round_seconds", ROUND_SECONDS)
+    monkeypatch.setattr(get_settings(), "battle_tick_seconds", 0.01)
+    monkeypatch.setattr(get_settings(), "battle_result_seconds", 0.01)
 
     def _factory() -> AbstractContextManager[Session]:
         return nullcontext(session)
@@ -192,3 +194,35 @@ def test_live_socket_rejects_bad_tokens_outsiders_and_async_battles(
     ):
         pass
     assert wrong_mode.value.code == 4409
+
+
+def test_the_countdown_ticks_once_a_second(
+    live_client: TestClient,
+    session: Session,
+    user: User,
+    rival: User,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(get_settings(), "battle_countdown_seconds", 3)
+    monkeypatch.setattr(get_settings(), "battle_tick_seconds", 0.01)
+    code = _create_live(live_client, user, rival)
+
+    with live_client.websocket_connect(_url(code, user)) as me:
+        me.receive_json()
+        with live_client.websocket_connect(_url(code, rival)) as them:
+            them.receive_json()
+            me.receive_json()
+            ticks = [me.receive_json() for _ in range(3)]
+
+    assert ticks == [{"type": "countdown", "seconds": s} for s in (3, 2, 1)]
+
+
+def test_a_waiting_live_battle_tells_the_player_when_it_is_cancelled(
+    live_client: TestClient, user: User
+) -> None:
+    code = _create_live(live_client, user, None)
+
+    with live_client.websocket_connect(_url(code, user)) as me:
+        assert me.receive_json()["status"] == "waiting"
+        assert live_client.post(f"/battles/{code}/cancel", headers=headers_for(user)).is_success
+        assert me.receive_json() == {"type": "cancelled"}

@@ -9,6 +9,8 @@ from sqlalchemy.orm import Session
 
 from anfilada.core.config import get_settings
 from anfilada.core.errors import (
+    BattleAlreadyStartedError,
+    BattleCancelledError,
     BattleFullError,
     BattleNotActiveError,
     BattleRoundAlreadyAnsweredError,
@@ -130,12 +132,28 @@ def find_battle(session: Session, code: str) -> Battle:
 
 def join_battle(session: Session, *, user_id: UUID, code: str) -> Battle:
     battle = find_battle(session, code)
+    if battle.status is BattleStatus.CANCELLED:
+        raise BattleCancelledError("This battle was cancelled")
     if any(p.user_id == user_id for p in battle.players):
         return battle
     if len(battle.players) >= MAX_PLAYERS:
         raise BattleFullError("This battle already has two players")
     battle.players.append(BattlePlayer(user_id=user_id))
     battle.status = BattleStatus.ACTIVE
+    session.flush()
+    return battle
+
+
+def cancel_battle(session: Session, *, user_id: UUID, code: str) -> Battle:
+    """Calls off a battle nobody has joined yet. Once a second player is in, it is a
+    real game and can only be played out."""
+    battle = find_battle(session, code)
+    find_player(battle, user_id)
+    if battle.status is BattleStatus.CANCELLED:
+        return battle
+    if battle.status is not BattleStatus.WAITING:
+        raise BattleAlreadyStartedError("This battle has already started")
+    battle.status = BattleStatus.CANCELLED
     session.flush()
     return battle
 
@@ -182,7 +200,7 @@ def record_answer(
             return
         raise BattleRoundAlreadyAnsweredError("You already answered this round")
 
-    if battle.status is BattleStatus.FINISHED:
+    if battle.status in (BattleStatus.FINISHED, BattleStatus.CANCELLED):
         raise BattleNotActiveError("This battle is over")
     points = points_for(rnd.kind, answer=rnd.answer, value=value)
     if battle.mode is BattleMode.LIVE:
@@ -284,7 +302,7 @@ def recent_battles(session: Session, user_id: UUID) -> list[Battle]:
         session.scalars(
             select(Battle)
             .join(BattlePlayer)
-            .where(BattlePlayer.user_id == user_id)
+            .where(BattlePlayer.user_id == user_id, Battle.status != BattleStatus.CANCELLED)
             .order_by(Battle.created_at.desc())
             .limit(RECENT_BATTLES)
         )

@@ -321,3 +321,62 @@ def test_my_battles_lists_recent_battles_newest_first(
     r = client.get("/battles", headers=auth_headers)
     assert r.status_code == 200
     assert [b["code"] for b in r.json()] == [second, first]
+
+
+def test_a_battle_waiting_for_a_friend_can_be_cancelled(
+    client: TestClient, auth_headers: dict[str, str], battle_course: Course
+) -> None:
+    code = _create(client, auth_headers)["code"]
+
+    r = client.post(f"/battles/{code}/cancel", headers=auth_headers)
+
+    assert r.status_code == 200
+    assert r.json()["status"] == "cancelled"
+    listed = client.get("/battles", headers=auth_headers).json()
+    assert code not in [b["code"] for b in listed]
+
+
+def test_a_cancelled_battle_cannot_be_joined_or_answered(
+    client: TestClient,
+    auth_headers: dict[str, str],
+    rival_headers: dict[str, str],
+    battle_course: Course,
+) -> None:
+    state = _create(client, auth_headers)
+    client.post(f"/battles/{state['code']}/cancel", headers=auth_headers)
+
+    joined = client.post(f"/battles/{state['code']}/join", headers=rival_headers)
+    assert joined.status_code == 409
+    assert joined.json()["code"] == "battle_cancelled"
+
+    answered = client.post(
+        f"/battles/{state['code']}/answers",
+        json={"round_index": 0, "value": 0, "idempotency_key": "cancelled-0001"},
+        headers=auth_headers,
+    )
+    assert answered.status_code == 409
+
+
+def test_a_battle_that_has_started_cannot_be_cancelled(
+    client: TestClient,
+    auth_headers: dict[str, str],
+    rival_headers: dict[str, str],
+    battle_course: Course,
+) -> None:
+    code = _create(client, auth_headers)["code"]
+    client.post(f"/battles/{code}/join", headers=rival_headers)
+
+    r = client.post(f"/battles/{code}/cancel", headers=auth_headers)
+
+    assert r.status_code == 409
+    assert r.json()["code"] == "battle_already_started"
+
+
+def test_only_a_player_can_cancel(
+    client: TestClient,
+    auth_headers: dict[str, str],
+    rival_headers: dict[str, str],
+    battle_course: Course,
+) -> None:
+    code = _create(client, auth_headers)["code"]
+    assert client.post(f"/battles/{code}/cancel", headers=rival_headers).status_code == 403

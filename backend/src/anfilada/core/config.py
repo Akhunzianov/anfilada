@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     # Live battles. Tests shrink these so a whole battle plays out in well under a second.
     battle_round_seconds: float = 15.0
     battle_countdown_seconds: float = 3.0
+    # One countdown number per tick ("3", "2", "1"), so both players see it count down.
+    battle_tick_seconds: float = 1.0
+    # How long a round's result stays up before the next round, so it can be read.
+    battle_result_seconds: float = 3.0
 
 
 @lru_cache

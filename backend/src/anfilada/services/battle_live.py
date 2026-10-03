@@ -120,10 +120,9 @@ class LiveBattles:
     async def _run(self, code: str, room: _Room, sessions: SessionFactory) -> None:
         settings = get_settings()
         try:
-            await self._broadcast(
-                room, {"type": "countdown", "seconds": math.ceil(settings.battle_countdown_seconds)}
-            )
-            await asyncio.sleep(settings.battle_countdown_seconds)
+            for seconds in range(math.ceil(settings.battle_countdown_seconds), 0, -1):
+                await self._broadcast(room, {"type": "countdown", "seconds": seconds})
+                await asyncio.sleep(settings.battle_tick_seconds)
             with sessions() as session:
                 battle = battles.find_battle(session, code)
                 pending = [r.index for r in battle.rounds if r.resolved_at is None]
@@ -174,6 +173,17 @@ class LiveBattles:
                 "totals": {str(p.user_id): p.score for p in battle.players},
             }
         await self._broadcast(room, result)
+        await asyncio.sleep(get_settings().battle_result_seconds)
+
+    async def cancelled(self, code: str) -> None:
+        """Tells anyone waiting in a cancelled battle, and closes their sockets."""
+        room = self._rooms.pop(code, None)
+        if room is None:
+            return
+        await self._broadcast(room, {"type": "cancelled"})
+        for websocket in list(room.connections.values()):
+            with contextlib.suppress(RuntimeError, OSError):
+                await websocket.close()
 
     async def _send(self, room: _Room, user_id: UUID, message: dict[str, Any]) -> None:
         websocket = room.connections.get(user_id)

@@ -75,3 +75,11 @@ class BattleRoundNotOpenError(ConflictError):
 
 class BattleRoundAlreadyAnsweredError(ConflictError):
     code = "battle_round_already_answered"
+
+
+class BattleCancelledError(ConflictError):
+    code = "battle_cancelled"
+
+
+class BattleAlreadyStartedError(ConflictError):
+    code = "battle_already_started"

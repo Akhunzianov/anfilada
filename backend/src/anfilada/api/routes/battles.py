@@ -1,5 +1,6 @@
 from typing import Annotated
 
+from anyio import from_thread
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect, status
 from pydantic import ValidationError
 
@@ -45,6 +46,15 @@ def get_battle(code: str, user: CurrentUser, session: SessionDep) -> BattleState
 def join_battle(code: str, user: CurrentUser, session: SessionDep) -> BattleState:
     joined = battle.join_battle(session, user_id=user.id, code=code)
     return battle.battle_state(session, joined, user.id)
+
+
+@router.post("/{code}/cancel", response_model=BattleState)
+def cancel_battle(code: str, user: CurrentUser, session: SessionDep) -> BattleState:
+    """Calls off a battle nobody has joined yet, and tells a creator waiting live."""
+    cancelled = battle.cancel_battle(session, user_id=user.id, code=code)
+    session.commit()
+    from_thread.run(live_battles.cancelled, cancelled.code)
+    return battle.battle_state(session, cancelled, user.id)
 
 
 @router.post("/{code}/answers", response_model=BattleState)
