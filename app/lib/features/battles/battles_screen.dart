@@ -9,6 +9,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'battle_providers.dart';
+import 'battle_widgets.dart';
 
 final _joinCodeProvider = StateProvider.autoDispose<String>((ref) => '');
 
@@ -72,8 +73,7 @@ class BattlesScreen extends ConsumerWidget {
             title: l10n.battleLive,
             subtitle: l10n.battleLiveHint,
             color: AppColors.questOptions[1],
-            onTap: () => _open(
-                context, () => ref.read(createBattleProvider)(BattleMode.live)),
+            onTap: () => context.push('/battles/new?mode=live'),
           ),
           const SizedBox(height: AppSpacing.md),
           _ModeButton(
@@ -81,8 +81,7 @@ class BattlesScreen extends ConsumerWidget {
             title: l10n.battleTurnBased,
             subtitle: l10n.battleTurnBasedHint,
             color: AppColors.questOptions[0],
-            onTap: () => _open(context,
-                () => ref.read(createBattleProvider)(BattleMode.turnBased)),
+            onTap: () => context.push('/battles/new?mode=async'),
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.battleJoinTitle, style: text.titleLarge),
@@ -179,13 +178,13 @@ class _ModeButton extends StatelessWidget {
   }
 }
 
-class _BattleTile extends StatelessWidget {
+class _BattleTile extends ConsumerWidget {
   const _BattleTile({required this.battle});
 
   final BattleState battle;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final emoji = switch (battle.result) {
       'won' => '🏆',
@@ -205,7 +204,14 @@ class _BattleTile extends StatelessWidget {
               '${battle.opponent?.displayName ?? l10n.battleWaitingForOpponentShort}',
             ),
           ),
-          const Icon(Icons.chevron_right),
+          if (battle.status == BattleStatus.waiting)
+            IconButton(
+              tooltip: l10n.battleCancel,
+              icon: const Icon(Icons.close),
+              onPressed: () => confirmCancelBattle(context, ref, battle.code),
+            )
+          else
+            const Icon(Icons.chevron_right),
         ],
       ),
     );

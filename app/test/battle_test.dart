@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:anfilada/core/api_client.dart';
 import 'package:anfilada/core/api_client_stub.dart';
 import 'package:anfilada/core/models.dart';
+import 'package:anfilada/features/battles/battle_providers.dart';
 
 import 'fixtures.dart';
 
@@ -97,5 +98,56 @@ void main() {
           isA<ApiException>().having((e) => e.code, 'code', 'server_required')),
     );
     expect(api.liveBattleUri('ABC234'), isNull);
+  });
+
+  group('live messages', () {
+    Map<String, Object?> msg(String type, [Map<String, Object?>? extra]) =>
+        {'type': type, ...?extra};
+
+    test('reopening a finished battle shows the result, not "get ready"', () {
+      final view = applyLiveMessage(
+        const LiveBattleView(),
+        msg('state', _state(status: 'finished', result: 'won')),
+        'en',
+      );
+      expect(view.phase, LivePhase.finished);
+      expect(view.state?.result, 'won');
+    });
+
+    test('the countdown follows each tick the server sends', () {
+      var view = const LiveBattleView(phase: LivePhase.waiting);
+      final seen = <int>[];
+      for (final s in [3, 2, 1]) {
+        view = applyLiveMessage(view, msg('countdown', {'seconds': s}), 'en');
+        seen.add(view.countdown);
+      }
+      expect(seen, [3, 2, 1]);
+    });
+
+    test('a round result keeps the right answer to show', () {
+      final view = applyLiveMessage(
+        const LiveBattleView(phase: LivePhase.round),
+        msg('round_result', {
+          'index': 0,
+          'answer': 1634,
+          'answers': [
+            {'user_id': 'u1', 'value': 1634, 'points': 140},
+          ],
+          'totals': {'u1': 140},
+        }),
+        'en',
+      );
+      expect(view.phase, LivePhase.roundResult);
+      expect(view.lastResult?.answer, 1634);
+      expect(view.totals['u1'], 140);
+    });
+
+    test('a cancelled battle says so', () {
+      final view = applyLiveMessage(
+          const LiveBattleView(phase: LivePhase.waiting),
+          msg('cancelled'),
+          'en');
+      expect(view.phase, LivePhase.cancelled);
+    });
   });
 }

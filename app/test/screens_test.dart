@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anfilada/features/auth/auth_screen.dart';
+import 'package:anfilada/core/models.dart';
+import 'package:anfilada/features/battles/battle_setup_screen.dart';
 import 'package:anfilada/features/battles/battles_screen.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
 
@@ -43,12 +45,21 @@ void main() {
     expect(
         find.text('Battles need the game server running on the local network.'),
         findsOneWidget);
+  });
 
-    await tester.tap(find.text('Live battle'));
+  testWidgets('a new battle picks the museum, then the theme', (tester) async {
+    await _pump(tester, const BattleSetupScreen(mode: BattleMode.live));
+    expect(find.text('1. Choose a museum'), findsOneWidget);
+    expect(find.text('The Hermitage'), findsOneWidget);
+    expect(find.text('2. Choose a theme'), findsOneWidget);
+    expect(find.textContaining('Демо-курс'), findsOneWidget,
+        reason: 'course text follows the app language, Russian by default');
+
+    await tester.tap(find.text('Start the battle'));
     await tester.pumpAndSettle();
     expect(
         find.text('Battles need the game server running on the local network.'),
-        findsNWidgets(2),
+        findsOneWidget,
         reason: 'the demo client refuses, and the child is told why');
   });
 }

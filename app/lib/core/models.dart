@@ -380,7 +380,7 @@ class PlaceMap {
 
 enum BattleMode { turnBased, live }
 
-enum BattleStatus { waiting, active, finished }
+enum BattleStatus { waiting, active, finished, cancelled }
 
 class BattleAnswer {
   const BattleAnswer({
@@ -500,6 +500,7 @@ class BattleState {
         status: switch (json['status']) {
           'active' => BattleStatus.active,
           'finished' => BattleStatus.finished,
+          'cancelled' => BattleStatus.cancelled,
           _ => BattleStatus.waiting,
         },
         courseSlug: json['course_slug']! as String,

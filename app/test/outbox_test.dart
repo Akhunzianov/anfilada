@@ -37,6 +37,8 @@ class _OfflineClient implements ApiClient {
   @override
   Future<BattleState> getBattle(String code) => throw UnimplementedError();
   @override
+  Future<BattleState> cancelBattle(String code) => throw UnimplementedError();
+  @override
   Future<List<BattleState>> myBattles() async => const [];
   @override
   Future<BattleState> answerBattle(String code,
@@ -89,6 +91,8 @@ class _AcceptingClient implements ApiClient {
   @override
   Future<BattleState> getBattle(String code) => throw UnimplementedError();
   @override
+  Future<BattleState> cancelBattle(String code) => throw UnimplementedError();
+  @override
   Future<List<BattleState>> myBattles() async => const [];
   @override
   Future<BattleState> answerBattle(String code,
@@ -137,6 +141,8 @@ class _RejectingClient implements ApiClient {
   Future<BattleState> joinBattle(String code) => throw UnimplementedError();
   @override
   Future<BattleState> getBattle(String code) => throw UnimplementedError();
+  @override
+  Future<BattleState> cancelBattle(String code) => throw UnimplementedError();
   @override
   Future<List<BattleState>> myBattles() async => const [];
   @override

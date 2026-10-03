@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/auth/auth_screen.dart';
 import '../features/battles/battle_screen.dart';
+import '../features/battles/battle_setup_screen.dart';
 import '../features/battles/battles_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
@@ -14,6 +15,7 @@ import '../features/visit/course_intro_screen.dart';
 import '../features/visit/course_screen.dart';
 import '../features/visit/hermitage_screen.dart';
 import '../features/visit/map_screen.dart';
+import 'models.dart';
 import 'shell.dart';
 
 /// All routes live here. Slice 1 owns this file; other slices request additions.
@@ -65,6 +67,14 @@ GoRouter buildRouter({
         path: '/quest/:id',
         builder: (context, state) =>
             QuestPlayScreen(questId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/battles/new',
+        builder: (context, state) => BattleSetupScreen(
+          mode: state.uri.queryParameters['mode'] == 'live'
+              ? BattleMode.live
+              : BattleMode.turnBased,
+        ),
       ),
       GoRoute(
         path: '/battle/:code',

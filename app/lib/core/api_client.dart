@@ -59,6 +59,9 @@ abstract interface class ApiClient {
 
   Future<BattleState> createBattle(String courseSlug, BattleMode mode);
   Future<BattleState> joinBattle(String code);
+
+  /// Calls off a battle nobody has joined yet.
+  Future<BattleState> cancelBattle(String code);
   Future<BattleState> getBattle(String code);
   Future<List<BattleState>> myBattles();
 
@@ -212,6 +215,13 @@ class HttpApiClient implements ApiClient {
   Future<BattleState> joinBattle(String code) => _guard(() async {
         final r = await _dio.post<Map<String, Object?>>(
             '/battles/${code.toUpperCase()}/join',
+            options: _options);
+        return _battle(r.data);
+      });
+
+  @override
+  Future<BattleState> cancelBattle(String code) => _guard(() async {
+        final r = await _dio.post<Map<String, Object?>>('/battles/$code/cancel',
             options: _options);
         return _battle(r.data);
       });

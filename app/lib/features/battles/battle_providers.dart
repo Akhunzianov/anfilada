@@ -25,13 +25,21 @@ final battleProvider =
   }
 });
 
-/// Starts a battle on the first course and returns its code.
-final createBattleProvider = Provider<Future<String> Function(BattleMode)>(
-  (ref) => (mode) async {
-    final course = ref.read(bundledContentProvider).courseSlugs.first;
-    final state = await ref.read(apiClientProvider).createBattle(course, mode);
+/// Starts a battle on a course (the theme the child picked) and returns its code.
+final createBattleProvider =
+    Provider<Future<String> Function(String, BattleMode)>(
+  (ref) => (courseSlug, mode) async {
+    final state =
+        await ref.read(apiClientProvider).createBattle(courseSlug, mode);
     ref.invalidate(myBattlesProvider);
     return state.code;
+  },
+);
+
+final cancelBattleProvider = Provider<Future<void> Function(String)>(
+  (ref) => (code) async {
+    await ref.read(apiClientProvider).cancelBattle(code);
+    ref.invalidate(myBattlesProvider);
   },
 );
 
@@ -60,7 +68,15 @@ final answerBattleProvider = Provider<Future<void> Function(String, int, int)>(
 final battleGuessProvider =
     StateProvider.autoDispose.family<int?, (String, int)>((ref, key) => null);
 
-enum LivePhase { connecting, waiting, countdown, round, roundResult, finished }
+enum LivePhase {
+  connecting,
+  waiting,
+  countdown,
+  round,
+  roundResult,
+  finished,
+  cancelled,
+}
 
 class LiveRoundResult {
   const LiveRoundResult({
@@ -138,7 +154,8 @@ class LiveBattleNotifier
       (raw) => _onMessage(jsonDecode(raw as String) as Map<String, Object?>),
       onError: (_) => state = state.copyWith(lostConnection: true),
       onDone: () {
-        if (state.phase != LivePhase.finished) {
+        if (state.phase != LivePhase.finished &&
+            state.phase != LivePhase.cancelled) {
           state = state.copyWith(lostConnection: true);
         }
       },
@@ -150,57 +167,8 @@ class LiveBattleNotifier
     return const LiveBattleView();
   }
 
-  String get _locale => ref.read(localeProvider);
-
   void _onMessage(Map<String, Object?> message) {
-    switch (message['type']) {
-      case 'state':
-        final battle = BattleState.fromJson(message, _locale);
-        state = state.copyWith(
-          state: battle,
-          phase: battle.status == BattleStatus.waiting
-              ? LivePhase.waiting
-              : state.phase == LivePhase.connecting
-                  ? LivePhase.waiting
-                  : state.phase,
-        );
-      case 'countdown':
-        state = state.copyWith(
-          phase: LivePhase.countdown,
-          countdown: message['seconds']! as int,
-        );
-      case 'round':
-        final deadlineMs = message['deadline_ms'] as int? ?? 15000;
-        state = state.copyWith(
-          phase: LivePhase.round,
-          round: BattleRound.fromJson(message, _locale),
-          deadline: DateTime.now().add(Duration(milliseconds: deadlineMs)),
-          answered: false,
-        );
-      case 'round_result':
-        state = state.copyWith(
-          phase: LivePhase.roundResult,
-          lastResult: LiveRoundResult(
-            index: message['index']! as int,
-            answer: message['answer']! as int,
-            answers: [
-              for (final a in message['answers'] as List<Object?>? ?? const [])
-                BattleAnswer.fromJson(a! as Map<String, Object?>),
-            ],
-          ),
-          totals: {
-            for (final entry
-                in (message['totals'] as Map<String, Object?>? ?? const {})
-                    .entries)
-              entry.key: entry.value! as int,
-          },
-        );
-      case 'finished':
-        state = state.copyWith(
-          phase: LivePhase.finished,
-          state: BattleState.fromJson(message, _locale),
-        );
-    }
+    state = applyLiveMessage(state, message, ref.read(localeProvider));
   }
 
   void answer(int value) {
@@ -213,6 +181,69 @@ class LiveBattleNotifier
     }));
     state = state.copyWith(answered: true);
   }
+}
+
+/// How one server message changes what the live battle screen shows. Kept apart from
+/// the socket so it can be tested on its own.
+LiveBattleView applyLiveMessage(
+  LiveBattleView view,
+  Map<String, Object?> message,
+  String locale,
+) {
+  switch (message['type']) {
+    case 'state':
+      final battle = BattleState.fromJson(message, locale);
+      return view.copyWith(
+        state: battle,
+        // Reconnecting to a battle that is already over must not say "get ready".
+        phase: switch (battle.status) {
+          BattleStatus.finished => LivePhase.finished,
+          BattleStatus.cancelled => LivePhase.cancelled,
+          BattleStatus.waiting => LivePhase.waiting,
+          BattleStatus.active =>
+            view.phase == LivePhase.connecting ? LivePhase.waiting : view.phase,
+        },
+      );
+    case 'cancelled':
+      return view.copyWith(phase: LivePhase.cancelled);
+    case 'countdown':
+      return view.copyWith(
+        phase: LivePhase.countdown,
+        countdown: message['seconds']! as int,
+      );
+    case 'round':
+      final deadlineMs = message['deadline_ms'] as int? ?? 15000;
+      return view.copyWith(
+        phase: LivePhase.round,
+        round: BattleRound.fromJson(message, locale),
+        deadline: DateTime.now().add(Duration(milliseconds: deadlineMs)),
+        answered: false,
+      );
+    case 'round_result':
+      return view.copyWith(
+        phase: LivePhase.roundResult,
+        lastResult: LiveRoundResult(
+          index: message['index']! as int,
+          answer: message['answer']! as int,
+          answers: [
+            for (final a in message['answers'] as List<Object?>? ?? const [])
+              BattleAnswer.fromJson(a! as Map<String, Object?>),
+          ],
+        ),
+        totals: {
+          for (final entry
+              in (message['totals'] as Map<String, Object?>? ?? const {})
+                  .entries)
+            entry.key: entry.value! as int,
+        },
+      );
+    case 'finished':
+      return view.copyWith(
+        phase: LivePhase.finished,
+        state: BattleState.fromJson(message, locale),
+      );
+  }
+  return view;
 }
 
 final liveBattleProvider = NotifierProvider.autoDispose

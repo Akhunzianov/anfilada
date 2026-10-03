@@ -151,6 +151,9 @@ class StubApiClient implements ApiClient {
   Future<BattleState> joinBattle(String code) => Future.error(_needsServer);
 
   @override
+  Future<BattleState> cancelBattle(String code) => Future.error(_needsServer);
+
+  @override
   Future<BattleState> getBattle(String code) => Future.error(_needsServer);
 
   @override

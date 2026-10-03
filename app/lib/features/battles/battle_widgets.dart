@@ -12,9 +12,12 @@ import 'battle_providers.dart';
 
 /// The battle's code in big letters, to read out to a friend.
 class BattleCodeCard extends StatelessWidget {
-  const BattleCodeCard({required this.code, super.key});
+  const BattleCodeCard({required this.code, this.onCancel, super.key});
 
   final String code;
+
+  /// Shown while nobody has joined: the creator may call the battle off.
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +46,150 @@ class BattleCodeCard extends StatelessWidget {
                 onPressed: () => Clipboard.setData(ClipboardData(text: code)),
               ),
             ],
+          ),
+          if (onCancel != null)
+            TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: AppColors.goldLight),
+              onPressed: onCancel,
+              icon: const Icon(Icons.close),
+              label: Text(l10n.battleCancel),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Asks before calling a battle off, then cancels it and goes back to the hub.
+Future<void> confirmCancelBattle(
+  BuildContext context,
+  WidgetRef ref,
+  String code,
+) async {
+  final l10n = AppL10n.of(context);
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.battleCancelQuestion),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.battleKeep),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.battleCancel),
+        ),
+      ],
+    ),
+  );
+  if (yes != true) return;
+  await ref.read(cancelBattleProvider)(code);
+  if (context.mounted) context.go('/battles');
+}
+
+/// Every round once the battle is over: the question, the right answer, and what each
+/// player answered and scored.
+class BattleReview extends StatelessWidget {
+  const BattleReview({required this.battle, super.key});
+
+  final BattleState battle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.battleReview, style: text.titleLarge),
+        const SizedBox(height: AppSpacing.sm),
+        for (final round in battle.rounds) ...[
+          _ReviewRound(battle: battle, round: round),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ],
+    );
+  }
+}
+
+class _ReviewRound extends StatelessWidget {
+  const _ReviewRound({required this.battle, required this.round});
+
+  final BattleState battle;
+  final BattleRound round;
+
+  String _shown(int? value) {
+    if (value == null) return '—';
+    if (round.isYear) return '$value';
+    return value >= 0 && value < round.options.length
+        ? round.options[value]
+        : '—';
+  }
+
+  BattleAnswer? _answerOf(String? userId) {
+    for (final a in round.answers) {
+      if (a.userId == userId) return a;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    final mine = _answerOf(battle.me);
+    final theirs = _answerOf(battle.opponent?.userId);
+    Widget line(String who, BattleAnswer? a) {
+      final scored = (a?.points ?? 0) > 0;
+      return Row(
+        children: [
+          Icon(scored ? Icons.check_circle : Icons.cancel,
+              size: 18, color: scored ? AppColors.success : AppColors.danger),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(child: Text('$who: ${_shown(a?.value)}')),
+          Text('+${a?.points ?? 0}', style: text.labelLarge),
+        ],
+      );
+    }
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.battleRound(round.index + 1),
+              style: text.labelLarge?.copyWith(color: AppColors.muted)),
+          Text(round.prompt, maxLines: 3, style: text.bodyMedium),
+          const SizedBox(height: AppSpacing.sm),
+          Text('${l10n.battleRightAnswer}: ${_shown(round.answer)}',
+              style: text.titleMedium?.copyWith(color: AppColors.palaceGreen)),
+          const SizedBox(height: AppSpacing.xs),
+          line(battle.myPlayer?.displayName ?? '', mine),
+          if (battle.opponent case final opponent?)
+            line(opponent.displayName, theirs),
+        ],
+      ),
+    );
+  }
+}
+
+/// Shown for a battle that was called off before it started.
+class BattleCancelledCard extends StatelessWidget {
+  const BattleCancelledCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    return AppCard(
+      child: Column(
+        children: [
+          const Text('🚫', style: TextStyle(fontSize: 48)),
+          const SizedBox(height: AppSpacing.sm),
+          Text(l10n.battleCancelled, textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.md),
+          FilledButton(
+            onPressed: () => context.go('/battles'),
+            child: Text(l10n.battlePlayAgain),
           ),
         ],
       ),

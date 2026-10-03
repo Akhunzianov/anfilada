@@ -28,10 +28,43 @@ class BattleScreen extends ConsumerWidget {
           retryLabel: l10n.commonRetry,
           onRetry: () => ref.invalidate(battleProvider(code)),
         ),
-        data: (state) => state.mode == BattleMode.live
-            ? _LiveBattle(code: code)
-            : _TurnBasedBattle(battle: state),
+        data: (state) => switch (state.status) {
+          BattleStatus.finished => _BattleOver(battle: state),
+          BattleStatus.cancelled => const Padding(
+              padding: EdgeInsets.all(AppSpacing.md),
+              child: BattleCancelledCard(),
+            ),
+          _ => state.mode == BattleMode.live
+              ? _LiveBattle(code: code)
+              : _TurnBasedBattle(battle: state),
+        },
       ),
+    );
+  }
+}
+
+/// A finished battle: who won, the scores, and every round with its right answer.
+class _BattleOver extends StatelessWidget {
+  const _BattleOver({required this.battle});
+
+  final BattleState battle;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      children: [
+        BattleResultCard(battle: battle),
+        const SizedBox(height: AppSpacing.md),
+        Scoreboard(
+          me: battle.myPlayer?.displayName ?? '',
+          opponent: battle.opponent?.displayName,
+          myScore: battle.myPlayer?.score ?? 0,
+          opponentScore: battle.opponent?.score ?? 0,
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        BattleReview(battle: battle),
+      ],
     );
   }
 }
@@ -52,10 +85,11 @@ class _TurnBasedBattle extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        if (battle.status == BattleStatus.finished)
-          BattleResultCard(battle: battle)
-        else if (battle.opponent == null)
-          BattleCodeCard(code: battle.code),
+        if (battle.opponent == null)
+          BattleCodeCard(
+            code: battle.code,
+            onCancel: () => confirmCancelBattle(context, ref, battle.code),
+          ),
         const SizedBox(height: AppSpacing.md),
         Scoreboard(
           me: battle.myPlayer?.displayName ?? '',
@@ -64,19 +98,18 @@ class _TurnBasedBattle extends ConsumerWidget {
           opponentScore: battle.opponent?.score ?? 0,
         ),
         const SizedBox(height: AppSpacing.md),
-        if (battle.status != BattleStatus.finished)
-          if (next != null)
-            RoundCard(
-              key: ValueKey(next.index),
-              code: battle.code,
-              round: next,
-              onAnswer: (value) => ref.read(answerBattleProvider)(
-                  battle.code, next.index, value),
-            )
-          else
-            AppCard(
-              child: Text(l10n.battleAllAnswered, textAlign: TextAlign.center),
-            ),
+        if (next != null)
+          RoundCard(
+            key: ValueKey(next.index),
+            code: battle.code,
+            round: next,
+            onAnswer: (value) =>
+                ref.read(answerBattleProvider)(battle.code, next.index, value),
+          )
+        else
+          AppCard(
+            child: Text(l10n.battleAllAnswered, textAlign: TextAlign.center),
+          ),
         for (final round in resolved.reversed) ...[
           const SizedBox(height: AppSpacing.sm),
           _ResolvedRound(battle: battle, round: round),
@@ -144,12 +177,17 @@ class _LiveBattle extends ConsumerWidget {
       children: [
         if (view.lostConnection)
           UnverifiedContentBanner(message: l10n.battleConnectionLost),
-        if (view.phase == LivePhase.finished && battle != null)
+        if (view.phase == LivePhase.cancelled)
+          const BattleCancelledCard()
+        else if (view.phase == LivePhase.finished && battle != null)
           BattleResultCard(battle: battle)
         else if (opponent == null)
-          BattleCodeCard(code: code),
+          BattleCodeCard(
+            code: code,
+            onCancel: () => confirmCancelBattle(context, ref, code),
+          ),
         const SizedBox(height: AppSpacing.md),
-        if (battle != null)
+        if (battle != null && view.phase != LivePhase.cancelled)
           Scoreboard(
             me: battle.myPlayer?.displayName ?? '',
             opponent: opponent?.displayName,
@@ -203,7 +241,9 @@ class _LiveBattle extends ConsumerWidget {
               ],
             ),
           LivePhase.roundResult => _LiveRoundResult(view: view),
-          LivePhase.finished => const SizedBox.shrink(),
+          LivePhase.finished when battle != null =>
+            BattleReview(battle: battle),
+          LivePhase.finished || LivePhase.cancelled => const SizedBox.shrink(),
         },
       ],
     );
