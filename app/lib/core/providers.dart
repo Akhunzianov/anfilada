@@ -98,7 +98,10 @@ final pendingVisitsProvider =
     StateProvider<List<OutboxEvent>>((ref) => const []);
 
 final pendingHallSlugsProvider = Provider<Set<String>>(
-  (ref) => {for (final e in ref.watch(pendingVisitsProvider)) e.hallSlug},
+  (ref) => {
+    for (final e in ref.watch(pendingVisitsProvider))
+      if (e.kind == OutboxKind.checkin) e.hallSlug,
+  },
 );
 
 Course _withPendingVisits(Course course, Set<String> pendingSlugs) {
@@ -127,6 +130,22 @@ final courseViewProvider =
       .whenData((course) => _withPendingVisits(course, pending));
 });
 
+/// Quests the server has accepted for this user.
+final solvedQuestIdsServerProvider = FutureProvider<Set<String>>(
+  (ref) => ref.watch(apiClientProvider).getSolvedQuestIds(),
+);
+
+/// Quests solved: accepted by the server, plus solved here and waiting to sync.
+final solvedQuestIdsProvider = Provider<Set<String>>((ref) {
+  final server =
+      ref.watch(solvedQuestIdsServerProvider).valueOrNull ?? const <String>{};
+  return {
+    ...server,
+    for (final e in ref.watch(pendingVisitsProvider))
+      if (e.kind == OutboxKind.quest && e.questId != null) e.questId!,
+  };
+});
+
 /// Flushes the outbox and refreshes whatever the server's answer changed. When the
 /// flush did not reach the server, nothing is refetched: the screens keep showing the
 /// last copy plus the pending check-ins.
@@ -139,6 +158,7 @@ final syncOutboxProvider = Provider<Future<FlushResult> Function()>(
       ref.invalidate(coursesProvider);
       ref.invalidate(courseProvider);
       ref.invalidate(profileProvider);
+      ref.invalidate(solvedQuestIdsServerProvider);
     }
     return result;
   },

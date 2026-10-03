@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/quests/quest_play_screen.dart';
+import '../features/quests/quests_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/shop/shop_screen.dart';
 import '../features/visit/course_intro_screen.dart';
@@ -28,6 +30,18 @@ GoRouter buildRouter() {
             builder: (context, state) => const ProfileScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/course/:slug/quests',
+        builder: (context, state) => QuestsScreen(
+          courseSlug: state.pathParameters['slug']!,
+          hallSlug: state.uri.queryParameters['hall'],
+        ),
+      ),
+      GoRoute(
+        path: '/quest/:id',
+        builder: (context, state) =>
+            QuestPlayScreen(questId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/map',

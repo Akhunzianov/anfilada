@@ -179,6 +179,8 @@ class Profile {
 /// A user action recorded locally first and synced later. The idempotency key is
 /// generated on the device so that a retry after losing signal cannot double-award.
 /// See docs/adr/0002-offline-first.md.
+enum OutboxKind { checkin, quest }
+
 class OutboxEvent {
   const OutboxEvent({
     required this.hallSlug,
@@ -186,21 +188,68 @@ class OutboxEvent {
     required this.occurredAt,
     required this.idempotencyKey,
     this.answer,
+    this.kind = OutboxKind.checkin,
+    this.questId,
+    this.answerIndex,
   });
 
+  /// The hall a check-in is for, or the hall a quest is set in.
   final String hallSlug;
   final VisitMode mode;
   final DateTime occurredAt;
   final String idempotencyKey;
   final String? answer;
+  final OutboxKind kind;
 
-  Map<String, Object?> toJson() => {
-        'hall_slug': hallSlug,
-        'mode': mode.name,
-        'answer': answer,
-        'occurred_at': occurredAt.toUtc().toIso8601String(),
-        'idempotency_key': idempotencyKey,
+  /// Set for quest events only.
+  final String? questId;
+  final int? answerIndex;
+
+  Map<String, Object?> toJson() => switch (kind) {
+        OutboxKind.checkin => {
+            'kind': 'checkin',
+            'hall_slug': hallSlug,
+            'mode': mode.name,
+            'answer': answer,
+            'occurred_at': occurredAt.toUtc().toIso8601String(),
+            'idempotency_key': idempotencyKey,
+          },
+        OutboxKind.quest => {
+            'kind': 'quest',
+            'quest_id': questId,
+            'answer_index': answerIndex,
+            'occurred_at': occurredAt.toUtc().toIso8601String(),
+            'idempotency_key': idempotencyKey,
+          },
       };
+}
+
+enum QuestMode { hall, anywhere }
+
+/// A playful task: find something in a hall, or spot it in a picture. Solving it
+/// unlocks a short true story. See docs/adr/0006-kids-quests-and-battles.md.
+class Quest {
+  const Quest({
+    required this.id,
+    required this.hallSlug,
+    required this.mode,
+    required this.prompt,
+    required this.options,
+    required this.answerIndex,
+    required this.story,
+    required this.storySourceUrl,
+    this.picture,
+  });
+
+  final String id;
+  final String hallSlug;
+  final QuestMode mode;
+  final String prompt;
+  final List<String> options;
+  final int answerIndex;
+  final String story;
+  final String storySourceUrl;
+  final Picture? picture;
 }
 
 class ShopItem {

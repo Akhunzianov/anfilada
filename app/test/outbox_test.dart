@@ -28,6 +28,8 @@ class _OfflineClient implements ApiClient {
   Future<List<ReviewCard>> getExercises(String courseSlug) async =>
       throw UnimplementedError();
   @override
+  Future<Set<String>> getSolvedQuestIds() async => const {};
+  @override
   Future<ShopState> getShop() async => throw UnimplementedError();
   @override
   Future<ShopState> buyItem(String item,
@@ -61,6 +63,8 @@ class _AcceptingClient implements ApiClient {
   Future<List<ReviewCard>> getExercises(String courseSlug) async =>
       throw UnimplementedError();
   @override
+  Future<Set<String>> getSolvedQuestIds() async => const {};
+  @override
   Future<ShopState> getShop() async => throw UnimplementedError();
   @override
   Future<ShopState> buyItem(String item,
@@ -90,6 +94,8 @@ class _RejectingClient implements ApiClient {
   @override
   Future<List<ReviewCard>> getExercises(String courseSlug) async =>
       throw UnimplementedError();
+  @override
+  Future<Set<String>> getSolvedQuestIds() async => const {};
   @override
   Future<ShopState> getShop() async => throw UnimplementedError();
   @override

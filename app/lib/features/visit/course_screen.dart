@@ -8,6 +8,7 @@ import '../../core/providers.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../quests/quest_providers.dart';
 import 'check_in_flow.dart';
 
 /// A course: the hall list with progress, and the check-in entry point.
@@ -243,6 +244,7 @@ class _HallDetails extends ConsumerWidget {
             ],
           ),
         ],
+        _HallQuestsButton(hall: hall),
         if (!hall.visited) ...[
           const SizedBox(height: AppSpacing.md),
           Wrap(
@@ -318,6 +320,41 @@ class _RouteMarker extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// "Quests in this hall: 1/2", shown when the hall has any.
+class _HallQuestsButton extends ConsumerWidget {
+  const _HallQuestsButton({required this.hall});
+
+  final Hall hall;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final content = ref.watch(bundledContentProvider);
+    final solved = ref.watch(solvedQuestIdsProvider);
+    String? courseSlug;
+    var total = 0;
+    var done = 0;
+    for (final slug in content.courseSlugs) {
+      for (final quest in ref.watch(questsProvider(slug))) {
+        if (quest.hallSlug != hall.slug) continue;
+        courseSlug = slug;
+        total++;
+        if (solved.contains(quest.id)) done++;
+      }
+    }
+    if (courseSlug == null) return const SizedBox.shrink();
+    final slug = courseSlug;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: TextButton.icon(
+        onPressed: () => context.push('/course/$slug/quests?hall=${hall.slug}'),
+        icon: const Icon(Icons.travel_explore),
+        label: Text(l10n.questsForHall(done, total)),
       ),
     );
   }

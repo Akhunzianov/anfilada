@@ -52,6 +52,36 @@ BundledContent fixtureContent() => BundledContent({
             _hall('demo.hall.2', '255', 'Demo hall two'),
             _hall('demo.hall.3', '256', 'Demo hall three'),
           ],
+          'quests': [
+            {
+              'id': 'find-the-crab',
+              'hall_slug': 'demo.hall.1',
+              'mode': 'hall',
+              'prompt': _both('Find the crab. What fell over next to it?'),
+              'options': [
+                _both('A golden cup'),
+                _both('A cat'),
+                _both('A hat')
+              ],
+              'answer_index': 0,
+              'story': _both('Crabs were a luxury.'),
+              'story_source_url': 'https://example.org/',
+              'source_url': 'https://example.org/',
+              'verified': false,
+            },
+            {
+              'id': 'spot-the-glasses',
+              'hall_slug': 'demo.hall.2',
+              'mode': 'anywhere',
+              'prompt': _both('What is on her nose?'),
+              'options': [_both('Nothing'), _both('Glasses')],
+              'answer_index': 1,
+              'story': _both('Glasses were rare.'),
+              'story_source_url': 'https://example.org/',
+              'source_url': 'https://example.org/',
+              'verified': false,
+            },
+          ],
           'exercises': [
             _card('demo-1', 'demo.hall.1', 1700),
             _card('demo-2', 'demo.hall.2', 1650),

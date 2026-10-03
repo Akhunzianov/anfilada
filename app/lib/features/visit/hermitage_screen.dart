@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../quests/quest_providers.dart';
 
 /// The Hermitage module. Courses today; activities, duels and the shop become further
 /// modes on this screen in later sprints.
@@ -30,6 +31,10 @@ class HermitageScreen extends ConsumerWidget {
         data: (list) => ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
+            if (list.isNotEmpty) ...[
+              _QuestsEntry(courseSlug: list.first.slug),
+              const SizedBox(height: AppSpacing.md),
+            ],
             const IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -239,4 +244,46 @@ class _ReviewEntry extends StatelessWidget {
         label: AppL10n.of(context).reviewOpen,
         route: '/review',
       );
+}
+
+/// The headline activity for kids: Vasily's quests.
+class _QuestsEntry extends ConsumerWidget {
+  const _QuestsEntry({required this.courseSlug});
+
+  final String courseSlug;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    final quests = ref.watch(questsProvider(courseSlug));
+    final solved = ref.watch(solvedQuestIdsProvider);
+    final done = quests.where((q) => solved.contains(q.id)).length;
+    return GradientHeader(
+      onTap: () => context.push('/course/$courseSlug/quests'),
+      child: Row(
+        children: [
+          const Text('🔎', style: TextStyle(fontSize: 40)),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.questsHeroTitle,
+                    style: text.titleLarge?.copyWith(color: AppColors.card)),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l10n.questsHeroSubtitle,
+                    style: text.bodyMedium?.copyWith(color: AppColors.card)),
+                const SizedBox(height: AppSpacing.xs),
+                Text(l10n.questsProgress(done, quests.length),
+                    style:
+                        text.labelLarge?.copyWith(color: AppColors.goldLight)),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
+      ),
+    );
+  }
 }

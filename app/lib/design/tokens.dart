@@ -30,6 +30,15 @@ abstract final class AppColors {
   static const Color danger = Color(0xFFB3261E);
   static const Color visited = palaceGreen;
 
+  /// Bright answer buttons for kids' quests, one per option.
+  static const List<Color> questOptions = [
+    Color(0xFF3B82C4),
+    Color(0xFFE0703A),
+    Color(0xFF7A55B5),
+    Color(0xFF2E8B72),
+  ];
+  static const Color success = Color(0xFF2E9E5B);
+
   /// Soft shadow for raised cards: warm rather than grey, to sit on ivory.
   static const Color shadow = Color(0x1F5A4A1E);
 }

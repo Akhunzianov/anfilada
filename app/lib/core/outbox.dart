@@ -49,6 +49,25 @@ class Outbox {
     return event;
   }
 
+  /// Records a solved quest. Like [record], local and never waits on the network.
+  OutboxEvent recordQuest({
+    required Quest quest,
+    required int answerIndex,
+  }) {
+    final event = OutboxEvent(
+      kind: OutboxKind.quest,
+      hallSlug: quest.hallSlug,
+      mode:
+          quest.mode == QuestMode.hall ? VisitMode.physical : VisitMode.virtual,
+      occurredAt: DateTime.now(),
+      idempotencyKey: newIdempotencyKey(),
+      questId: quest.id,
+      answerIndex: answerIndex,
+    );
+    _pending.add(event);
+    return event;
+  }
+
   /// Attempts to flush. Removes every event the server answered for: accepted ones are
   /// done, and rejected ones (a wrong check-in answer) would be rejected again on every
   /// retry. Anything unanswered stays queued for the next flush.

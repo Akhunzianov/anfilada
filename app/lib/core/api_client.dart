@@ -25,8 +25,12 @@ abstract interface class ApiClient {
   /// The name the user is shown by. Trimmed; 1–64 characters, as the server checks.
   Future<Profile> updateDisplayName(String name);
 
-  /// Flushes the local outbox. Safe to call repeatedly with the same events.
+  /// Flushes the local outbox — check-ins and solved quests. Safe to call repeatedly
+  /// with the same events.
   Future<Map<String, bool>> syncVisits(List<OutboxEvent> events);
+
+  /// Quests the server has accepted as solved for this user.
+  Future<Set<String>> getSolvedQuestIds();
 
   /// Guess-the-year exercises for a course. Not served by the backend yet (slice 4).
   Future<List<ReviewCard>> getExercises(String courseSlug);
@@ -123,6 +127,16 @@ class HttpApiClient implements ApiClient {
         return {
           for (final item in results.cast<Map<String, Object?>>())
             item['idempotency_key']! as String: item['accepted']! as bool,
+        };
+      });
+
+  @override
+  Future<Set<String>> getSolvedQuestIds() => _guard(() async {
+        final r = await _dio.get<Map<String, Object?>>('/quests/solved',
+            options: _options);
+        return {
+          for (final id in r.data!['quest_ids']! as List<Object?>)
+            id! as String,
         };
       });
 

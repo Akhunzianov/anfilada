@@ -224,6 +224,44 @@ def validate_exercises(course_slugs: set[str], hall_slugs: set[str], report: Rep
         check_pictures(doc, path, report)
 
 
+def validate_quests(course_slugs: set[str], hall_slugs: set[str], report: Report) -> None:
+    schema = load_schema("quest.schema.json")
+    seen_ids: set[str] = set()
+
+    for path in sorted(CONTENT.glob("courses/**/quests.yaml")):
+        where = rel(path)
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            report.error(where, f"invalid YAML: {exc}")
+            continue
+
+        errors = sorted(schema.iter_errors(doc), key=lambda e: list(e.path))
+        for err in errors:
+            location = ".".join(str(p) for p in err.path) or "<root>"
+            report.error(where, f"{location}: {err.message}")
+        if errors:
+            continue
+
+        if doc["course_slug"] not in course_slugs:
+            report.error(where, f"unknown course_slug: {doc['course_slug']}")
+        for quest in doc["quests"]:
+            if quest["id"] in seen_ids:
+                report.error(where, f"duplicate quest id: {quest['id']}")
+            seen_ids.add(quest["id"])
+            if quest["hall_slug"] not in hall_slugs:
+                report.error(where, f"quest {quest['id']} references unknown hall")
+            if quest["answer_index"] >= len(quest["options"]):
+                report.error(where, f"quest {quest['id']}: answer_index out of bounds")
+            if quest["mode"] == "anywhere" and "picture" not in quest:
+                report.error(where, f"quest {quest['id']}: an 'anywhere' quest needs a picture")
+            if not quest["verified"]:
+                report.warn(where, f"quest {quest['id']} is not verified")
+
+        check_translations(doc, where, report)
+        check_pictures(doc, path, report)
+
+
 def validate_maps(course_hall_numbers: set[str], report: Report) -> None:
     schema = load_schema("map.schema.json")
     for path in sorted(CONTENT.glob("places/*/map.yaml")):
@@ -289,6 +327,7 @@ def main() -> int:
     report = Report()
     course_slugs, hall_slugs, hall_numbers = validate_courses(report)
     validate_exercises(course_slugs, hall_slugs, report)
+    validate_quests(course_slugs, hall_slugs, report)
     validate_maps(hall_numbers, report)
 
     for warning in report.warnings:

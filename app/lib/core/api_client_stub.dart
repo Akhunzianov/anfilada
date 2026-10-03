@@ -45,6 +45,12 @@ class StubApiClient implements ApiClient {
   int _xp = 0;
   int _coins = 0;
 
+  final Set<String> _solvedQuests = {};
+
+  // Mirrors QUEST_SOLVED in backend/src/anfilada/services/ledger.py.
+  static const int _questXp = 25;
+  static const int _questCoins = 5;
+
   /// Empty until the user introduces themselves: the stub stands for a fresh install.
   String _displayName = '';
 
@@ -125,9 +131,27 @@ class StubApiClient implements ApiClient {
     if (_isOffline()) throw const ApiException('offline');
     final results = <String, bool>{};
     for (final e in events) {
-      results[e.idempotencyKey] = _processed[e.idempotencyKey] ??= _checkIn(e);
+      results[e.idempotencyKey] = _processed[e.idempotencyKey] ??= _apply(e);
     }
     return _delayed(results);
+  }
+
+  @override
+  Future<Set<String>> getSolvedQuestIds() async => _delayed({..._solvedQuests});
+
+  bool _apply(OutboxEvent e) => switch (e.kind) {
+        OutboxKind.checkin => _checkIn(e),
+        OutboxKind.quest => _solveQuest(e),
+      };
+
+  bool _solveQuest(OutboxEvent e) {
+    final quest = _content.quest(e.questId ?? '', _locale());
+    if (quest == null || e.answerIndex != quest.answerIndex) return false;
+    if (_solvedQuests.add(quest.id)) {
+      _xp += _questXp;
+      _coins += _questCoins;
+    }
+    return true;
   }
 
   bool _checkIn(OutboxEvent e) {

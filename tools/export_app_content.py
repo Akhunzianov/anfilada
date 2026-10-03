@@ -61,6 +61,8 @@ def build() -> dict[str, Any]:
         course = load(course_file)
         exercises_file = course_file.with_name("exercises.yaml")
         course["exercises"] = load(exercises_file)["exercises"] if exercises_file.exists() else []
+        quests_file = course_file.with_name("quests.yaml")
+        course["quests"] = load(quests_file)["quests"] if quests_file.exists() else []
         for picture in picture_objects(course):
             picture["asset"] = f"assets/pictures/{picture.pop('file')}"
         courses.append(course)
@@ -80,9 +82,10 @@ def image_copies() -> dict[Path, Path]:
     copies = {}
     for course_file in sorted(CONTENT.glob("courses/**/course.yaml")):
         docs = [load(course_file)]
-        exercises_file = course_file.with_name("exercises.yaml")
-        if exercises_file.exists():
-            docs.append(load(exercises_file))
+        for extra in ("exercises.yaml", "quests.yaml"):
+            extra_file = course_file.with_name(extra)
+            if extra_file.exists():
+                docs.append(load(extra_file))
         for picture in (p for doc in docs for p in picture_objects(doc)):
             name = picture["file"]
             copies[course_file.parent / "pictures" / name] = PICTURES / name

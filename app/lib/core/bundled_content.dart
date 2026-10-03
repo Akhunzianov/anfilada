@@ -131,6 +131,37 @@ class BundledContent {
     ];
   }
 
+  List<Quest> quests(String courseSlug, String locale) {
+    final json = _courseJson(courseSlug);
+    if (json == null) return const [];
+    return [
+      for (final q in _list(json, 'quests'))
+        Quest(
+          id: q['id']! as String,
+          hallSlug: q['hall_slug']! as String,
+          mode: q['mode'] == 'anywhere' ? QuestMode.anywhere : QuestMode.hall,
+          prompt: _pick(q['prompt'], locale),
+          options: [
+            for (final option in q['options']! as List<Object?>)
+              _pick(option, locale),
+          ],
+          answerIndex: q['answer_index']! as int,
+          story: _pick(q['story'], locale),
+          storySourceUrl: q['story_source_url']! as String,
+          picture: _picture(q['picture'], locale),
+        ),
+    ];
+  }
+
+  Quest? quest(String questId, String locale) {
+    for (final slug in courseSlugs) {
+      for (final quest in quests(slug, locale)) {
+        if (quest.id == questId) return quest;
+      }
+    }
+    return null;
+  }
+
   PlaceMap? map(String place, String locale) {
     for (final json in _list(_json, 'maps')) {
       if (json['place'] != place) continue;

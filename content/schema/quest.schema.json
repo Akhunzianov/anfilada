@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anfilada.local/schema/quest.schema.json",
+  "title": "Quests for one course",
+  "description": "Playful tasks for kids: find something in a hall (mode 'hall', needs being there) or spot it in a picture (mode 'anywhere', also used in battles). Every quest unlocks a short true story. The answer must be checkable from source_url (usually the painting's image page); the story from story_source_url. See docs/adr/0006-kids-quests-and-battles.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "course_slug",
+    "quests"
+  ],
+  "properties": {
+    "course_slug": {
+      "type": "string"
+    },
+    "quests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "hall_slug",
+          "mode",
+          "prompt",
+          "options",
+          "answer_index",
+          "story",
+          "story_source_url",
+          "source_url",
+          "verified"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "hall_slug": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "hall",
+              "anywhere"
+            ],
+            "description": "'hall': answerable only by looking around the room; its picture is shown after solving. 'anywhere': the picture is shown with the question, so it can be played online and in battles."
+          },
+          "prompt": {
+            "$ref": "#/$defs/localised"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/localised"
+            }
+          },
+          "answer_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "story": {
+            "$ref": "#/$defs/localised",
+            "description": "One or two sentences, true, for kids."
+          },
+          "story_source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "picture": {
+            "$ref": "#/$defs/picture"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Where the answer can be checked, e.g. the painting's image page."
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "picture": {
+      "description": "A freely licensed image bundled with the app: public domain or openly licensed files (e.g. Wikimedia Commons, PD-Art), never the museum's own photographs. The app shows the author and licence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "caption",
+        "author",
+        "license",
+        "source_url"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+\\.(jpg|png)$",
+          "description": "In the course's pictures/ folder; copied into the app by tools/export_app_content.py."
+        },
+        "caption": {
+          "$ref": "#/$defs/localised"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The file's own page, where the licence is stated."
+        }
+      }
+    },
+    "localised": {
+      "description": "Every user-visible string is bilingual. A missing locale fails CI.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ru",
+        "en"
+      ],
+      "properties": {
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
