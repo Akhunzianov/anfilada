@@ -30,6 +30,23 @@ class _OfflineClient implements ApiClient {
   @override
   Future<Set<String>> getSolvedQuestIds() async => const {};
   @override
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+      throw UnimplementedError();
+  @override
+  Future<BattleState> joinBattle(String code) => throw UnimplementedError();
+  @override
+  Future<BattleState> getBattle(String code) => throw UnimplementedError();
+  @override
+  Future<List<BattleState>> myBattles() async => const [];
+  @override
+  Future<BattleState> answerBattle(String code,
+          {required int roundIndex,
+          required int value,
+          required String idempotencyKey}) =>
+      throw UnimplementedError();
+  @override
+  Uri? liveBattleUri(String code) => null;
+  @override
   Future<ShopState> getShop() async => throw UnimplementedError();
   @override
   Future<ShopState> buyItem(String item,
@@ -65,6 +82,23 @@ class _AcceptingClient implements ApiClient {
   @override
   Future<Set<String>> getSolvedQuestIds() async => const {};
   @override
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+      throw UnimplementedError();
+  @override
+  Future<BattleState> joinBattle(String code) => throw UnimplementedError();
+  @override
+  Future<BattleState> getBattle(String code) => throw UnimplementedError();
+  @override
+  Future<List<BattleState>> myBattles() async => const [];
+  @override
+  Future<BattleState> answerBattle(String code,
+          {required int roundIndex,
+          required int value,
+          required String idempotencyKey}) =>
+      throw UnimplementedError();
+  @override
+  Uri? liveBattleUri(String code) => null;
+  @override
   Future<ShopState> getShop() async => throw UnimplementedError();
   @override
   Future<ShopState> buyItem(String item,
@@ -96,6 +130,23 @@ class _RejectingClient implements ApiClient {
       throw UnimplementedError();
   @override
   Future<Set<String>> getSolvedQuestIds() async => const {};
+  @override
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+      throw UnimplementedError();
+  @override
+  Future<BattleState> joinBattle(String code) => throw UnimplementedError();
+  @override
+  Future<BattleState> getBattle(String code) => throw UnimplementedError();
+  @override
+  Future<List<BattleState>> myBattles() async => const [];
+  @override
+  Future<BattleState> answerBattle(String code,
+          {required int roundIndex,
+          required int value,
+          required String idempotencyKey}) =>
+      throw UnimplementedError();
+  @override
+  Uri? liveBattleUri(String code) => null;
   @override
   Future<ShopState> getShop() async => throw UnimplementedError();
   @override

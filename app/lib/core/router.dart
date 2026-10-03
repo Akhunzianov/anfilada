@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/auth_screen.dart';
+import '../features/battles/battle_screen.dart';
+import '../features/battles/battles_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quests/quest_play_screen.dart';
@@ -43,6 +45,10 @@ GoRouter buildRouter({
             builder: (context, state) => const HomeScreen(),
           ),
           GoRoute(
+            path: '/battles',
+            builder: (context, state) => const BattlesScreen(),
+          ),
+          GoRoute(
             path: '/profile',
             builder: (context, state) => const ProfileScreen(),
           ),
@@ -59,6 +65,11 @@ GoRouter buildRouter({
         path: '/quest/:id',
         builder: (context, state) =>
             QuestPlayScreen(questId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/battle/:code',
+        builder: (context, state) =>
+            BattleScreen(code: state.pathParameters['code']!),
       ),
       GoRoute(
         path: '/map',

@@ -162,6 +162,26 @@ class BundledContent {
     return null;
   }
 
+  /// A bundled picture by its file name, e.g. for a battle round that names one.
+  Picture? pictureByFile(String file, String locale) {
+    Picture? found;
+    void look(Object? node) {
+      if (found != null) return;
+      if (node is Map<String, Object?>) {
+        if (node['asset'] == 'assets/pictures/$file') {
+          found = _picture(node, locale);
+          return;
+        }
+        node.values.forEach(look);
+      } else if (node is List<Object?>) {
+        node.forEach(look);
+      }
+    }
+
+    look(_json['courses']);
+    return found;
+  }
+
   PlaceMap? map(String place, String locale) {
     for (final json in _list(_json, 'maps')) {
       if (json['place'] != place) continue;

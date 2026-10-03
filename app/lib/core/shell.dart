@@ -10,7 +10,7 @@ class AppShell extends StatelessWidget {
 
   final Widget child;
 
-  static const List<String> _paths = ['/home', '/profile'];
+  static const List<String> _paths = ['/home', '/battles', '/profile'];
 
   int _indexFor(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
@@ -31,6 +31,11 @@ class AppShell extends StatelessWidget {
             icon: const Icon(Icons.museum_outlined),
             selectedIcon: const Icon(Icons.museum),
             label: l10n.navHome,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.sports_kabaddi_outlined),
+            selectedIcon: const Icon(Icons.sports_kabaddi),
+            label: l10n.battlesTitle,
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline),

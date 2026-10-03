@@ -139,6 +139,35 @@ class StubApiClient implements ApiClient {
   @override
   Future<Set<String>> getSolvedQuestIds() async => _delayed({..._solvedQuests});
 
+  // Battles are between two people, so they need the real server; the demo client
+  // says so and the battle screens explain how to start one.
+  static const ApiException _needsServer = ApiException('server_required');
+
+  @override
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+      Future.error(_needsServer);
+
+  @override
+  Future<BattleState> joinBattle(String code) => Future.error(_needsServer);
+
+  @override
+  Future<BattleState> getBattle(String code) => Future.error(_needsServer);
+
+  @override
+  Future<List<BattleState>> myBattles() async => const [];
+
+  @override
+  Future<BattleState> answerBattle(
+    String code, {
+    required int roundIndex,
+    required int value,
+    required String idempotencyKey,
+  }) =>
+      Future.error(_needsServer);
+
+  @override
+  Uri? liveBattleUri(String code) => null;
+
   bool _apply(OutboxEvent e) => switch (e.kind) {
         OutboxKind.checkin => _checkIn(e),
         OutboxKind.quest => _solveQuest(e),

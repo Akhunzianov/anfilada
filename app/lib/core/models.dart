@@ -377,3 +377,178 @@ class PlaceMap {
   final List<MapLabel> labels;
   final bool verified;
 }
+
+enum BattleMode { turnBased, live }
+
+enum BattleStatus { waiting, active, finished }
+
+class BattleAnswer {
+  const BattleAnswer({
+    required this.userId,
+    required this.value,
+    required this.points,
+  });
+
+  factory BattleAnswer.fromJson(Map<String, Object?> json) => BattleAnswer(
+        userId: json['user_id']! as String,
+        value: json['value']! as int,
+        points: json['points']! as int,
+      );
+
+  final String userId;
+  final int value;
+  final int points;
+}
+
+/// One round of a battle. The right answer and both players' answers are only known
+/// once the round is resolved; until then the server keeps them back.
+class BattleRound {
+  const BattleRound({
+    required this.index,
+    required this.isYear,
+    required this.prompt,
+    required this.options,
+    required this.resolved,
+    required this.answeredBy,
+    required this.answers,
+    this.rangeStart,
+    this.rangeEnd,
+    this.pictureFile,
+    this.answer,
+  });
+
+  factory BattleRound.fromJson(Map<String, Object?> json, String locale) {
+    String pick(Object? localised) =>
+        (localised! as Map<String, Object?>)[locale]! as String;
+    return BattleRound(
+      index: json['index']! as int,
+      isYear: json['kind'] == 'year',
+      prompt: pick(json['prompt']),
+      options: [
+        for (final option in json['options'] as List<Object?>? ?? const [])
+          pick(option),
+      ],
+      rangeStart: json['range_start'] as int?,
+      rangeEnd: json['range_end'] as int?,
+      pictureFile: json['picture'] as String?,
+      resolved: json['resolved'] as bool? ?? false,
+      answer: json['answer'] as int?,
+      answeredBy: {
+        for (final id in json['answered_by'] as List<Object?>? ?? const [])
+          id! as String,
+      },
+      answers: [
+        for (final a in json['answers'] as List<Object?>? ?? const [])
+          BattleAnswer.fromJson(a! as Map<String, Object?>),
+      ],
+    );
+  }
+
+  final int index;
+
+  /// A guess-the-year round (slider) rather than a multiple-choice one.
+  final bool isYear;
+  final String prompt;
+  final List<String> options;
+  final int? rangeStart;
+  final int? rangeEnd;
+  final String? pictureFile;
+  final bool resolved;
+  final int? answer;
+  final Set<String> answeredBy;
+  final List<BattleAnswer> answers;
+}
+
+class BattlePlayer {
+  const BattlePlayer({
+    required this.userId,
+    required this.displayName,
+    required this.score,
+    required this.finished,
+  });
+
+  factory BattlePlayer.fromJson(Map<String, Object?> json) => BattlePlayer(
+        userId: json['user_id']! as String,
+        displayName: json['display_name'] as String? ?? '',
+        score: json['score'] as int? ?? 0,
+        finished: json['finished'] as bool? ?? false,
+      );
+
+  final String userId;
+  final String displayName;
+  final int score;
+  final bool finished;
+}
+
+class BattleState {
+  const BattleState({
+    required this.code,
+    required this.mode,
+    required this.status,
+    required this.courseSlug,
+    required this.rounds,
+    required this.players,
+    required this.me,
+    this.winnerUserId,
+    this.result,
+  });
+
+  factory BattleState.fromJson(Map<String, Object?> json, String locale) =>
+      BattleState(
+        code: json['code']! as String,
+        mode: json['mode'] == 'live' ? BattleMode.live : BattleMode.turnBased,
+        status: switch (json['status']) {
+          'active' => BattleStatus.active,
+          'finished' => BattleStatus.finished,
+          _ => BattleStatus.waiting,
+        },
+        courseSlug: json['course_slug']! as String,
+        rounds: [
+          for (final r in json['rounds'] as List<Object?>? ?? const [])
+            BattleRound.fromJson(r! as Map<String, Object?>, locale),
+        ],
+        players: [
+          for (final p in json['players'] as List<Object?>? ?? const [])
+            BattlePlayer.fromJson(p! as Map<String, Object?>),
+        ],
+        me: json['me']! as String,
+        winnerUserId: json['winner_user_id'] as String?,
+        result: json['result'] as String?,
+      );
+
+  final String code;
+  final BattleMode mode;
+  final BattleStatus status;
+  final String courseSlug;
+  final List<BattleRound> rounds;
+  final List<BattlePlayer> players;
+
+  /// The current user's id, so the client knows which player it is.
+  final String me;
+  final String? winnerUserId;
+
+  /// "won", "lost" or "draw" once finished.
+  final String? result;
+
+  BattlePlayer? get myPlayer {
+    for (final p in players) {
+      if (p.userId == me) return p;
+    }
+    return null;
+  }
+
+  BattlePlayer? get opponent {
+    for (final p in players) {
+      if (p.userId != me) return p;
+    }
+    return null;
+  }
+
+  /// The first round the current user has not answered yet.
+  BattleRound? get nextRoundForMe {
+    for (final round in rounds) {
+      if (!round.answeredBy.contains(me)) return round;
+    }
+    return null;
+  }
+}

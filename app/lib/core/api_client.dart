@@ -56,6 +56,22 @@ abstract interface class ApiClient {
   Future<ShopState> buyItem(String item, {required String idempotencyKey});
 
   Future<ShopState> equipItem(String item);
+
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode);
+  Future<BattleState> joinBattle(String code);
+  Future<BattleState> getBattle(String code);
+  Future<List<BattleState>> myBattles();
+
+  /// Answers a round of a turn-based battle. Live battles answer over the socket.
+  Future<BattleState> answerBattle(
+    String code, {
+    required int roundIndex,
+    required int value,
+    required String idempotencyKey,
+  });
+
+  /// The WebSocket address for a live battle, or null when there is no server.
+  Uri? liveBattleUri(String code);
 }
 
 /// Talks to the real server. Course content comes from the app's bundle, as in the
@@ -175,6 +191,76 @@ class HttpApiClient implements ApiClient {
             item['idempotency_key']! as String: item['accepted']! as bool,
         };
       });
+
+  String _mode(BattleMode mode) => mode == BattleMode.live ? 'live' : 'async';
+
+  BattleState _battle(Map<String, Object?>? json) =>
+      BattleState.fromJson(json!, _locale());
+
+  @override
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+      _guard(() async {
+        final r = await _dio.post<Map<String, Object?>>(
+          '/battles',
+          data: {'course_slug': courseSlug, 'mode': _mode(mode)},
+          options: _options,
+        );
+        return _battle(r.data);
+      });
+
+  @override
+  Future<BattleState> joinBattle(String code) => _guard(() async {
+        final r = await _dio.post<Map<String, Object?>>(
+            '/battles/${code.toUpperCase()}/join',
+            options: _options);
+        return _battle(r.data);
+      });
+
+  @override
+  Future<BattleState> getBattle(String code) => _guard(() async {
+        final r = await _dio.get<Map<String, Object?>>('/battles/$code',
+            options: _options);
+        return _battle(r.data);
+      });
+
+  @override
+  Future<List<BattleState>> myBattles() => _guard(() async {
+        final r = await _dio.get<List<Object?>>('/battles', options: _options);
+        return [
+          for (final b in r.data ?? const [])
+            BattleState.fromJson(b! as Map<String, Object?>, _locale()),
+        ];
+      });
+
+  @override
+  Future<BattleState> answerBattle(
+    String code, {
+    required int roundIndex,
+    required int value,
+    required String idempotencyKey,
+  }) =>
+      _guard(() async {
+        final r = await _dio.post<Map<String, Object?>>(
+          '/battles/$code/answers',
+          data: {
+            'round_index': roundIndex,
+            'value': value,
+            'idempotency_key': idempotencyKey,
+          },
+          options: _options,
+        );
+        return _battle(r.data);
+      });
+
+  @override
+  Uri? liveBattleUri(String code) {
+    final base = Uri.parse(_dio.options.baseUrl);
+    return base.replace(
+      scheme: base.scheme == 'https' ? 'wss' : 'ws',
+      path: '/battles/$code/live',
+      queryParameters: {'token': _session()?.accessToken ?? ''},
+    );
+  }
 
   @override
   Future<Set<String>> getSolvedQuestIds() => _guard(() async {
