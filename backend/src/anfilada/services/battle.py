@@ -1,0 +1,343 @@
+import random
+import secrets
+from datetime import UTC, datetime
+from typing import Any, Literal
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from anfilada.core.config import get_settings
+from anfilada.core.errors import (
+    BattleFullError,
+    BattleNotActiveError,
+    BattleRoundAlreadyAnsweredError,
+    BattleRoundNotOpenError,
+    BattleWrongModeError,
+    NoBattleQuestionsError,
+    NotBattlePlayerError,
+    NotFoundError,
+)
+from anfilada.models.battle import (
+    Battle,
+    BattleAnswer,
+    BattleMode,
+    BattlePlayer,
+    BattleRound,
+    BattleStatus,
+    RoundKind,
+)
+from anfilada.models.content import Course, GuessYearExercise
+from anfilada.models.ledger import EventKind
+from anfilada.models.quest import Quest, QuestMode
+from anfilada.models.user import User
+from anfilada.schemas.battle import BattleState, PlayerState, RoundAnswer, RoundState
+from anfilada.schemas.common import LocalisedText
+from anfilada.services import ledger
+
+ROUND_COUNT = 5
+MAX_PLAYERS = 2
+CODE_LENGTH = 6
+# No 0/O or 1/I: the code is read aloud and typed by kids.
+CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+MAX_POINTS = 100
+YEAR_PENALTY_PER_YEAR = 2
+MAX_SPEED_BONUS = 50
+RECENT_BATTLES = 20
+
+
+def points_for(kind: RoundKind, *, answer: int, value: int) -> int:
+    if kind is RoundKind.CHOICE:
+        return MAX_POINTS if value == answer else 0
+    return max(0, MAX_POINTS - YEAR_PENALTY_PER_YEAR * abs(value - answer))
+
+
+def speed_bonus(*, elapsed_seconds: float, round_seconds: float) -> int:
+    remaining = max(0.0, round_seconds - elapsed_seconds)
+    return round(MAX_SPEED_BONUS * remaining / round_seconds)
+
+
+def as_utc(moment: datetime) -> datetime:
+    # SQLite hands timezone-aware columns back naive; Postgres does not.
+    return moment if moment.tzinfo is not None else moment.replace(tzinfo=UTC)
+
+
+def _localised(ru: str, en: str) -> dict[str, str]:
+    return {"ru": ru, "en": en}
+
+
+def _draw_rounds(session: Session, course_slug: str) -> list[BattleRound]:
+    pool: list[tuple[RoundKind, dict[str, Any], int]] = []
+    for exercise in session.scalars(
+        select(GuessYearExercise).where(GuessYearExercise.course_slug == course_slug)
+    ):
+        question = {
+            "prompt": _localised(exercise.prompt_ru, exercise.prompt_en),
+            "range_start": exercise.range_start,
+            "range_end": exercise.range_end,
+            "picture": exercise.picture_file,
+        }
+        pool.append((RoundKind.YEAR, question, exercise.answer_year))
+    for quest in session.scalars(
+        select(Quest).where(Quest.course_slug == course_slug, Quest.mode == QuestMode.ANYWHERE)
+    ):
+        question = {
+            "prompt": _localised(quest.prompt_ru, quest.prompt_en),
+            "options": quest.options,
+            "picture": quest.picture_file,
+        }
+        pool.append((RoundKind.CHOICE, question, quest.answer_index))
+
+    if not pool:
+        raise NoBattleQuestionsError(f"Course {course_slug} has nothing to battle over yet")
+    drawn = random.sample(pool, k=min(ROUND_COUNT, len(pool)))
+    return [
+        BattleRound(index=index, kind=kind, question=question, answer=answer)
+        for index, (kind, question, answer) in enumerate(drawn)
+    ]
+
+
+def _new_code(session: Session) -> str:
+    while True:
+        code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LENGTH))
+        if session.scalar(select(Battle.id).where(Battle.code == code)) is None:
+            return code
+
+
+def create_battle(session: Session, *, user_id: UUID, course_slug: str, mode: BattleMode) -> Battle:
+    if session.get(Course, course_slug) is None:
+        raise NotFoundError(f"Unknown course: {course_slug}")
+    battle = Battle(
+        code=_new_code(session),
+        course_slug=course_slug,
+        mode=mode,
+        status=BattleStatus.WAITING,
+        created_by=user_id,
+        rounds=_draw_rounds(session, course_slug),
+        players=[BattlePlayer(user_id=user_id)],
+    )
+    session.add(battle)
+    session.flush()
+    return battle
+
+
+def find_battle(session: Session, code: str) -> Battle:
+    battle = session.scalar(select(Battle).where(Battle.code == code.upper()))
+    if battle is None:
+        raise NotFoundError(f"Unknown battle: {code}")
+    return battle
+
+
+def join_battle(session: Session, *, user_id: UUID, code: str) -> Battle:
+    battle = find_battle(session, code)
+    if any(p.user_id == user_id for p in battle.players):
+        return battle
+    if len(battle.players) >= MAX_PLAYERS:
+        raise BattleFullError("This battle already has two players")
+    battle.players.append(BattlePlayer(user_id=user_id))
+    battle.status = BattleStatus.ACTIVE
+    session.flush()
+    return battle
+
+
+def find_player(battle: Battle, user_id: UUID) -> BattlePlayer:
+    for player in battle.players:
+        if player.user_id == user_id:
+            return player
+    raise NotBattlePlayerError("You are not playing in this battle")
+
+
+def _round(battle: Battle, round_index: int) -> BattleRound:
+    if round_index >= len(battle.rounds):
+        raise NotFoundError(f"Battle {battle.code} has no round {round_index}")
+    return battle.rounds[round_index]
+
+
+def _round_answers(battle: Battle, round_index: int) -> list[BattleAnswer]:
+    return [a for a in battle.answers if a.round_index == round_index]
+
+
+def everyone_answered(battle: Battle, round_index: int) -> bool:
+    return len(battle.players) == MAX_PLAYERS and len(_round_answers(battle, round_index)) == len(
+        battle.players
+    )
+
+
+def record_answer(
+    session: Session,
+    battle: Battle,
+    *,
+    user_id: UUID,
+    round_index: int,
+    value: int,
+    idempotency_key: str | None,
+    now: datetime,
+) -> None:
+    """The one place an answer is scored and stored, for both async and live battles."""
+    player = find_player(battle, user_id)
+    rnd = _round(battle, round_index)
+    previous = next((a for a in _round_answers(battle, round_index) if a.user_id == user_id), None)
+    if previous is not None:
+        if idempotency_key is not None and previous.idempotency_key == idempotency_key:
+            return
+        raise BattleRoundAlreadyAnsweredError("You already answered this round")
+
+    if battle.status is BattleStatus.FINISHED:
+        raise BattleNotActiveError("This battle is over")
+    points = points_for(rnd.kind, answer=rnd.answer, value=value)
+    if battle.mode is BattleMode.LIVE:
+        if rnd.started_at is None or rnd.resolved_at is not None:
+            raise BattleRoundNotOpenError("This round is not being played right now")
+        elapsed = (now - as_utc(rnd.started_at)).total_seconds()
+        if points > 0:
+            points += speed_bonus(
+                elapsed_seconds=elapsed, round_seconds=get_settings().battle_round_seconds
+            )
+
+    battle.answers.append(
+        BattleAnswer(
+            round_index=round_index,
+            user_id=user_id,
+            value=value,
+            points=points,
+            answered_at=now,
+            idempotency_key=idempotency_key,
+        )
+    )
+    if battle.mode is BattleMode.ASYNC:
+        player.finished = sum(a.user_id == user_id for a in battle.answers) == len(battle.rounds)
+    if everyone_answered(battle, round_index):
+        resolve_round(session, battle, round_index, now=now)
+    session.flush()
+
+
+def answer_async(
+    session: Session,
+    *,
+    user_id: UUID,
+    code: str,
+    round_index: int,
+    value: int,
+    idempotency_key: str,
+    now: datetime,
+) -> Battle:
+    battle = find_battle(session, code)
+    if battle.mode is not BattleMode.ASYNC:
+        raise BattleWrongModeError("Live battles take answers over the live connection")
+    record_answer(
+        session,
+        battle,
+        user_id=user_id,
+        round_index=round_index,
+        value=value,
+        idempotency_key=idempotency_key,
+        now=now,
+    )
+    return battle
+
+
+def resolve_round(session: Session, battle: Battle, round_index: int, *, now: datetime) -> None:
+    """Reveal a round and bank its points. A player who never answered scores nothing."""
+    rnd = _round(battle, round_index)
+    if rnd.resolved_at is not None:
+        return
+    rnd.resolved_at = now
+    for answer in _round_answers(battle, round_index):
+        find_player(battle, answer.user_id).score += answer.points
+    if all(r.resolved_at is not None for r in battle.rounds):
+        _finish(session, battle, now=now)
+
+
+def _finish(session: Session, battle: Battle, *, now: datetime) -> None:
+    battle.status = BattleStatus.FINISHED
+    battle.finished_at = now
+    for player in battle.players:
+        player.finished = True
+        # The ledger is per user, so the battle id alone makes the key unique per player.
+        ledger.award(
+            session,
+            user_id=player.user_id,
+            kind=EventKind.DUEL_PLAYED,
+            idempotency_key=f"battle-played-{battle.id.hex}",
+            subject=battle.code,
+        )
+    winner = winner_user_id(battle)
+    if winner is not None:
+        ledger.award(
+            session,
+            user_id=winner,
+            kind=EventKind.DUEL_WON,
+            idempotency_key=f"battle-won-{battle.id.hex}",
+            subject=battle.code,
+        )
+
+
+def winner_user_id(battle: Battle) -> UUID | None:
+    if battle.status is not BattleStatus.FINISHED:
+        return None
+    first, second = sorted(battle.players, key=lambda p: p.score, reverse=True)
+    return first.user_id if first.score > second.score else None
+
+
+def recent_battles(session: Session, user_id: UUID) -> list[Battle]:
+    return list(
+        session.scalars(
+            select(Battle)
+            .join(BattlePlayer)
+            .where(BattlePlayer.user_id == user_id)
+            .order_by(Battle.created_at.desc())
+            .limit(RECENT_BATTLES)
+        )
+    )
+
+
+def round_state(battle: Battle, rnd: BattleRound) -> RoundState:
+    answers = _round_answers(battle, rnd.index)
+    resolved = rnd.resolved_at is not None
+    options = rnd.question.get("options")
+    return RoundState(
+        index=rnd.index,
+        kind=rnd.kind,
+        prompt=LocalisedText.model_validate(rnd.question["prompt"]),
+        options=[LocalisedText.model_validate(o) for o in options] if options else None,
+        range_start=rnd.question.get("range_start"),
+        range_end=rnd.question.get("range_end"),
+        picture=rnd.question.get("picture"),
+        resolved=resolved,
+        answer=rnd.answer if resolved else None,
+        answers=[RoundAnswer(user_id=a.user_id, value=a.value, points=a.points) for a in answers]
+        if resolved
+        else None,
+        answered_by=[a.user_id for a in answers],
+    )
+
+
+def battle_state(session: Session, battle: Battle, viewer_id: UUID) -> BattleState:
+    winner = winner_user_id(battle)
+    result: Literal["won", "lost", "draw"] | None = None
+    if battle.status is BattleStatus.FINISHED:
+        result = "draw" if winner is None else ("won" if winner == viewer_id else "lost")
+    names = dict(
+        session.execute(
+            select(User.id, User.display_name).where(
+                User.id.in_([p.user_id for p in battle.players])
+            )
+        ).all()
+    )
+    players = [
+        PlayerState(
+            user_id=p.user_id, display_name=names[p.user_id], score=p.score, finished=p.finished
+        )
+        for p in battle.players
+    ]
+    return BattleState(
+        code=battle.code,
+        mode=battle.mode,
+        status=battle.status,
+        course_slug=battle.course_slug,
+        rounds=[round_state(battle, r) for r in battle.rounds],
+        players=players,
+        me=viewer_id,
+        winner_user_id=winner,
+        result=result,
+    )

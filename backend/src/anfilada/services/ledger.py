@@ -12,6 +12,7 @@ AWARDS: dict[EventKind, dict[Currency, int]] = {
     EventKind.HALL_CHECKIN_PHYSICAL: {Currency.XP: 50, Currency.COINS: 10},
     EventKind.HALL_CHECKIN_VIRTUAL: {Currency.XP: 15, Currency.COINS: 3},
     EventKind.EXERCISE_CORRECT: {Currency.XP: 10, Currency.COINS: 1},
+    EventKind.QUEST_SOLVED: {Currency.XP: 25, Currency.COINS: 5},
     EventKind.COURSE_COMPLETED: {Currency.XP: 200, Currency.COINS: 50},
     EventKind.DUEL_WON: {Currency.XP: 60, Currency.COINS: 15},
     EventKind.DUEL_PLAYED: {Currency.XP: 20, Currency.COINS: 5},

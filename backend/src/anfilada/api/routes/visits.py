@@ -1,12 +1,36 @@
 from fastapi import APIRouter
+from sqlalchemy.orm import Session
 
 from anfilada.api.deps import CurrentUser, SessionDep
 from anfilada.core.errors import DomainError
 from anfilada.models.ledger import Currency
-from anfilada.schemas.visit import EventResult, SyncRequest, SyncResponse
-from anfilada.services import ledger, visit
+from anfilada.models.user import User
+from anfilada.schemas.visit import CheckinEvent, EventResult, SyncEvent, SyncRequest, SyncResponse
+from anfilada.services import ledger, quest, visit
 
 router = APIRouter(prefix="/visits", tags=["visits"])
+
+
+def _apply(session: Session, user: User, event: SyncEvent) -> None:
+    if isinstance(event, CheckinEvent):
+        visit.check_in(
+            session,
+            user_id=user.id,
+            hall_slug=event.hall_slug,
+            mode=event.mode,
+            answer=event.answer,
+            occurred_at=event.occurred_at,
+            idempotency_key=event.idempotency_key,
+        )
+    else:
+        quest.solve(
+            session,
+            user_id=user.id,
+            quest_id=event.quest_id,
+            answer_index=event.answer_index,
+            occurred_at=event.occurred_at,
+            idempotency_key=event.idempotency_key,
+        )
 
 
 @router.post("/sync", response_model=SyncResponse)
@@ -19,15 +43,7 @@ def sync(body: SyncRequest, user: CurrentUser, session: SessionDep) -> SyncRespo
     results: list[EventResult] = []
     for event in body.events:
         try:
-            visit.check_in(
-                session,
-                user_id=user.id,
-                hall_slug=event.hall_slug,
-                mode=event.mode,
-                answer=event.answer,
-                occurred_at=event.occurred_at,
-                idempotency_key=event.idempotency_key,
-            )
+            _apply(session, user, event)
         except DomainError as exc:
             session.flush()
             results.append(

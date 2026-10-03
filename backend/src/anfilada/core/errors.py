@@ -41,3 +41,37 @@ class InsufficientCoinsError(DomainError):
 class ItemNotOwnedError(DomainError):
     code = "item_not_owned"
     status_code = 409
+
+
+class WrongQuestAnswerError(DomainError):
+    code = "wrong_quest_answer"
+    status_code = 400
+
+
+class NotBattlePlayerError(DomainError):
+    code = "battle_not_player"
+    status_code = 403
+
+
+class BattleFullError(ConflictError):
+    code = "battle_full"
+
+
+class NoBattleQuestionsError(ConflictError):
+    code = "battle_no_questions"
+
+
+class BattleWrongModeError(ConflictError):
+    code = "battle_wrong_mode"
+
+
+class BattleNotActiveError(ConflictError):
+    code = "battle_not_active"
+
+
+class BattleRoundNotOpenError(ConflictError):
+    code = "battle_round_not_open"
+
+
+class BattleRoundAlreadyAnsweredError(ConflictError):
+    code = "battle_round_already_answered"
