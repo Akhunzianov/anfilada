@@ -207,6 +207,8 @@ def record_answer(
         if rnd.started_at is None or rnd.resolved_at is not None:
             raise BattleRoundNotOpenError("This round is not being played right now")
         elapsed = (now - as_utc(rnd.started_at)).total_seconds()
+        if elapsed >= get_settings().battle_round_seconds:
+            raise BattleRoundNotOpenError("The round deadline has passed")
         if points > 0:
             points += speed_bonus(
                 elapsed_seconds=elapsed, round_seconds=get_settings().battle_round_seconds

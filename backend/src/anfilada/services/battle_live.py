@@ -76,7 +76,34 @@ class LiveBattles:
                 battle.status is BattleStatus.ACTIVE
                 and len(room.connections) == battles.MAX_PLAYERS
             )
+            current = next(
+                (
+                    rnd
+                    for rnd in battle.rounds
+                    if rnd.started_at is not None and rnd.resolved_at is None
+                ),
+                None,
+            )
+            resumed = None
+            if current is not None and battle.status is BattleStatus.ACTIVE:
+                assert current.started_at is not None
+                elapsed = (utcnow() - battles.as_utc(current.started_at)).total_seconds()
+                remaining = max(0, get_settings().battle_round_seconds - elapsed)
+                question = battles.round_state(battle, current).model_dump(
+                    mode="json", exclude=_ROUND_FIELDS_HIDDEN_WHILE_PLAYING
+                )
+                resumed = {
+                    "type": "round",
+                    **question,
+                    "deadline_ms": int(remaining * 1000),
+                    "answered": any(
+                        answer.user_id == user_id and answer.round_index == current.index
+                        for answer in battle.answers
+                    ),
+                }
         await self._send_each(room, states)
+        if resumed is not None:
+            await self._send(room, user_id, resumed)
         if ready and room.runner is None:
             room.runner = asyncio.create_task(self._run(code, room, sessions))
 

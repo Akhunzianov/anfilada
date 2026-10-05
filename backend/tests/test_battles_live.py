@@ -1,22 +1,29 @@
+import asyncio
 from collections.abc import Iterator
 from contextlib import AbstractContextManager, nullcontext
+from datetime import timedelta
 from typing import Any
+from unittest.mock import AsyncMock
 
 import pytest
+from fastapi import WebSocket
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.websockets import WebSocketDisconnect
 
 from anfilada.core.config import get_settings
+from anfilada.core.errors import BattleRoundNotOpenError
 from anfilada.core.security import create_token
+from anfilada.db.base import utcnow
 from anfilada.db.session import get_session_factory
 from anfilada.main import app
 from anfilada.models.battle import Battle, BattleRound
 from anfilada.models.content import Course
 from anfilada.models.ledger import Currency, EventKind
 from anfilada.models.user import User
-from anfilada.services import ledger
+from anfilada.services import battle as battles
+from anfilada.services import battle_live, ledger
 from battle_helpers import add_battle_content, add_user, headers_for
 
 ROUND_SECONDS = 0.5
@@ -226,3 +233,71 @@ def test_a_waiting_live_battle_tells_the_player_when_it_is_cancelled(
         assert me.receive_json()["status"] == "waiting"
         assert live_client.post(f"/battles/{code}/cancel", headers=headers_for(user)).is_success
         assert me.receive_json() == {"type": "cancelled"}
+
+
+@pytest.mark.parametrize("already_answered", [False, True])
+def test_reconnect_restores_current_round_time_and_submission_without_leaking_answers(
+    live_client: TestClient,
+    session: Session,
+    user: User,
+    rival: User,
+    monkeypatch: pytest.MonkeyPatch,
+    already_answered: bool,
+) -> None:
+    code = _create_live(live_client, user, rival)
+    battle = battles.find_battle(session, code)
+    now = utcnow()
+    rnd = battle.rounds[0]
+    rnd.started_at = now - timedelta(seconds=0.2)
+    if already_answered:
+        battles.record_answer(
+            session,
+            battle,
+            user_id=user.id,
+            round_index=0,
+            value=rnd.answer,
+            idempotency_key=None,
+            now=now,
+        )
+    session.commit()
+    monkeypatch.setattr(battle_live, "utcnow", lambda: now)
+    websocket = AsyncMock(spec=WebSocket)
+    service = battle_live.LiveBattles()
+
+    asyncio.run(service.connect(code, user.id, websocket, lambda: nullcontext(session)))
+
+    messages = [call.args[0] for call in websocket.send_json.call_args_list]
+    assert len(messages) == 2
+    assert messages[0]["type"] == "state"
+    restored = messages[1]
+    assert restored["type"] == "round"
+    assert restored["index"] == 0
+    assert restored["deadline_ms"] == 300
+    assert restored["answered"] is already_answered
+    assert not {"answer", "answers", "answered_by"} & restored.keys()
+
+
+@pytest.mark.parametrize("elapsed", [ROUND_SECONDS, ROUND_SECONDS + 0.1])
+def test_live_answer_at_or_after_deadline_cannot_score_before_runner_resolves(
+    live_client: TestClient, session: Session, user: User, rival: User, elapsed: float
+) -> None:
+    code = _create_live(live_client, user, rival)
+    battle = battles.find_battle(session, code)
+    now = utcnow()
+    rnd = battle.rounds[0]
+    rnd.started_at = now - timedelta(seconds=elapsed)
+    session.commit()
+
+    with pytest.raises(BattleRoundNotOpenError):
+        battles.record_answer(
+            session,
+            battle,
+            user_id=user.id,
+            round_index=0,
+            value=rnd.answer,
+            idempotency_key=None,
+            now=now,
+        )
+
+    assert battle.answers == []
+    assert all(player.score == 0 for player in battle.players)

@@ -50,3 +50,35 @@ across slices while teammates are not working on the repository.
   need a server and do not claim to be online multiplayer.
 - Native Android/iOS builds and physical-device checks were not performed.
 - Commits stay in the draft repository; nothing is pushed or copied to the graded repo.
+
+## 2026-10-05 — Live battle reconnection and server deadline
+
+### Behaviour
+
+- Reconnecting during an open round now restores its question, remaining time and
+  whether the player already submitted an answer. The snapshot excludes answers
+  and opponent submissions. It is sent only to the connecting player.
+- The client keeps the submitted state from that snapshot. During a lost connection
+  answer buttons are disabled; Try again opens a fresh connection to the same match.
+- The server rejects answers at or after the round deadline, even if its timer task
+  has not yet resolved the round. Such answers cannot change scores or ledger rewards.
+- The decorative live timer bar no longer hides answer buttons from accessibility.
+
+### Files and validation
+
+- Slice 5: `backend/src/anfilada/services/{battle,battle_live}.py`,
+  `backend/tests/test_battles_live.py`, `app/lib/features/battles/{battle_providers,battle_screen}.dart`,
+  `app/test/battle_test.dart` and new `app/test/live_battle_screen_test.dart`.
+- Four new backend cases and the client message test failed before the fixes.
+  Backend: 73 tests passed. Flutter: 65 tests passed, including a widget check that
+  answers are disabled offline and enabled after retry recreates the connection.
+- Ruff lint and format, mypy and Flutter analysis passed. Release web build succeeded.
+
+### Review limits
+
+- Reconnection snapshots use deterministic service tests; the existing WebSocket
+  integration tests still cover timed rounds, results, authentication and rewards.
+- A physical two-device disconnect/reconnect was not tested. Rooms still require
+  one backend process, as documented by the existing implementation.
+- A reconnect between rounds waits for the next question; the finished match is
+  restored through the existing state message.

@@ -104,6 +104,31 @@ void main() {
     Map<String, Object?> msg(String type, [Map<String, Object?>? extra]) =>
         {'type': type, ...?extra};
 
+    test('a resumed round keeps its submitted answer and remaining time', () {
+      final before = DateTime.now();
+      final view = applyLiveMessage(
+        const LiveBattleView(),
+        msg('round', {
+          'index': 2,
+          'kind': 'year',
+          'prompt': {'ru': 'Год?', 'en': 'Year?'},
+          'deadline_ms': 3000,
+          'answered': true,
+        }),
+        'en',
+      );
+      expect(view.phase, LivePhase.round);
+      expect(view.round?.index, 2);
+      expect(view.round?.answer, isNull);
+      expect(view.answered, isTrue);
+      expect(view.deadline!.isBefore(before.add(const Duration(seconds: 3))),
+          isFalse);
+      expect(
+          view.deadline!
+              .isAfter(DateTime.now().add(const Duration(seconds: 3))),
+          isFalse);
+    });
+
     test('reopening a finished battle shows the result, not "get ready"', () {
       final view = applyLiveMessage(
         const LiveBattleView(),
