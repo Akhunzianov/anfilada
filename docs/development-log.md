@@ -82,3 +82,66 @@ across slices while teammates are not working on the repository.
   one backend process, as documented by the existing implementation.
 - A reconnect between rounds waits for the next question; the finished match is
   restored through the existing state message.
+
+## 2026-10-05 — Durable spaced review
+
+Branch: `slice/4-spaced-review`, based on `slice/5-demo-battle-polish` (PR #1).
+The user approved Drift/SQLite dependencies and requested finishing this slice,
+opening its PR and then pausing further development.
+
+### Behaviour
+
+- The review plan shows due cards, collection size and next review time. Due sessions
+  use intervals of 1, 3, 7, 14 and 30 days; mistakes return in 10 minutes and within
+  the current session. Extra practice leaves the saved schedule unchanged.
+- SQLite preserves both unlocked card IDs and review intervals through app/browser
+  restarts. Cached cards use bundled bilingual content and remain available even if
+  the existing server visit request hangs or fails.
+- An answer is saved before Next becomes available. A failed write offers Retry;
+  repeated submissions cannot advance a future card several times.
+- Each account has its own local history. Token refresh keeps the same identity;
+  changing accounts resets the current session. No client reward calculation or
+  ledger/outbox mutation was added.
+- Russian and English interface strings, loading/empty/error/retry states and a
+  font-independent completion icon are included.
+
+### Files and review focus
+
+- Slice 4: `app/lib/features/review/{review_schedule,review_store,review_providers,review_screen}.dart`
+  and review tests. Review the due boundary and the difference between scheduled
+  study, immediate relearning and optional practice.
+- Shared storage: new `app/lib/core/storage/{database,providers}.dart`; shared auth:
+  `app/lib/core/session.dart` exposes the JWT subject only as a local partition key.
+  It does not perform or replace server authentication.
+- Shared localisation ARBs, `app/pubspec.yaml`/lock, `app/build.yaml`, test fixtures,
+  `.github/workflows/app.yml` and README: dependencies, generation and setup. These
+  cross-slice edits are necessary for the approved SQLite feature.
+- Web: the official Drift 2.35.1 worker, SQLite WASM, MIT notice and source/checksum
+  record in `app/web/drift-assets.md`.
+- ADR 0007 records the rules and storage boundary. The demo script includes a
+  restart/review walkthrough.
+
+### Validation
+
+- 84 Flutter tests passed: 19 new tests cover interval progression, UTC timestamps,
+  real SQLite reopening, account isolation, repeated submissions, offline collection,
+  due filtering, unchanged practice rewards, save/retry, account switching, full
+  screen flow, automatic due refresh and loading/empty/error states.
+- `flutter analyze` passed; the complete CI Dart format check passed.
+- Drift generation succeeded; generated `.g.dart` files remain ignored and CI now
+  generates them explicitly. Release web build and WASM dry run succeeded.
+- Manual browser check: virtual hall visit, two correct review answers, next-day
+  schedule and preserved collection/schedule after page reload. The final icon
+  correction was rebuilt and covered by the screen tests.
+- Backend/content files were not changed in this slice. Their previous checks were
+  73 backend tests and content validation with 0 errors, 41 existing warnings.
+
+### Limits
+
+- Learning history is local to the device/browser origin; no cloud sync is claimed.
+- Existing demo visits/XP remain in memory; the persisted review collection is
+  deliberately independent of their counters after a restart.
+- First-time server visit import still uses the existing course request. Cached or
+  pending cards do not wait for it. No museum facts were added or reverified.
+- Native Windows SQLite was tested, but Android/iOS release builds and real devices
+  were not tested. Use the current Flutter stable SDK documented in README.

@@ -70,6 +70,7 @@ uv run python ../tools/validate_content.py
 cd ../app
 flutter pub get
 flutter gen-l10n        # required: lib/l10n/app_localizations.dart is generated, not committed
+dart run build_runner build   # required: generate the Drift SQLite schema
 flutter analyze && flutter test
 flutter run -d web-server --web-port 8088    # then open http://localhost:8088
 ```
@@ -78,9 +79,14 @@ flutter run -d web-server --web-port 8088    # then open http://localhost:8088
 gitignored so that six people editing `.arb` files do not collide. If you see
 `Target of URI doesn't exist: 'l10n/app_localizations.dart'`, you skipped this step.
 
-To point the app at a real backend, set `kUseStubApi = false` in
-`app/lib/core/providers.dart`. On the Android emulator the host is `10.0.2.2`, not
-`localhost`.
+The Drift schema is generated from `app/lib/core/storage/database.dart`. Generated
+`.g.dart` files are also ignored; rerun `dart run build_runner build` after changing
+tables or after a fresh checkout. The web SQLite assets are bundled in `app/web/`;
+their versions and checksums are recorded in `app/web/drift-assets.md`.
+
+To point the app at a real backend, pass
+`--dart-define=ANFILADA_SERVER=http://localhost:8000` to `flutter run` or the build
+command. On the Android emulator the host is `10.0.2.2`, not `localhost`.
 
 ## How the work is divided
 
