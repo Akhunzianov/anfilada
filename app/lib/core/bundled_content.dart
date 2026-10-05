@@ -15,6 +15,8 @@ class BundledContent {
 
   static const String bundlePath = 'assets/content.json';
 
+  List<Map<String, Object?>> get missionDocuments => _list(_json, 'missions');
+
   List<Map<String, Object?>> get _courses =>
       (_json['courses']! as List<Object?>).cast<Map<String, Object?>>();
 

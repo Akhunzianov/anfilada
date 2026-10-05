@@ -2625,5 +2625,120 @@
    "verified": false,
    "width": 1350
   }
+ ],
+ "missions": [
+  {
+   "ending": {
+    "en": "I confess: I hid the seal myself. I wanted to find someone who notices what everyone else walks past. Welcome to the museum detective team!",
+    "ru": "Признаюсь: печать спрятал я. Хотел проверить, кто умеет замечать то, мимо чего все проходят. Ты принят в команду музейных детективов!"
+   },
+   "id": "vasily-seal",
+   "intro": {
+    "en": "My golden seal has vanished! I, Vasily, entrust you with the investigation. Three paintings hold three symbols. Collect them to open my secret box. Shh: this is our game, not museum history.",
+    "ru": "Моя золотая печать исчезла! Я, Василий, поручаю тебе расследование. Три картины хранят три символа. Собери их — и откроешь мой тайник. Только тс-с: это наша игра, а не история музея."
+   },
+   "lock_hint": {
+    "en": "Vasily's note: first help your eyes, then warm your hand, and finally let the music play. Tap the symbols in that order.",
+    "ru": "Записка Василия: сначала помоги глазам, потом согрей руку, а в конце пусть зазвучит музыка. Нажми на символы в этом порядке."
+   },
+   "lock_order": [
+    1,
+    0,
+    2
+   ],
+   "steps": [
+    {
+     "discovery": {
+      "en": "Glove found! The first symbol has appeared on our game map.",
+      "ru": "Перчатка найдена! На нашей игровой карте появился первый символ."
+     },
+     "hint": {
+      "en": "Look near the hand in the bottom right corner of the painting.",
+      "ru": "Посмотри в правый нижний угол картины, рядом с рукой."
+     },
+     "image_ratio": 0.8184143,
+     "kind": "spot",
+     "label": {
+      "en": "Glove",
+      "ru": "Перчатка"
+     },
+     "prompt": {
+      "en": "The gentleman has taken off one glove. Find it in the painting and tap it: your first clue.",
+      "ru": "Господин уже снял одну перчатку. Найди её на картине и коснись её — это первая улика."
+     },
+     "quest_id": "the-gentlemans-glove",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg",
+     "symbol": "glove",
+     "target": [
+      0.74,
+      0.81,
+      0.96,
+      1.0
+     ],
+     "title": {
+      "en": "A clue in the hand",
+      "ru": "След в руке"
+     }
+    },
+    {
+     "discovery": {
+      "en": "Image restored. Look closely: the reading woman is wearing glasses. The second symbol is yours!",
+      "ru": "Изображение восстановлено. Присмотрись: на носу у читающей женщины очки. Второй символ твой!"
+     },
+     "hint": {
+      "en": "The white cap goes at the top, the open book in the middle, and the hand and lower edge of the book at the bottom.",
+      "ru": "Белый чепчик наверху, раскрытая книга в середине, рука и нижний край книги внизу."
+     },
+     "image_ratio": 0.74882995,
+     "kind": "restore",
+     "label": {
+      "en": "Glasses",
+      "ru": "Очки"
+     },
+     "prompt": {
+      "en": "Vasily mixed up the strips of this reproduction. Use the arrows to swap them and rebuild the painting from top to bottom.",
+      "ru": "Василий перепутал полоски репродукции. Меняй их местами стрелками, чтобы собрать картину сверху вниз."
+     },
+     "quest_id": "grandmas-glasses",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Book.jpg",
+     "symbol": "glasses",
+     "title": {
+      "en": "The mixed-up clue",
+      "ru": "Перепутанная улика"
+     }
+    },
+    {
+     "discovery": {
+      "en": "A violin! All three symbols collected. Time to decode Vasily's note.",
+      "ru": "Скрипка! Все три символа собраны. Осталось разгадать записку Василия."
+     },
+     "hint": {
+      "en": "The instrument has strings, and the musician is holding a bow.",
+      "ru": "У инструмента есть струны, а музыкант держит смычок."
+     },
+     "image_ratio": 0.8094435,
+     "kind": "observe",
+     "label": {
+      "en": "Violin",
+      "ru": "Скрипка"
+     },
+     "prompt": {
+      "en": "This painting is silent, but the musician will reveal the last symbol. Look at his hands and choose the instrument.",
+      "ru": "Эта картина молчит, но музыкант подскажет последний символ. Рассмотри его руки и выбери инструмент."
+     },
+     "quest_id": "the-feathered-musician",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg",
+     "symbol": "violin",
+     "title": {
+      "en": "Music without sound",
+      "ru": "Музыка без звука"
+     }
+    }
+   ],
+   "title": {
+    "en": "The case of the missing seal",
+    "ru": "Дело о пропавшей печати"
+   }
+  }
  ]
 }

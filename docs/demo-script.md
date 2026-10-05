@@ -70,3 +70,23 @@ Technical checks and limitations are recorded in `development-log.md`.
 
 Review records stay on this device and do not award XP or coins. See ADR 0007 for
 the scheduling rules and storage boundary.
+
+## Available now — Vasily's detective mission
+
+1. Run without `ANFILADA_SERVER`. Home → Vasily's missions → Take the case.
+2. Explain that Vasily's missing seal is a fictional game; artwork observations are
+   based on the reproductions. There are no dates to memorise and no timer.
+3. Tap the glove at the bottom right of the portrait. An incorrect tap invites another
+   try. Show the hint or choose row 3, column 3 through the image-area selector.
+4. Reload and reopen Missions: one clue and Continue investigating remain saved.
+5. Continue to the shuffled reproduction. Move strip 1 down, then strip 2 down and
+   check the picture. The restored image reveals the glasses symbol.
+6. Continue to the musician and choose the violin. Collect the third symbol.
+7. Read Vasily's note and enter glasses → glove → violin. The fictional reveal awards
+   a local detective seal; return to the album and reload to show it stays unlocked.
+8. Switch RU/EN in Profile. Museum mode names the course hall and warns when the
+   existing hall data is unverified; it does not award a physical visit.
+
+The complete mission ships offline. XP, coins and ordinary quest completions are
+unchanged. Reproduce the fresh-start demo on a fresh browser origin/profile because
+completion is persistent; the current version has no replay button.
