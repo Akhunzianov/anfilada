@@ -4,8 +4,8 @@ import yaml
 from validate_content import CONTENT, Report, check_mission
 
 
-def fixture():
-    doc = yaml.safe_load((CONTENT / "missions/vasily-seal.yaml").read_text(encoding="utf-8"))
+def fixture(name="vasily-seal"):
+    doc = yaml.safe_load((CONTENT / f"missions/{name}.yaml").read_text(encoding="utf-8"))
     quests = {}
     for path in CONTENT.glob("courses/**/quests.yaml"):
         quests.update(
@@ -37,3 +37,28 @@ def test_broken_reference_and_inverted_hotspot():
     report = Report()
     check_mission(doc, quests, "fixture", report)
     assert len(report.errors) == 2
+
+
+def test_valid_memory_mission():
+    doc, quests = fixture("vasily-memory")
+    report = Report()
+    check_mission(doc, quests, "fixture", report)
+    assert not report.errors
+    assert [len(step["fragments"]) for step in doc["steps"]] == [3, 4, 6]
+
+
+def test_memory_requires_distinct_positive_fragments():
+    doc, quests = fixture("vasily-memory")
+    step = doc["steps"][0]
+    for fragments in [None, [[0, 0, 1, 1]] * 3, [[0.8, 0.8, 0.1, 0.1]] * 3]:
+        if fragments is None:
+            del step["fragments"]
+        else:
+            step["fragments"] = fragments
+        report = Report()
+        check_mission(doc, quests, "fixture", report)
+        assert report.errors
+    step["fragments"] = [[0.8, 0, 0.1, 0.3], [0, 0.3, 1, 0.6], [0, 0.6, 1, 1]]
+    report = Report()
+    check_mission(doc, quests, "fixture", report)
+    assert len(report.errors) == 1

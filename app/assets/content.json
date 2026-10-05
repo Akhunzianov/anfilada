@@ -2629,6 +2629,201 @@
  "missions": [
   {
    "ending": {
+    "en": "Purr! You recognised the paintings from tiny fragments. The gallery shines again, and the night keeper's star is yours. I'll trust you with the next night shift!",
+    "ru": "Мур-р! Ты узнал картины даже по маленьким фрагментам. Галерея снова сияет, а звезда ночного хранителя теперь твоя. Я доверю тебе следующую ночную смену!"
+   },
+   "id": "vasily-memory",
+   "intro": {
+    "en": "The lights went out in my imaginary night gallery! I, Vasily, left matching fragments of familiar paintings. Remember where they hide, collect three symbols and open the secret box. This is a made-up story for our game.",
+    "ru": "В моей воображаемой ночной галерее погас свет! Я, Василий, оставил парные фрагменты знакомых картин. Запомни, где они спрятаны, собери три символа и открой тайник. Это выдуманная история для нашей игры."
+   },
+   "lock_hint": {
+    "en": "Vasily's note: first the moon appeared, then a star lit up, and finally my paw walked through the gallery. Tap the symbols in that order.",
+    "ru": "Записка Василия: сначала на небе появилась луна, затем засветилась звезда, а потом по галерее прошла моя лапа. Нажми на символы в этом порядке."
+   },
+   "lock_order": [
+    0,
+    2,
+    1
+   ],
+   "steps": [
+    {
+     "discovery": {
+      "en": "Three pairs found! The moon has appeared in our game notebook. Now look at the whole painting.",
+      "ru": "Три пары найдены! Луна появилась в нашем игровом блокноте. Рассмотри теперь картину целиком."
+     },
+     "fragments": [
+      [
+       0.25,
+       0.05,
+       0.75,
+       0.38
+      ],
+      [
+       0.25,
+       0.38,
+       0.75,
+       0.71
+      ],
+      [
+       0.5,
+       0.71,
+       1.0,
+       1.0
+      ]
+     ],
+     "hint": {
+      "en": "Remember where each fragment is. Look for the face, then the clothes and hand. Take your time: there is no time limit.",
+      "ru": "Запоминай место каждого фрагмента. Сначала ищи лицо, затем одежду и руку. Не спеши: время не ограничено."
+     },
+     "image_ratio": 0.8184143,
+     "kind": "memory",
+     "label": {
+      "en": "Moon",
+      "ru": "Луна"
+     },
+     "prompt": {
+      "en": "Turn over two cards. Matching fragments stay open. Find three pairs and the moon will light our way.",
+      "ru": "Открой две карточки. Если фрагменты совпадают, они останутся открытыми. Найди три пары — и луна осветит наш путь."
+     },
+     "quest_id": "the-gentlemans-glove",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg",
+     "symbol": "moon",
+     "title": {
+      "en": "The first moonbeam",
+      "ru": "Первый луч луны"
+     }
+    },
+    {
+     "discovery": {
+      "en": "Four pairs complete. Paw print found! Even in silence, you can notice a whole story.",
+      "ru": "Четыре пары готовы. След лапы найден! Даже в тишине можно заметить целую историю."
+     },
+     "fragments": [
+      [
+       0.2,
+       0.05,
+       0.6,
+       0.3
+      ],
+      [
+       0.2,
+       0.3,
+       0.6,
+       0.55
+      ],
+      [
+       0.4,
+       0.55,
+       0.8,
+       0.8
+      ],
+      [
+       0.4,
+       0.75,
+       0.8,
+       1.0
+      ]
+     ],
+     "hint": {
+      "en": "The cap, face, book and hand look different. Remember the picture itself, rather than a pair number.",
+      "ru": "Чепчик, лицо, книга и рука выглядят по-разному. Запоминай не номер пары, а сам рисунок."
+     },
+     "image_ratio": 0.74882995,
+     "kind": "memory",
+     "label": {
+      "en": "Paw",
+      "ru": "Лапа"
+     },
+     "prompt": {
+      "en": "I walked over the cards and mixed them up. Find four pairs of fragments to put my paw print back on the map.",
+      "ru": "Я прошёлся лапами по карточкам и всё перемешал. Найди четыре пары фрагментов — и вернёшь мой след на карту."
+     },
+     "quest_id": "grandmas-glasses",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Book.jpg",
+     "symbol": "paw",
+     "title": {
+      "en": "Quiet footsteps",
+      "ru": "Тихие шаги"
+     }
+    },
+    {
+     "discovery": {
+      "en": "All six pairs found. The star is lit! Follow the symbols in the note: the secret box is close.",
+      "ru": "Все шесть пар найдены. Звезда зажглась! Собери порядок символов из записки — тайник уже рядом."
+     },
+     "fragments": [
+      [
+       0.0,
+       0.0,
+       0.5,
+       0.333333
+      ],
+      [
+       0.5,
+       0.0,
+       1.0,
+       0.333333
+      ],
+      [
+       0.0,
+       0.333333,
+       0.5,
+       0.666667
+      ],
+      [
+       0.5,
+       0.333333,
+       1.0,
+       0.666667
+      ],
+      [
+       0.0,
+       0.666667,
+       0.5,
+       1.0
+      ],
+      [
+       0.5,
+       0.666667,
+       1.0,
+       1.0
+      ]
+     ],
+     "hint": {
+      "en": "Turn cards over one at a time and compare colours and lines. A wrong pair stays visible until you choose to hide it.",
+      "ru": "Открывай карточки по очереди и сравнивай цвета и линии. При ошибке обе карточки останутся видны, пока ты сам не закроешь их."
+     },
+     "image_ratio": 0.8094435,
+     "kind": "memory",
+     "label": {
+      "en": "Star",
+      "ru": "Звезда"
+     },
+     "prompt": {
+      "en": "The final round: six pairs! Look closely at faces, fabrics and instruments. Find every pair to light a star in our gallery.",
+      "ru": "Финальный раунд: шесть пар! Вглядывайся в лица, ткани и инструменты. Когда все пары найдутся, в нашей галерее зажжётся звезда."
+     },
+     "quest_id": "the-feathered-musician",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg",
+     "symbol": "star",
+     "title": {
+      "en": "A starry concert",
+      "ru": "Звёздный концерт"
+     }
+    }
+   ],
+   "title": {
+    "en": "Vasily's night gallery",
+    "ru": "Ночная галерея Василия"
+   },
+   "trophy": {
+    "en": "Night gallery star",
+    "ru": "Звезда ночной галереи"
+   }
+  },
+  {
+   "ending": {
     "en": "I confess: I hid the seal myself. I wanted to find someone who notices what everyone else walks past. Welcome to the museum detective team!",
     "ru": "Признаюсь: печать спрятал я. Хотел проверить, кто умеет замечать то, мимо чего все проходят. Ты принят в команду музейных детективов!"
    },
@@ -2738,6 +2933,10 @@
    "title": {
     "en": "The case of the missing seal",
     "ru": "Дело о пропавшей печати"
+   },
+   "trophy": {
+    "en": "Museum detective seal",
+    "ru": "Печать музейного детектива"
    }
   }
  ]

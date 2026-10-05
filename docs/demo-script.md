@@ -91,3 +91,22 @@ The complete mission ships offline. XP, coins and ordinary quest completions are
 unchanged. Use Play again from the completed mission or its album page to repeat
 the demo in the same browser. The checkpoint resets, but the earned seal stays in
 the album; open it during another run to show that collection progress is retained.
+
+## Available now — Vasily's night gallery
+
+1. Home → Vasily's missions → Vasily's night gallery → Take the case.
+2. Turn over two cards. Show an incorrect pair: both fragments remain visible
+   until Try another pair, so there is time to compare them. A card cannot match
+   itself. Matching pairs stay face up; there is no timer or penalty.
+3. Find three pairs, then Collect the symbol. The whole painting and the moon clue
+   appear. Reload to show the saved clue, then continue to four and six pairs.
+4. Each new board shuffles. Use the hint to explain how to look at colours and
+   shapes rather than memorising a quiz answer. All images ship in the app.
+5. Open the secret box with moon → star → paw. The Night gallery star is a separate
+   local trophy; the detective seal and its checkpoint remain unchanged.
+6. Open the discovery album, reload, then Play again. The star remains earned.
+   Profile → language switches the mission, card labels and trophy between RU/EN.
+
+Only completed rounds are saved. Leaving during a round resets that board, while
+collected clues and earned trophies persist. No backend or extra dependency is
+required; XP, coins and museum check-ins are not awarded by this fictional game.

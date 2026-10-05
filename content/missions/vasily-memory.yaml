@@ -1,0 +1,60 @@
+id: vasily-memory
+title: {ru: Ночная галерея Василия, en: Vasily's night gallery}
+trophy: {ru: Звезда ночной галереи, en: Night gallery star}
+intro:
+  ru: "В моей воображаемой ночной галерее погас свет! Я, Василий, оставил парные фрагменты знакомых картин. Запомни, где они спрятаны, собери три символа и открой тайник. Это выдуманная история для нашей игры."
+  en: "The lights went out in my imaginary night gallery! I, Vasily, left matching fragments of familiar paintings. Remember where they hide, collect three symbols and open the secret box. This is a made-up story for our game."
+ending:
+  ru: "Мур-р! Ты узнал картины даже по маленьким фрагментам. Галерея снова сияет, а звезда ночного хранителя теперь твоя. Я доверю тебе следующую ночную смену!"
+  en: "Purr! You recognised the paintings from tiny fragments. The gallery shines again, and the night keeper's star is yours. I'll trust you with the next night shift!"
+lock_hint:
+  ru: "Записка Василия: сначала на небе появилась луна, затем засветилась звезда, а потом по галерее прошла моя лапа. Нажми на символы в этом порядке."
+  en: "Vasily's note: first the moon appeared, then a star lit up, and finally my paw walked through the gallery. Tap the symbols in that order."
+lock_order: [0, 2, 1]
+steps:
+  - kind: memory
+    quest_id: the-gentlemans-glove
+    symbol: moon
+    title: {ru: Первый луч луны, en: The first moonbeam}
+    prompt: {ru: "Открой две карточки. Если фрагменты совпадают, они останутся открытыми. Найди три пары — и луна осветит наш путь.", en: "Turn over two cards. Matching fragments stay open. Find three pairs and the moon will light our way."}
+    hint: {ru: "Запоминай место каждого фрагмента. Сначала ищи лицо, затем одежду и руку. Не спеши: время не ограничено.", en: "Remember where each fragment is. Look for the face, then the clothes and hand. Take your time: there is no time limit."}
+    discovery: {ru: "Три пары найдены! Луна появилась в нашем игровом блокноте. Рассмотри теперь картину целиком.", en: "Three pairs found! The moon has appeared in our game notebook. Now look at the whole painting."}
+    label: {ru: Луна, en: Moon}
+    image_ratio: 0.8184143
+    source_url: https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portrait_of_a_Young_Man_Holding_a_Glove_-_WGA11160.jpg
+    fragments:
+      - [0.25, 0.05, 0.75, 0.38]
+      - [0.25, 0.38, 0.75, 0.71]
+      - [0.5, 0.71, 1.0, 1.0]
+  - kind: memory
+    quest_id: grandmas-glasses
+    symbol: paw
+    title: {ru: Тихие шаги, en: Quiet footsteps}
+    prompt: {ru: "Я прошёлся лапами по карточкам и всё перемешал. Найди четыре пары фрагментов — и вернёшь мой след на карту.", en: "I walked over the cards and mixed them up. Find four pairs of fragments to put my paw print back on the map."}
+    hint: {ru: "Чепчик, лицо, книга и рука выглядят по-разному. Запоминай не номер пары, а сам рисунок.", en: "The cap, face, book and hand look different. Remember the picture itself, rather than a pair number."}
+    discovery: {ru: "Четыре пары готовы. След лапы найден! Даже в тишине можно заметить целую историю.", en: "Four pairs complete. Paw print found! Even in silence, you can notice a whole story."}
+    label: {ru: Лапа, en: Paw}
+    image_ratio: 0.74882995
+    source_url: https://commons.wikimedia.org/wiki/File:Gerard_Dou_-_Old_Woman_Reading_a_Book.jpg
+    fragments:
+      - [0.2, 0.05, 0.6, 0.3]
+      - [0.2, 0.3, 0.6, 0.55]
+      - [0.4, 0.55, 0.8, 0.8]
+      - [0.4, 0.75, 0.8, 1.0]
+  - kind: memory
+    quest_id: the-feathered-musician
+    symbol: star
+    title: {ru: Звёздный концерт, en: A starry concert}
+    prompt: {ru: "Финальный раунд: шесть пар! Вглядывайся в лица, ткани и инструменты. Когда все пары найдутся, в нашей галерее зажжётся звезда.", en: "The final round: six pairs! Look closely at faces, fabrics and instruments. Find every pair to light a star in our gallery."}
+    hint: {ru: "Открывай карточки по очереди и сравнивай цвета и линии. При ошибке обе карточки останутся видны, пока ты сам не закроешь их.", en: "Turn cards over one at a time and compare colours and lines. A wrong pair stays visible until you choose to hide it."}
+    discovery: {ru: "Все шесть пар найдены. Звезда зажглась! Собери порядок символов из записки — тайник уже рядом.", en: "All six pairs found. The star is lit! Follow the symbols in the note: the secret box is close."}
+    label: {ru: Звезда, en: Star}
+    image_ratio: 0.8094435
+    source_url: https://commons.wikimedia.org/wiki/File:Hendrick_ter_Brugghen_-_The_Concert_-_WGA22174.jpg
+    fragments:
+      - [0.0, 0.0, 0.5, 0.333333]
+      - [0.5, 0.0, 1.0, 0.333333]
+      - [0.0, 0.333333, 0.5, 0.666667]
+      - [0.5, 0.333333, 1.0, 0.666667]
+      - [0.0, 0.666667, 0.5, 1.0]
+      - [0.5, 0.666667, 1.0, 1.0]

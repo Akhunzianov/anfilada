@@ -1,6 +1,6 @@
 import '../../core/models.dart';
 
-enum MissionKind { spot, restore, observe }
+enum MissionKind { spot, restore, observe, memory }
 
 class MissionTarget {
   const MissionTarget(
@@ -25,11 +25,13 @@ class MissionStep {
       required this.label,
       required this.imageRatio,
       this.hall,
+      this.fragments = const [],
       this.target});
   final MissionKind kind;
   final Quest quest;
   final String title, prompt, hint, discovery, symbol, label;
   final MissionTarget? target;
+  final List<MissionTarget> fragments;
   final double imageRatio;
   final Hall? hall;
 }
@@ -40,10 +42,11 @@ class Mission {
       required this.title,
       required this.intro,
       required this.ending,
+      required this.trophy,
       required this.lockHint,
       required this.lockOrder,
       required this.steps});
-  final String id, title, intro, ending, lockHint;
+  final String id, title, intro, ending, lockHint, trophy;
   final List<int> lockOrder;
   final List<MissionStep> steps;
 }

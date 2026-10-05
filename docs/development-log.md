@@ -243,3 +243,44 @@ Branch: `slice/4-mission-replay`, based on the pending detective mission PR #3.
   during the new run. The same path is covered by the router widget test.
 - Progress remains local to the device/browser origin; Android/iOS and real devices
   were not checked. Previously pending PRs are left for the captain to merge.
+
+## 2026-10-06 — Vasily's night gallery, a second offline mission
+
+Branch: `slice/4-memory-mission`, based on the pending replay PR #4.
+
+- Added a bilingual fictional night adventure with three memory rounds: three,
+  four and six pairs of painting fragments. Cards shuffle on creation; matching
+  cards stay open. A wrong pair waits for an explicit retry, without timers,
+  penalties or lives. A card cannot match itself.
+- Crop rectangles come from mission YAML and retain the original image aspect
+  ratio. No new image download is needed: the paintings already ship in the app.
+  Closed cards do not render their artwork or expose pair identity in accessible
+  labels. Each card reports its number and hidden/open/matched state and exposes
+  a tap action only while it can be opened.
+- Moon, paw and star clues open the final box in moon → star → paw order. The
+  Night gallery star has its own album title; the first mission retains its seal.
+  Progress uses the existing account/mission storage, with no database migration.
+- Fixed a failed-write regression: a loading state or insertion of the error
+  message recreated the board and lost found pairs. The previous state now stays
+  visible while saving, and feedback has a stable slot. Retry retains the solved
+  board. The integrated regression test failed before this fix and passed after it.
+- Minimal shared edits: RU/EN strings, exported content bundle, mission schema,
+  validator and content tests. The first mission gains a trophy title in YAML;
+  its gameplay is unchanged. No dependencies, services, backend, rewards, ordinary
+  quest completions, visit events or review schedule changes.
+- All 104 Flutter tests passed, including four new tests for both mission
+  definitions/translations, full gameplay with a failed save, persisted completion
+  and independent trophies, narrow screen with 1.6× text, hidden artwork,
+  self-pair rejection, wrong-pair retry and accessible tap actions.
+- Five Python content tests passed, including required, unique and positive crop
+  validation; Ruff checks/format passed. Content validation: 0 errors, 41 existing
+  warnings. Bundle freshness passed. Flutter analysis and whole Dart format passed.
+- Browser release build and WASM dry run passed. The manual browser check inspected
+  closed cards and an opened portrait fragment without a backend. ADR 0008 and
+  the demo script describe the mechanic and its persistence boundary.
+- Completed rounds and earned trophies persist; unfinished card arrangements reset
+  and shuffle when reopened. Progress remains local to this device/browser origin.
+  Existing hall/caption data remains unverified; no new factual museum claims are
+  introduced. Android/iOS, real devices and the backend suite were not checked.
+- Existing PRs remain for the captain to merge. Stop after this PR and wait for
+  another user instruction before starting a new task.

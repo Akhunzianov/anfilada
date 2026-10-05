@@ -1,12 +1,12 @@
 {
   "@@locale": "en",
   "activityMissions": "Vasily's missions",
-  "activityMissionTeaser": "Three clues. One secret box. Your first detective mission.",
+  "activityMissionTeaser": "Clue hunting and picture games. Choose a Vasily adventure.",
   "activityMissionStart": "Take the case",
   "activityMissionResume": "Continue investigating",
   "activityMissionAlbum": "My discovery album",
   "activityMissionReplay": "Play again",
-  "activityMissionReplayHelp": "Start from the first clue. Your earned seal stays in the album.",
+  "activityMissionReplayHelp": "Start from the first clue. Your earned trophy stays in the album.",
   "activityMissionTrophy": "Museum detective seal",
   "activityMissionLocked": "Finish the mission to unlock this page",
   "activityMissionFiction": "A fictional Vasily adventure · no timer",
@@ -229,5 +229,30 @@
   "@battlePracticeAnswer": { "placeholders": { "answer": { "type": "String" }, "points": { "type": "int" } } },
   "battlePracticeRivalAnswer": "Vasily: {answer} · +{points} points",
   "@battlePracticeRivalAnswer": { "placeholders": { "answer": { "type": "String" }, "points": { "type": "int" } } },
-  "battlePracticeNoRewards": "Practice points stay in this match. Play with a friend or explore the museum to earn XP and coins."
+  "battlePracticeNoRewards": "Practice points stay in this match. Play with a friend or explore the museum to earn XP and coins.",
+  "activityMemoryHelp": "Turn over two cards and find identical fragments. No timer, no penalties.",
+  "activityMemoryProgress": "Pairs found: {found} / {total}",
+  "activityMemoryCard": "Card {number}",
+  "activityMemoryRetry": "Try another pair",
+  "activityMemoryCollect": "Collect the symbol",
+  "activityMemoryMatched": "Pair found",
+  "activityMemoryOpen": "Face up",
+  "activityMemoryHidden": "Face down",
+  "@activityMemoryProgress": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@activityMemoryCard": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
 }

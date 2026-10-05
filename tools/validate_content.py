@@ -332,6 +332,10 @@ def check_mission(doc: dict[str, Any], quests: dict[str, Any], where: str, repor
             left, top, right, bottom = step["target"]
             if left >= right or top >= bottom:
                 report.error(where, "target must have positive width and height")
+        for fragment in step.get("fragments", []):
+            left, top, right, bottom = fragment
+            if left >= right or top >= bottom:
+                report.error(where, "fragment must have positive width and height")
     if len({step["symbol"] for step in doc["steps"]}) != 3:
         report.error(where, "each clue must have a different symbol")
 

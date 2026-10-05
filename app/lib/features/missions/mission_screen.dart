@@ -6,12 +6,16 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'mission_models.dart';
+import 'mission_memory.dart';
 import 'mission_providers.dart';
 import 'mission_tasks.dart';
 
 IconData missionSymbol(String symbol) => switch (symbol) {
       'glove' => Icons.back_hand_outlined,
       'glasses' => Icons.visibility_outlined,
+      'moon' => Icons.nightlight_round,
+      'paw' => Icons.pets,
+      'star' => Icons.star_outline,
       _ => Icons.music_note,
     };
 
@@ -145,7 +149,7 @@ class _AlbumPage extends ConsumerWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                Text(l10n.activityMissionTrophy,
+                Text(mission.trophy,
                     style: Theme.of(context).textTheme.titleMedium),
                 Text(unlocked ? mission.title : l10n.activityMissionLocked)
               ])),
@@ -255,7 +259,9 @@ class _MissionStageState extends ConsumerState<_MissionStage> {
       ])),
       if (ref.watch(missionWriteErrorProvider(mission.id)))
         Text(l10n.activityMissionSaveFailed,
-            style: const TextStyle(color: AppColors.danger)),
+            style: const TextStyle(color: AppColors.danger))
+      else
+        const SizedBox.shrink(),
       if (p.found) ...[
         if (!(step.hall?.verified ?? false))
           Text(l10n.commonUnverifiedContent,
@@ -282,6 +288,8 @@ class _MissionStageState extends ConsumerState<_MissionStage> {
             MissionRestore(step: step, onSolved: controller.discover),
           MissionKind.observe =>
             MissionObserve(step: step, onSolved: controller.discover),
+          MissionKind.memory =>
+            MissionMemory(step: step, onSolved: controller.discover),
         },
         TextButton.icon(
             onPressed: () => setState(() => hint = !hint),
@@ -353,7 +361,7 @@ class _MissionEnding extends StatelessWidget {
         const Icon(Icons.workspace_premium,
             color: AppColors.goldLight, size: AppSpacing.xl * 3),
         const SizedBox(height: AppSpacing.md),
-        Text(l10n.activityMissionTrophy,
+        Text(mission.trophy,
             textAlign: TextAlign.center,
             style: Theme.of(context)
                 .textTheme
