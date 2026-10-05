@@ -50,7 +50,10 @@ class Mission {
 
 class MissionProgress {
   const MissionProgress(
-      {this.step = 0, this.found = false, this.completed = false});
+      {this.step = 0,
+      this.found = false,
+      this.completed = false,
+      this.trophyUnlocked = false});
   final int step;
-  final bool found, completed;
+  final bool found, completed, trophyUnlocked;
 }

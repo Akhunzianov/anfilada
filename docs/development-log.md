@@ -213,3 +213,33 @@ more date questions. Pending PRs remain unmerged for the captain to integrate la
   demo. Existing artwork captions and hall locations remain marked unverified.
 - Native Android/iOS builds and real museum/device checks were not performed.
 - Backend runtime code was untouched; its full suite was not rerun for this feature.
+
+## 2026-10-05 — Replay without losing the detective seal
+
+Branch: `slice/4-mission-replay`, based on the pending detective mission PR #3.
+
+- Play again is available from a completed mission and its album page. It starts a
+  new checkpoint at the first clue and preserves the already-earned seal.
+- The album has its own route and remains accessible during another investigation.
+  Opening that page does not mark the current run as complete.
+- A direct/replayed mission always has a Back button to the mission list; the album
+  remains reachable there, and its list has a Home return button.
+- SQLite version 3 adds a separate trophy flag. Completed version-2 missions retain
+  their seal after migration; unfinished ones do not gain one. The version-1 review
+  migration still works. Trophy writes are monotonic within a transaction.
+- A failed restart write keeps the finished checkpoint and offers another attempt.
+  No XP, coins, quest completion or visit outbox mutation is introduced.
+- Minimal shared edits: database migration, one album route and RU/EN replay text.
+  No new dependency, service, backend code or factual museum content is added.
+- All 100 Flutter tests passed, including four new tests covering replay persistence,
+  failed restart, album navigation during another run and migration from version 2.
+  The reopening test also verifies a replay checkpoint and retained trophy. The
+  replay test failed before implementation because the API/flag did not exist.
+- Flutter analysis and the whole Dart format check passed; release web build and
+  WASM dry run passed. Demo instructions and ADR 0008 now describe repeatable runs.
+- Manual browser check on the previous version-2 saved mission: its earned seal
+  migrated, Play again returned to the first clue with an empty notebook. The
+  final build also returned to the mission list and opened the retained album
+  during the new run. The same path is covered by the router widget test.
+- Progress remains local to the device/browser origin; Android/iOS and real devices
+  were not checked. Previously pending PRs are left for the captain to merge.

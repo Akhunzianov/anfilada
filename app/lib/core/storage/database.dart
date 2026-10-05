@@ -21,6 +21,8 @@ class MissionMemories extends Table {
   IntColumn get step => integer().withDefault(const Constant(0))();
   BoolColumn get found => boolean().withDefault(const Constant(false))();
   BoolColumn get completed => boolean().withDefault(const Constant(false))();
+  BoolColumn get trophyUnlocked =>
+      boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column<Object>> get primaryKey => {owner, missionId};
@@ -37,11 +39,19 @@ class LocalDatabase extends _$LocalDatabase {
                     driftWorker: Uri.parse('drift_worker.js'))));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration =>
       MigrationStrategy(onUpgrade: (m, from, to) async {
-        if (from < 2) await m.createTable(missionMemories);
+        if (from < 2) {
+          await m.createTable(missionMemories);
+        } else if (from < 3) {
+          await m.addColumn(missionMemories, missionMemories.trophyUnlocked);
+          await (update(missionMemories)
+                ..where((t) => t.completed.equals(true)))
+              .write(
+                  const MissionMemoriesCompanion(trophyUnlocked: Value(true)));
+        }
       });
 }

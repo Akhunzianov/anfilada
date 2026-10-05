@@ -15,17 +15,26 @@ class MissionStore {
     return row == null
         ? const MissionProgress()
         : MissionProgress(
-            step: row.step, found: row.found, completed: row.completed);
+            step: row.step,
+            found: row.found,
+            completed: row.completed,
+            trophyUnlocked: row.trophyUnlocked);
   }
 
   Future<void> save(String id, MissionProgress progress) async {
-    await database.into(database.missionMemories).insertOnConflictUpdate(
-          MissionMemoriesCompanion.insert(
-              owner: owner,
-              missionId: id,
-              step: Value(progress.step),
-              found: Value(progress.found),
-              completed: Value(progress.completed)),
-        );
+    await database.transaction(() async {
+      final previous = await load(id);
+      await database.into(database.missionMemories).insertOnConflictUpdate(
+            MissionMemoriesCompanion.insert(
+                owner: owner,
+                missionId: id,
+                step: Value(progress.step),
+                found: Value(progress.found),
+                completed: Value(progress.completed),
+                trophyUnlocked: Value(previous.trophyUnlocked ||
+                    progress.trophyUnlocked ||
+                    progress.completed)),
+          );
+    });
   }
 }

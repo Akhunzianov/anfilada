@@ -99,13 +99,23 @@ class _MissionCard extends ConsumerWidget {
                     p.completed ? 3 : p.step + (p.found ? 1 : 0))),
                 const SizedBox(height: AppSpacing.sm),
                 FilledButton.icon(
-                    onPressed: () => context.push('/mission/${mission.id}'),
+                    onPressed: () => context.push(p.completed
+                        ? '/mission/${mission.id}/album'
+                        : '/mission/${mission.id}'),
                     icon: Icon(p.completed ? Icons.auto_stories : Icons.search),
                     label: Text(p.completed
                         ? l10n.activityMissionAlbum
                         : p.step > 0 || p.found
                             ? l10n.activityMissionResume
                             : l10n.activityMissionStart)),
+                if (p.completed)
+                  MissionReplayButton(
+                      id: mission.id,
+                      onRestart: () {
+                        if (context.mounted) {
+                          context.go('/mission/${mission.id}');
+                        }
+                      }),
               ])),
     ]));
   }
@@ -117,11 +127,15 @@ class _AlbumPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final unlocked =
-        ref.watch(missionProgressProvider(mission.id)).valueOrNull?.completed ??
-            false;
+    final unlocked = ref
+            .watch(missionProgressProvider(mission.id))
+            .valueOrNull
+            ?.trophyUnlocked ??
+        false;
     return AppCard(
-        onTap: unlocked ? () => context.push('/mission/${mission.id}') : null,
+        onTap: unlocked
+            ? () => context.push('/mission/${mission.id}/album')
+            : null,
         child: Row(children: [
           Icon(unlocked ? Icons.workspace_premium : Icons.lock_outline,
               color: unlocked ? AppColors.palaceGold : AppColors.muted,
@@ -140,8 +154,9 @@ class _AlbumPage extends ConsumerWidget {
 }
 
 class MissionScreen extends ConsumerWidget {
-  const MissionScreen({required this.id, super.key});
+  const MissionScreen({required this.id, this.showAlbum = false, super.key});
   final String id;
+  final bool showAlbum;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
@@ -153,22 +168,30 @@ class MissionScreen extends ConsumerWidget {
     final mission = matches.first;
     final progress = ref.watch(missionProgressProvider(id));
     return Scaffold(
-        appBar: AppBar(title: Text(mission.title)),
+        appBar: AppBar(
+            leading: BackButton(onPressed: () => context.go('/missions')),
+            title: Text(mission.title)),
         body: progress.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, __) => AppEmptyState(
               message: l10n.activityMissionLoadFailed,
               retryLabel: l10n.commonRetry,
               onRetry: () => ref.invalidate(missionProgressProvider(id))),
-          data: (p) => p.completed
-              ? _MissionEnding(mission: mission)
-              : p.step >= mission.steps.length
-                  ? MissionLock(mission: mission)
-                  : _MissionStage(
-                      key: ValueKey(
-                          '${ref.watch(missionOwnerProvider)}-$id-${p.step}'),
+          data: (p) => showAlbum && !p.trophyUnlocked
+              ? AppEmptyState(message: l10n.activityMissionLocked)
+              : p.completed || showAlbum
+                  ? _MissionEnding(
                       mission: mission,
-                      progress: p),
+                      onRestart: () {
+                        if (context.mounted) context.go('/mission/$id');
+                      })
+                  : p.step >= mission.steps.length
+                      ? MissionLock(mission: mission)
+                      : _MissionStage(
+                          key: ValueKey(
+                              '${ref.watch(missionOwnerProvider)}-$id-${p.step}'),
+                          mission: mission,
+                          progress: p),
         ));
   }
 }
@@ -318,8 +341,9 @@ class MissionNotebook extends StatelessWidget {
 }
 
 class _MissionEnding extends StatelessWidget {
-  const _MissionEnding({required this.mission});
+  const _MissionEnding({required this.mission, required this.onRestart});
   final Mission mission;
+  final VoidCallback onRestart;
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
@@ -339,6 +363,7 @@ class _MissionEnding extends StatelessWidget {
         Text(mission.ending)
       ])),
       MissionNotebook(mission: mission, count: 3),
+      MissionReplayButton(id: mission.id, onRestart: onRestart),
       if (mission.steps.any((step) => !(step.hall?.verified ?? false)))
         Text(l10n.commonUnverifiedContent,
             style: Theme.of(context).textTheme.bodySmall),
@@ -351,6 +376,37 @@ class _MissionEnding extends StatelessWidget {
           onPressed: () => context.go('/missions'),
           icon: const Icon(Icons.auto_stories),
           label: Text(l10n.activityMissionAlbum)),
+    ]);
+  }
+}
+
+class MissionReplayButton extends ConsumerWidget {
+  const MissionReplayButton(
+      {required this.id, required this.onRestart, super.key});
+  final String id;
+  final VoidCallback onRestart;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final progress = ref.watch(missionProgressProvider(id));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      OutlinedButton.icon(
+          onPressed: progress.isLoading
+              ? null
+              : () async {
+                  if (await ref
+                      .read(missionProgressProvider(id).notifier)
+                      .restart()) {
+                    onRestart();
+                  }
+                },
+          icon: const Icon(Icons.replay),
+          label: Text(l10n.activityMissionReplay)),
+      Text(l10n.activityMissionReplayHelp,
+          style: Theme.of(context).textTheme.bodySmall),
+      if (ref.watch(missionWriteErrorProvider(id)))
+        Text(l10n.activityMissionSaveFailed,
+            style: const TextStyle(color: AppColors.danger)),
     ]);
   }
 }
