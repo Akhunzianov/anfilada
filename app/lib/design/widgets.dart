@@ -311,7 +311,10 @@ class PictureBanner extends StatelessWidget {
           child: InkWell(
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => PictureViewer(picture: picture),
+                builder: (_) => PictureViewer(
+                  picture: picture,
+                  showCaption: showCaption,
+                ),
               ),
             ),
             child: Ink.image(
@@ -356,9 +359,11 @@ class PictureBanner extends StatelessWidget {
 
 /// Full-screen view of one picture.
 class PictureViewer extends StatelessWidget {
-  const PictureViewer({required this.picture, super.key});
+  const PictureViewer(
+      {required this.picture, this.showCaption = true, super.key});
 
   final Picture picture;
+  final bool showCaption;
 
   @override
   Widget build(BuildContext context) {
@@ -381,12 +386,14 @@ class PictureViewer extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
               children: [
-                Text(
-                  picture.caption,
-                  textAlign: TextAlign.center,
-                  style: text.titleMedium?.copyWith(color: AppColors.card),
-                ),
-                const SizedBox(height: AppSpacing.xs),
+                if (showCaption) ...[
+                  Text(
+                    picture.caption,
+                    textAlign: TextAlign.center,
+                    style: text.titleMedium?.copyWith(color: AppColors.card),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                ],
                 PictureCredit(picture: picture, color: AppColors.goldLight),
               ],
             ),

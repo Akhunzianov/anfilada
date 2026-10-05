@@ -39,3 +39,18 @@ Territory duel *or* co-op paired visit (pick one); polish; iOS build.
 - The content is currently placeholder and marked unverified in the app — say so, and say
   which sprint real content lands in. Do not present placeholder facts as real.
 - Have one person drive and one narrate. Two people fumbling a phone reads badly.
+
+## Available now — Challenge Vasily (offline)
+
+1. Start a release build without `ANFILADA_SERVER`, with the backend switched off.
+2. Open Battles → Challenge Vasily → Challenge the cat under Dutch Golden Age.
+3. Answer a year question or a detail question. Faster accurate answers earn more
+   match points. Enlarge the painting: the quiz caption must stay hidden.
+4. Let one timer expire: your answer scores zero; the correct answer and Vasily's
+   answer appear. The next question waits for Next, so the presenter can explain it.
+5. Finish the match and show the round-by-round review. Practice points are local;
+   profile XP and coins do not increase.
+6. Switch the profile language and repeat the entry screen in Russian/English.
+
+Use this route for a one-device demo; use the LAN guide for real multiplayer.
+Technical checks and limitations are recorded in `development-log.md`.
