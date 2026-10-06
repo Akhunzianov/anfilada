@@ -284,3 +284,58 @@ Branch: `slice/4-memory-mission`, based on the pending replay PR #4.
   introduced. Android/iOS, real devices and the backend suite were not checked.
 - Existing PRs remain for the captain to merge. Stop after this PR and wait for
   another user instruction before starting a new task.
+
+## 2026-10-06 — Artist’s studio and personal exhibition
+
+Branch: `slice/4-artist-studio`, based on the pending second-mission PR #5.
+
+- Added a complete offline creative activity from Home: ten illustrated objects,
+  direct dragging, precise arrows, scale/rotation/pigment, duplicate, remove and
+  layer ordering. Three authored starting scenes and a blank scene are available;
+  undo returns the previous composition when a new scene is selected.
+- The shared renderer draws directional shadows, window/arch background, reflected
+  light, cloth folds, flowers, candle glow, grain and a frame. Five six-colour
+  palettes, light direction/intensity/warmth, cloth and frame controls change the
+  entire painting. Freehand brush supports pigment/width and undo/clear strokes.
+  Clean fullscreen viewing and 1600×1200 PNG rendering reuse the same painter.
+- Three bilingual creative briefs have live composition checklists without marks,
+  timers or negative rewards. Inspiration opens two already-bundled paintings;
+  existing captions remain marked unverified. YAML/schema validation and bundle
+  freshness checks cover all added authored material. No new factual claims.
+- Added owner-scoped Drift draft/gallery storage and schema version 4 migration.
+  Review records and mission trophies survive migration/reopening. Gallery saves
+  are independent snapshots; remix edits a draft, preserving the original. Delete
+  asks for confirmation and has an undo action with account checks.
+- Autosave serializes writes and retries without discarding work or undo history.
+  Flush waits for newer edits made during a write. An account change cannot publish
+  an old draft to a new gallery. Whole gestures create one undo step, with a bounded
+  60-step history and keyboard undo/redo. Undo history is temporary; art is stored.
+- Fixed a dialog lifecycle bug found by the complete widget scenario: disposing the
+  title controller before the dialog finished closing caused a use-after-dispose.
+  The dialog now owns its controller. Also separated gallery failure from draft
+  save failure so a saved draft does not show a misleading autosave retry state.
+- Twelve added Flutter tests cover codec bounds, gesture history, failed draft and
+  gallery writes/retry, writes during editing, in-flight account switching, immutable
+  snapshots, remix/delete/restore ownership, SQLite migration/reopening, complete
+  editing/gallery UI, 360×800 layout at 1.6× text, and PNG decoding/resolution.
+  The first model run failed before the model existed; the integrated UI test found
+  the title-dialog bug before its fix. All 116 Flutter tests passed.
+- All 73 backend tests and eight Python content tests passed. Flutter analyze,
+  whole-app Dart formatting, Ruff checks/format with backend configuration, content
+  validation (0 errors, 41 pre-existing warnings), bundle freshness and release
+  web build/WASM dry run passed. Content CI now includes the studio tests.
+- Manual release-browser check without a backend: added flowers, switched palette,
+  named a painting, opened its gallery and reloaded; the saved composition remained.
+  Wide canvas/toolbox layout and bilingual controls were inspected. PNG bytes and
+  1600×1200 resolution are tested; the in-app browser did not expose a completed
+  download event, so final file saving there is not claimed as manually verified.
+- Shared/out-of-slice integration: home entry, router, bundle reader/exporter,
+  schema-4 database table/migration, RU/EN localisation, content validator/CI and
+  exported bundle. No new package/service, backend changes, rewards, battle events,
+  review schedule or visit outbox mutations. Artwork pigments live in YAML; literal
+  painter dimensions describe artwork geometry, while UI uses design tokens.
+- ADR 0009 and demo-script.md document usage and boundaries. Browser-origin/device
+  storage is local, without cross-device cloud sync; native PNG sharing is hidden
+  and outside this change. Android/iOS and real-device performance were not tested.
+  Reviewer focus: schema migration, save/account lifecycle and final mobile/demo
+  feel. Existing PRs are left for the captain; stop after this PR.

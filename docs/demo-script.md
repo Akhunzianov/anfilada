@@ -110,3 +110,28 @@ the album; open it during another run to show that collection progress is retain
 Only completed rounds are saved. Leaving during a round resets that board, while
 collected clues and earned trophies persist. No backend or extra dependency is
 required; XP, coins and museum check-ins are not awarded by this fictional game.
+
+## Available now — Artist’s studio
+
+1. Use the release stub build without the backend. Home → Artist’s studio starts
+   with a framed moonlit still life, rather than an empty exercise screen.
+2. Add flowers or a book. Drag it, change scale/rotation/colour and bring it forward.
+   Undo once: the entire drag is one action. Arrow controls offer precise movement.
+3. Open Light: change direction to move the shadows, switch warmth/intensity and
+   choose another of five palettes. Try window/arch/plain backdrop, cloth and frames.
+4. Open Brush, choose a pigment and width, and paint a highlight or signature.
+   Clear strokes or undo without removing the arranged objects.
+5. Open Inspiration: choose a creative brief and show its live checklist. Open
+   a bundled museum reference. These are prompts, with no timer or art grade.
+6. Save to gallery with a title. Reload, open My gallery, then Remix: edits create
+   a new draft and do not change the original. Save another version to show both.
+7. Use PNG export: the downloaded 1600×1200 painting includes the frame but excludes
+   selection handles. Focus mode shows a clean fullscreen picture for presenting.
+8. Try another starting scene or a blank canvas; Undo returns the previous picture.
+   Delete a saved experiment and use the snackbar’s Undo to restore it.
+9. Switch RU/EN in Profile and return. Drafts persist on this browser origin/device;
+   they are local and award no XP/coins. Phone layout puts tools below the canvas.
+
+Start from the same URL each time: different localhost ports have independent
+browser storage. Native PNG sharing and real-device/iOS builds are not covered by
+this demo. ADR 0009 records saving, migration and export boundaries.
