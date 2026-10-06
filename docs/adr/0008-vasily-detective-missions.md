@@ -22,6 +22,10 @@ alternative to precise tapping and dragging. Museum mode displays the course's
 hall reference, with its existing unverified warning, but is not a check-in.
 
 Drift schema version 2 adds `mission_memories` keyed by account and mission ID.
+Version 3 separates the earned trophy from the current run's completion. Migration
+preserves trophies from completed version-2 missions without granting unfinished
+missions a trophy. Replay starts from the first clue and never removes the earned
+seal. A separate album route stays available while a new run is in progress.
 Checkpoints, discovered clues and the final trophy are local to the device/browser
 origin. Migration from version 1 preserves the review table. Each transition waits
 for a local save; a failed write keeps the previous checkpoint for retry. The album

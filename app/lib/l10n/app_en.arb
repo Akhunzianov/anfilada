@@ -5,6 +5,8 @@
   "activityMissionStart": "Take the case",
   "activityMissionResume": "Continue investigating",
   "activityMissionAlbum": "My discovery album",
+  "activityMissionReplay": "Play again",
+  "activityMissionReplayHelp": "Start from the first clue. Your earned seal stays in the album.",
   "activityMissionTrophy": "Museum detective seal",
   "activityMissionLocked": "Finish the mission to unlock this page",
   "activityMissionFiction": "A fictional Vasily adventure · no timer",

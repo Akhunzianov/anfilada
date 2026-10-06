@@ -5,6 +5,8 @@
   "activityMissionStart": "Принять дело",
   "activityMissionResume": "Продолжить расследование",
   "activityMissionAlbum": "Мой альбом открытий",
+  "activityMissionReplay": "Пройти ещё раз",
+  "activityMissionReplayHelp": "Начнём с первой улики. Полученная печать останется в альбоме.",
   "activityMissionTrophy": "Печать музейного детектива",
   "activityMissionLocked": "Заверши миссию, чтобы открыть эту страницу",
   "activityMissionFiction": "Вымышленное приключение Василия · без таймера",

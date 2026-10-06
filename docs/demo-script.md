@@ -88,5 +88,6 @@ the scheduling rules and storage boundary.
    existing hall data is unverified; it does not award a physical visit.
 
 The complete mission ships offline. XP, coins and ordinary quest completions are
-unchanged. Reproduce the fresh-start demo on a fresh browser origin/profile because
-completion is persistent; the current version has no replay button.
+unchanged. Use Play again from the completed mission or its album page to repeat
+the demo in the same browser. The checkpoint resets, but the earned seal stays in
+the album; open it during another run to show that collection progress is retained.

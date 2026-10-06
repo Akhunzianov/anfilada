@@ -99,6 +99,95 @@ Future<void> press(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  test(
+      'failed replay save keeps the finished mission and allows another attempt',
+      () async {
+    final container = containerForMission(failSave: true);
+    addTearDown(container.dispose);
+    await MissionStore(container.read(localDatabaseProvider), 'demo')
+        .save(id, const MissionProgress(step: 3, completed: true));
+    final subscription =
+        container.listen(missionProgressProvider(id), (_, __) {});
+    final errors = container.listen(missionWriteErrorProvider(id), (_, __) {});
+    addTearDown(subscription.close);
+    addTearDown(errors.close);
+    await container.read(missionProgressProvider(id).future);
+    final controller = container.read(missionProgressProvider(id).notifier);
+    expect(await controller.restart(), isFalse);
+    expect(container.read(missionProgressProvider(id)).requireValue.completed,
+        isTrue);
+    expect(
+        container.read(missionProgressProvider(id)).requireValue.trophyUnlocked,
+        isTrue);
+    expect(container.read(missionWriteErrorProvider(id)), isTrue);
+    expect(await controller.restart(), isTrue);
+    expect(container.read(missionWriteErrorProvider(id)), isFalse);
+  });
+
+  testWidgets(
+      'Play again navigates to the first clue and album remains available',
+      (tester) async {
+    final container = containerForMission();
+    await tester.runAsync(() => container
+        .read(missionStoreProvider)
+        .save(id, const MissionProgress(step: 3, completed: true)));
+    final router = buildRouter(needsSignIn: () => false);
+    await tester.pumpWidget(UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+            routerConfig: router,
+            locale: const Locale('en'),
+            localizationsDelegates: AppL10n.localizationsDelegates,
+            supportedLocales: AppL10n.supportedLocales)));
+    router.go('/mission/$id/album');
+    await tester.pump();
+    await tester.runAsync(() async {
+      await container.read(missionProgressProvider(id).future);
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Museum detective seal'), findsOneWidget);
+    await press(tester, find.text('Play again'));
+    expect(find.text('A clue in the hand'), findsOneWidget);
+    expect(container.read(missionProgressProvider(id)).requireValue.completed,
+        isFalse);
+    await press(tester, find.byType(BackButton));
+    await tester.runAsync(() async {
+      await container.read(missionProgressProvider(id).future);
+    });
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Museum detective seal'), 200);
+    await press(tester, find.text('Museum detective seal'));
+    expect(find.text('Museum detective seal'), findsOneWidget);
+    expect(container.read(missionProgressProvider(id)).requireValue.completed,
+        isFalse);
+    await closeMission(tester, container);
+    router.dispose();
+  });
+  test('replaying clears the checkpoint but preserves the earned trophy',
+      () async {
+    final container = containerForMission();
+    addTearDown(container.dispose);
+    await container
+        .read(missionStoreProvider)
+        .save(id, const MissionProgress(step: 3, completed: true));
+    final subscription =
+        container.listen(missionProgressProvider(id), (_, __) {});
+    addTearDown(subscription.close);
+    await container.read(missionProgressProvider(id).future);
+    final controller = container.read(missionProgressProvider(id).notifier);
+    expect(await controller.restart(), isTrue);
+    final progress = container.read(missionProgressProvider(id)).requireValue;
+    expect(progress.step, 0);
+    expect(progress.completed, isFalse);
+    expect(progress.trophyUnlocked, isTrue);
+    await controller.discover();
+    await controller.next();
+    container.invalidate(missionProgressProvider(id));
+    final restored = await container.read(missionProgressProvider(id).future);
+    expect(restored.step, 1);
+    expect(restored.trophyUnlocked, isTrue);
+    expect(container.read(outboxProvider).pending, isEmpty);
+  });
   testWidgets('album opened as a root route returns to Home', (tester) async {
     final container = containerForMission();
     final router = buildRouter(needsSignIn: () => false);

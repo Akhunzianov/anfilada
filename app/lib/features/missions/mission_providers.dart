@@ -77,11 +77,18 @@ class MissionController
     final link = ref.keepAlive();
     ref.read(missionWriteErrorProvider(arg).notifier).state = false;
     final previous = state;
+    final saved = MissionProgress(
+        step: progress.step,
+        found: progress.found,
+        completed: progress.completed,
+        trophyUnlocked: progress.completed ||
+            progress.trophyUnlocked ||
+            (previous.valueOrNull?.trophyUnlocked ?? false));
     state = const AsyncLoading();
     try {
-      await store.save(arg, progress);
+      await store.save(arg, saved);
       if (store != ref.read(missionStoreProvider)) return false;
-      state = AsyncData(progress);
+      state = AsyncData(saved);
       return true;
     } catch (_) {
       if (store != ref.read(missionStoreProvider)) return false;
@@ -97,6 +104,12 @@ class MissionController
     final p = state.valueOrNull;
     if (p == null || p.found || p.completed || p.step >= 3) return false;
     return _save(MissionProgress(step: p.step, found: true));
+  }
+
+  Future<bool> restart() async {
+    final p = state.valueOrNull;
+    if (p == null || !p.trophyUnlocked) return false;
+    return _save(const MissionProgress(trophyUnlocked: true));
   }
 
   Future<bool> next() async {

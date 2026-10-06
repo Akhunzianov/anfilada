@@ -45,6 +45,10 @@ GoRouter buildRouter({
           builder: (context, state) =>
               MissionScreen(id: state.pathParameters['id']!)),
       GoRoute(
+          path: '/mission/:id/album',
+          builder: (context, state) =>
+              MissionScreen(id: state.pathParameters['id']!, showAlbum: true)),
+      GoRoute(
         path: '/login',
         builder: (context, state) => const AuthScreen(),
       ),
