@@ -141,5 +141,19 @@
   "authSignInWithYandex": "Войти через Yandex ID",
   "authEmail": "Электронная почта",
   "authPassword": "Пароль",
-  "authInvalidCredentials": "Неверная почта или пароль"
+  "authInvalidCredentials": "Неверная почта или пароль",
+  "battlePractice": "Вызови Василия",
+  "battlePracticeHint": "Быстрая тренировка — работает без сети",
+  "battlePracticeChallenge": "Василий: «Думаешь, знаешь мою коллекцию? Вызов принят!»",
+  "battlePracticeRules": "До пяти раундов, по 20 секунд на каждый. Точность и скорость приносят очки. Василий — компьютерный соперник, и даже он ошибается.",
+  "battlePracticeStart": "Бросить вызов коту",
+  "battlePracticeChooseTheme": "Выбери тему",
+  "battlePracticeYou": "Ты",
+  "battlePracticeVasily": "Василий",
+  "battlePracticeProgress": "Раунд {number} из {total}",
+  "battlePracticeTime": "{seconds, plural, one {Осталась {seconds} секунда} few {Осталось {seconds} секунды} many {Осталось {seconds} секунд} other {Осталось {seconds} секунды}}",
+  "battlePracticeTimeout": "Время вышло! Правильный ответ:",
+  "battlePracticeAnswer": "Твой ответ: {answer} · +{points} очков",
+  "battlePracticeRivalAnswer": "Василий: {answer} · +{points} очков",
+  "battlePracticeNoRewards": "Очки тренировки остаются в этом матче. Играй с другом или исследуй музей, чтобы получать опыт и монеты."
 }

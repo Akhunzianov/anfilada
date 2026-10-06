@@ -69,6 +69,14 @@ class BattlesScreen extends ConsumerWidget {
           ],
           const SizedBox(height: AppSpacing.lg),
           _ModeButton(
+            emoji: '🐈',
+            title: l10n.battlePractice,
+            subtitle: l10n.battlePracticeHint,
+            color: AppColors.palaceGreen,
+            onTap: () => context.push('/battles/practice'),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          _ModeButton(
             emoji: '⚡',
             title: l10n.battleLive,
             subtitle: l10n.battleLiveHint,

@@ -5,6 +5,7 @@ import '../features/auth/auth_screen.dart';
 import '../features/battles/battle_screen.dart';
 import '../features/battles/battle_setup_screen.dart';
 import '../features/battles/battles_screen.dart';
+import '../features/battles/practice_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quests/quest_play_screen.dart';
@@ -67,6 +68,10 @@ GoRouter buildRouter({
         path: '/quest/:id',
         builder: (context, state) =>
             QuestPlayScreen(questId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/battles/practice',
+        builder: (context, state) => const PracticeScreen(),
       ),
       GoRoute(
         path: '/battles/new',

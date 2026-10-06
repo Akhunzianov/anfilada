@@ -175,8 +175,14 @@ class _LiveBattle extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        if (view.lostConnection)
+        if (view.lostConnection) ...[
           UnverifiedContentBanner(message: l10n.battleConnectionLost),
+          TextButton.icon(
+            onPressed: () => ref.invalidate(liveBattleProvider(code)),
+            icon: const Icon(Icons.refresh),
+            label: Text(l10n.commonRetry),
+          ),
+        ],
         if (view.phase == LivePhase.cancelled)
           const BattleCancelledCard()
         else if (view.phase == LivePhase.finished && battle != null)
@@ -229,7 +235,7 @@ class _LiveBattle extends ConsumerWidget {
                     key: ValueKey(round.index),
                     code: code,
                     round: round,
-                    enabled: !view.answered,
+                    enabled: !view.answered && !view.lostConnection,
                     onAnswer: (value) => ref
                         .read(liveBattleProvider(code).notifier)
                         .answer(value),
@@ -264,12 +270,13 @@ class _RoundTimer extends StatelessWidget {
       duration: remaining.isNegative ? Duration.zero : remaining,
       builder: (context, value, _) => ClipRRect(
         borderRadius: AppRadius.button,
-        child: LinearProgressIndicator(
+        child: ExcludeSemantics(
+            child: LinearProgressIndicator(
           value: value,
           minHeight: AppSpacing.sm + 2,
           color: value > 0.3 ? AppColors.success : AppColors.danger,
           backgroundColor: AppColors.muted.withValues(alpha: 0.2),
-        ),
+        )),
       ),
     );
   }

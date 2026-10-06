@@ -173,7 +173,12 @@ class LiveBattleNotifier
 
   void answer(int value) {
     final round = state.round;
-    if (round == null || state.answered) return;
+    if (round == null ||
+        state.answered ||
+        state.lostConnection ||
+        state.phase != LivePhase.round) {
+      return;
+    }
     _channel?.sink.add(jsonEncode({
       'type': 'answer',
       'round_index': round.index,
@@ -217,7 +222,7 @@ LiveBattleView applyLiveMessage(
         phase: LivePhase.round,
         round: BattleRound.fromJson(message, locale),
         deadline: DateTime.now().add(Duration(milliseconds: deadlineMs)),
-        answered: false,
+        answered: message['answered'] as bool? ?? false,
       );
     case 'round_result':
       return view.copyWith(
