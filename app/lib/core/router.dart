@@ -7,6 +7,7 @@ import '../features/battles/battle_setup_screen.dart';
 import '../features/battles/battles_screen.dart';
 import '../features/battles/practice_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/missions/mission_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quests/quest_play_screen.dart';
 import '../features/quests/quests_screen.dart';
@@ -36,6 +37,13 @@ GoRouter buildRouter({
       return atLogin ? '/home' : null;
     },
     routes: [
+      GoRoute(
+          path: '/missions',
+          builder: (context, state) => const MissionsScreen()),
+      GoRoute(
+          path: '/mission/:id',
+          builder: (context, state) =>
+              MissionScreen(id: state.pathParameters['id']!)),
       GoRoute(
         path: '/login',
         builder: (context, state) => const AuthScreen(),

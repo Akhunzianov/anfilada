@@ -15,7 +15,18 @@ class ReviewMemories extends Table {
   Set<Column<Object>> get primaryKey => {owner, cardId};
 }
 
-@DriftDatabase(tables: [ReviewMemories])
+class MissionMemories extends Table {
+  TextColumn get owner => text()();
+  TextColumn get missionId => text()();
+  IntColumn get step => integer().withDefault(const Constant(0))();
+  BoolColumn get found => boolean().withDefault(const Constant(false))();
+  BoolColumn get completed => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {owner, missionId};
+}
+
+@DriftDatabase(tables: [ReviewMemories, MissionMemories])
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase([QueryExecutor? executor])
       : super(executor ??
@@ -26,5 +37,11 @@ class LocalDatabase extends _$LocalDatabase {
                     driftWorker: Uri.parse('drift_worker.js'))));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration =>
+      MigrationStrategy(onUpgrade: (m, from, to) async {
+        if (from < 2) await m.createTable(missionMemories);
+      });
 }

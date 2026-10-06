@@ -145,3 +145,71 @@ opening its PR and then pausing further development.
   pending cards do not wait for it. No museum facts were added or reverified.
 - Native Windows SQLite was tested, but Android/iOS release builds and real devices
   were not tested. Use the current Flutter stable SDK documented in README.
+
+## 2026-10-05 — Vasily's detective mission
+
+Branch: `slice/4-vasily-detective-mission`, based on `slice/4-spaced-review` (PR #2).
+The user approved a playful museum detective adventure instead of continuing with
+more date questions. Pending PRs remain unmerged for the captain to integrate later.
+
+### Behaviour
+
+- Home has a direct entry to Vasily's missions. The missing seal case has an intro,
+  three connected clues, a final symbolic combination and a persistent album trophy.
+- The player taps a glove on a portrait, restores three shuffled image strips with
+  arrow controls, then identifies the musician's instrument. A wrong attempt does
+  not cost lives or reward points. Hints and an alternative 3×3 area selector help.
+- The fictional note uses the discovered objects to open a secret box. The final
+  reveal makes the boundary between Vasily's game and museum history explicit.
+- Home/museum modes explain how to play; museum mode displays the bundled hall
+  reference and its unverified warning. It does not register a physical visit.
+- Steps save locally before continuing. SQLite checkpoints and the completed trophy
+  survive restart and are isolated by account. A save failure leaves the previous
+  checkpoint available; a read failure offers Retry.
+- No XP, currency, existing quest completion or visit outbox write is introduced.
+  Both languages and all artwork assets ship with the app for offline play.
+
+### Files and review focus
+
+- New slice-4 mission models, providers, store and widgets in
+  `app/lib/features/missions/`, with two test files.
+- Content is data in `content/missions/vasily-seal.yaml`, with a new JSON schema.
+  Image observations were checked against the bundled reproductions; existing
+  source URLs are recorded. Original captions/facts are not re-certified.
+- Minimal shared/cross-slice edits: home entry, router additions, bundle reader and
+  exporter, generated `app/assets/content.json`, localisation ARBs, content validator
+  and CI. No dependencies or additional hosted services were added.
+- Storage schema version 2 adds only the mission table; review data is preserved.
+  Review migration, per-account progress and the difference between local trophies
+  and server rewards when transferring this work into the graded repository.
+- ADR 0008 and the demo script describe the gameplay, storage boundary and walkthrough.
+
+### Validation
+
+- 96 Flutter tests passed, including 12 new tests for the complete adventure, wrong
+  answers/combination, duplicate and skipped transitions, loading/read retry,
+  write failure/retry, account changes, narrow screen with 1.6× text, unknown mission,
+  return from the album's root route to Home,
+  SQLite reopening and migration from the previous schema without losing review data.
+- New storage/target tests were first run before feature files existed and failed.
+  The complete widget scenario verifies image interactions and the actual persisted
+  completion state after reloading its provider.
+- Three Python content tests passed: valid mission, missing translation/duplicate
+  combination, unresolved picture reference/inverted hotspot. Ruff checks and format
+  passed; bundle export check passed; content validation: 0 errors, 41 existing warnings.
+- Flutter analysis passed; complete Dart format check found no changes. Release web
+  build and WASM dry run passed. A final navigation adjustment keeps Home reachable
+  from the album screen after the mission ends.
+- Manual release browser run without backend: all three tasks and the lock completed;
+  a clue persisted after page reload. Strip crops and the final seal were visually
+  inspected. Final follow-up adds hall references and unverified-content labels.
+
+### Limits
+
+- One authored mission. Checkpoints/trophy are local to the current browser origin
+  or device, without cloud sync or server rewards. Partial strip order, hints and
+  unfinished combination input reset when the screen is recreated.
+- There is no replay button yet; use a fresh browser profile/origin for a fresh-start
+  demo. Existing artwork captions and hall locations remain marked unverified.
+- Native Android/iOS builds and real museum/device checks were not performed.
+- Backend runtime code was untouched; its full suite was not rerun for this feature.

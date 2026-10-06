@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "intro", "ending", "lock_hint", "lock_order", "steps"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]+$"},
+    "title": {"$ref": "#/$defs/text"},
+    "intro": {"$ref": "#/$defs/text"},
+    "ending": {"$ref": "#/$defs/text"},
+    "lock_hint": {"$ref": "#/$defs/text"},
+    "lock_order": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "integer", "minimum": 0, "maximum": 2}},
+    "steps": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/step"}}
+  },
+  "$defs": {
+    "text": {"type": "object", "additionalProperties": false, "required": ["ru", "en"], "properties": {"ru": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1}}},
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "quest_id", "symbol", "title", "prompt", "hint", "discovery", "label", "image_ratio", "source_url"],
+      "properties": {
+        "kind": {"enum": ["spot", "restore", "observe"]},
+        "quest_id": {"type": "string", "minLength": 1},
+        "symbol": {"enum": ["glove", "glasses", "violin"]},
+        "title": {"$ref": "#/$defs/text"}, "prompt": {"$ref": "#/$defs/text"}, "hint": {"$ref": "#/$defs/text"}, "discovery": {"$ref": "#/$defs/text"}, "label": {"$ref": "#/$defs/text"},
+        "image_ratio": {"type": "number", "exclusiveMinimum": 0},
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "target": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0, "maximum": 1}}
+      },
+      "allOf": [{"if": {"properties": {"kind": {"const": "spot"}}}, "then": {"required": ["target"]}}]
+    }
+  }
+}
