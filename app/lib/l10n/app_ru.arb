@@ -1,12 +1,12 @@
 {
   "@@locale": "ru",
   "activityMissions": "Миссии Василия",
-  "activityMissionTeaser": "Три улики. Один тайник. Твоя первая детективная миссия.",
+  "activityMissionTeaser": "Поиск улик и игры с картинами. Выбери приключение Василия.",
   "activityMissionStart": "Принять дело",
   "activityMissionResume": "Продолжить расследование",
   "activityMissionAlbum": "Мой альбом открытий",
   "activityMissionReplay": "Пройти ещё раз",
-  "activityMissionReplayHelp": "Начнём с первой улики. Полученная печать останется в альбоме.",
+  "activityMissionReplayHelp": "Начни с первой улики. Полученная награда останется в альбоме.",
   "activityMissionTrophy": "Печать музейного детектива",
   "activityMissionLocked": "Заверши миссию, чтобы открыть эту страницу",
   "activityMissionFiction": "Вымышленное приключение Василия · без таймера",
@@ -203,5 +203,30 @@
   "battlePracticeTimeout": "Время вышло! Правильный ответ:",
   "battlePracticeAnswer": "Твой ответ: {answer} · +{points} очков",
   "battlePracticeRivalAnswer": "Василий: {answer} · +{points} очков",
-  "battlePracticeNoRewards": "Очки тренировки остаются в этом матче. Играй с другом или исследуй музей, чтобы получать опыт и монеты."
+  "battlePracticeNoRewards": "Очки тренировки остаются в этом матче. Играй с другом или исследуй музей, чтобы получать опыт и монеты.",
+  "activityMemoryHelp": "Открывай две карточки и ищи одинаковые фрагменты. Без таймера и штрафов.",
+  "activityMemoryProgress": "Найдено пар: {found} / {total}",
+  "activityMemoryCard": "Карточка {number}",
+  "activityMemoryRetry": "Попробовать другую пару",
+  "activityMemoryCollect": "Забрать символ",
+  "activityMemoryMatched": "Пара найдена",
+  "activityMemoryOpen": "Открыта",
+  "activityMemoryHidden": "Закрыта",
+  "@activityMemoryProgress": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@activityMemoryCard": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
 }

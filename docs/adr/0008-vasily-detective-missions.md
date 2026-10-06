@@ -40,6 +40,19 @@ the bundle reader/exporter, home entry, route additions, SQLite table/migration,
 localisation and content validation CI. The branch continues the pending review PR;
 existing PRs do not need to be merged before testing it.
 
-The initial adventure is intentionally one complete case. Partial strip arrangement,
-wrong attempts, selected location mode and unfinished lock input are temporary;
-saved clues and completed steps resume after leaving or restarting.
+The second adventure, Vasily's night gallery, adds a mission-only memory task:
+three, four and six pairs of cropped painting fragments. Crop rectangles are
+normalised content data, validated for positive dimensions and uniqueness. Each
+board shuffles on creation, hides pair identities and retains matching cards.
+Wrong pairs wait for an explicit retry, without timers or penalties. Rendering
+preserves the original image proportions and uses bundled assets only.
+
+Each mission authors its own bilingual trophy title; progress remains keyed by
+mission ID. No storage migration is needed. During a write, the previous state
+stays visible; failed writes keep the solved board available for retry. A stable
+error-message slot prevents inserting feedback from recreating the task widget.
+
+Partial boards, strip arrangement, wrong attempts, selected location mode and
+unfinished lock input are temporary; saved clues and completed steps resume after
+leaving or restarting. Reopening an unfinished memory round creates a new board;
+completed rounds and earned trophies are preserved.

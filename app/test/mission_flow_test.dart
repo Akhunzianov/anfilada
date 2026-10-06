@@ -268,12 +268,13 @@ void main() {
   test('bundled mission has three different tasks and follows live locale', () {
     final container = containerForMission();
     addTearDown(container.dispose);
-    final mission = container.read(missionsProvider).single;
-    expect(
-        mission.steps.map((s) => s.kind).toSet(), MissionKind.values.toSet());
+    final mission =
+        container.read(missionsProvider).firstWhere((m) => m.id == id);
+    expect(mission.steps.map((s) => s.kind).toSet(),
+        {MissionKind.spot, MissionKind.restore, MissionKind.observe});
     expect(mission.steps.every((s) => s.quest.picture != null), isTrue);
     container.read(localeProvider.notifier).state = 'ru';
-    expect(container.read(missionsProvider).single.title,
+    expect(container.read(missionsProvider).firstWhere((m) => m.id == id).title,
         'Дело о пропавшей печати');
   });
 
@@ -286,7 +287,8 @@ void main() {
     addTearDown(subscription.close);
     await container.read(missionProgressProvider(id).future);
     final controller = container.read(missionProgressProvider(id).notifier);
-    final mission = container.read(missionsProvider).single;
+    final mission =
+        container.read(missionsProvider).firstWhere((m) => m.id == id);
     expect(await controller.next(), isFalse);
     expect(await controller.finish([1, 0, 2], mission), isFalse);
     for (var i = 0; i < 3; i++) {

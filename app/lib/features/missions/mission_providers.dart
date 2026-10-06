@@ -36,6 +36,14 @@ final missionsProvider = Provider<List<Mission>>((ref) {
           symbol: node['symbol'] as String,
           label: text(node['label']),
           imageRatio: (node['image_ratio'] as num).toDouble(),
+          fragments: List.unmodifiable([
+            for (final area in node['fragments'] as List<Object?>? ?? [])
+              MissionTarget(
+                  left: ((area as List<Object?>)[0] as num).toDouble(),
+                  top: (area[1] as num).toDouble(),
+                  right: (area[2] as num).toDouble(),
+                  bottom: (area[3] as num).toDouble())
+          ]),
           hall: hall,
           target: target == null
               ? null
@@ -51,6 +59,7 @@ final missionsProvider = Provider<List<Mission>>((ref) {
         title: text(doc['title']),
         intro: text(doc['intro']),
         ending: text(doc['ending']),
+        trophy: text(doc['trophy']),
         lockHint: text(doc['lock_hint']),
         lockOrder: (doc['lock_order'] as List<Object?>).cast<int>(),
         steps: List.unmodifiable(steps)));
@@ -84,7 +93,7 @@ class MissionController
         trophyUnlocked: progress.completed ||
             progress.trophyUnlocked ||
             (previous.valueOrNull?.trophyUnlocked ?? false));
-    state = const AsyncLoading();
+    state = const AsyncLoading<MissionProgress>().copyWithPrevious(previous);
     try {
       await store.save(arg, saved);
       if (store != ref.read(missionStoreProvider)) return false;
