@@ -75,7 +75,8 @@ def build() -> dict[str, Any]:
             image["asset"] = f"assets/maps/{place_map['place']}-{image.pop('file')}"
         maps.append(place_map)
     missions = [load(path) for path in sorted(CONTENT.glob("missions/*.yaml"))]
-    return {"courses": courses, "maps": maps, "missions": missions}
+    studio = load(CONTENT / "studio/atelier.yaml")
+    return {"courses": courses, "maps": maps, "missions": missions, "studio": studio}
 
 
 def image_copies() -> dict[Path, Path]:

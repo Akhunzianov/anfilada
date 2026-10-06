@@ -1,0 +1,59 @@
+palettes:
+  - id: nocturne
+    title: {ru: Ноктюрн, en: Nocturne}
+    colors: ['#1A2928', '#354941', '#E4C88A', '#A95845', '#638473', '#E9DFBD']
+  - id: terracotta
+    title: {ru: Тёплый полдень, en: Warm afternoon}
+    colors: ['#7C3F38', '#AF6650', '#F4D9A4', '#CD8965', '#647659', '#F7E8CA']
+  - id: lagoon
+    title: {ru: Морской воздух, en: Sea breeze}
+    colors: ['#1D4655', '#467786', '#DFBA74', '#D47B63', '#8DAF9D', '#E1E8D9']
+  - id: lavender
+    title: {ru: Сиреневый вечер, en: Lavender evening}
+    colors: ['#39374E', '#69607D', '#D9B48A', '#BF7487', '#879685', '#E9DCE5']
+  - id: graphite
+    title: {ru: Графит и свет, en: Graphite and light}
+    colors: ['#262729', '#575A5D', '#D5D1C5', '#91918B', '#6C7573', '#EFECE3']
+briefs:
+  - id: window-light
+    title: {ru: Свет из окна, en: Window light}
+    prompt:
+      ru: "Я, Василий, выбираю самый солнечный подоконник. Собери три предмета, передвинь источник света и найди настроение своей картины. Здесь нет неправильного ответа."
+      en: "I, Vasily, always choose the sunniest windowsill. Arrange three objects, move the light source and find your painting's mood. There is no wrong answer here."
+    goals: [three, light, palette]
+  - id: quiet-story
+    title: {ru: История без слов, en: A story without words}
+    prompt:
+      ru: "Книга, свеча или цветок могут стать героями. Выбери главный предмет, сделай его крупнее и добавь штрих кистью. Какую историю расскажет твоя картина?"
+      en: "A book, candle or flower can become a character. Choose a main object, make it bigger and add a brush stroke. What story will your painting tell?"
+    goals: [three, scale, brush]
+  - id: flower-rhythm
+    title: {ru: Ритм цветов, en: A rhythm of flowers}
+    prompt:
+      ru: "Поставь цветы в свою галерею, повтори один предмет и попробуй необычную палитру. Пусть мой дворец сегодня станет чуть ярче!"
+      en: "Bring flowers into your gallery, repeat an object and try an unusual palette. Make my palace a little brighter today!"
+    goals: [flowers, repeat, palette]
+presets:
+  - id: midnight
+    title: {ru: Полночный натюрморт, en: Midnight still life}
+    palette: nocturne
+    objects:
+      - {id: starter-vase, kind: vase, x: 0.42, y: 0.51, scale: 0.3, angle: 0, color: 4}
+      - {id: starter-pear, kind: pear, x: 0.65, y: 0.72, scale: 0.17, angle: -0.2, color: 2}
+      - {id: starter-lemon, kind: lemon, x: 0.25, y: 0.76, scale: 0.16, angle: 0.15, color: 2}
+      - {id: starter-goblet, kind: goblet, x: 0.74, y: 0.49, scale: 0.21, angle: 0, color: 5}
+  - id: morning
+    title: {ru: Утро с книгой, en: Morning with a book}
+    palette: terracotta
+    objects:
+      - {id: morning-book, kind: book, x: 0.47, y: 0.75, scale: 0.34, angle: -0.12, color: 3}
+      - {id: morning-candle, kind: candle, x: 0.67, y: 0.48, scale: 0.2, angle: 0, color: 5}
+      - {id: morning-apple, kind: apple, x: 0.27, y: 0.68, scale: 0.16, angle: 0, color: 3}
+  - id: bouquet
+    title: {ru: Цветы у моря, en: Flowers by the sea}
+    palette: lagoon
+    objects:
+      - {id: bouquet-flowers, kind: flowers, x: 0.47, y: 0.42, scale: 0.36, angle: 0, color: 3}
+      - {id: bouquet-shell, kind: shell, x: 0.73, y: 0.78, scale: 0.19, angle: 0.18, color: 5}
+      - {id: bouquet-bowl, kind: bowl, x: 0.23, y: 0.76, scale: 0.25, angle: 0, color: 2}
+reference_quests: [crab-for-breakfast, the-big-yellow-fruit]

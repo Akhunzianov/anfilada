@@ -360,6 +360,36 @@ def validate_missions(report: Report) -> None:
         ids.add(doc.get("id"))
 
 
+def check_studio(doc: dict[str, Any], quests: dict[str, Any], where: str, report: Report) -> None:
+    errors = list(load_schema("studio.schema.json").iter_errors(doc))
+    for error in errors:
+        report.error(where, error.message)
+    if errors:
+        return
+    check_translations(doc, where, report)
+    for group in ("palettes", "briefs", "presets"):
+        ids = [entry["id"] for entry in doc[group]]
+        if len(ids) != len(set(ids)):
+            report.error(where, f"duplicate {group} ids")
+    for preset in doc["presets"]:
+        ids = [entry["id"] for entry in preset["objects"]]
+        if len(ids) != len(set(ids)):
+            report.error(where, f"duplicate object ids in {preset['id']}")
+    for identifier in doc["reference_quests"]:
+        if not quests.get(identifier, {}).get("picture"):
+            report.error(where, f"reference {identifier} must have a bundled picture")
+
+
+def validate_studio(report: Report) -> None:
+    quests = {}
+    for path in CONTENT.glob("courses/**/quests.yaml"):
+        quests.update(
+            {q["id"]: q for q in yaml.safe_load(path.read_text(encoding="utf-8"))["quests"]}
+        )
+    path = CONTENT / "studio/atelier.yaml"
+    check_studio(yaml.safe_load(path.read_text(encoding="utf-8")), quests, rel(path), report)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -375,6 +405,7 @@ def main() -> int:
     validate_quests(course_slugs, hall_slugs, report)
     validate_maps(hall_numbers, report)
     validate_missions(report)
+    validate_studio(report)
 
     for warning in report.warnings:
         print(f"warning: {warning}")

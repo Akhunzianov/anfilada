@@ -28,7 +28,19 @@ class MissionMemories extends Table {
   Set<Column<Object>> get primaryKey => {owner, missionId};
 }
 
-@DriftDatabase(tables: [ReviewMemories, MissionMemories])
+class StudioPieces extends Table {
+  TextColumn get owner => text()();
+  TextColumn get pieceId => text()();
+  TextColumn get title => text()();
+  TextColumn get document => text()();
+  BoolColumn get isDraft => boolean().withDefault(const Constant(false))();
+  IntColumn get updatedMilliseconds => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {owner, pieceId};
+}
+
+@DriftDatabase(tables: [ReviewMemories, MissionMemories, StudioPieces])
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase([QueryExecutor? executor])
       : super(executor ??
@@ -39,7 +51,7 @@ class LocalDatabase extends _$LocalDatabase {
                     driftWorker: Uri.parse('drift_worker.js'))));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration =>
@@ -52,6 +64,9 @@ class LocalDatabase extends _$LocalDatabase {
                 ..where((t) => t.completed.equals(true)))
               .write(
                   const MissionMemoriesCompanion(trophyUnlocked: Value(true)));
+        }
+        if (from < 4) {
+          await m.createTable(studioPieces);
         }
       });
 }

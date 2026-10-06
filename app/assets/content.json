@@ -2939,5 +2939,260 @@
     "ru": "Печать музейного детектива"
    }
   }
- ]
+ ],
+ "studio": {
+  "briefs": [
+   {
+    "goals": [
+     "three",
+     "light",
+     "palette"
+    ],
+    "id": "window-light",
+    "prompt": {
+     "en": "I, Vasily, always choose the sunniest windowsill. Arrange three objects, move the light source and find your painting's mood. There is no wrong answer here.",
+     "ru": "Я, Василий, выбираю самый солнечный подоконник. Собери три предмета, передвинь источник света и найди настроение своей картины. Здесь нет неправильного ответа."
+    },
+    "title": {
+     "en": "Window light",
+     "ru": "Свет из окна"
+    }
+   },
+   {
+    "goals": [
+     "three",
+     "scale",
+     "brush"
+    ],
+    "id": "quiet-story",
+    "prompt": {
+     "en": "A book, candle or flower can become a character. Choose a main object, make it bigger and add a brush stroke. What story will your painting tell?",
+     "ru": "Книга, свеча или цветок могут стать героями. Выбери главный предмет, сделай его крупнее и добавь штрих кистью. Какую историю расскажет твоя картина?"
+    },
+    "title": {
+     "en": "A story without words",
+     "ru": "История без слов"
+    }
+   },
+   {
+    "goals": [
+     "flowers",
+     "repeat",
+     "palette"
+    ],
+    "id": "flower-rhythm",
+    "prompt": {
+     "en": "Bring flowers into your gallery, repeat an object and try an unusual palette. Make my palace a little brighter today!",
+     "ru": "Поставь цветы в свою галерею, повтори один предмет и попробуй необычную палитру. Пусть мой дворец сегодня станет чуть ярче!"
+    },
+    "title": {
+     "en": "A rhythm of flowers",
+     "ru": "Ритм цветов"
+    }
+   }
+  ],
+  "palettes": [
+   {
+    "colors": [
+     "#1A2928",
+     "#354941",
+     "#E4C88A",
+     "#A95845",
+     "#638473",
+     "#E9DFBD"
+    ],
+    "id": "nocturne",
+    "title": {
+     "en": "Nocturne",
+     "ru": "Ноктюрн"
+    }
+   },
+   {
+    "colors": [
+     "#7C3F38",
+     "#AF6650",
+     "#F4D9A4",
+     "#CD8965",
+     "#647659",
+     "#F7E8CA"
+    ],
+    "id": "terracotta",
+    "title": {
+     "en": "Warm afternoon",
+     "ru": "Тёплый полдень"
+    }
+   },
+   {
+    "colors": [
+     "#1D4655",
+     "#467786",
+     "#DFBA74",
+     "#D47B63",
+     "#8DAF9D",
+     "#E1E8D9"
+    ],
+    "id": "lagoon",
+    "title": {
+     "en": "Sea breeze",
+     "ru": "Морской воздух"
+    }
+   },
+   {
+    "colors": [
+     "#39374E",
+     "#69607D",
+     "#D9B48A",
+     "#BF7487",
+     "#879685",
+     "#E9DCE5"
+    ],
+    "id": "lavender",
+    "title": {
+     "en": "Lavender evening",
+     "ru": "Сиреневый вечер"
+    }
+   },
+   {
+    "colors": [
+     "#262729",
+     "#575A5D",
+     "#D5D1C5",
+     "#91918B",
+     "#6C7573",
+     "#EFECE3"
+    ],
+    "id": "graphite",
+    "title": {
+     "en": "Graphite and light",
+     "ru": "Графит и свет"
+    }
+   }
+  ],
+  "presets": [
+   {
+    "id": "midnight",
+    "objects": [
+     {
+      "angle": 0,
+      "color": 4,
+      "id": "starter-vase",
+      "kind": "vase",
+      "scale": 0.3,
+      "x": 0.42,
+      "y": 0.51
+     },
+     {
+      "angle": -0.2,
+      "color": 2,
+      "id": "starter-pear",
+      "kind": "pear",
+      "scale": 0.17,
+      "x": 0.65,
+      "y": 0.72
+     },
+     {
+      "angle": 0.15,
+      "color": 2,
+      "id": "starter-lemon",
+      "kind": "lemon",
+      "scale": 0.16,
+      "x": 0.25,
+      "y": 0.76
+     },
+     {
+      "angle": 0,
+      "color": 5,
+      "id": "starter-goblet",
+      "kind": "goblet",
+      "scale": 0.21,
+      "x": 0.74,
+      "y": 0.49
+     }
+    ],
+    "palette": "nocturne",
+    "title": {
+     "en": "Midnight still life",
+     "ru": "Полночный натюрморт"
+    }
+   },
+   {
+    "id": "morning",
+    "objects": [
+     {
+      "angle": -0.12,
+      "color": 3,
+      "id": "morning-book",
+      "kind": "book",
+      "scale": 0.34,
+      "x": 0.47,
+      "y": 0.75
+     },
+     {
+      "angle": 0,
+      "color": 5,
+      "id": "morning-candle",
+      "kind": "candle",
+      "scale": 0.2,
+      "x": 0.67,
+      "y": 0.48
+     },
+     {
+      "angle": 0,
+      "color": 3,
+      "id": "morning-apple",
+      "kind": "apple",
+      "scale": 0.16,
+      "x": 0.27,
+      "y": 0.68
+     }
+    ],
+    "palette": "terracotta",
+    "title": {
+     "en": "Morning with a book",
+     "ru": "Утро с книгой"
+    }
+   },
+   {
+    "id": "bouquet",
+    "objects": [
+     {
+      "angle": 0,
+      "color": 3,
+      "id": "bouquet-flowers",
+      "kind": "flowers",
+      "scale": 0.36,
+      "x": 0.47,
+      "y": 0.42
+     },
+     {
+      "angle": 0.18,
+      "color": 5,
+      "id": "bouquet-shell",
+      "kind": "shell",
+      "scale": 0.19,
+      "x": 0.73,
+      "y": 0.78
+     },
+     {
+      "angle": 0,
+      "color": 2,
+      "id": "bouquet-bowl",
+      "kind": "bowl",
+      "scale": 0.25,
+      "x": 0.23,
+      "y": 0.76
+     }
+    ],
+    "palette": "lagoon",
+    "title": {
+     "en": "Flowers by the sea",
+     "ru": "Цветы у моря"
+    }
+   }
+  ],
+  "reference_quests": [
+   "crab-for-breakfast",
+   "the-big-yellow-fruit"
+  ]
+ }
 }

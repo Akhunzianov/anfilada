@@ -13,6 +13,8 @@ import '../features/quests/quest_play_screen.dart';
 import '../features/quests/quests_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/shop/shop_screen.dart';
+import '../features/studio/presentation/studio_screen.dart';
+import '../features/studio/presentation/studio_gallery.dart';
 import '../features/visit/course_intro_screen.dart';
 import '../features/visit/course_screen.dart';
 import '../features/visit/hermitage_screen.dart';
@@ -37,6 +39,11 @@ GoRouter buildRouter({
       return atLogin ? '/home' : null;
     },
     routes: [
+      GoRoute(
+          path: '/studio', builder: (context, state) => const StudioScreen()),
+      GoRoute(
+          path: '/studio/gallery',
+          builder: (context, state) => const StudioGalleryScreen()),
       GoRoute(
           path: '/missions',
           builder: (context, state) => const MissionsScreen()),
