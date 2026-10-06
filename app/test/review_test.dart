@@ -54,36 +54,36 @@ void main() {
 
     ReviewSession state() => container.read(reviewSessionProvider)!;
 
-    test('a guess within the tolerance counts as correct', () {
-      session.answer(1700 + kYearTolerance);
+    test('a guess within the tolerance counts as correct', () async {
+      await session.answer(1700 + kYearTolerance);
       expect(state().lastAnswer!.correct, isTrue);
       expect(state().learned, 1);
       expect(state().queue, [_other]);
     });
 
-    test('a missed card goes to the back of the queue', () {
-      session.answer(1700 + kYearTolerance + 1);
+    test('a missed card goes to the back of the queue', () async {
+      await session.answer(1700 + kYearTolerance + 1);
       expect(state().lastAnswer!.correct, isFalse);
       expect(state().learned, 0);
       expect(state().queue, [_other, _card]);
     });
 
-    test('the session finishes only when every card is learned', () {
-      session.answer(1600);
+    test('the session finishes only when every card is learned', () async {
+      await session.answer(1600);
       session.next();
-      session.answer(1650);
+      await session.answer(1650);
       session.next();
       expect(state().finished, isFalse);
 
-      session.answer(1700);
+      await session.answer(1700);
       session.next();
       expect(state().finished, isTrue);
       expect(state().learned, 2);
     });
 
-    test('answering twice without moving on is ignored', () {
-      session.answer(1700);
-      session.answer(1650);
+    test('answering twice without moving on is ignored', () async {
+      await session.answer(1700);
+      await session.answer(1650);
       expect(state().learned, 1);
       expect(state().queue, [_other]);
     });
@@ -114,5 +114,8 @@ void main() {
     container.read(reviewGuessProvider.notifier).state = 1700;
     await tester.pump();
     expect(check().onPressed, isNotNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    container.dispose();
+    await tester.pumpAndSettle();
   });
 }

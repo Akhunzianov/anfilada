@@ -54,3 +54,19 @@ Territory duel *or* co-op paired visit (pick one); polish; iOS build.
 
 Use this route for a one-device demo; use the LAN guide for real multiplayer.
 Technical checks and limitations are recorded in `development-log.md`.
+
+## Available now — Review plan (offline)
+
+1. Visit a hall virtually or physically, then open Hermitage → Review what you saw.
+2. Show the number of due cards and the full collection. Start the due session.
+3. Guess a year correctly: feedback saves the card before Next is enabled. A missed
+   card returns within the session and is scheduled again after 10 minutes.
+4. Finish and return to the plan. Correct cards are due tomorrow; later successful
+   recalls expand their intervals to 3, 7, 14 and 30 days.
+5. Reload/restart the app and reopen Review. The cached collection and next due time
+   remain available, even though the demo client's visit counter resets on reload.
+6. Choose Practise all cards: the schedule stays unchanged. Switch RU/EN to check both
+   interface languages.
+
+Review records stay on this device and do not award XP or coins. See ADR 0007 for
+the scheduling rules and storage boundary.

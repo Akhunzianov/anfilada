@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The signed-in user's tokens. Kept on the device so a child signs in once.
@@ -6,6 +8,21 @@ class AuthSession {
 
   final String accessToken;
   final String refreshToken;
+
+  // This partitions local data only; the server still verifies tokens for access.
+  String? get userId {
+    final parts = accessToken.split('.');
+    if (parts.length != 3) return null;
+    try {
+      final payload = jsonDecode(
+          utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))));
+      if (payload is! Map<String, Object?>) return null;
+      final subject = payload['sub'];
+      return subject is String && subject.isNotEmpty ? subject : null;
+    } on FormatException {
+      return null;
+    }
+  }
 }
 
 class SessionStore {
