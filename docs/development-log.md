@@ -413,3 +413,40 @@ Branch: `slice/4-artist-studio`, based on the pending second-mission PR #5.
   temporary and awards no progression. The live runner remains single-process;
   this is a six-photo activity, not a 360-degree renderer. Keep room/map content
   marked unverified until human review. Stop after the PR; do not merge it.
+
+## 2026-10-07 — Offline Hermitage 360° expedition
+
+- Created `slice/5-panorama-geoguessr` on the still-open PR #8 branch. Added an
+  offline, untimed single-player expedition with six shuffled interiors, map pins,
+  one immutable answer per round, a final reveal, recap, replay and free exploration.
+  New rounds/results reset scroll position and selection; a widget test exposed
+  the stale-scroll issue before it was fixed. No progression or server writes.
+- Built a Flutter GPU ray-projection shader for spherical images and six-face cube
+  atlases, with drag/pinch/wheel, keyboard/arrows, zoom limits, reset and immersive
+  view. Pixel-output tests verify turning/reset plus the cube ceiling and floor.
+  Preloaded image/codec/shader resources are released when leaving the activity.
+- The user authorised six official viewpoints for educational use, then clarified
+  and authorised including prepared images in the private GitHub repository.
+  GitHub's API confirmed private visibility; previous public-repo descriptions
+  were incorrect. Bundled only six bounded-resolution atlases, about 4.9 MB,
+  with official sources, copyright notice and SHA-256 provenance. This is not an
+  open licence; public distribution needs a separate rights review.
+- The opt-in Windows preparation script caches source tiles in ignored content/
+  .cache, rate-limits sequential downloads, checks room IDs and packs face overlaps.
+  Normal team use needs no ingest step or extra dependencies. CI never downloads
+  museum images. Only prepared atlases, not the site/viewer/tile cache, are committed.
+- Verification: all 134 Flutter tests passed; analyze clean; 115 Dart files passed
+  formatting; 12 Python content tests passed; tools Ruff clean; bundle fresh;
+  content validation 0 errors and 47 existing warnings; final release web build
+  and WASM dry run succeeded. Backend is unchanged by this task (parent PR #8
+  already passed SQLite/PostgreSQL CI); no new backend-test run is claimed here.
+- Manual final release-browser QA without a backend: inspected all six authentic
+  interiors, phone and 1280×900 layouts, drag, source starting angles, keyboard,
+  wheel zoom, immersive view/close, correct pin/reveal and next-round reset.
+  Automated narrow/wide scenarios complete all six rounds and replay. Real-device
+  pinch, native builds and full performance profiling were not exercised.
+- Shared/out-of-slice additions: router, bundled-content getter/exported metadata,
+  shader/asset declarations, territory hub entry, RU/EN keys and content CI. Review
+  cube orientation/seams, lifecycle disposal, final reveal/replay and image-use
+  boundaries. No new package, service, model or migration. ADR 0011 and
+  panorama-demo.md describe the demo and handoff. Stop after the PR; do not merge.
