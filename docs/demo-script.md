@@ -149,3 +149,11 @@ uses the existing live server and room codes, with two signed-in accounts.
 The optional official panorama link appears outside the timed guessing round.
 This is a six-photo game; an embedded 360-degree tour is a separate follow-up.
 See territory-demo.md for the full script and ADR 0010 for review boundaries.
+
+## Available now — Hermitage 360°
+
+Capture the Hermitage → Hermitage · 360° → Explore freely. Drag the panorama,
+look up/down, zoom and enter Immersive view. Start an expedition, place six pins
+on the plan, compare reveals and inspect the recap. It works without a backend.
+The six official viewpoints ship only for this private educational project;
+review rights before public redistribution. See panorama-demo.md and ADR 0011.

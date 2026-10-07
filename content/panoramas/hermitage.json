@@ -1,0 +1,56 @@
+{
+  "place": "hermitage",
+  "projection": "pano2vr-cube-atlas",
+  "face_order": [
+    "front",
+    "right",
+    "back",
+    "left",
+    "up",
+    "down"
+  ],
+  "usage_policy": "https://hermitagemuseum.org/about/image_usage_policy",
+  "source": "https://pano.hermitagemuseum.org/newpano/ru/main/",
+  "copyright": {
+    "ru": "© Государственный Эрмитаж. Закрытый учебный проект. Публичное распространение требует отдельной проверки прав.",
+    "en": "© The State Hermitage Museum. Private educational project. Public redistribution requires a separate rights review."
+  },
+  "locations": [
+    {
+      "number": "195",
+      "node": "node393",
+      "asset": "assets/panoramas/pano-01.jpg",
+      "yaw_degrees": 3.86
+    },
+    {
+      "number": "197",
+      "node": "node11",
+      "asset": "assets/panoramas/pano-02.jpg",
+      "yaw_degrees": 45.67
+    },
+    {
+      "number": "198",
+      "node": "node398",
+      "asset": "assets/panoramas/pano-03.jpg",
+      "yaw_degrees": -89.65
+    },
+    {
+      "number": "204",
+      "node": "node182",
+      "asset": "assets/panoramas/pano-04.jpg",
+      "yaw_degrees": 172.14
+    },
+    {
+      "number": "227",
+      "node": "node22",
+      "asset": "assets/panoramas/pano-05.jpg",
+      "yaw_degrees": 90.17
+    },
+    {
+      "number": "249",
+      "node": "node158",
+      "asset": "assets/panoramas/pano-06.jpg",
+      "yaw_degrees": -178.91
+    }
+  ]
+}

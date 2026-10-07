@@ -86,6 +86,7 @@ def build() -> dict[str, Any]:
         "missions": missions,
         "studio": studio,
         "territory": territory,
+        "panoramas": load(CONTENT / "panoramas/hermitage.json"),
     }
 
 

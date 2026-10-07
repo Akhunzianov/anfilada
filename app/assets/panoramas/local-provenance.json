@@ -1,0 +1,50 @@
+[
+  {
+    "room": "195",
+    "node": "node393",
+    "source": "https://pano.hermitagemuseum.org/newpano/ru/main/#node393",
+    "faceWidth": 625,
+    "sha256": "C8E119396BC502DDEDC2AA34BF6C7D4C95C2D4C8EA16B2A13E8F68E6B400DBDF",
+    "usage": "Local educational demo only; not an open redistribution licence"
+  },
+  {
+    "room": "197",
+    "node": "node11",
+    "source": "https://pano.hermitagemuseum.org/newpano/ru/main/#node11",
+    "faceWidth": 625,
+    "sha256": "55461E6AF5BF50EAE8E92239F08731F6056166C5666883B55D4DCE82F12468BC",
+    "usage": "Local educational demo only; not an open redistribution licence"
+  },
+  {
+    "room": "198",
+    "node": "node398",
+    "source": "https://pano.hermitagemuseum.org/newpano/ru/main/#node398",
+    "faceWidth": 625,
+    "sha256": "0750E18B95E7A5503CA3DE10FACDF2487F842A5A1D7BEF34FB9A3BA3F798F3BC",
+    "usage": "Local educational demo only; not an open redistribution licence"
+  },
+  {
+    "room": "204",
+    "node": "node182",
+    "source": "https://pano.hermitagemuseum.org/newpano/ru/main/#node182",
+    "faceWidth": 625,
+    "sha256": "93E0134812B81D2B63B42783CDE9FF383A1A263C85731B8F03C6B3CE3F4C293E",
+    "usage": "Local educational demo only; not an open redistribution licence"
+  },
+  {
+    "room": "227",
+    "node": "node22",
+    "source": "https://pano.hermitagemuseum.org/newpano/ru/main/#node22",
+    "faceWidth": 625,
+    "sha256": "2C3B846063E3128B2406D11C2241D3AD1886C6C9CDDB41CCEA5EC00D7C0F41EE",
+    "usage": "Local educational demo only; not an open redistribution licence"
+  },
+  {
+    "room": "249",
+    "node": "node158",
+    "source": "https://pano.hermitagemuseum.org/newpano/ru/main/#node158",
+    "faceWidth": 924,
+    "sha256": "22A7C9306B05D6D1A8E78F396913F4ABAC3B935FB7BC4C25558F7F5CA8DD06D0",
+    "usage": "Local educational demo only; not an open redistribution licence"
+  }
+]

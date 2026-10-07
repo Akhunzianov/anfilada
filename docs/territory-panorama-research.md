@@ -72,3 +72,13 @@ to rehost those files under `docs/agents/09-forbidden.md`. The rejected operatio
 did not run. No workaround or indirect download has been attempted. The user subsequently gave explicit approval ("разрешаю") on 2026-10-07.
 The six licensed previews were then downloaded successfully, inspected and bundled
 with attribution. No official museum panorama tiles or viewer code were mirrored.
+
+## Subsequent 360° educational implementation
+
+The next task explicitly authorised six official viewpoints for educational use.
+The human then clarified that the repository is private and authorised storing
+the prepared images there. GitHub's API confirmed private visibility on 2026-10-07;
+the earlier public-repository assumption was incorrect. ADR 0011 and
+panorama-demo.md record the new scope. Six cube atlases are now bundled; downloaded
+source tiles remain in an ignored cache. No viewer code or tour-wide mirror is
+included, and no open redistribution licence is claimed.
