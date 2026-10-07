@@ -14,66 +14,95 @@ class ReviewScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final deck = ref.watch(reviewDeckProvider);
+    final overview = ref.watch(reviewOverviewProvider);
     final session = ref.watch(reviewSessionProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.reviewTitle)),
-      body: deck.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => AppEmptyState(
-          message: l10n.commonOffline,
-          retryLabel: l10n.commonRetry,
-          onRetry: () => ref.invalidate(reviewDeckProvider),
-        ),
-        data: (cards) {
-          if (cards.isEmpty) return AppEmptyState(message: l10n.reviewEmpty);
-          if (session == null) return _StartView(cards: cards);
-          if (session.finished) {
-            return _DoneView(cards: cards, learned: session.learned);
-          }
-          return _SessionView(session: session);
-        },
-      ),
+      body: session != null
+          ? session.finished
+              ? _DoneView(learned: session.learned, practice: session.practice)
+              : _SessionView(session: session)
+          : overview.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, __) => AppEmptyState(
+                message: l10n.reviewLoadFailed,
+                retryLabel: l10n.commonRetry,
+                onRetry: () => ref.invalidate(reviewOverviewProvider),
+              ),
+              data: (plan) => plan.cards.isEmpty
+                  ? AppEmptyState(message: l10n.reviewEmpty)
+                  : _StartView(overview: plan),
+            ),
     );
   }
 }
 
 class _StartView extends ConsumerWidget {
-  const _StartView({required this.cards});
+  const _StartView({required this.overview});
 
-  final List<ReviewCard> cards;
+  final ReviewOverview overview;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('🐈', style: TextStyle(fontSize: 48)),
-            const SizedBox(height: AppSpacing.md),
-            Text(l10n.reviewIntro, textAlign: TextAlign.center),
-            const SizedBox(height: AppSpacing.lg),
-            FilledButton(
-              onPressed: () =>
-                  ref.read(reviewSessionProvider.notifier).start(cards),
-              child: Text(l10n.reviewStart(cards.length)),
-            ),
-          ],
+    final next = overview.nextDue?.toLocal();
+    final dates = MaterialLocalizations.of(context);
+    return ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
+      GradientHeader(
+          child: Column(children: [
+        const VasilyAvatar(skin: 'vasily.default', size: AppSpacing.xl * 2),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+            l10n.reviewScheduleCount(
+                overview.due.length, overview.cards.length),
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .titleLarge
+                ?.copyWith(color: AppColors.card)),
+      ])),
+      const SizedBox(height: AppSpacing.md),
+      Text(l10n.reviewIntro, textAlign: TextAlign.center),
+      const SizedBox(height: AppSpacing.md),
+      Text(l10n.reviewScheduleRules, textAlign: TextAlign.center),
+      if (overview.due.isEmpty) ...[
+        const SizedBox(height: AppSpacing.lg),
+        Text(l10n.reviewCaughtUp,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium),
+      ],
+      if (next != null) ...[
+        const SizedBox(height: AppSpacing.md),
+        Text(
+            l10n.reviewNextDue(
+                '${dates.formatMediumDate(next)} · ${dates.formatTimeOfDay(TimeOfDay.fromDateTime(next))}'),
+            textAlign: TextAlign.center),
+      ],
+      const SizedBox(height: AppSpacing.lg),
+      if (overview.due.isNotEmpty)
+        FilledButton(
+          onPressed: () =>
+              ref.read(reviewSessionProvider.notifier).start(overview.due),
+          child: Text(l10n.reviewStart(overview.due.length)),
         ),
-      ),
-    );
+      const SizedBox(height: AppSpacing.sm),
+      OutlinedButton(
+          onPressed: () => ref
+              .read(reviewSessionProvider.notifier)
+              .start(overview.cards, practice: true),
+          child: Text(l10n.reviewPractice)),
+      const SizedBox(height: AppSpacing.sm),
+      Text(l10n.reviewPracticeHint, textAlign: TextAlign.center),
+    ]);
   }
 }
 
 class _DoneView extends ConsumerWidget {
-  const _DoneView({required this.cards, required this.learned});
+  const _DoneView({required this.learned, required this.practice});
 
-  final List<ReviewCard> cards;
   final int learned;
+  final bool practice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -84,14 +113,17 @@ class _DoneView extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('🎉', style: TextStyle(fontSize: 48)),
+            const Icon(Icons.celebration,
+                size: AppSpacing.xl * 2, color: AppColors.palaceGold),
             const SizedBox(height: AppSpacing.md),
             Text(l10n.reviewDone(learned), textAlign: TextAlign.center),
+            const SizedBox(height: AppSpacing.md),
+            Text(practice ? l10n.reviewPracticeHint : l10n.reviewScheduleSaved,
+                textAlign: TextAlign.center),
             const SizedBox(height: AppSpacing.lg),
             OutlinedButton(
-              onPressed: () =>
-                  ref.read(reviewSessionProvider.notifier).start(cards),
-              child: Text(l10n.reviewAgain),
+              onPressed: () => ref.read(reviewSessionProvider.notifier).end(),
+              child: Text(l10n.reviewBackToPlan),
             ),
           ],
         ),
@@ -118,7 +150,10 @@ class _SessionView extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (answer != null)
-          _FeedbackCard(answer: answer)
+          _FeedbackCard(
+              answer: answer,
+              saving: session.saving,
+              saveFailed: session.saveFailed)
         else
           _QuestionCard(card: session.queue.first),
       ],
@@ -187,9 +222,12 @@ class _QuestionCard extends ConsumerWidget {
 }
 
 class _FeedbackCard extends ConsumerWidget {
-  const _FeedbackCard({required this.answer});
+  const _FeedbackCard(
+      {required this.answer, required this.saving, required this.saveFailed});
 
   final ReviewAnswer answer;
+  final bool saving;
+  final bool saveFailed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -211,9 +249,18 @@ class _FeedbackCard extends ConsumerWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: AppSpacing.lg),
+          if (saveFailed) ...[
+            Text(l10n.reviewSaveFailed, textAlign: TextAlign.center),
+            TextButton(
+                onPressed: () =>
+                    ref.read(reviewSessionProvider.notifier).retrySave(),
+                child: Text(l10n.commonRetry)),
+          ],
           FilledButton(
-            onPressed: () => ref.read(reviewSessionProvider.notifier).next(),
-            child: Text(l10n.reviewNext),
+            onPressed: saving || saveFailed
+                ? null
+                : () => ref.read(reviewSessionProvider.notifier).next(),
+            child: Text(saving ? l10n.reviewSaving : l10n.reviewNext),
           ),
         ],
       ),

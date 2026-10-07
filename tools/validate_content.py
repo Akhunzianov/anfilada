@@ -315,6 +315,81 @@ def validate_maps(course_hall_numbers: set[str], report: Report) -> None:
         check_translations(doc, where, report)
 
 
+def check_mission(doc: dict[str, Any], quests: dict[str, Any], where: str, report: Report) -> None:
+    errors = list(load_schema("mission.schema.json").iter_errors(doc))
+    for error in errors:
+        report.error(where, error.message)
+    if errors:
+        return
+    check_translations(doc, where, report)
+    for step in doc["steps"]:
+        quest = quests.get(step["quest_id"])
+        if not quest or not quest.get("picture"):
+            report.error(where, f"quest {step['quest_id']} must reference a bundled picture")
+        elif step["source_url"] != quest["source_url"]:
+            report.error(where, f"source does not match quest {step['quest_id']}")
+        if "target" in step:
+            left, top, right, bottom = step["target"]
+            if left >= right or top >= bottom:
+                report.error(where, "target must have positive width and height")
+        for fragment in step.get("fragments", []):
+            left, top, right, bottom = fragment
+            if left >= right or top >= bottom:
+                report.error(where, "fragment must have positive width and height")
+    if len({step["symbol"] for step in doc["steps"]}) != 3:
+        report.error(where, "each clue must have a different symbol")
+
+
+def validate_missions(report: Report) -> None:
+    quests = {}
+    for path in CONTENT.glob("courses/**/quests.yaml"):
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        quests.update({quest["id"]: quest for quest in doc["quests"]})
+    ids = set()
+    for path in sorted(CONTENT.glob("missions/*.yaml")):
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            report.error(rel(path), f"invalid YAML: {exc}")
+            continue
+        check_mission(doc, quests, rel(path), report)
+        if not isinstance(doc, dict):
+            continue
+        if doc.get("id") in ids:
+            report.error(rel(path), "duplicate mission id")
+        ids.add(doc.get("id"))
+
+
+def check_studio(doc: dict[str, Any], quests: dict[str, Any], where: str, report: Report) -> None:
+    errors = list(load_schema("studio.schema.json").iter_errors(doc))
+    for error in errors:
+        report.error(where, error.message)
+    if errors:
+        return
+    check_translations(doc, where, report)
+    for group in ("palettes", "briefs", "presets"):
+        ids = [entry["id"] for entry in doc[group]]
+        if len(ids) != len(set(ids)):
+            report.error(where, f"duplicate {group} ids")
+    for preset in doc["presets"]:
+        ids = [entry["id"] for entry in preset["objects"]]
+        if len(ids) != len(set(ids)):
+            report.error(where, f"duplicate object ids in {preset['id']}")
+    for identifier in doc["reference_quests"]:
+        if not quests.get(identifier, {}).get("picture"):
+            report.error(where, f"reference {identifier} must have a bundled picture")
+
+
+def validate_studio(report: Report) -> None:
+    quests = {}
+    for path in CONTENT.glob("courses/**/quests.yaml"):
+        quests.update(
+            {q["id"]: q for q in yaml.safe_load(path.read_text(encoding="utf-8"))["quests"]}
+        )
+    path = CONTENT / "studio/atelier.yaml"
+    check_studio(yaml.safe_load(path.read_text(encoding="utf-8")), quests, rel(path), report)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -329,6 +404,8 @@ def main() -> int:
     validate_exercises(course_slugs, hall_slugs, report)
     validate_quests(course_slugs, hall_slugs, report)
     validate_maps(hall_numbers, report)
+    validate_missions(report)
+    validate_studio(report)
 
     for warning in report.warnings:
         print(f"warning: {warning}")

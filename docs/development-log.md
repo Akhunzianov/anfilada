@@ -82,3 +82,260 @@ across slices while teammates are not working on the repository.
   one backend process, as documented by the existing implementation.
 - A reconnect between rounds waits for the next question; the finished match is
   restored through the existing state message.
+
+## 2026-10-05 — Durable spaced review
+
+Branch: `slice/4-spaced-review`, based on `slice/5-demo-battle-polish` (PR #1).
+The user approved Drift/SQLite dependencies and requested finishing this slice,
+opening its PR and then pausing further development.
+
+### Behaviour
+
+- The review plan shows due cards, collection size and next review time. Due sessions
+  use intervals of 1, 3, 7, 14 and 30 days; mistakes return in 10 minutes and within
+  the current session. Extra practice leaves the saved schedule unchanged.
+- SQLite preserves both unlocked card IDs and review intervals through app/browser
+  restarts. Cached cards use bundled bilingual content and remain available even if
+  the existing server visit request hangs or fails.
+- An answer is saved before Next becomes available. A failed write offers Retry;
+  repeated submissions cannot advance a future card several times.
+- Each account has its own local history. Token refresh keeps the same identity;
+  changing accounts resets the current session. No client reward calculation or
+  ledger/outbox mutation was added.
+- Russian and English interface strings, loading/empty/error/retry states and a
+  font-independent completion icon are included.
+
+### Files and review focus
+
+- Slice 4: `app/lib/features/review/{review_schedule,review_store,review_providers,review_screen}.dart`
+  and review tests. Review the due boundary and the difference between scheduled
+  study, immediate relearning and optional practice.
+- Shared storage: new `app/lib/core/storage/{database,providers}.dart`; shared auth:
+  `app/lib/core/session.dart` exposes the JWT subject only as a local partition key.
+  It does not perform or replace server authentication.
+- Shared localisation ARBs, `app/pubspec.yaml`/lock, `app/build.yaml`, test fixtures,
+  `.github/workflows/app.yml` and README: dependencies, generation and setup. These
+  cross-slice edits are necessary for the approved SQLite feature.
+- Web: the official Drift 2.35.1 worker, SQLite WASM, MIT notice and source/checksum
+  record in `app/web/drift-assets.md`.
+- ADR 0007 records the rules and storage boundary. The demo script includes a
+  restart/review walkthrough.
+
+### Validation
+
+- 84 Flutter tests passed: 19 new tests cover interval progression, UTC timestamps,
+  real SQLite reopening, account isolation, repeated submissions, offline collection,
+  due filtering, unchanged practice rewards, save/retry, account switching, full
+  screen flow, automatic due refresh and loading/empty/error states.
+- `flutter analyze` passed; the complete CI Dart format check passed.
+- Drift generation succeeded; generated `.g.dart` files remain ignored and CI now
+  generates them explicitly. Release web build and WASM dry run succeeded.
+- Manual browser check: virtual hall visit, two correct review answers, next-day
+  schedule and preserved collection/schedule after page reload. The final icon
+  correction was rebuilt and covered by the screen tests.
+- Backend/content files were not changed in this slice. Their previous checks were
+  73 backend tests and content validation with 0 errors, 41 existing warnings.
+
+### Limits
+
+- Learning history is local to the device/browser origin; no cloud sync is claimed.
+- Existing demo visits/XP remain in memory; the persisted review collection is
+  deliberately independent of their counters after a restart.
+- First-time server visit import still uses the existing course request. Cached or
+  pending cards do not wait for it. No museum facts were added or reverified.
+- Native Windows SQLite was tested, but Android/iOS release builds and real devices
+  were not tested. Use the current Flutter stable SDK documented in README.
+
+## 2026-10-05 — Vasily's detective mission
+
+Branch: `slice/4-vasily-detective-mission`, based on `slice/4-spaced-review` (PR #2).
+The user approved a playful museum detective adventure instead of continuing with
+more date questions. Pending PRs remain unmerged for the captain to integrate later.
+
+### Behaviour
+
+- Home has a direct entry to Vasily's missions. The missing seal case has an intro,
+  three connected clues, a final symbolic combination and a persistent album trophy.
+- The player taps a glove on a portrait, restores three shuffled image strips with
+  arrow controls, then identifies the musician's instrument. A wrong attempt does
+  not cost lives or reward points. Hints and an alternative 3×3 area selector help.
+- The fictional note uses the discovered objects to open a secret box. The final
+  reveal makes the boundary between Vasily's game and museum history explicit.
+- Home/museum modes explain how to play; museum mode displays the bundled hall
+  reference and its unverified warning. It does not register a physical visit.
+- Steps save locally before continuing. SQLite checkpoints and the completed trophy
+  survive restart and are isolated by account. A save failure leaves the previous
+  checkpoint available; a read failure offers Retry.
+- No XP, currency, existing quest completion or visit outbox write is introduced.
+  Both languages and all artwork assets ship with the app for offline play.
+
+### Files and review focus
+
+- New slice-4 mission models, providers, store and widgets in
+  `app/lib/features/missions/`, with two test files.
+- Content is data in `content/missions/vasily-seal.yaml`, with a new JSON schema.
+  Image observations were checked against the bundled reproductions; existing
+  source URLs are recorded. Original captions/facts are not re-certified.
+- Minimal shared/cross-slice edits: home entry, router additions, bundle reader and
+  exporter, generated `app/assets/content.json`, localisation ARBs, content validator
+  and CI. No dependencies or additional hosted services were added.
+- Storage schema version 2 adds only the mission table; review data is preserved.
+  Review migration, per-account progress and the difference between local trophies
+  and server rewards when transferring this work into the graded repository.
+- ADR 0008 and the demo script describe the gameplay, storage boundary and walkthrough.
+
+### Validation
+
+- 96 Flutter tests passed, including 12 new tests for the complete adventure, wrong
+  answers/combination, duplicate and skipped transitions, loading/read retry,
+  write failure/retry, account changes, narrow screen with 1.6× text, unknown mission,
+  return from the album's root route to Home,
+  SQLite reopening and migration from the previous schema without losing review data.
+- New storage/target tests were first run before feature files existed and failed.
+  The complete widget scenario verifies image interactions and the actual persisted
+  completion state after reloading its provider.
+- Three Python content tests passed: valid mission, missing translation/duplicate
+  combination, unresolved picture reference/inverted hotspot. Ruff checks and format
+  passed; bundle export check passed; content validation: 0 errors, 41 existing warnings.
+- Flutter analysis passed; complete Dart format check found no changes. Release web
+  build and WASM dry run passed. A final navigation adjustment keeps Home reachable
+  from the album screen after the mission ends.
+- Manual release browser run without backend: all three tasks and the lock completed;
+  a clue persisted after page reload. Strip crops and the final seal were visually
+  inspected. Final follow-up adds hall references and unverified-content labels.
+
+### Limits
+
+- One authored mission. Checkpoints/trophy are local to the current browser origin
+  or device, without cloud sync or server rewards. Partial strip order, hints and
+  unfinished combination input reset when the screen is recreated.
+- There is no replay button yet; use a fresh browser profile/origin for a fresh-start
+  demo. Existing artwork captions and hall locations remain marked unverified.
+- Native Android/iOS builds and real museum/device checks were not performed.
+- Backend runtime code was untouched; its full suite was not rerun for this feature.
+
+## 2026-10-05 — Replay without losing the detective seal
+
+Branch: `slice/4-mission-replay`, based on the pending detective mission PR #3.
+
+- Play again is available from a completed mission and its album page. It starts a
+  new checkpoint at the first clue and preserves the already-earned seal.
+- The album has its own route and remains accessible during another investigation.
+  Opening that page does not mark the current run as complete.
+- A direct/replayed mission always has a Back button to the mission list; the album
+  remains reachable there, and its list has a Home return button.
+- SQLite version 3 adds a separate trophy flag. Completed version-2 missions retain
+  their seal after migration; unfinished ones do not gain one. The version-1 review
+  migration still works. Trophy writes are monotonic within a transaction.
+- A failed restart write keeps the finished checkpoint and offers another attempt.
+  No XP, coins, quest completion or visit outbox mutation is introduced.
+- Minimal shared edits: database migration, one album route and RU/EN replay text.
+  No new dependency, service, backend code or factual museum content is added.
+- All 100 Flutter tests passed, including four new tests covering replay persistence,
+  failed restart, album navigation during another run and migration from version 2.
+  The reopening test also verifies a replay checkpoint and retained trophy. The
+  replay test failed before implementation because the API/flag did not exist.
+- Flutter analysis and the whole Dart format check passed; release web build and
+  WASM dry run passed. Demo instructions and ADR 0008 now describe repeatable runs.
+- Manual browser check on the previous version-2 saved mission: its earned seal
+  migrated, Play again returned to the first clue with an empty notebook. The
+  final build also returned to the mission list and opened the retained album
+  during the new run. The same path is covered by the router widget test.
+- Progress remains local to the device/browser origin; Android/iOS and real devices
+  were not checked. Previously pending PRs are left for the captain to merge.
+
+## 2026-10-06 — Vasily's night gallery, a second offline mission
+
+Branch: `slice/4-memory-mission`, based on the pending replay PR #4.
+
+- Added a bilingual fictional night adventure with three memory rounds: three,
+  four and six pairs of painting fragments. Cards shuffle on creation; matching
+  cards stay open. A wrong pair waits for an explicit retry, without timers,
+  penalties or lives. A card cannot match itself.
+- Crop rectangles come from mission YAML and retain the original image aspect
+  ratio. No new image download is needed: the paintings already ship in the app.
+  Closed cards do not render their artwork or expose pair identity in accessible
+  labels. Each card reports its number and hidden/open/matched state and exposes
+  a tap action only while it can be opened.
+- Moon, paw and star clues open the final box in moon → star → paw order. The
+  Night gallery star has its own album title; the first mission retains its seal.
+  Progress uses the existing account/mission storage, with no database migration.
+- Fixed a failed-write regression: a loading state or insertion of the error
+  message recreated the board and lost found pairs. The previous state now stays
+  visible while saving, and feedback has a stable slot. Retry retains the solved
+  board. The integrated regression test failed before this fix and passed after it.
+- Minimal shared edits: RU/EN strings, exported content bundle, mission schema,
+  validator and content tests. The first mission gains a trophy title in YAML;
+  its gameplay is unchanged. No dependencies, services, backend, rewards, ordinary
+  quest completions, visit events or review schedule changes.
+- All 104 Flutter tests passed, including four new tests for both mission
+  definitions/translations, full gameplay with a failed save, persisted completion
+  and independent trophies, narrow screen with 1.6× text, hidden artwork,
+  self-pair rejection, wrong-pair retry and accessible tap actions.
+- Five Python content tests passed, including required, unique and positive crop
+  validation; Ruff checks/format passed. Content validation: 0 errors, 41 existing
+  warnings. Bundle freshness passed. Flutter analysis and whole Dart format passed.
+- Browser release build and WASM dry run passed. The manual browser check inspected
+  closed cards and an opened portrait fragment without a backend. ADR 0008 and
+  the demo script describe the mechanic and its persistence boundary.
+- Completed rounds and earned trophies persist; unfinished card arrangements reset
+  and shuffle when reopened. Progress remains local to this device/browser origin.
+  Existing hall/caption data remains unverified; no new factual museum claims are
+  introduced. Android/iOS, real devices and the backend suite were not checked.
+- Existing PRs remain for the captain to merge. Stop after this PR and wait for
+  another user instruction before starting a new task.
+
+## 2026-10-06 — Artist’s studio and personal exhibition
+
+Branch: `slice/4-artist-studio`, based on the pending second-mission PR #5.
+
+- Added a complete offline creative activity from Home: ten illustrated objects,
+  direct dragging, precise arrows, scale/rotation/pigment, duplicate, remove and
+  layer ordering. Three authored starting scenes and a blank scene are available;
+  undo returns the previous composition when a new scene is selected.
+- The shared renderer draws directional shadows, window/arch background, reflected
+  light, cloth folds, flowers, candle glow, grain and a frame. Five six-colour
+  palettes, light direction/intensity/warmth, cloth and frame controls change the
+  entire painting. Freehand brush supports pigment/width and undo/clear strokes.
+  Clean fullscreen viewing and 1600×1200 PNG rendering reuse the same painter.
+- Three bilingual creative briefs have live composition checklists without marks,
+  timers or negative rewards. Inspiration opens two already-bundled paintings;
+  existing captions remain marked unverified. YAML/schema validation and bundle
+  freshness checks cover all added authored material. No new factual claims.
+- Added owner-scoped Drift draft/gallery storage and schema version 4 migration.
+  Review records and mission trophies survive migration/reopening. Gallery saves
+  are independent snapshots; remix edits a draft, preserving the original. Delete
+  asks for confirmation and has an undo action with account checks.
+- Autosave serializes writes and retries without discarding work or undo history.
+  Flush waits for newer edits made during a write. An account change cannot publish
+  an old draft to a new gallery. Whole gestures create one undo step, with a bounded
+  60-step history and keyboard undo/redo. Undo history is temporary; art is stored.
+- Fixed a dialog lifecycle bug found by the complete widget scenario: disposing the
+  title controller before the dialog finished closing caused a use-after-dispose.
+  The dialog now owns its controller. Also separated gallery failure from draft
+  save failure so a saved draft does not show a misleading autosave retry state.
+- Twelve added Flutter tests cover codec bounds, gesture history, failed draft and
+  gallery writes/retry, writes during editing, in-flight account switching, immutable
+  snapshots, remix/delete/restore ownership, SQLite migration/reopening, complete
+  editing/gallery UI, 360×800 layout at 1.6× text, and PNG decoding/resolution.
+  The first model run failed before the model existed; the integrated UI test found
+  the title-dialog bug before its fix. All 116 Flutter tests passed.
+- All 73 backend tests and eight Python content tests passed. Flutter analyze,
+  whole-app Dart formatting, Ruff checks/format with backend configuration, content
+  validation (0 errors, 41 pre-existing warnings), bundle freshness and release
+  web build/WASM dry run passed. Content CI now includes the studio tests.
+- Manual release-browser check without a backend: added flowers, switched palette,
+  named a painting, opened its gallery and reloaded; the saved composition remained.
+  Wide canvas/toolbox layout and bilingual controls were inspected. PNG bytes and
+  1600×1200 resolution are tested; the in-app browser did not expose a completed
+  download event, so final file saving there is not claimed as manually verified.
+- Shared/out-of-slice integration: home entry, router, bundle reader/exporter,
+  schema-4 database table/migration, RU/EN localisation, content validator/CI and
+  exported bundle. No new package/service, backend changes, rewards, battle events,
+  review schedule or visit outbox mutations. Artwork pigments live in YAML; literal
+  painter dimensions describe artwork geometry, while UI uses design tokens.
+- ADR 0009 and demo-script.md document usage and boundaries. Browser-origin/device
+  storage is local, without cross-device cloud sync; native PNG sharing is hidden
+  and outside this change. Android/iOS and real-device performance were not tested.
+  Reviewer focus: schema migration, save/account lifecycle and final mobile/demo
+  feel. Existing PRs are left for the captain; stop after this PR.

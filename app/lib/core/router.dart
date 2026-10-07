@@ -7,11 +7,14 @@ import '../features/battles/battle_setup_screen.dart';
 import '../features/battles/battles_screen.dart';
 import '../features/battles/practice_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/missions/mission_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quests/quest_play_screen.dart';
 import '../features/quests/quests_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/shop/shop_screen.dart';
+import '../features/studio/presentation/studio_screen.dart';
+import '../features/studio/presentation/studio_gallery.dart';
 import '../features/visit/course_intro_screen.dart';
 import '../features/visit/course_screen.dart';
 import '../features/visit/hermitage_screen.dart';
@@ -36,6 +39,22 @@ GoRouter buildRouter({
       return atLogin ? '/home' : null;
     },
     routes: [
+      GoRoute(
+          path: '/studio', builder: (context, state) => const StudioScreen()),
+      GoRoute(
+          path: '/studio/gallery',
+          builder: (context, state) => const StudioGalleryScreen()),
+      GoRoute(
+          path: '/missions',
+          builder: (context, state) => const MissionsScreen()),
+      GoRoute(
+          path: '/mission/:id',
+          builder: (context, state) =>
+              MissionScreen(id: state.pathParameters['id']!)),
+      GoRoute(
+          path: '/mission/:id/album',
+          builder: (context, state) =>
+              MissionScreen(id: state.pathParameters['id']!, showAlbum: true)),
       GoRoute(
         path: '/login',
         builder: (context, state) => const AuthScreen(),

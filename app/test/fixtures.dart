@@ -1,5 +1,8 @@
 import 'package:anfilada/core/bundled_content.dart';
 import 'package:anfilada/core/providers.dart';
+import 'package:anfilada/core/storage/database.dart';
+import 'package:anfilada/core/storage/providers.dart';
+import 'package:drift/native.dart';
 
 Map<String, String> _both(String text) => {'ru': text, 'en': text};
 
@@ -109,4 +112,9 @@ BundledContent fixtureContent() => BundledContent({
 
 final fixtureOverrides = [
   bundledContentProvider.overrideWithValue(fixtureContent()),
+  localDatabaseProvider.overrideWith((ref) {
+    final database = LocalDatabase(NativeDatabase.memory());
+    ref.onDispose(database.close);
+    return database;
+  }),
 ];

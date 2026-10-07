@@ -54,3 +54,84 @@ Territory duel *or* co-op paired visit (pick one); polish; iOS build.
 
 Use this route for a one-device demo; use the LAN guide for real multiplayer.
 Technical checks and limitations are recorded in `development-log.md`.
+
+## Available now — Review plan (offline)
+
+1. Visit a hall virtually or physically, then open Hermitage → Review what you saw.
+2. Show the number of due cards and the full collection. Start the due session.
+3. Guess a year correctly: feedback saves the card before Next is enabled. A missed
+   card returns within the session and is scheduled again after 10 minutes.
+4. Finish and return to the plan. Correct cards are due tomorrow; later successful
+   recalls expand their intervals to 3, 7, 14 and 30 days.
+5. Reload/restart the app and reopen Review. The cached collection and next due time
+   remain available, even though the demo client's visit counter resets on reload.
+6. Choose Practise all cards: the schedule stays unchanged. Switch RU/EN to check both
+   interface languages.
+
+Review records stay on this device and do not award XP or coins. See ADR 0007 for
+the scheduling rules and storage boundary.
+
+## Available now — Vasily's detective mission
+
+1. Run without `ANFILADA_SERVER`. Home → Vasily's missions → Take the case.
+2. Explain that Vasily's missing seal is a fictional game; artwork observations are
+   based on the reproductions. There are no dates to memorise and no timer.
+3. Tap the glove at the bottom right of the portrait. An incorrect tap invites another
+   try. Show the hint or choose row 3, column 3 through the image-area selector.
+4. Reload and reopen Missions: one clue and Continue investigating remain saved.
+5. Continue to the shuffled reproduction. Move strip 1 down, then strip 2 down and
+   check the picture. The restored image reveals the glasses symbol.
+6. Continue to the musician and choose the violin. Collect the third symbol.
+7. Read Vasily's note and enter glasses → glove → violin. The fictional reveal awards
+   a local detective seal; return to the album and reload to show it stays unlocked.
+8. Switch RU/EN in Profile. Museum mode names the course hall and warns when the
+   existing hall data is unverified; it does not award a physical visit.
+
+The complete mission ships offline. XP, coins and ordinary quest completions are
+unchanged. Use Play again from the completed mission or its album page to repeat
+the demo in the same browser. The checkpoint resets, but the earned seal stays in
+the album; open it during another run to show that collection progress is retained.
+
+## Available now — Vasily's night gallery
+
+1. Home → Vasily's missions → Vasily's night gallery → Take the case.
+2. Turn over two cards. Show an incorrect pair: both fragments remain visible
+   until Try another pair, so there is time to compare them. A card cannot match
+   itself. Matching pairs stay face up; there is no timer or penalty.
+3. Find three pairs, then Collect the symbol. The whole painting and the moon clue
+   appear. Reload to show the saved clue, then continue to four and six pairs.
+4. Each new board shuffles. Use the hint to explain how to look at colours and
+   shapes rather than memorising a quiz answer. All images ship in the app.
+5. Open the secret box with moon → star → paw. The Night gallery star is a separate
+   local trophy; the detective seal and its checkpoint remain unchanged.
+6. Open the discovery album, reload, then Play again. The star remains earned.
+   Profile → language switches the mission, card labels and trophy between RU/EN.
+
+Only completed rounds are saved. Leaving during a round resets that board, while
+collected clues and earned trophies persist. No backend or extra dependency is
+required; XP, coins and museum check-ins are not awarded by this fictional game.
+
+## Available now — Artist’s studio
+
+1. Use the release stub build without the backend. Home → Artist’s studio starts
+   with a framed moonlit still life, rather than an empty exercise screen.
+2. Add flowers or a book. Drag it, change scale/rotation/colour and bring it forward.
+   Undo once: the entire drag is one action. Arrow controls offer precise movement.
+3. Open Light: change direction to move the shadows, switch warmth/intensity and
+   choose another of five palettes. Try window/arch/plain backdrop, cloth and frames.
+4. Open Brush, choose a pigment and width, and paint a highlight or signature.
+   Clear strokes or undo without removing the arranged objects.
+5. Open Inspiration: choose a creative brief and show its live checklist. Open
+   a bundled museum reference. These are prompts, with no timer or art grade.
+6. Save to gallery with a title. Reload, open My gallery, then Remix: edits create
+   a new draft and do not change the original. Save another version to show both.
+7. Use PNG export: the downloaded 1600×1200 painting includes the frame but excludes
+   selection handles. Focus mode shows a clean fullscreen picture for presenting.
+8. Try another starting scene or a blank canvas; Undo returns the previous picture.
+   Delete a saved experiment and use the snackbar’s Undo to restore it.
+9. Switch RU/EN in Profile and return. Drafts persist on this browser origin/device;
+   they are local and award no XP/coins. Phone layout puts tools below the canvas.
+
+Start from the same URL each time: different localhost ports have independent
+browser storage. Native PNG sharing and real-device/iOS builds are not covered by
+this demo. ADR 0009 records saving, migration and export boundaries.
