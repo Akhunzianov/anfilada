@@ -339,3 +339,77 @@ Branch: `slice/4-artist-studio`, based on the pending second-mission PR #5.
   and outside this change. Android/iOS and real-device performance were not tested.
   Reviewer focus: schema migration, save/account lifecycle and final mobile/demo
   feel. Existing PRs are left for the captain; stop after this PR.
+
+
+## 2026-10-07 — Museum territory duel, implementation checkpoint
+
+- Created `slice/5-museum-geoguessr` from integrated main `1238ea2`. Added a
+  museum-wide recognition game with six locations, nine rounds, room capture and
+  recapture, server-timestamp comparison, ownership scores and existing ledger
+  rewards. Classic battle scoring remains unchanged. No new table or dependency.
+- Added offline training against Vasily, a monotonic clock, selection on the
+  zoomable plan or named chips, reveal, score animation, recap and replay. Added
+  scouting, online room creation and Home/Battles/navigation integration.
+- Added backend tests before implementation for capture, tie, invalid room,
+  deadline and hidden answers; a two-WebSocket test plays all nine rounds and
+  restores a finished match. Added Dart rule, clock/disposal, live reducer and
+  narrow/wide widget scenarios.
+- All 77 backend tests passed against real SQLite, plus backend Ruff and mypy.
+  Ten Python content tests and all 124 Flutter tests passed; Flutter analyze was clean.
+  After the full suite, a final credit-label change received another targeted UI check.
+- The catalogue records six Wikimedia Commons source pages, authors and open
+  licences. No new image files have been downloaded: explicit hosting approval
+  requested under docs/agents/09-forbidden.md is still pending. Content validation
+  correctly reports six missing images; visual explanations and browser/release
+  verification remain unfinished. This is not a completed PR.
+- Shared/out-of-slice additions: API client and DTOs, router, Home/Battles entry,
+  bundle reader/exporter, RU/EN strings, content schema/validator and CI. Review
+  ownership scoring and reconnect state carefully. ADR 0010 and territory-demo.md
+  describe the remaining steps and the intended demonstration.
+
+
+### Official panorama research follow-up
+
+- Read the museum image-usage policy and the official Pano2VR viewer/configuration.
+  Educational/student image use is listed, but no open redistribution licence for
+  the entire tour or viewer was identified. The skin renders room titles, so a
+  normal embedded tour would reveal the guessing answer.
+- Confirmed official viewpoint IDs for all six catalogue rooms and recorded direct
+  panorama/source links in YAML/schema and the exported metadata. No museum tiles
+  or viewer code were downloaded into the repository. Five affected content/backend
+  tests passed. Details are in territory-panorama-research.md.
+- Automatic approval review rejected the attempted Commons-photo download: the
+  tentative human response was not accepted as explicit rehosting authorisation.
+  The operation did not run; no workaround was attempted. Waiting for a clear
+  decision on adding those six licensed files to the public draft repository.
+
+### Completion after explicit photo approval
+
+- The user explicitly authorised bundling the six Commons photographs on
+  2026-10-07. Downloaded only those six licensed previews, inspected each image,
+  and recorded authors, source pages, licences, resize notices and SHA-256 hashes
+  in content/territory/README.md. Added distinct visual explanations in RU/EN.
+  The prior missing-asset and approval blockers are resolved.
+- Official panorama buttons open an external tour on web and copy the direct
+  URL on native platforms; guessing rounds do not expose these answer-revealing
+  links. No museum panorama tiles or viewer code were copied.
+- Final checks: 124 Flutter tests, 77 backend SQLite tests and 10 content tests
+  passed. Flutter analyze, formatting of all 106 Dart files, backend/tools Ruff,
+  backend mypy and bundle freshness passed. Content validation reports 0 errors,
+  47 warnings (41 existing and six rooms awaiting human verification). Release
+  web build and WASM dry run succeeded.
+- Manually checked the release stub build without a backend at phone width and
+  1280×900: navigation, actual photographs, selection, confirmation, correct
+  capture, rival capture, ownership score and next-round state. Full nine-round
+  server matches/reconnect/rewards are covered by two-WebSocket integration tests;
+  a two-browser manual online match and native builds were not exercised.
+  The in-app browser did not expose a new tab after the external panorama click,
+  so external-tab navigation is not claimed as manually verified there.
+- Shared/out-of-slice integration is additive: core API client/stub/DTOs/bundle
+  reader/router, Home/Battles entries, RU/EN strings, content exporter/schema/
+  validator/CI and the existing fake API test signature. Review server-time
+  capture rules, ownership restoration and snapshot/catalogue ordering closely.
+- No new dependency, service, database model or migration. Offline training is
+  temporary and awards no progression. The live runner remains single-process;
+  this is a six-photo activity, not a 360-degree renderer. Keep room/map content
+  marked unverified until human review. Stop after the PR; do not merge it.

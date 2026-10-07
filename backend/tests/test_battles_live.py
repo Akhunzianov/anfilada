@@ -132,6 +132,60 @@ def test_live_battle_plays_every_round_and_rewards_the_faster_correct_player(
     assert ledger.balances(session, rival.id)[Currency.XP] == played
 
 
+def test_territory_live_capture_reconnect_and_rewards(
+    live_client: TestClient, session: Session, user: User, rival: User
+) -> None:
+    response = live_client.post(
+        "/battles",
+        headers=headers_for(user),
+        json={"course_slug": "hermitage.dutch-golden-age", "mode": "live", "variant": "territory"},
+    )
+    assert response.status_code == 201
+    code = response.json()["code"]
+    live_client.post(f"/battles/{code}/join", headers=headers_for(rival))
+    rounds = _round_answers(session, code)
+    with live_client.websocket_connect(_url(code, user)) as me:
+        assert me.receive_json()["variant"] == "territory"
+        with live_client.websocket_connect(_url(code, rival)) as them:
+            assert them.receive_json()["type"] == "state"
+            me.receive_json()
+            assert me.receive_json()["type"] == "countdown"
+            assert them.receive_json()["type"] == "countdown"
+            held = {}
+            for rnd in rounds:
+                for socket in (me, them):
+                    question = socket.receive_json()
+                    assert question["type"] == "round"
+                    assert "answer" not in question
+                    assert "explanation" not in question
+                    assert "capture_owner" not in question
+                me.send_json({"type": "answer", "round_index": rnd.index, "value": rnd.answer})
+                them.send_json(
+                    {"type": "answer", "round_index": rnd.index, "value": (rnd.answer + 1) % 6}
+                )
+                result = me.receive_json()
+                assert them.receive_json() == result
+                number = rnd.question["territory_locations"][rnd.answer]["number"]
+                held[number] = str(user.id)
+                assert result["territory_owners"] == held
+                assert result["capture_owner"] == str(user.id)
+                assert result["explanation"]["ru"]
+                assert result["totals"] == {str(user.id): len(held), str(rival.id): 0}
+            finished = me.receive_json()
+            assert finished["result"] == "won"
+            assert them.receive_json()["result"] == "lost"
+    assert finished["players"][0]["score"] == 6
+    assert len(finished["territory_owners"]) == 6
+    with live_client.websocket_connect(_url(code, user)) as resumed:
+        restored = resumed.receive_json()
+        assert restored["status"] == "finished"
+        assert restored["territory_owners"] == held
+    assert ledger.balances(session, user.id)[Currency.XP] == (
+        ledger.AWARDS[EventKind.DUEL_WON][Currency.XP]
+        + ledger.AWARDS[EventKind.DUEL_PLAYED][Currency.XP]
+    )
+
+
 def test_a_live_round_resolves_at_the_deadline_without_a_missing_answer(
     live_client: TestClient, session: Session, user: User, rival: User
 ) -> None:

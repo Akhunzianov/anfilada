@@ -144,7 +144,8 @@ class StubApiClient implements ApiClient {
   static const ApiException _needsServer = ApiException('server_required');
 
   @override
-  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode,
+          {String variant = 'classic'}) =>
       Future.error(_needsServer);
 
   @override

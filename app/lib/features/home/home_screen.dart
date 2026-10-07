@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../profile/name_dialog.dart';
 import '../missions/mission_screen.dart';
 import '../studio/presentation/studio_screen.dart';
+import '../battles/territory/territory_screen.dart';
 
 /// Main menu. One card per place. Today only the Hermitage; when more museums exist this
 /// becomes a map rather than a longer list. See the product notes in AGENTS.md.
@@ -28,6 +29,8 @@ class HomeScreen extends StatelessWidget {
             const MissionEntry(),
             const SizedBox(height: AppSpacing.lg),
             const StudioEntry(),
+            const SizedBox(height: AppSpacing.lg),
+            const TerritoryEntry(),
             const SizedBox(height: AppSpacing.lg),
             Text(l10n.homeWhereTo,
                 style: Theme.of(context).textTheme.titleLarge),

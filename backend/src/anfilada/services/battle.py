@@ -16,6 +16,7 @@ from anfilada.core.errors import (
     BattleRoundAlreadyAnsweredError,
     BattleRoundNotOpenError,
     BattleWrongModeError,
+    DomainError,
     NoBattleQuestionsError,
     NotBattlePlayerError,
     NotFoundError,
@@ -35,7 +36,7 @@ from anfilada.models.quest import Quest, QuestMode
 from anfilada.models.user import User
 from anfilada.schemas.battle import BattleState, PlayerState, RoundAnswer, RoundState
 from anfilada.schemas.common import LocalisedText
-from anfilada.services import ledger
+from anfilada.services import ledger, territory
 
 ROUND_COUNT = 5
 MAX_PLAYERS = 2
@@ -106,16 +107,30 @@ def _new_code(session: Session) -> str:
             return code
 
 
-def create_battle(session: Session, *, user_id: UUID, course_slug: str, mode: BattleMode) -> Battle:
+def create_battle(
+    session: Session,
+    *,
+    user_id: UUID,
+    course_slug: str,
+    mode: BattleMode,
+    variant: Literal["classic", "territory"] = "classic",
+) -> Battle:
     if session.get(Course, course_slug) is None:
         raise NotFoundError(f"Unknown course: {course_slug}")
+    if variant == "territory":
+        if mode is not BattleMode.LIVE:
+            raise BattleWrongModeError("Territory battles require live mode")
+        if course_slug != territory.catalogue()["course_slug"]:
+            raise NoBattleQuestionsError("This course has no territory catalogue")
     battle = Battle(
         code=_new_code(session),
         course_slug=course_slug,
         mode=mode,
         status=BattleStatus.WAITING,
         created_by=user_id,
-        rounds=_draw_rounds(session, course_slug),
+        rounds=territory.draw_rounds()
+        if variant == "territory"
+        else _draw_rounds(session, course_slug),
         players=[BattlePlayer(user_id=user_id)],
     )
     session.add(battle)
@@ -166,7 +181,7 @@ def find_player(battle: Battle, user_id: UUID) -> BattlePlayer:
 
 
 def _round(battle: Battle, round_index: int) -> BattleRound:
-    if round_index >= len(battle.rounds):
+    if round_index < 0 or round_index >= len(battle.rounds):
         raise NotFoundError(f"Battle {battle.code} has no round {round_index}")
     return battle.rounds[round_index]
 
@@ -194,6 +209,8 @@ def record_answer(
     """The one place an answer is scored and stored, for both async and live battles."""
     player = find_player(battle, user_id)
     rnd = _round(battle, round_index)
+    if territory.is_territory(battle) and not 0 <= value < len(rnd.question["territory_locations"]):
+        raise DomainError("Unknown territory choice")
     previous = next((a for a in _round_answers(battle, round_index) if a.user_id == user_id), None)
     if previous is not None:
         if idempotency_key is not None and previous.idempotency_key == idempotency_key:
@@ -262,8 +279,16 @@ def resolve_round(session: Session, battle: Battle, round_index: int, *, now: da
     if rnd.resolved_at is not None:
         return
     rnd.resolved_at = now
-    for answer in _round_answers(battle, round_index):
-        find_player(battle, answer.user_id).score += answer.points
+    if territory.is_territory(battle):
+        owner = territory.capture_owner(battle, rnd)
+        for answer in _round_answers(battle, round_index):
+            answer.points = int(answer.user_id == owner)
+        held = territory.owners(battle)
+        for player in battle.players:
+            player.score = sum(owner == player.user_id for owner in held.values())
+    else:
+        for answer in _round_answers(battle, round_index):
+            find_player(battle, answer.user_id).score += answer.points
     if all(r.resolved_at is not None for r in battle.rounds):
         _finish(session, battle, now=now)
 
@@ -329,6 +354,12 @@ def round_state(battle: Battle, rnd: BattleRound) -> RoundState:
         if resolved
         else None,
         answered_by=[a.user_id for a in answers],
+        explanation=LocalisedText.model_validate(rnd.question["explanation"])
+        if resolved and territory.is_territory(battle)
+        else None,
+        capture_owner=territory.capture_owner(battle, rnd)
+        if resolved and territory.is_territory(battle)
+        else None,
     )
 
 
@@ -351,6 +382,11 @@ def battle_state(session: Session, battle: Battle, viewer_id: UUID) -> BattleSta
         for p in battle.players
     ]
     return BattleState(
+        variant="territory" if territory.is_territory(battle) else "classic",
+        territory_locations=battle.rounds[0].question["territory_locations"]
+        if territory.is_territory(battle)
+        else [],
+        territory_owners=territory.owners(battle),
         code=battle.code,
         mode=battle.mode,
         status=battle.status,

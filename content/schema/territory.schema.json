@@ -1,0 +1,188 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "place",
+    "course_slug",
+    "prompt",
+    "locations"
+  ],
+  "properties": {
+    "id": {
+      "const": "hermitage-territory"
+    },
+    "place": {
+      "const": "hermitage"
+    },
+    "course_slug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ru",
+        "en"
+      ],
+      "properties": {
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "title",
+          "explanation",
+          "source_url",
+          "verified",
+          "x",
+          "y",
+          "w",
+          "h",
+          "picture",
+          "panorama_url"
+        ],
+        "properties": {
+          "number": {
+            "type": "string",
+            "pattern": "^[0-9]{3}$"
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ru",
+              "en"
+            ],
+            "properties": {
+              "ru": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "explanation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ru",
+              "en"
+            ],
+            "properties": {
+              "ru": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "picture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "source_url",
+              "author",
+              "license",
+              "license_url",
+              "changes"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^geo-[0-9]{2}\\.jpg$"
+              },
+              "source_url": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1
+              },
+              "license": {
+                "enum": [
+                  "CC BY-SA 3.0",
+                  "CC BY-SA 4.0"
+                ]
+              },
+              "license_url": {
+                "enum": [
+                  "https://creativecommons.org/licenses/by-sa/3.0/",
+                  "https://creativecommons.org/licenses/by-sa/4.0/"
+                ]
+              },
+              "changes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "ru",
+                  "en"
+                ],
+                "properties": {
+                  "ru": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "panorama_url": {
+            "type": "string",
+            "pattern": "^https://pano\\.hermitagemuseum\\.org/newpano/ru/main/#node[0-9]+$"
+          }
+        }
+      }
+    }
+  }
+}

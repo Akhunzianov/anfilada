@@ -415,6 +415,8 @@ class BattleRound {
     this.rangeEnd,
     this.pictureFile,
     this.answer,
+    this.explanation,
+    this.captureOwner,
   });
 
   factory BattleRound.fromJson(Map<String, Object?> json, String locale) {
@@ -433,6 +435,9 @@ class BattleRound {
       pictureFile: json['picture'] as String?,
       resolved: json['resolved'] as bool? ?? false,
       answer: json['answer'] as int?,
+      explanation:
+          json['explanation'] == null ? null : pick(json['explanation']),
+      captureOwner: json['capture_owner'] as String?,
       answeredBy: {
         for (final id in json['answered_by'] as List<Object?>? ?? const [])
           id! as String,
@@ -455,6 +460,8 @@ class BattleRound {
   final String? pictureFile;
   final bool resolved;
   final int? answer;
+  final String? explanation;
+  final String? captureOwner;
   final Set<String> answeredBy;
   final List<BattleAnswer> answers;
 }
@@ -491,6 +498,8 @@ class BattleState {
     required this.me,
     this.winnerUserId,
     this.result,
+    this.variant = 'classic',
+    this.territoryOwners = const {},
   });
 
   factory BattleState.fromJson(Map<String, Object?> json, String locale) =>
@@ -515,6 +524,10 @@ class BattleState {
         me: json['me']! as String,
         winnerUserId: json['winner_user_id'] as String?,
         result: json['result'] as String?,
+        variant: json['variant'] as String? ?? 'classic',
+        territoryOwners:
+            (json['territory_owners'] as Map<String, Object?>? ?? const {})
+                .map((key, value) => MapEntry(key, value! as String)),
       );
 
   final String code;
@@ -530,6 +543,8 @@ class BattleState {
 
   /// "won", "lost" or "draw" once finished.
   final String? result;
+  final String variant;
+  final Map<String, String> territoryOwners;
 
   BattlePlayer? get myPlayer {
     for (final p in players) {

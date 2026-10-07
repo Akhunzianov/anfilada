@@ -7,6 +7,7 @@ import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'battle_providers.dart';
 import 'battle_widgets.dart';
+import 'territory/territory_screen.dart';
 
 /// One battle. Turn-based battles are played round by round over HTTP; live ones
 /// follow the server over a WebSocket.
@@ -28,16 +29,18 @@ class BattleScreen extends ConsumerWidget {
           retryLabel: l10n.commonRetry,
           onRetry: () => ref.invalidate(battleProvider(code)),
         ),
-        data: (state) => switch (state.status) {
-          BattleStatus.finished => _BattleOver(battle: state),
-          BattleStatus.cancelled => const Padding(
-              padding: EdgeInsets.all(AppSpacing.md),
-              child: BattleCancelledCard(),
-            ),
-          _ => state.mode == BattleMode.live
-              ? _LiveBattle(code: code)
-              : _TurnBasedBattle(battle: state),
-        },
+        data: (state) => state.variant == 'territory'
+            ? TerritoryLiveBody(initial: state)
+            : switch (state.status) {
+                BattleStatus.finished => _BattleOver(battle: state),
+                BattleStatus.cancelled => const Padding(
+                    padding: EdgeInsets.all(AppSpacing.md),
+                    child: BattleCancelledCard(),
+                  ),
+                _ => state.mode == BattleMode.live
+                    ? _LiveBattle(code: code)
+                    : _TurnBasedBattle(battle: state),
+              },
       ),
     );
   }

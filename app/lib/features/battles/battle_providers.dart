@@ -83,11 +83,15 @@ class LiveRoundResult {
     required this.index,
     required this.answer,
     required this.answers,
+    this.explanation,
+    this.captureOwner,
   });
 
   final int index;
   final int answer;
   final List<BattleAnswer> answers;
+  final String? explanation;
+  final String? captureOwner;
 }
 
 /// What the live battle screen shows, driven by the server's messages.
@@ -102,6 +106,7 @@ class LiveBattleView {
     this.lastResult,
     this.totals = const {},
     this.lostConnection = false,
+    this.territoryOwners = const {},
   });
 
   final LivePhase phase;
@@ -113,6 +118,7 @@ class LiveBattleView {
   final LiveRoundResult? lastResult;
   final Map<String, int> totals;
   final bool lostConnection;
+  final Map<String, String> territoryOwners;
 
   LiveBattleView copyWith({
     LivePhase? phase,
@@ -124,6 +130,7 @@ class LiveBattleView {
     LiveRoundResult? lastResult,
     Map<String, int>? totals,
     bool? lostConnection,
+    Map<String, String>? territoryOwners,
   }) =>
       LiveBattleView(
         phase: phase ?? this.phase,
@@ -135,6 +142,7 @@ class LiveBattleView {
         lastResult: lastResult ?? this.lastResult,
         totals: totals ?? this.totals,
         lostConnection: lostConnection ?? this.lostConnection,
+        territoryOwners: territoryOwners ?? this.territoryOwners,
       );
 }
 
@@ -200,6 +208,7 @@ LiveBattleView applyLiveMessage(
       final battle = BattleState.fromJson(message, locale);
       return view.copyWith(
         state: battle,
+        territoryOwners: battle.territoryOwners,
         // Reconnecting to a battle that is already over must not say "get ready".
         phase: switch (battle.status) {
           BattleStatus.finished => LivePhase.finished,
@@ -230,6 +239,9 @@ LiveBattleView applyLiveMessage(
         lastResult: LiveRoundResult(
           index: message['index']! as int,
           answer: message['answer']! as int,
+          explanation: (message['explanation']
+              as Map<String, Object?>?)?[locale] as String?,
+          captureOwner: message['capture_owner'] as String?,
           answers: [
             for (final a in message['answers'] as List<Object?>? ?? const [])
               BattleAnswer.fromJson(a! as Map<String, Object?>),
@@ -241,11 +253,17 @@ LiveBattleView applyLiveMessage(
                   .entries)
             entry.key: entry.value! as int,
         },
+        territoryOwners:
+            (message['territory_owners'] as Map<String, Object?>? ?? const {})
+                .map((key, value) => MapEntry(key, value! as String)),
       );
     case 'finished':
       return view.copyWith(
         phase: LivePhase.finished,
         state: BattleState.fromJson(message, locale),
+        territoryOwners:
+            (message['territory_owners'] as Map<String, Object?>? ?? const {})
+                .map((key, value) => MapEntry(key, value! as String)),
       );
   }
   return view;

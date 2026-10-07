@@ -30,7 +30,8 @@ class _OfflineClient implements ApiClient {
   @override
   Future<Set<String>> getSolvedQuestIds() async => const {};
   @override
-  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode,
+          {String variant = 'classic'}) =>
       throw UnimplementedError();
   @override
   Future<BattleState> joinBattle(String code) => throw UnimplementedError();
@@ -84,7 +85,8 @@ class _AcceptingClient implements ApiClient {
   @override
   Future<Set<String>> getSolvedQuestIds() async => const {};
   @override
-  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode,
+          {String variant = 'classic'}) =>
       throw UnimplementedError();
   @override
   Future<BattleState> joinBattle(String code) => throw UnimplementedError();
@@ -135,7 +137,8 @@ class _RejectingClient implements ApiClient {
   @override
   Future<Set<String>> getSolvedQuestIds() async => const {};
   @override
-  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode,
+          {String variant = 'classic'}) =>
       throw UnimplementedError();
   @override
   Future<BattleState> joinBattle(String code) => throw UnimplementedError();

@@ -10,6 +10,7 @@ import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'battle_providers.dart';
 import 'battle_widgets.dart';
+import 'territory/territory_screen.dart';
 
 final _joinCodeProvider = StateProvider.autoDispose<String>((ref) => '');
 
@@ -91,6 +92,8 @@ class BattlesScreen extends ConsumerWidget {
             color: AppColors.questOptions[0],
             onTap: () => context.push('/battles/new?mode=async'),
           ),
+          const SizedBox(height: AppSpacing.md),
+          const TerritoryEntry(),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.battleJoinTitle, style: text.titleLarge),
           const SizedBox(height: AppSpacing.sm),
