@@ -32,10 +32,13 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  shaders:
+    - shaders/panorama.frag
   assets:
     - assets/content.json
     - assets/maps/
     - assets/pictures/
+    - assets/panoramas/
   fonts:
     - family: PlayfairDisplay
       fonts:

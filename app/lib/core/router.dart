@@ -7,6 +7,7 @@ import '../features/battles/battle_setup_screen.dart';
 import '../features/battles/battles_screen.dart';
 import '../features/battles/practice_screen.dart';
 import '../features/battles/territory/territory_screen.dart';
+import '../features/battles/territory/panorama/panorama_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/missions/mission_screen.dart';
 import '../features/profile/profile_screen.dart';
@@ -92,6 +93,10 @@ GoRouter buildRouter({
       GoRoute(
         path: '/battles/territory',
         builder: (context, state) => const TerritoryScreen(),
+      ),
+      GoRoute(
+        path: '/battles/territory/panorama',
+        builder: (context, state) => const PanoramaScreen(),
       ),
       GoRoute(
         path: '/battles/territory/practice',

@@ -78,6 +78,11 @@ class _TerritoryScreenState extends ConsumerState<TerritoryScreen> {
               ])),
           const SizedBox(height: AppSpacing.lg),
           FilledButton.icon(
+              icon: const Icon(Icons.threesixty),
+              label: Text(l10n.territoryPanoramaTitle),
+              onPressed: () => context.push('/battles/territory/panorama')),
+          const SizedBox(height: AppSpacing.md),
+          FilledButton.icon(
               icon: const Icon(Icons.pets),
               label: Text(l10n.territoryTrain),
               onPressed: () => context.push('/battles/territory/practice')),
