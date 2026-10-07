@@ -76,12 +76,25 @@ def build() -> dict[str, Any]:
         maps.append(place_map)
     missions = [load(path) for path in sorted(CONTENT.glob("missions/*.yaml"))]
     studio = load(CONTENT / "studio/atelier.yaml")
-    return {"courses": courses, "maps": maps, "missions": missions, "studio": studio}
+    territory = load(CONTENT / "territory/hermitage.yaml")
+    for location in territory["locations"]:
+        picture = location["picture"]
+        picture["asset"] = f"assets/pictures/{picture.pop('file')}"
+    return {
+        "courses": courses,
+        "maps": maps,
+        "missions": missions,
+        "studio": studio,
+        "territory": territory,
+    }
 
 
 def image_copies() -> dict[Path, Path]:
     """Plan images and pictures to copy into the app, source -> destination."""
     copies = {}
+    for location in load(CONTENT / "territory/hermitage.yaml")["locations"]:
+        name = location["picture"]["file"]
+        copies[CONTENT / "territory/pictures" / name] = PICTURES / name
     for course_file in sorted(CONTENT.glob("courses/**/course.yaml")):
         docs = [load(course_file)]
         for extra in ("exercises.yaml", "quests.yaml"):
@@ -106,7 +119,9 @@ def render(bundle: dict[str, Any]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--check", action="store_true", help="fail if the committed bundle is out of date"
+        "--check",
+        action="store_true",
+        help="fail if the committed bundle is out of date",
     )
     args = parser.parse_args()
 

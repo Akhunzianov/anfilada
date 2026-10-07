@@ -18,6 +18,8 @@ class BundledContent {
   List<Map<String, Object?>> get missionDocuments => _list(_json, 'missions');
   Map<String, Object?> get studioDocument =>
       _json['studio'] as Map<String, Object?>;
+  Map<String, Object?> get territoryDocument =>
+      _json['territory'] as Map<String, Object?>;
 
   List<Map<String, Object?>> get _courses =>
       (_json['courses']! as List<Object?>).cast<Map<String, Object?>>();

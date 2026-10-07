@@ -27,10 +27,18 @@ from anfilada.db.session import SessionFactory
 from anfilada.models.battle import Battle, BattleMode, BattleStatus
 from anfilada.models.user import User
 from anfilada.services import battle as battles
+from anfilada.services import territory
 
 logger = logging.getLogger(__name__)
 
-_ROUND_FIELDS_HIDDEN_WHILE_PLAYING = {"resolved", "answer", "answers", "answered_by"}
+_ROUND_FIELDS_HIDDEN_WHILE_PLAYING = {
+    "resolved",
+    "answer",
+    "answers",
+    "answered_by",
+    "explanation",
+    "capture_owner",
+}
 
 
 def authorise(session: Session, code: str, token: str) -> UUID:
@@ -198,6 +206,11 @@ class LiveBattles:
                 "answer": revealed.answer,
                 "answers": [a.model_dump(mode="json") for a in revealed.answers or []],
                 "totals": {str(p.user_id): p.score for p in battle.players},
+                "territory_owners": {
+                    room: str(owner) for room, owner in territory.owners(battle).items()
+                },
+                "capture_owner": str(revealed.capture_owner) if revealed.capture_owner else None,
+                "explanation": revealed.explanation.model_dump() if revealed.explanation else None,
             }
         await self._broadcast(room, result)
         await asyncio.sleep(get_settings().battle_result_seconds)

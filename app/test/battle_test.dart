@@ -104,6 +104,47 @@ void main() {
     Map<String, Object?> msg(String type, [Map<String, Object?>? extra]) =>
         {'type': type, ...?extra};
 
+    test(
+        'territory results replace ownership, so recapture lowers the old score',
+        () {
+      final view = applyLiveMessage(
+          const LiveBattleView(
+              territoryOwners: {'195': 'u1'}, totals: {'u1': 1, 'u2': 0}),
+          msg('round_result', {
+            'index': 6,
+            'answer': 0,
+            'answers': [],
+            'totals': {'u1': 0, 'u2': 1},
+            'territory_owners': {'195': 'u2'},
+            'capture_owner': 'u2',
+            'explanation': {
+              'ru': 'Сравни колонны.',
+              'en': 'Compare the columns.'
+            },
+          }),
+          'en');
+      expect(view.territoryOwners, {'195': 'u2'});
+      expect(view.totals, {'u1': 0, 'u2': 1});
+      expect(view.lastResult?.captureOwner, 'u2');
+      expect(view.lastResult?.explanation, 'Compare the columns.');
+    });
+
+    test(
+        'territory state restores ownership and finished result after reconnect',
+        () {
+      final view = applyLiveMessage(
+          const LiveBattleView(),
+          msg('state', {
+            ..._state(status: 'finished', result: 'lost'),
+            'variant': 'territory',
+            'territory_owners': {'195': 'u2', '198': 'u1'},
+          }),
+          'ru');
+      expect(view.phase, LivePhase.finished);
+      expect(view.state?.variant, 'territory');
+      expect(view.territoryOwners, {'195': 'u2', '198': 'u1'});
+    });
+
     test('a resumed round keeps its submitted answer and remaining time', () {
       final before = DateTime.now();
       final view = applyLiveMessage(

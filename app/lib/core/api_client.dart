@@ -57,7 +57,8 @@ abstract interface class ApiClient {
 
   Future<ShopState> equipItem(String item);
 
-  Future<BattleState> createBattle(String courseSlug, BattleMode mode);
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode,
+      {String variant = 'classic'});
   Future<BattleState> joinBattle(String code);
 
   /// Calls off a battle nobody has joined yet.
@@ -201,11 +202,16 @@ class HttpApiClient implements ApiClient {
       BattleState.fromJson(json!, _locale());
 
   @override
-  Future<BattleState> createBattle(String courseSlug, BattleMode mode) =>
+  Future<BattleState> createBattle(String courseSlug, BattleMode mode,
+          {String variant = 'classic'}) =>
       _guard(() async {
         final r = await _dio.post<Map<String, Object?>>(
           '/battles',
-          data: {'course_slug': courseSlug, 'mode': _mode(mode)},
+          data: {
+            'course_slug': courseSlug,
+            'mode': _mode(mode),
+            'variant': variant
+          },
           options: _options,
         );
         return _battle(r.data);

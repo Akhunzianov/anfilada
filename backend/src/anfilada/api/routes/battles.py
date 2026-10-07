@@ -25,7 +25,7 @@ SessionFactoryDep = Annotated[SessionFactory, Depends(get_session_factory)]
 @router.post("", response_model=BattleState, status_code=status.HTTP_201_CREATED)
 def create_battle(body: CreateBattleRequest, user: CurrentUser, session: SessionDep) -> BattleState:
     created = battle.create_battle(
-        session, user_id=user.id, course_slug=body.course_slug, mode=body.mode
+        session, user_id=user.id, course_slug=body.course_slug, mode=body.mode, variant=body.variant
     )
     return battle.battle_state(session, created, user.id)
 

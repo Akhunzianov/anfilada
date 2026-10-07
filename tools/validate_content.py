@@ -390,6 +390,45 @@ def validate_studio(report: Report) -> None:
     check_studio(yaml.safe_load(path.read_text(encoding="utf-8")), quests, rel(path), report)
 
 
+def check_territory(doc: dict[str, Any], where: str, report: Report) -> None:
+    errors = list(load_schema("territory.schema.json").iter_errors(doc))
+    for error in errors:
+        report.error(where, error.message)
+    if errors:
+        return
+    check_translations(doc, where, report)
+    plan = yaml.safe_load((CONTENT / "places/hermitage/map.yaml").read_text(encoding="utf-8"))
+    boxes = {hall["number"]: hall for hall in plan["halls"]}
+    numbers = [room["number"] for room in doc["locations"]]
+    if len(numbers) != len(set(numbers)):
+        report.error(where, "duplicate territory room")
+    files = [room["picture"]["file"] for room in doc["locations"]]
+    if len(files) != len(set(files)):
+        report.error(where, "each room needs a distinct photo")
+    courses = [
+        yaml.safe_load(path.read_text(encoding="utf-8"))["slug"]
+        for path in CONTENT.glob("courses/**/course.yaml")
+    ]
+    if doc["course_slug"] not in courses:
+        report.error(where, "unknown territory course")
+    for room in doc["locations"]:
+        box = boxes.get(room["number"])
+        if box is None or any(room[key] != box[key] for key in ("x", "y", "w", "h")):
+            report.error(where, f"room {room['number']} does not match the floor plan")
+        picture = room["picture"]
+        if picture["license"][-3:] not in picture["license_url"]:
+            report.error(where, "photo licence and licence URL disagree")
+        if not room["verified"]:
+            report.warn(where, f"room {room['number']} awaits human verification")
+
+
+def validate_territory(report: Report) -> None:
+    path = CONTENT / "territory/hermitage.yaml"
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    check_territory(document, rel(path), report)
+    check_pictures(document, path, report)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -406,6 +445,7 @@ def main() -> int:
     validate_maps(hall_numbers, report)
     validate_missions(report)
     validate_studio(report)
+    validate_territory(report)
 
     for warning in report.warnings:
         print(f"warning: {warning}")

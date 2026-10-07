@@ -135,3 +135,17 @@ required; XP, coins and museum check-ins are not awarded by this fictional game.
 Start from the same URL each time: different localhost ports have independent
 browser storage. Native PNG sharing and real-device/iOS builds are not covered by
 this demo. ADR 0009 records saving, migration and export boundaries.
+
+## Available now — Capture the Hermitage
+
+Home → Capture the Hermitage → scout the six interiors → Challenge Vasily.
+Recognise the room, place a pin on the zoomable plan or select its name, and
+confirm within 15 seconds. The fastest correct player captures it. In rounds
+7–9 rooms can change hands; the final score counts rooms currently held.
+Inspect the reveal and route recap, then start another expedition.
+
+Training works with bundled, credited photographs and no backend. Duel a friend
+uses the existing live server and room codes, with two signed-in accounts.
+The optional official panorama link appears outside the timed guessing round.
+This is a six-photo game; an embedded 360-degree tour is a separate follow-up.
+See territory-demo.md for the full script and ADR 0010 for review boundaries.

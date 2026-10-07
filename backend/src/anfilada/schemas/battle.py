@@ -1,7 +1,7 @@
 from typing import Literal
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from anfilada.models.battle import BattleMode, BattleStatus, RoundKind
 from anfilada.schemas.common import ApiModel, LocalisedText
@@ -13,6 +13,13 @@ from anfilada.schemas.common import ApiModel, LocalisedText
 class CreateBattleRequest(ApiModel):
     course_slug: str
     mode: BattleMode
+    variant: Literal["classic", "territory"] = "classic"
+
+    @model_validator(mode="after")
+    def territory_requires_live(self) -> "CreateBattleRequest":
+        if self.variant == "territory" and self.mode is not BattleMode.LIVE:
+            raise ValueError("Territory battles require live mode")
+        return self
 
 
 class AnswerRequest(ApiModel):
@@ -47,6 +54,17 @@ class RoundState(ApiModel):
     answers: list[RoundAnswer] | None = None
     # Who has answered, without their values, so the app can resume an async battle.
     answered_by: list[UUID]
+    explanation: LocalisedText | None = None
+    capture_owner: UUID | None = None
+
+
+class TerritoryLocation(ApiModel):
+    number: str
+    title: LocalisedText
+    x: int
+    y: int
+    w: int
+    h: int
 
 
 class PlayerState(ApiModel):
@@ -57,6 +75,9 @@ class PlayerState(ApiModel):
 
 
 class BattleState(ApiModel):
+    variant: Literal["classic", "territory"] = "classic"
+    territory_locations: list[TerritoryLocation] = Field(default_factory=list)
+    territory_owners: dict[str, UUID] = Field(default_factory=dict)
     code: str
     mode: BattleMode
     status: BattleStatus

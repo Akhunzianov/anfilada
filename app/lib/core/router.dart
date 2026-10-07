@@ -6,6 +6,7 @@ import '../features/battles/battle_screen.dart';
 import '../features/battles/battle_setup_screen.dart';
 import '../features/battles/battles_screen.dart';
 import '../features/battles/practice_screen.dart';
+import '../features/battles/territory/territory_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/missions/mission_screen.dart';
 import '../features/profile/profile_screen.dart';
@@ -87,6 +88,14 @@ GoRouter buildRouter({
         path: '/quest/:id',
         builder: (context, state) =>
             QuestPlayScreen(questId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/battles/territory',
+        builder: (context, state) => const TerritoryScreen(),
+      ),
+      GoRoute(
+        path: '/battles/territory/practice',
+        builder: (context, state) => const TerritoryPracticeScreen(),
       ),
       GoRoute(
         path: '/battles/practice',

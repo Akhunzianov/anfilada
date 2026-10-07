@@ -3194,5 +3194,190 @@
    "crab-for-breakfast",
    "the-big-yellow-fruit"
   ]
+ },
+ "territory": {
+  "course_slug": "hermitage.dutch-golden-age",
+  "id": "hermitage-territory",
+  "locations": [
+   {
+    "explanation": {
+     "en": "Look for rows of gold-coloured columns, a pale flat ceiling and many chandeliers. Compare St George’s Hall: its columns are white, with a red throne setting at the far end.",
+     "ru": "Здесь ряды золотистых колонн, светлый ровный потолок и много люстр. Сравни с Георгиевским залом: там колонны белые, а в глубине видно красное тронное место."
+    },
+    "h": 155,
+    "number": "195",
+    "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node393",
+    "picture": {
+     "asset": "assets/pictures/geo-01.jpg",
+     "author": "Ludvig14",
+     "changes": {
+      "en": "Resized; original framing preserved.",
+      "ru": "Размер уменьшен; кадрирование не изменено."
+     },
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "source_url": "https://commons.wikimedia.org/wiki/File:SPb_HermitageHall195_019_9841.jpg"
+    },
+    "source_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node393",
+    "title": {
+     "en": "Armorial Hall",
+     "ru": "Гербовый зал"
+    },
+    "verified": false,
+    "w": 61,
+    "x": 455,
+    "y": 305
+   },
+   {
+    "explanation": {
+     "en": "Red walls are almost covered in portraits with gold-coloured frames. Look for the dense grid of smaller portraits beside the large paintings.",
+     "ru": "Красные стены почти сплошь заполнены портретами в золотистых рамах. Это главный ориентир: ищи плотную сетку небольших портретов рядом с большими картинами."
+    },
+    "h": 186,
+    "number": "197",
+    "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node11",
+    "picture": {
+     "asset": "assets/pictures/geo-02.jpg",
+     "author": "Robert Broadie / Palefire",
+     "changes": {
+      "en": "Resized; original framing preserved.",
+      "ru": "Размер уменьшен; кадрирование не изменено."
+     },
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Inside_the_hermitage.JPG"
+    },
+    "source_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node11",
+    "title": {
+     "en": "Military Gallery",
+     "ru": "Военная галерея 1812 года"
+    },
+    "verified": false,
+    "w": 24,
+    "x": 517,
+    "y": 299
+   },
+   {
+    "explanation": {
+     "en": "White columns with gold-coloured capitals, patterned parquet and a red throne setting at the far end. The gold-coloured columns of the Armorial Hall are a different clue.",
+     "ru": "Белые колонны с золотистыми верхушками, узорный паркет и красное тронное место в глубине. Золотистые колонны Гербового зала — другой ориентир."
+    },
+    "h": 63,
+    "number": "198",
+    "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node398",
+    "picture": {
+     "asset": "assets/pictures/geo-03.jpg",
+     "author": "Poudou99",
+     "changes": {
+      "en": "Resized; original framing preserved.",
+      "ru": "Размер уменьшен; кадрирование не изменено."
+     },
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hermitage_Museum_-_2015_Dec_-_IMG_1966_%28r198%29.jpg"
+    },
+    "source_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node398",
+    "title": {
+     "en": "St George’s Hall",
+     "ru": "Георгиевский зал"
+    },
+    "verified": false,
+    "w": 120,
+    "x": 543,
+    "y": 351
+   },
+   {
+    "explanation": {
+     "en": "Look up: slender white columns, arches, balconies with gold-coloured railings and large crystal chandeliers. The space opens across two levels.",
+     "ru": "Смотри вверх: белые тонкие колонны, арки, балконы с золотистыми решётками и большие хрустальные люстры. Здесь пространство раскрывается сразу на двух уровнях."
+    },
+    "h": 66,
+    "number": "204",
+    "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node182",
+    "picture": {
+     "asset": "assets/pictures/geo-04.jpg",
+     "author": "Chatsam",
+     "changes": {
+      "en": "Resized; original framing preserved.",
+      "ru": "Размер уменьшен; кадрирование не изменено."
+     },
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Ermitage_Pavilion_Hall_4.JPG"
+    },
+    "source_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node182",
+    "title": {
+     "en": "Pavilion Hall",
+     "ru": "Павильонный зал"
+    },
+    "verified": false,
+    "w": 97,
+    "x": 691,
+    "y": 119
+   },
+   {
+    "explanation": {
+     "en": "A long gallery recedes through repeated painted arches. Tall windows line one side, while ornaments cover the walls and vaults.",
+     "ru": "Длинная галерея уходит вдаль через повторяющиеся расписные арки. На одной стороне — ряд высоких окон, а стены и своды покрыты орнаментами."
+    },
+    "h": 209,
+    "number": "227",
+    "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node22",
+    "picture": {
+     "asset": "assets/pictures/geo-05.jpg",
+     "author": "Photo: Wikipedia / Shakko (Sofia Bagdasarova)",
+     "changes": {
+      "en": "Resized; original framing preserved.",
+      "ru": "Размер уменьшен; кадрирование не изменено."
+     },
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hermitage_hall_227_-_Raphael_Loggias_01_by_shakko_%282019%29.jpg"
+    },
+    "source_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node22",
+    "title": {
+     "en": "Raphael Loggias",
+     "ru": "Лоджии Рафаэля"
+    },
+    "verified": false,
+    "w": 14,
+    "x": 1114,
+    "y": 239
+   },
+   {
+    "explanation": {
+     "en": "The main clue is the tent-like ceiling: curved rows of pale frames filled with colourful ornaments. Green walls distinguish it from the white ceremonial rooms.",
+     "ru": "Главная подсказка — потолок, похожий на раскрытый шатёр: изогнутые ряды светлых рамок с цветными орнаментами. Зелёные стены помогают отличить его от белых парадных залов."
+    },
+    "h": 103,
+    "number": "249",
+    "panorama_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node158",
+    "picture": {
+     "asset": "assets/pictures/geo-06.jpg",
+     "author": "Poudou99",
+     "changes": {
+      "en": "Resized; original framing preserved.",
+      "ru": "Размер уменьшен; кадрирование не изменено."
+     },
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Hermitage_Museum_-_2015_Dec_-_IMG_2051_%28r249%29.jpg"
+    },
+    "source_url": "https://pano.hermitagemuseum.org/newpano/ru/main/#node158",
+    "title": {
+     "en": "Tent-Roofed Room",
+     "ru": "Шатровый зал"
+    },
+    "verified": false,
+    "w": 45,
+    "x": 814,
+    "y": 395
+   }
+  ],
+  "place": "hermitage",
+  "prompt": {
+   "en": "Where are we? Pick a room on the map.",
+   "ru": "Где мы? Выбери зал на карте."
+  }
  }
 }
