@@ -150,6 +150,9 @@ class BundledContent {
           hallSlug: q['hall_slug']! as String,
           mode: q['mode'] == 'anywhere' ? QuestMode.anywhere : QuestMode.hall,
           prompt: _pick(q['prompt'], locale),
+          photoDescription: q['photo_description'] == null
+              ? null
+              : _pick(q['photo_description'], locale),
           options: [
             for (final option in q['options']! as List<Object?>)
               _pick(option, locale),

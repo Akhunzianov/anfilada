@@ -75,8 +75,10 @@ class TerritoryMap extends StatelessWidget {
       this.selected,
       this.revealed,
       this.onSelect,
+      this.roomIndices,
       super.key});
   final List<TerritoryRoom> rooms;
+  final List<int>? roomIndices;
   final Map<int, int> owners;
   final PlaceMap plan;
   final int? selected;
@@ -107,7 +109,8 @@ class TerritoryMap extends StatelessWidget {
                         Positioned.fill(
                             child: Image.asset(plan.imageAsset!,
                                 fit: BoxFit.fill)),
-                      for (var i = 0; i < rooms.length; i++)
+                      for (final i in roomIndices ??
+                          List.generate(rooms.length, (index) => index))
                         Positioned(
                             left: rooms[i].x * scale,
                             top: rooms[i].y * scale,
@@ -155,7 +158,8 @@ class TerritoryMap extends StatelessWidget {
               }))),
       const SizedBox(height: AppSpacing.md),
       Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
-        for (var i = 0; i < rooms.length; i++)
+        for (final i
+            in roomIndices ?? List.generate(rooms.length, (index) => index))
           ChoiceChip(
               key: ValueKey('territory-room-$i'),
               selected: selected == i || revealed == i,

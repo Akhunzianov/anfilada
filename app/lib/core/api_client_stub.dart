@@ -1,10 +1,13 @@
 import 'dart:math';
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
 import 'bundled_content.dart';
 import 'models.dart';
 
-/// In-memory client used by widget tests and by demo builds with no backend running.
+/// Local demo client; production builds provide preferences to persist its state.
 ///
 /// Every feature must render correctly against this. The graded demo has to work on a
 /// laptop with no server, so this is not a convenience — it is a requirement.
@@ -17,9 +20,43 @@ class StubApiClient implements ApiClient {
     String Function()? locale,
     this.latency = Duration.zero,
     bool Function()? isOffline,
+    this.preferences,
   })  : _content = content,
         _locale = locale ?? _russian,
-        _isOffline = isOffline ?? _alwaysOnline;
+        _isOffline = isOffline ?? _alwaysOnline {
+    final saved = preferences?.getString('anfilada.demo');
+    if (saved == null) return;
+    final data = jsonDecode(saved) as Map<String, Object?>;
+    _displayName = data['name'] as String;
+    _xp = data['xp'] as int;
+    _coins = data['coins'] as int;
+    _equipped = data['equipped'] as String;
+    _owned.addAll((data['owned'] as List<Object?>).cast<String>());
+    _purchaseKeys.addAll((data['purchases'] as List<Object?>).cast<String>());
+    _solvedQuests.addAll((data['quests'] as List<Object?>).cast<String>());
+    _processed.addAll((data['processed'] as Map<String, Object?>).cast<String, bool>());
+    for (final entry in (data['visits'] as Map<String, Object?>).entries) {
+      _visits[entry.key] = VisitMode.values.byName(entry.value as String);
+    }
+  }
+
+  final SharedPreferences? preferences;
+  Future<void> _writes = Future.value();
+
+  Future<void> _save() {
+    final snapshot = jsonEncode({
+      'name': _displayName, 'xp': _xp, 'coins': _coins, 'equipped': _equipped,
+      'owned': _owned.toList(), 'purchases': _purchaseKeys.toList(),
+      'quests': _solvedQuests.toList(), 'processed': _processed,
+      'visits': _visits.map((key, value) => MapEntry(key, value.name)),
+    });
+    final store = preferences;
+    return _writes = _writes.catchError((Object _) {}).then((_) async {
+      if (store != null && !await store.setString('anfilada.demo', snapshot)) {
+        throw const ApiException('storage_failed');
+      }
+    });
+  }
 
   /// The same courses the backend would serve, read from the app's content bundle.
   final BundledContent _content;
@@ -123,6 +160,7 @@ class StubApiClient implements ApiClient {
       throw const ApiException('validation_error', 422);
     }
     _displayName = trimmed;
+    await _save();
     return getProfile();
   }
 
@@ -133,6 +171,7 @@ class StubApiClient implements ApiClient {
     for (final e in events) {
       results[e.idempotencyKey] = _processed[e.idempotencyKey] ??= _apply(e);
     }
+    await _save();
     return _delayed(results);
   }
 
@@ -235,6 +274,7 @@ class StubApiClient implements ApiClient {
     _purchaseKeys.add(idempotencyKey);
     _owned.add(item);
     _coins -= price;
+    await _save();
     return _delayed(_shop);
   }
 
@@ -244,6 +284,7 @@ class StubApiClient implements ApiClient {
       throw const ApiException('item_not_owned', 409);
     }
     _equipped = item;
+    await _save();
     return _delayed(_shop);
   }
 }

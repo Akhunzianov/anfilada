@@ -80,6 +80,9 @@
           },
           "verified": {
             "type": "boolean"
+          },
+          "photo_description": {
+            "$ref": "#/$defs/localised"
           }
         }
       }

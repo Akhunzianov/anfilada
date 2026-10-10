@@ -9,6 +9,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../quests/quest_providers.dart';
+import '../quests/photo_controller.dart';
 import 'check_in_flow.dart';
 
 /// A course: the hall list with progress, and the check-in entry point.
@@ -49,7 +50,12 @@ class CourseScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.md),
           itemCount: data.halls.length + 1,
           itemBuilder: (context, i) {
-            if (i == 0) return _CourseHeader(course: data);
+            if (i == 0) {
+              return Column(children: [
+                _CourseHeader(course: data),
+                _CourseProgress(course: data)
+              ]);
+            }
             return _HallTile(
               hall: data.halls[i - 1],
               isLast: i == data.halls.length,
@@ -357,5 +363,56 @@ class _HallQuestsButton extends ConsumerWidget {
         label: Text(l10n.questsForHall(done, total)),
       ),
     );
+  }
+}
+
+class _CourseProgress extends ConsumerWidget {
+  const _CourseProgress({required this.course});
+  final Course course;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final quests = ref.watch(questsProvider(course.slug));
+    final solved = ref.watch(solvedQuestIdsProvider);
+    final targets = ref.watch(photoTargetsProvider(course.slug));
+    final photos = ref.watch(photoScoresProvider);
+    final questCount = quests.where((q) => solved.contains(q.id)).length;
+    final photoCount =
+        targets.where((t) => photos.containsKey(t.picture.asset)).length;
+    final total = course.halls.length + quests.length + targets.length;
+    final done = course.visitedCount + questCount + photoCount;
+    final next = quests.where((q) => !solved.contains(q.id)).firstOrNull;
+    final complete = total > 0 && done == total;
+    return Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+        child: AppCard(
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+              Text(l10n.courseProgressTitle,
+                  style: Theme.of(context).textTheme.titleLarge),
+              AppProgressBar(value: total == 0 ? 0 : done / total),
+              Text(l10n.courseProgressCount(
+                  done, total, total == 0 ? 0 : (100 * done / total).round())),
+              Text(l10n.visitHallsVisited(
+                  course.visitedCount, course.halls.length)),
+              Text(l10n.questsProgress(questCount, quests.length)),
+              Text(l10n.coursePhotoProgress(photoCount, targets.length)),
+              Text(complete
+                  ? l10n.courseComplete
+                  : l10n.courseRemaining(total - done)),
+              if (next != null) Text(next.prompt),
+              FilledButton.icon(
+                  icon: const Icon(Icons.play_arrow),
+                  label:
+                      Text(complete ? l10n.reviewTitle : l10n.courseContinue),
+                  onPressed: () => context.push(next != null
+                      ? '/quest/${next.id}'
+                      : photoCount < targets.length
+                          ? '/course/${course.slug}/photos'
+                          : complete
+                              ? '/review'
+                              : '/map')),
+            ])));
   }
 }

@@ -27,6 +27,7 @@ Future<void> checkInWithFeedback(
     CheckInOutcome.synced => l10n.visitCheckedIn,
     CheckInOutcome.pending => l10n.commonOffline,
     CheckInOutcome.rejected => l10n.visitCheckInWrongAnswer,
+    CheckInOutcome.storageFailed => l10n.visitSaveFailed,
   };
   // Replace rather than queue: after a wrong answer the retry's result must show at
   // once, not after the old message times out.

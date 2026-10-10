@@ -5,10 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/providers.dart';
+import '../../../../core/progress_sync.dart';
 import '../../../../design/tokens.dart';
 import '../../../../design/widgets.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../territory_providers.dart';
+
 import '../territory_widgets.dart';
 import 'panorama_providers.dart';
 import 'panorama_surface.dart';
@@ -23,6 +24,25 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
   bool _exploring = false;
   int _scoutRoom = 0;
   int? _selected;
+  int? _walkRoom;
+  bool _moving = true;
+
+  Future<void> saveProgress(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(AppL10n.of(context).territoryPanoramaSaveFailed)));
+      }
+    }
+  }
+
+  void enter(int index) {
+    final catalogue = ref.read(panoramaCatalogueProvider);
+    saveProgress(() => ref.read(recordProgressProvider)(
+        'panorama', catalogue.rooms[index].number, 1));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +59,8 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
 
   Widget _body(List<ui.Image> images) {
     final l10n = AppL10n.of(context);
-    final catalogue = ref.watch(territoryCatalogueProvider);
+    final catalogue = ref.watch(panoramaCatalogueProvider);
+    final visited = ref.watch(progressScoresProvider('panorama'));
     final game = ref.watch(panoramaExpeditionProvider);
     final notifier = ref.read(panoramaExpeditionProvider.notifier);
     final plan = ref.watch(placeMapProvider(catalogue.place));
@@ -49,8 +70,11 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
     if (plan == null) {
       return AppEmptyState(message: l10n.territoryPanoramaMissing);
     }
-    final target = _exploring ? _scoutRoom : game?.target ?? 0;
+    final target = _exploring ? _scoutRoom : _walkRoom ?? game?.target ?? 0;
     final room = catalogue.rooms[target];
+    final location = (document['locations'] as List<Object?>)[target]
+        as Map<String, Object?>;
+    final links = location['links'] as List<Object?>? ?? [];
     final reveal = !_exploring && game != null && game.resolved;
     return ListView(
         key: ValueKey((_exploring, _scoutRoom, game?.index, game?.finished)),
@@ -79,11 +103,26 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
             FilledButton.icon(
                 icon: const Icon(Icons.explore),
                 label: Text(l10n.territoryPanoramaStart),
-                onPressed: () => notifier.start(images.length)),
+                onPressed: () {
+                  setState(() => _walkRoom = null);
+                  saveProgress(() => notifier.start(images.length));
+                }),
             OutlinedButton.icon(
                 icon: const Icon(Icons.travel_explore),
                 label: Text(l10n.territoryPanoramaExplore),
-                onPressed: () => setState(() => _exploring = true)),
+                onPressed: () {
+                  final locations = document['locations'] as List<Object?>;
+                  final connected = locations.indexWhere((value) =>
+                      ((value as Map<String, Object?>)['links']
+                                  as List<Object?>? ??
+                              [])
+                          .isNotEmpty);
+                  setState(() {
+                    _scoutRoom = connected < 0 ? 0 : connected;
+                    _exploring = true;
+                  });
+                  enter(_scoutRoom);
+                }),
           ] else if (game != null && game.finished && !_exploring) ...[
             AppCard(
                 child: Column(children: [
@@ -95,8 +134,11 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
               Text(l10n.territoryPanoramaNoRewards),
               FilledButton(
                   onPressed: () {
-                    setState(() => _selected = null);
-                    notifier.start(images.length);
+                    setState(() {
+                      _selected = null;
+                      _walkRoom = null;
+                    });
+                    saveProgress(() => notifier.start(images.length));
                   },
                   child: Text(l10n.territoryReplay)),
             ])),
@@ -125,15 +167,24 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
               )),
           ] else ...[
             if (_exploring) ...[
+              Text(l10n.panoramaVisited(visited.length,
+                  catalogue.rooms.map((r) => r.number).toSet().length)),
               Text(room.title,
                   style: Theme.of(context).textTheme.headlineSmall),
               Wrap(spacing: AppSpacing.sm, children: [
                 for (var index = 0; index < catalogue.rooms.length; index++)
-                  ChoiceChip(
-                      label: Text(
-                          '${catalogue.rooms[index].number} · ${catalogue.rooms[index].title}'),
-                      selected: _scoutRoom == index,
-                      onSelected: (_) => setState(() => _scoutRoom = index)),
+                  if (index ==
+                      catalogue.rooms.indexWhere(
+                          (r) => r.number == catalogue.rooms[index].number))
+                    ChoiceChip(
+                        label: Text(
+                            '${visited.containsKey(catalogue.rooms[index].number) ? '✓ ' : ''}${catalogue.rooms[index].number} · ${catalogue.rooms[index].title}'),
+                        selected: catalogue.rooms[_scoutRoom].number ==
+                            catalogue.rooms[index].number,
+                        onSelected: (_) {
+                          setState(() => _scoutRoom = index);
+                          enter(index);
+                        }),
               ]),
               TextButton(
                   onPressed: () => setState(() => _exploring = false),
@@ -147,24 +198,75 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
               Text(l10n.territoryPanoramaTakeTime),
               const SizedBox(height: AppSpacing.md),
             ],
+            SwitchListTile(
+                title: Text(l10n.territoryPanoramaMoving),
+                subtitle: Text(l10n.territoryPanoramaMovingHint),
+                value: _moving,
+                onChanged: (value) => setState(() => _moving = value)),
             LayoutBuilder(builder: (context, constraints) {
-              final location = (document['locations']!
-                  as List<Object?>)[target]! as Map<String, Object?>;
               final yaw =
                   -(location['yaw_degrees']! as num).toDouble() * math.pi / 180;
+              final exits = [
+                for (final value in links)
+                  if (value case final Map<String, Object?> link)
+                    PanoramaExit(
+                        link['target'] as int,
+                        -(link['pan_degrees'] as num).toDouble() *
+                            math.pi /
+                            180,
+                        (link['tilt_degrees'] as num).toDouble() *
+                            math.pi /
+                            180),
+              ];
               final viewer = _PanoramaCard(
                   key: ValueKey('pano-$target'),
                   image: images[target],
-                  initialYaw: yaw);
+                  initialYaw: yaw,
+                  exits: _moving && !reveal ? exits : const [],
+                  onMove: (value) {
+                    setState(() {
+                      if (_exploring) {
+                        _scoutRoom = value;
+                      } else {
+                        _walkRoom = value;
+                      }
+                    });
+                    enter(value);
+                  });
               final map = TerritoryMap(
                   rooms: catalogue.rooms,
-                  owners: const {},
+                  roomIndices: [
+                    for (var i = 0; i < catalogue.rooms.length; i++)
+                      if (i ==
+                          catalogue.rooms.indexWhere(
+                              (r) => r.number == catalogue.rooms[i].number))
+                        i
+                  ],
+                  owners: {
+                    if (_exploring)
+                      for (var i = 0; i < catalogue.rooms.length; i++)
+                        if (visited.containsKey(catalogue.rooms[i].number))
+                          i: 0,
+                  },
                   plan: plan,
-                  selected: _exploring ? target : _selected,
-                  revealed: reveal || _exploring ? target : null,
-                  onSelect: _exploring || reveal
+                  selected: _exploring
+                      ? catalogue.rooms
+                          .indexWhere((r) => r.number == room.number)
+                      : _selected,
+                  revealed: reveal || _exploring
+                      ? catalogue.rooms
+                          .indexWhere((r) => r.number == room.number)
+                      : null,
+                  onSelect: reveal
                       ? null
-                      : (value) => setState(() => _selected = value));
+                      : (value) {
+                          if (_exploring) {
+                            setState(() => _scoutRoom = value);
+                            enter(value);
+                          } else {
+                            setState(() => _selected = value);
+                          }
+                        });
               return constraints.maxWidth >= 1000
                   ? Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,6 +281,8 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
                       map
                     ]);
             }),
+            if (_moving && !reveal && links.isEmpty)
+              Text(l10n.territoryPanoramaNoExit),
             const SizedBox(height: AppSpacing.md),
             if (!_exploring && !reveal)
               FilledButton.icon(
@@ -186,7 +290,10 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
                   icon: const Icon(Icons.location_on),
                   onPressed: _selected == null
                       ? null
-                      : () => notifier.answer(_selected!),
+                      : () {
+                          setState(() => _walkRoom = null);
+                          saveProgress(() => notifier.answer(_selected!));
+                        },
                   label: Text(_selected == null
                       ? l10n.territoryChoose
                       : '${l10n.territoryConfirm} · ${catalogue.rooms[_selected!].number}')),
@@ -210,8 +317,11 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
               if (!_exploring)
                 FilledButton(
                     onPressed: () {
-                      setState(() => _selected = null);
-                      notifier.next();
+                      setState(() {
+                        _selected = null;
+                        _walkRoom = null;
+                      });
+                      saveProgress(notifier.next);
                     },
                     child: Text(game!.index == images.length - 1
                         ? l10n.territoryPanoramaResults
@@ -226,9 +336,15 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
 
 class _PanoramaCard extends StatelessWidget {
   const _PanoramaCard(
-      {required this.image, required this.initialYaw, super.key});
+      {required this.image,
+      required this.initialYaw,
+      this.exits = const [],
+      this.onMove,
+      super.key});
   final ui.Image image;
   final double initialYaw;
+  final List<PanoramaExit> exits;
+  final ValueChanged<int>? onMove;
 
   @override
   Widget build(BuildContext context) => AppCard(
@@ -236,7 +352,11 @@ class _PanoramaCard extends StatelessWidget {
         SizedBox(
             height: MediaQuery.sizeOf(context).height * 0.55,
             child: PanoramaSurface(
-                image: image, cubeAtlas: true, initialYaw: initialYaw)),
+                image: image,
+                cubeAtlas: true,
+                initialYaw: initialYaw,
+                exits: exits,
+                onMove: onMove)),
         OutlinedButton.icon(
             icon: const Icon(Icons.fullscreen),
             label: Text(AppL10n.of(context).territoryPanoramaFullscreen),

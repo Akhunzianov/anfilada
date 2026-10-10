@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/providers.dart';
+import 'core/progress_sync.dart';
 import 'core/router.dart';
 import 'design/tokens.dart';
 import 'l10n/app_localizations.dart';
@@ -26,6 +27,16 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
   );
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && ref.read(sessionProvider) != null) {
+        ref.read(progressSyncProvider.notifier).sync();
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _authChanges.dispose();
     super.dispose();
@@ -33,7 +44,12 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(signedInUserEpochProvider, (_, __) => _authChanges.value++);
+    ref.listen(signedInUserEpochProvider, (_, __) {
+      _authChanges.value++;
+      if (ref.read(sessionProvider) != null) {
+        ref.read(progressSyncProvider.notifier).sync();
+      }
+    });
     final locale = ref.watch(localeProvider);
     return MaterialApp.router(
       title: 'Anfilada',

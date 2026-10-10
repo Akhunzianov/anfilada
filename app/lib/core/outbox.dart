@@ -1,4 +1,7 @@
 import 'dart:math';
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
 import 'models.dart';
@@ -7,12 +10,49 @@ typedef FlushResult = ({int accepted, List<OutboxEvent> rejected});
 
 /// Local-first queue of user actions.
 ///
-/// Slice 3 replaces the in-memory list with a Drift table — the interface is what other
-/// slices depend on, so keep it stable. The contract that matters: [record] never throws
-/// and never waits on the network, because it runs while the user is standing in a
-/// museum with no signal. See docs/adr/0002-offline-first.md.
+/// Call [persist] before acknowledging an action or attempting to sync it.
+/// The snapshot includes the original idempotency keys for safe retries after restart.
 class Outbox {
-  Outbox(this._api);
+  Outbox(this._api, {this.preferences, String owner = 'guest'})
+      : _storageKey = 'anfilada.outbox.$owner' {
+    final saved = preferences?.getString(_storageKey);
+    if (saved == null) return;
+    for (final value in jsonDecode(saved) as List<Object?>) {
+      final event = value as Map<String, Object?>;
+      _pending.add(OutboxEvent(
+        hallSlug: event['hall_slug'] as String,
+        mode: VisitMode.values.byName(event['mode'] as String),
+        occurredAt: DateTime.parse(event['occurred_at'] as String),
+        idempotencyKey: event['idempotency_key'] as String,
+        answer: event['answer'] as String?,
+        kind: OutboxKind.values.byName(event['kind'] as String),
+        questId: event['quest_id'] as String?,
+        answerIndex: event['answer_index'] as int?,
+      ));
+    }
+  }
+
+  final SharedPreferences? preferences;
+  final String _storageKey;
+  Future<void> _writes = Future.value();
+  Future<FlushResult>? _flushing;
+
+  Future<void> persist() => _save();
+
+  Future<void> _save() {
+    final snapshot = jsonEncode([
+      for (final event in _pending) {
+        ...event.toJson(), 'mode': event.mode.name,
+        'hall_slug': event.hallSlug,
+      }
+    ]);
+    final store = preferences;
+    return _writes = _writes.catchError((Object _) {}).then((_) async {
+      if (store != null && !await store.setString(_storageKey, snapshot)) {
+        throw const ApiException('storage_failed');
+      }
+    });
+  }
 
   final ApiClient _api;
   final List<OutboxEvent> _pending = [];
@@ -74,7 +114,10 @@ class Outbox {
   ///
   /// Returns how many were accepted, and the rejected events so the UI can tell the
   /// user — a wrong answer given offline is only discovered here.
-  Future<FlushResult> flush() async {
+  Future<FlushResult> flush() => _flushing ??= _flush().whenComplete(() => _flushing = null);
+
+  Future<FlushResult> _flush() async {
+    await _save();
     if (_pending.isEmpty) return (accepted: 0, rejected: <OutboxEvent>[]);
     final batch = List<OutboxEvent>.unmodifiable(_pending);
     final Map<String, bool> results;
@@ -87,6 +130,7 @@ class Outbox {
     final rejected =
         batch.where((e) => results[e.idempotencyKey] == false).toList();
     _pending.removeWhere((e) => results.containsKey(e.idempotencyKey));
+    await _save();
     return (
       accepted: results.values.where((accepted) => accepted).length,
       rejected: rejected,

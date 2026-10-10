@@ -234,6 +234,7 @@ class Quest {
     required this.hallSlug,
     required this.mode,
     required this.prompt,
+    this.photoDescription,
     required this.options,
     required this.answerIndex,
     required this.story,
@@ -241,6 +242,7 @@ class Quest {
     this.picture,
   });
 
+  final String? photoDescription;
   final String id;
   final String hallSlug;
   final QuestMode mode;

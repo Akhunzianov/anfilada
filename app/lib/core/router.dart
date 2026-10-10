@@ -13,7 +13,9 @@ import '../features/missions/mission_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quests/quest_play_screen.dart';
 import '../features/quests/quests_screen.dart';
+import '../features/quests/photo_screen.dart';
 import '../features/review/review_screen.dart';
+import '../features/review/copy_screen.dart';
 import '../features/shop/shop_screen.dart';
 import '../features/studio/presentation/studio_screen.dart';
 import '../features/studio/presentation/studio_gallery.dart';
@@ -41,6 +43,9 @@ GoRouter buildRouter({
       return atLogin ? '/home' : null;
     },
     routes: [
+      GoRoute(path: '/review/copy', builder: (context, state) => const CopyScreen()),
+      GoRoute(path: '/course/:slug/photos', builder: (context, state) =>
+          PhotoQuestScreen(courseSlug: state.pathParameters['slug']!)),
       GoRoute(
           path: '/studio', builder: (context, state) => const StudioScreen()),
       GoRoute(

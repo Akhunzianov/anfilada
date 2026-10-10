@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../../core/progress_sync.dart';
 import '../../core/models.dart';
 import '../../core/storage/providers.dart';
 import 'mission_models.dart';
@@ -71,6 +72,11 @@ final missionOwnerProvider = Provider<String>((ref) =>
     ref.watch(sessionProvider)?.userId ?? (kUseStubApi ? 'demo' : 'guest'));
 final missionStoreProvider = Provider<MissionStore>((ref) => MissionStore(
     ref.watch(localDatabaseProvider), ref.watch(missionOwnerProvider)));
+final missionTrophiesProvider =
+    FutureProvider.autoDispose<Set<String>>((ref) async => {
+          ...await ref.watch(missionStoreProvider).trophies(),
+          ...ref.watch(progressScoresProvider('mission')).keys
+        });
 final missionProgressProvider = AsyncNotifierProvider.autoDispose
     .family<MissionController, MissionProgress, String>(MissionController.new);
 
@@ -96,8 +102,12 @@ class MissionController
     state = const AsyncLoading<MissionProgress>().copyWithPrevious(previous);
     try {
       await store.save(arg, saved);
+      if (saved.trophyUnlocked) {
+        await ref.read(recordProgressProvider)('mission', arg, 1);
+      }
       if (store != ref.read(missionStoreProvider)) return false;
       state = AsyncData(saved);
+      ref.invalidate(missionTrophiesProvider);
       return true;
     } catch (_) {
       if (store != ref.read(missionStoreProvider)) return false;

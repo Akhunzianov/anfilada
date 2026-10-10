@@ -408,7 +408,7 @@
   "territoryResetView": "Reset view",
   "territoryPanoramaTitle": "Hermitage · 360°",
   "territoryPanoramaTagline": "Step inside. Look around. Find your room.",
-  "territoryPanoramaRules": "Six real Hermitage interiors. Explore walls, ceilings and floors, then place a pin on the plan. No timer and no server needed.",
+  "territoryPanoramaRules": "23 viewpoints across 11 Hermitage rooms. Explore walls, ceilings and floors, then place a pin on the plan. No timer and no server needed.",
   "territoryPanoramaStart": "Start a 360° expedition",
   "territoryPanoramaExplore": "Explore freely",
   "territoryPanoramaCompleted": "Expedition complete!",
@@ -421,5 +421,114 @@
   "territoryPanoramaDifferent": "Another room — compare the landmarks",
   "territoryPanoramaResults": "See expedition results",
   "territoryPanoramaFullscreen": "Immersive view",
-  "territoryPanoramaMissing": "The panorama pack is missing or damaged. Prepare it using the instructions in docs/panorama-demo.md, then rebuild the app."
+  "territoryPanoramaMissing": "The panorama pack is missing or damaged. Prepare it using the instructions in docs/panorama-demo.md, then rebuild the app.",
+  "profileAchievements": "Achievements",
+  "profileFirstVisit": "First museum visit",
+  "profileFirstVisitHint": "Visit at least one room.",
+  "profileAchievementUnlocked": "Unlocked",
+  "profileAchievementsError": "Could not load achievements. Try reopening your profile.",
+  "activityCopyTitle": "Copy a painting",
+  "activityCopyIntro": "Choose a painting from visited rooms, draw it from a reference or from memory, then compare your result.",
+  "activityCopyMemory": "Draw from memory: hide reference",
+  "activityCopyCanvas": "Your drawing - saved on this device",
+  "activityCopyEvaluate": "Compare with reference",
+  "activityCopyChoose": "Choose another painting",
+  "activityCopyColor": "Colour {number}",
+  "@activityCopyColor": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySimilarity": "Visual similarity: {percent}%",
+  "@activitySimilarity": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySimilarityHint": "We compare colour placement and edges. This is an approximate similarity score, not a judgement of artistic quality. No XP is awarded.",
+  "activityImageError": "Could not open the image or save the result. Use a JPG, PNG or WebP under 20 MB and try again.",
+  "activityPhotoTitle": "Find and photograph",
+  "activityPhotoIntro": "Find a painting using the written clue. The reference is hidden: search the hall and photograph your find.",
+  "activityPhotoHint": "Photograph the whole painting without its frame or glare. The hall number is a hint; displays can change.",
+  "activityPhotoCapture": "Take photo",
+  "activityPhotoUpload": "Choose photo",
+  "activityPhotoCrop": "Fill the frame with the painting: drag the photo and pinch to zoom.",
+  "activityPhotoCheck": "Check photo",
+  "activityPhotoCorrect": "The photo matches the target painting! Completion saved.",
+  "activityPhotoRetry": "No confident match. Check the painting, lighting and crop, then try again.",
+  "activityPhotoPrivacy": "The photo is processed on this device and is not saved by the app. Only your best completed result is saved. Matching is approximate; no XP is awarded.",
+  "activityPhotoUnsupported": "Photo capture is available on Android and in a browser. Open quests on one of these platforms.",
+  "profilePhotoAchievement": "Photo explorer",
+  "profilePhotoAchievementHint": "Find a painting and successfully check its photo.",
+  "profilePhotoCount": "Paintings matched: {count}",
+  "@profilePhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "territoryPanoramaMove": "Move forward",
+  "territoryPanoramaMoving": "Moving - panorama navigation",
+  "territoryPanoramaMovingHint": "Turn the view to find doorway arrows. Connected sections of rooms 195–198, 247–250 and 260 are available. Checkmarks track virtual exploration. In an expedition, guess the starting room.",
+  "territoryPanoramaNoExit": "Neighbouring panoramas for this viewpoint are not yet included in the offline pack.",
+  "visitSaveFailed": "Could not save the visit on this device. Try again.",
+  "activitySaveFailed": "Could not save the answer on this device. Try again.",
+  "territoryPanoramaSaveFailed": "Could not save expedition progress. Your current result remains on screen; try again.",
+  "progressSync": "Sync with account",
+  "progressSyncHint": "Results are saved on this device. Sync them to continue on another device.",
+  "progressSynced": "Results synced with your account.",
+  "progressOffline": "Could not sync. Local results are saved; try again later.",
+  "progressRejected": "The server rejected some results. They remain on this device.",
+  "courseProgressTitle": "Course progress",
+  "courseProgressCount": "Completed {done} of {total} · {percent}%",
+  "coursePhotoProgress": "Photo quests: {done} of {total}",
+  "courseRemaining": "Steps remaining: {count}",
+  "courseComplete": "Course complete. Review what you saw.",
+  "courseContinue": "Continue course",
+  "panoramaVisited": "Rooms explored: {done} of {total}",
+  "@courseProgressCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@coursePhotoProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@courseRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@panoramaVisited": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -10,6 +10,9 @@ course_slug: hermitage.dutch-golden-age
 
 quests:
   - id: eve-picks-an-apple
+    photo_description:
+      ru: "Найди картину, где Адам и Ева стоят под деревом."
+      en: "Find the painting where Adam and Eve stand under a tree."
     hall_slug: hermitage.hall.248
     mode: hall
     prompt:
@@ -39,6 +42,9 @@ quests:
     verified: false
 
   - id: crab-for-breakfast
+    photo_description:
+      ru: "Кто-то накрыл стол к завтраку и вдруг убежал! Найди картину, где на тарелке лежит краб."
+      en: "Someone laid the table for breakfast and ran off! Find the painting with a crab on a plate."
     hall_slug: hermitage.hall.249
     mode: hall
     prompt:
@@ -68,6 +74,9 @@ quests:
     verified: false
 
   - id: man-in-the-red-cap
+    photo_description:
+      ru: "Найди весёлого мужчину в красной шапке рядом со спящей женщиной."
+      en: "Find the cheerful man in a red cap next to a sleeping woman."
     hall_slug: hermitage.hall.249
     mode: hall
     prompt:
@@ -147,6 +156,9 @@ quests:
     verified: false
 
   - id: the-chessboard-floor
+    photo_description:
+      ru: "Найди картину с полом, похожим на шахматную доску."
+      en: "Find the painting with a floor like a chessboard."
     hall_slug: hermitage.hall.249
     mode: hall
     prompt:
@@ -234,6 +246,9 @@ quests:
     verified: false
 
   - id: who-holds-the-candle
+    photo_description:
+      ru: "Найди картину, которая светится, будто от свечи в тёмной мастерской."
+      en: "Find the painting that glows as if lit by a candle in a dark workshop."
     hall_slug: hermitage.hall.252
     mode: hall
     prompt:
@@ -292,6 +307,9 @@ quests:
     verified: false
 
   - id: ships-far-away
+    photo_description:
+      ru: "Найди картину, где нарядная пара сидит под деревом."
+      en: "Find the painting where a dressed-up couple sits under a tree."
     hall_slug: hermitage.hall.253
     mode: hall
     prompt:
@@ -321,6 +339,9 @@ quests:
     verified: false
 
   - id: the-lost-shoe
+    photo_description:
+      ru: "Найди огромную картину, где сын вернулся домой и встал на колени перед отцом."
+      en: "Find the huge painting where a son has come home and kneels before his father."
     hall_slug: hermitage.hall.254
     mode: hall
     prompt:
@@ -379,6 +400,9 @@ quests:
     verified: false
 
   - id: who-peeks-behind-the-curtain
+    photo_description:
+      ru: "Найди картину, которую защищает особое стекло, — «Данаю»."
+      en: "Find the painting protected by special glass: Danaë."
     hall_slug: hermitage.hall.254
     mode: hall
     prompt:
@@ -437,6 +461,9 @@ quests:
     verified: false
 
   - id: the-falling-knife
+    photo_description:
+      ru: "Найди картину, где ангел в последний миг хватает старика за руку."
+      en: "Find the painting where an angel grabs an old man's wrist at the last moment."
     hall_slug: hermitage.hall.254
     mode: hall
     prompt:
