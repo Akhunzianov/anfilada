@@ -8,16 +8,26 @@ import '../../../../design/tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'panorama_camera.dart';
 
+class PanoramaExit {
+  const PanoramaExit(this.target, this.yaw, this.pitch);
+  final int target;
+  final double yaw, pitch;
+}
+
 class PanoramaSurface extends StatefulWidget {
   const PanoramaSurface(
       {required this.image,
       this.cubeAtlas = false,
       this.initialYaw = 0,
+      this.exits = const [],
+      this.onMove,
       super.key});
 
   final ui.Image image;
   final bool cubeAtlas;
   final double initialYaw;
+  final List<PanoramaExit> exits;
+  final ValueChanged<int>? onMove;
 
   @override
   State<PanoramaSurface> createState() => _PanoramaSurfaceState();
@@ -132,7 +142,7 @@ class _PanoramaSurfaceState extends State<PanoramaSurface> {
                                 delta.dy / constraints.maxHeight * 2)
                             .zoom(details.scale));
                       },
-                      child: Semantics(
+                      child: Stack(fit: StackFit.expand, children: [Semantics(
                           label: l10n.territoryPanoramaControls,
                           image: true,
                           child: RepaintBoundary(
@@ -143,7 +153,18 @@ class _PanoramaSurfaceState extends State<PanoramaSurface> {
                                       shader,
                                       widget.image,
                                       _camera,
-                                      widget.cubeAtlas))))));
+                                      widget.cubeAtlas)))),
+                        for (final exit in widget.exits)
+                          if (_camera.project(exit.yaw, exit.pitch,
+                              constraints.maxWidth, constraints.maxHeight) case final position?)
+                            Positioned(left: (position.$1 - AppSpacing.lg).clamp(0, constraints.maxWidth - AppSpacing.xl * 1.5),
+                                top: (position.$2 - AppSpacing.lg).clamp(0, constraints.maxHeight - AppSpacing.xl * 1.5),
+                                child: IconButton.filled(
+                                  tooltip: l10n.territoryPanoramaMove,
+                                  icon: const Icon(Icons.arrow_upward),
+                                  onPressed: widget.onMove == null ? null : () => widget.onMove!(exit.target),
+                                )),
+                      ])));
             }));
       })),
       Wrap(alignment: WrapAlignment.center, children: [

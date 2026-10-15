@@ -145,6 +145,7 @@ class _OptionButton extends ConsumerWidget {
       QuestOutcome.wrong => l10n.questWrong,
       QuestOutcome.savedOffline => l10n.commonOffline,
       QuestOutcome.solved => null,
+      QuestOutcome.storageFailed => l10n.activitySaveFailed,
     };
     if (outcome == QuestOutcome.wrong) {
       ref

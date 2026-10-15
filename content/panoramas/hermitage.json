@@ -20,37 +20,661 @@
       "number": "195",
       "node": "node393",
       "asset": "assets/panoramas/pano-01.jpg",
-      "yaw_degrees": 3.86
+      "yaw_degrees": 3.86,
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 9,
+          "pan_degrees": 0.16,
+          "tilt_degrees": -9.68
+        }
+      ],
+      "title": {
+        "ru": "Гербовый зал",
+        "en": "Armorial Hall"
+      },
+      "map": {
+        "x": 455,
+        "y": 305,
+        "w": 61,
+        "h": 155
+      }
     },
     {
       "number": "197",
       "node": "node11",
       "asset": "assets/panoramas/pano-02.jpg",
-      "yaw_degrees": 45.67
+      "yaw_degrees": 45.67,
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 8,
+          "pan_degrees": 135.12,
+          "tilt_degrees": -11.05
+        },
+        {
+          "target": 2,
+          "pan_degrees": -45.14,
+          "tilt_degrees": -9.69
+        }
+      ],
+      "title": {
+        "ru": "Военная галерея 1812 года",
+        "en": "Military Gallery"
+      },
+      "map": {
+        "x": 517,
+        "y": 299,
+        "w": 24,
+        "h": 186
+      }
     },
     {
       "number": "198",
       "node": "node398",
       "asset": "assets/panoramas/pano-03.jpg",
-      "yaw_degrees": -89.65
+      "yaw_degrees": -89.65,
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 1,
+          "pan_degrees": 90.85,
+          "tilt_degrees": -9.2
+        },
+        {
+          "target": 11,
+          "pan_degrees": -90.28,
+          "tilt_degrees": -10.94
+        }
+      ],
+      "title": {
+        "ru": "Георгиевский зал",
+        "en": "St George’s Hall"
+      },
+      "map": {
+        "x": 543,
+        "y": 351,
+        "w": 120,
+        "h": 63
+      }
     },
     {
       "number": "204",
       "node": "node182",
       "asset": "assets/panoramas/pano-04.jpg",
-      "yaw_degrees": 172.14
+      "yaw_degrees": 172.14,
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [],
+      "title": {
+        "ru": "Павильонный зал",
+        "en": "Pavilion Hall"
+      },
+      "map": {
+        "x": 691,
+        "y": 119,
+        "w": 97,
+        "h": 66
+      }
     },
     {
       "number": "227",
       "node": "node22",
       "asset": "assets/panoramas/pano-05.jpg",
-      "yaw_degrees": 90.17
+      "yaw_degrees": 90.17,
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [],
+      "title": {
+        "ru": "Лоджии Рафаэля",
+        "en": "Raphael Loggias"
+      },
+      "map": {
+        "x": 1114,
+        "y": 239,
+        "w": 14,
+        "h": 209
+      }
     },
     {
       "number": "249",
       "node": "node158",
       "asset": "assets/panoramas/pano-06.jpg",
-      "yaw_degrees": -178.91
+      "yaw_degrees": -178.91,
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 20,
+          "pan_degrees": -0.53,
+          "tilt_degrees": -13.08
+        },
+        {
+          "target": 15,
+          "pan_degrees": 179.79,
+          "tilt_degrees": -14.94
+        }
+      ],
+      "title": {
+        "ru": "Шатровый зал",
+        "en": "Tent-Roofed Room"
+      },
+      "map": {
+        "x": 814,
+        "y": 395,
+        "w": 45,
+        "h": 103
+      }
+    },
+    {
+      "number": "195",
+      "node": "node394",
+      "asset": "assets/panoramas/pano-07.jpg",
+      "yaw_degrees": 179.43,
+      "title": {
+        "ru": "Гербовый зал",
+        "en": "Armorial Hall"
+      },
+      "map": {
+        "x": 455,
+        "y": 305,
+        "w": 61,
+        "h": 155
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 9,
+          "pan_degrees": 7.32,
+          "tilt_degrees": -4.36
+        },
+        {
+          "target": 8,
+          "pan_degrees": -45.46,
+          "tilt_degrees": -8.04
+        },
+        {
+          "target": 7,
+          "pan_degrees": -179.67,
+          "tilt_degrees": -10.1
+        }
+      ]
+    },
+    {
+      "number": "195",
+      "node": "node395",
+      "asset": "assets/panoramas/pano-08.jpg",
+      "yaw_degrees": 92.49,
+      "title": {
+        "ru": "Гербовый зал",
+        "en": "Armorial Hall"
+      },
+      "map": {
+        "x": 455,
+        "y": 305,
+        "w": 61,
+        "h": 155
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 6,
+          "pan_degrees": -89.25,
+          "tilt_degrees": -12.57
+        },
+        {
+          "target": 10,
+          "pan_degrees": 92.9,
+          "tilt_degrees": -3.45
+        }
+      ]
+    },
+    {
+      "number": "195",
+      "node": "node396",
+      "asset": "assets/panoramas/pano-09.jpg",
+      "yaw_degrees": -90.63,
+      "title": {
+        "ru": "Гербовый зал",
+        "en": "Armorial Hall"
+      },
+      "map": {
+        "x": 455,
+        "y": 305,
+        "w": 61,
+        "h": 155
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 9,
+          "pan_degrees": -126.96,
+          "tilt_degrees": -8.38
+        },
+        {
+          "target": 6,
+          "pan_degrees": -58.73,
+          "tilt_degrees": -7.81
+        },
+        {
+          "target": 1,
+          "pan_degrees": 90.04,
+          "tilt_degrees": -12.17
+        }
+      ]
+    },
+    {
+      "number": "195",
+      "node": "node9",
+      "asset": "assets/panoramas/pano-10.jpg",
+      "yaw_degrees": -89.14,
+      "title": {
+        "ru": "Гербовый зал",
+        "en": "Armorial Hall"
+      },
+      "map": {
+        "x": 455,
+        "y": 305,
+        "w": 61,
+        "h": 155
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 0,
+          "pan_degrees": 90.69,
+          "tilt_degrees": -13.66
+        },
+        {
+          "target": 6,
+          "pan_degrees": -98.31,
+          "tilt_degrees": -4.48
+        },
+        {
+          "target": 8,
+          "pan_degrees": -44.36,
+          "tilt_degrees": -9.36
+        }
+      ]
+    },
+    {
+      "number": "196",
+      "node": "node10",
+      "asset": "assets/panoramas/pano-11.jpg",
+      "yaw_degrees": 131.37,
+      "title": {
+        "ru": "Тронный зал",
+        "en": "Throne Room"
+      },
+      "map": {
+        "x": 482,
+        "y": 461,
+        "w": 34,
+        "h": 65
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 7,
+          "pan_degrees": -158.46,
+          "tilt_degrees": 1.59
+        }
+      ]
+    },
+    {
+      "number": "198",
+      "node": "node399",
+      "asset": "assets/panoramas/pano-12.jpg",
+      "yaw_degrees": 89.67,
+      "title": {
+        "ru": "Георгиевский зал",
+        "en": "St George’s Hall"
+      },
+      "map": {
+        "x": 543,
+        "y": 351,
+        "w": 120,
+        "h": 63
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 2,
+          "pan_degrees": -89.96,
+          "tilt_degrees": -10.25
+        },
+        {
+          "target": 12,
+          "pan_degrees": 89.79,
+          "tilt_degrees": -10.43
+        }
+      ]
+    },
+    {
+      "number": "198",
+      "node": "node12",
+      "asset": "assets/panoramas/pano-13.jpg",
+      "yaw_degrees": -87.37,
+      "title": {
+        "ru": "Георгиевский зал",
+        "en": "St George’s Hall"
+      },
+      "map": {
+        "x": 543,
+        "y": 351,
+        "w": 120,
+        "h": 63
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 11,
+          "pan_degrees": 89.85,
+          "tilt_degrees": -9.23
+        },
+        {
+          "target": 13,
+          "pan_degrees": -89.9,
+          "tilt_degrees": -8.8
+        }
+      ]
+    },
+    {
+      "number": "198",
+      "node": "node400",
+      "asset": "assets/panoramas/pano-14.jpg",
+      "yaw_degrees": -90.7,
+      "title": {
+        "ru": "Георгиевский зал",
+        "en": "St George’s Hall"
+      },
+      "map": {
+        "x": 543,
+        "y": 351,
+        "w": 120,
+        "h": 63
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 12,
+          "pan_degrees": 90.12,
+          "tilt_degrees": -9.45
+        },
+        {
+          "target": 14,
+          "pan_degrees": -117.64,
+          "tilt_degrees": 1.63
+        },
+        {
+          "target": 14,
+          "pan_degrees": -62.88,
+          "tilt_degrees": 1.33
+        }
+      ]
+    },
+    {
+      "number": "260",
+      "node": "node436",
+      "asset": "assets/panoramas/pano-15.jpg",
+      "yaw_degrees": -46.28,
+      "title": {
+        "ru": "Гербовая галерея",
+        "en": "Armorial Gallery"
+      },
+      "map": {
+        "x": 664,
+        "y": 351,
+        "w": 33,
+        "h": 65
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 13,
+          "pan_degrees": -324.69,
+          "tilt_degrees": -2.85
+        },
+        {
+          "target": 13,
+          "pan_degrees": -215.06,
+          "tilt_degrees": -0.75
+        }
+      ]
+    },
+    {
+      "number": "249",
+      "node": "node159",
+      "asset": "assets/panoramas/pano-16.jpg",
+      "yaw_degrees": 179.32,
+      "title": {
+        "ru": "Шатровый зал",
+        "en": "Tent-Roofed Room"
+      },
+      "map": {
+        "x": 814,
+        "y": 395,
+        "w": 45,
+        "h": 103
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 5,
+          "pan_degrees": 0.05,
+          "tilt_degrees": -16.02
+        },
+        {
+          "target": 16,
+          "pan_degrees": 157.11,
+          "tilt_degrees": -12.15
+        }
+      ]
+    },
+    {
+      "number": "249",
+      "node": "node160",
+      "asset": "assets/panoramas/pano-17.jpg",
+      "yaw_degrees": 134.06,
+      "title": {
+        "ru": "Шатровый зал",
+        "en": "Tent-Roofed Room"
+      },
+      "map": {
+        "x": 814,
+        "y": 395,
+        "w": 45,
+        "h": 103
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 15,
+          "pan_degrees": -49.05,
+          "tilt_degrees": -12.87
+        },
+        {
+          "target": 17,
+          "pan_degrees": -174.41,
+          "tilt_degrees": -12.07
+        }
+      ]
+    },
+    {
+      "number": "249",
+      "node": "node32",
+      "asset": "assets/panoramas/pano-18.jpg",
+      "yaw_degrees": 178.85,
+      "title": {
+        "ru": "Шатровый зал",
+        "en": "Tent-Roofed Room"
+      },
+      "map": {
+        "x": 814,
+        "y": 395,
+        "w": 45,
+        "h": 103
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 16,
+          "pan_degrees": 22.51,
+          "tilt_degrees": -10.35
+        },
+        {
+          "target": 18,
+          "pan_degrees": -151.51,
+          "tilt_degrees": -11.06
+        },
+        {
+          "target": 19,
+          "pan_degrees": 179.24,
+          "tilt_degrees": -13.71
+        }
+      ]
+    },
+    {
+      "number": "249",
+      "node": "node162",
+      "asset": "assets/panoramas/pano-19.jpg",
+      "yaw_degrees": -96.03,
+      "title": {
+        "ru": "Шатровый зал",
+        "en": "Tent-Roofed Room"
+      },
+      "map": {
+        "x": 814,
+        "y": 395,
+        "w": 45,
+        "h": 103
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 17,
+          "pan_degrees": -47.62,
+          "tilt_degrees": -7.17
+        },
+        {
+          "target": 19,
+          "pan_degrees": 6.26,
+          "tilt_degrees": -13.95
+        },
+        {
+          "target": 21,
+          "pan_degrees": 48.82,
+          "tilt_degrees": -3.53
+        }
+      ]
+    },
+    {
+      "number": "249",
+      "node": "node163",
+      "asset": "assets/panoramas/pano-20.jpg",
+      "yaw_degrees": 123.94,
+      "title": {
+        "ru": "Шатровый зал",
+        "en": "Tent-Roofed Room"
+      },
+      "map": {
+        "x": 814,
+        "y": 395,
+        "w": 45,
+        "h": 103
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 18,
+          "pan_degrees": -82.69,
+          "tilt_degrees": -14.4
+        },
+        {
+          "target": 17,
+          "pan_degrees": 0.0,
+          "tilt_degrees": -8.85
+        },
+        {
+          "target": 21,
+          "pan_degrees": -179.65,
+          "tilt_degrees": -3.54
+        }
+      ]
+    },
+    {
+      "number": "250",
+      "node": "node164",
+      "asset": "assets/panoramas/pano-21.jpg",
+      "yaw_degrees": -43.0,
+      "title": {
+        "ru": "Голландская живопись XVII века",
+        "en": "17th-century Dutch Painting"
+      },
+      "map": {
+        "x": 806,
+        "y": 366,
+        "w": 45,
+        "h": 26
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 5,
+          "pan_degrees": 15.48,
+          "tilt_degrees": -9.56
+        }
+      ]
+    },
+    {
+      "number": "248",
+      "node": "node33",
+      "asset": "assets/panoramas/pano-22.jpg",
+      "yaw_degrees": -158.86,
+      "title": {
+        "ru": "Зал фламандской и голландской живописи",
+        "en": "Room of Netherlandish Art of the Late 16th and 17th Centuries"
+      },
+      "map": {
+        "x": 806,
+        "y": 497,
+        "w": 65,
+        "h": 69
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 22,
+          "pan_degrees": -24.58,
+          "tilt_degrees": -1.04
+        },
+        {
+          "target": 19,
+          "pan_degrees": 89.42,
+          "tilt_degrees": -7.9
+        }
+      ]
+    },
+    {
+      "number": "247",
+      "node": "node268",
+      "asset": "assets/panoramas/pano-23.jpg",
+      "yaw_degrees": 89.2,
+      "title": {
+        "ru": "Зал Рубенса",
+        "en": "The Rubens Room"
+      },
+      "map": {
+        "x": 868,
+        "y": 513,
+        "w": 69,
+        "h": 40
+      },
+      "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+      "links": [
+        {
+          "target": 21,
+          "pan_degrees": 68.58,
+          "tilt_degrees": -4.61
+        }
+      ]
     }
   ]
 }

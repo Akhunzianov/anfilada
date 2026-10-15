@@ -382,7 +382,7 @@
   "territoryResetView": "Сбросить ракурс",
   "territoryPanoramaTitle": "Эрмитаж · 360°",
   "territoryPanoramaTagline": "Окажись внутри. Осмотрись. Найди свой зал.",
-  "territoryPanoramaRules": "Шесть настоящих интерьеров Эрмитажа. Исследуй стены, потолки и пол, затем поставь метку на плане. Без таймера и без сервера.",
+  "territoryPanoramaRules": "23 точки обзора в 11 залах Эрмитажа. Исследуй стены, потолки и пол, затем поставь метку на плане. Без таймера и без сервера.",
   "territoryPanoramaStart": "Начать экспедицию на 360°",
   "territoryPanoramaExplore": "Свободный осмотр",
   "territoryPanoramaCompleted": "Экспедиция пройдена!",
@@ -395,5 +395,114 @@
   "territoryPanoramaDifferent": "Это другой зал — сравни приметы",
   "territoryPanoramaResults": "Результаты экспедиции",
   "territoryPanoramaFullscreen": "Погрузиться в зал",
-  "territoryPanoramaMissing": "Набор панорам отсутствует или повреждён. Подготовь его по инструкции в docs/panorama-demo.md и пересобери приложение."
+  "territoryPanoramaMissing": "Набор панорам отсутствует или повреждён. Подготовь его по инструкции в docs/panorama-demo.md и пересобери приложение.",
+  "profileAchievements": "Достижения",
+  "profileFirstVisit": "Первое знакомство с музеем",
+  "profileFirstVisitHint": "Посети хотя бы один зал.",
+  "profileAchievementUnlocked": "Получено",
+  "profileAchievementsError": "Не удалось прочитать достижения. Попробуй открыть профиль снова.",
+  "activityCopyTitle": "Повтори картину",
+  "activityCopyIntro": "Выбери картину из посещённых залов, нарисуй её по образцу или по памяти и сравни результат.",
+  "activityCopyMemory": "Рисовать по памяти: скрыть образец",
+  "activityCopyCanvas": "Твой рисунок — сохраняется на устройстве",
+  "activityCopyEvaluate": "Сравнить с образцом",
+  "activityCopyChoose": "Выбрать другую картину",
+  "activityCopyColor": "Цвет {number}",
+  "@activityCopyColor": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySimilarity": "Визуальное сходство: {percent}%",
+  "@activitySimilarity": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySimilarityHint": "Сравниваем расположение цветовых пятен и контуры. Это приблизительная оценка сходства, а не художественного качества. XP не начисляется.",
+  "activityImageError": "Не удалось открыть изображение или сохранить результат. Используй JPG, PNG или WebP до 20 МБ и попробуй снова.",
+  "activityPhotoTitle": "Найди и сфотографируй",
+  "activityPhotoIntro": "Найди картину по словесной подсказке. Образец скрыт: ищи её в зале и сфотографируй.",
+  "activityPhotoHint": "Сними найденную картину целиком, без рамы и бликов. Номер зала — подсказка; экспозиция может меняться.",
+  "activityPhotoCapture": "Сфотографировать",
+  "activityPhotoUpload": "Выбрать снимок",
+  "activityPhotoCrop": "Совмести картину с рамкой: двигай снимок и увеличивай двумя пальцами.",
+  "activityPhotoCheck": "Проверить снимок",
+  "activityPhotoCorrect": "Снимок похож на нужную картину! Задание сохранено.",
+  "activityPhotoRetry": "Уверенного совпадения нет. Проверь картину, освещение и кадрирование и попробуй снова.",
+  "activityPhotoPrivacy": "Снимок обрабатывается только на устройстве и не сохраняется приложением. Сохраняется лучший результат задания. Проверка приблизительная; XP не начисляется.",
+  "activityPhotoUnsupported": "Съёмка доступна в Android-приложении и в браузере. Открой задания на одной из этих платформ.",
+  "profilePhotoAchievement": "Фотоисследователь",
+  "profilePhotoAchievementHint": "Найди картину и успешно проверь её снимок.",
+  "profilePhotoCount": "Проверено картин: {count}",
+  "@profilePhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "territoryPanoramaMove": "Пройти дальше",
+  "territoryPanoramaMoving": "Moving — переходы по панораме",
+  "territoryPanoramaMovingHint": "Ищи стрелки проходов, поворачивая обзор. Доступны связанные участки залов 195–198, 247–250 и 260. Галочки отмечают виртуальный осмотр. В экспедиции угадываем исходный зал.",
+  "territoryPanoramaNoExit": "Для этой точки соседние панорамы ещё не входят в локальный набор.",
+  "visitSaveFailed": "Не удалось сохранить посещение на устройстве. Попробуй снова.",
+  "activitySaveFailed": "Не удалось сохранить ответ на устройстве. Попробуй снова.",
+  "territoryPanoramaSaveFailed": "Не удалось сохранить экспедицию. Текущий результат остаётся на экране; попробуй снова.",
+  "progressSync": "Синхронизировать с аккаунтом",
+  "progressSyncHint": "Результаты сохраняются на устройстве. Синхронизируй их, чтобы продолжить на другом.",
+  "progressSynced": "Результаты синхронизированы с аккаунтом.",
+  "progressOffline": "Не удалось синхронизировать. Локальные результаты сохранены; повтори позже.",
+  "progressRejected": "Часть результатов сервер не принял. Они остаются на устройстве.",
+  "courseProgressTitle": "Прогресс курса",
+  "courseProgressCount": "Выполнено {done} из {total} · {percent}%",
+  "coursePhotoProgress": "Фотозадания: {done} из {total}",
+  "courseRemaining": "Осталось шагов: {count}",
+  "courseComplete": "Курс завершён. Закрепи увиденное повторением.",
+  "courseContinue": "Продолжить курс",
+  "panoramaVisited": "Просмотрено залов: {done} из {total}",
+  "@courseProgressCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@coursePhotoProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@courseRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@panoramaVisited": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -37,6 +37,9 @@ class QuestsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           _QuestsHero(solved: solvedCount, total: quests.length),
+          const SizedBox(height: AppSpacing.md),
+          OutlinedButton.icon(onPressed: () => context.push('/course/$courseSlug/photos'),
+              icon: const Icon(Icons.camera_alt_outlined), label: Text(l10n.activityPhotoTitle)),
           const SizedBox(height: AppSpacing.lg),
           if (quests.isEmpty) AppEmptyState(message: l10n.questsEmpty),
           for (final entry in _byHall(quests).entries) ...[

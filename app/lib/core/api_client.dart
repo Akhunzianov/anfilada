@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'bundled_content.dart';
 import 'models.dart';
@@ -88,12 +89,14 @@ class HttpApiClient implements ApiClient {
     required BundledContent content,
     required AuthSession? Function() session,
     required Future<AuthSession?> Function() refreshSession,
+    this.preferences,
   })  : _dio = dio,
         _locale = locale,
         _content = content,
         _session = session,
         _refreshSession = refreshSession;
 
+  final SharedPreferences? preferences;
   final Dio _dio;
 
   /// Read per request rather than fixed at construction, so switching language does
@@ -127,14 +130,25 @@ class HttpApiClient implements ApiClient {
     }
   }
 
+  String _cacheKey(String name) =>
+      'anfilada.api.${_session()?.userId ?? 'guest'}.$name';
+
   Future<Set<String>> _visitedHalls(String courseSlug) async {
-    final r = await _dio.get<Map<String, Object?>>('/courses/$courseSlug',
-        options: _options);
-    return {
-      for (final hall
-          in (r.data!['halls']! as List<Object?>).cast<Map<String, Object?>>())
-        if (hall['visited'] == true) hall['slug']! as String,
-    };
+    final key = _cacheKey('halls.$courseSlug');
+    try {
+      final r = await _dio.get<Map<String, Object?>>('/courses/$courseSlug',
+          options: _options);
+      final visited = {
+        for (final hall in (r.data!['halls']! as List<Object?>)
+            .cast<Map<String, Object?>>())
+          if (hall['visited'] == true) hall['slug']! as String,
+      };
+      await preferences?.setStringList(key, visited.toList());
+      return visited;
+    } on DioException catch (e) {
+      if (e.response != null) rethrow;
+      return (preferences?.getStringList(key) ?? []).toSet();
+    }
   }
 
   @override
@@ -169,6 +183,22 @@ class HttpApiClient implements ApiClient {
         final r =
             await _dio.get<Map<String, Object?>>('/profile', options: _options);
         return Profile.fromJson(r.data!);
+      });
+
+  Future<List<Map<String, Object?>>> getProgress() => _guard(() async {
+        final response = await _dio.get<Map<String, Object?>>('/progress',
+            options: _options);
+        return (response.data!['entries'] as List<Object?>)
+            .cast<Map<String, Object?>>();
+      });
+
+  Future<List<Map<String, Object?>>> syncProgress(
+          List<Map<String, Object?>> events) =>
+      _guard(() async {
+        final response = await _dio.post<Map<String, Object?>>('/progress/sync',
+            data: {'events': events}, options: _options);
+        return (response.data!['results'] as List<Object?>)
+            .cast<Map<String, Object?>>();
       });
 
   @override
@@ -280,12 +310,20 @@ class HttpApiClient implements ApiClient {
 
   @override
   Future<Set<String>> getSolvedQuestIds() => _guard(() async {
-        final r = await _dio.get<Map<String, Object?>>('/quests/solved',
-            options: _options);
-        return {
-          for (final id in r.data!['quest_ids']! as List<Object?>)
-            id! as String,
-        };
+        final key = _cacheKey('quests');
+        try {
+          final r = await _dio.get<Map<String, Object?>>('/quests/solved',
+              options: _options);
+          final solved = {
+            for (final id in r.data!['quest_ids']! as List<Object?>)
+              id! as String
+          };
+          await preferences?.setStringList(key, solved.toList());
+          return solved;
+        } on DioException catch (e) {
+          if (e.response != null) rethrow;
+          return (preferences?.getStringList(key) ?? []).toSet();
+        }
       });
 
   @override

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models.dart';
+import '../../core/api_client.dart';
 import '../../core/providers.dart';
 
 final questsProvider = Provider.family<List<Quest>, String>(
@@ -15,7 +16,7 @@ final questProvider = Provider.family<Quest?, String>(
       .quest(questId, ref.watch(localeProvider)),
 );
 
-enum QuestOutcome { solved, savedOffline, wrong }
+enum QuestOutcome { solved, savedOffline, wrong, storageFailed }
 
 /// Checks an answer and, if right, records the solve in the outbox and syncs. The
 /// answer ships with the content so a child gets instant feedback; the server checks
@@ -25,6 +26,11 @@ final answerQuestProvider = Provider<Future<QuestOutcome> Function(Quest, int)>(
     if (index != quest.answerIndex) return QuestOutcome.wrong;
     final outbox = ref.read(outboxProvider);
     final event = outbox.recordQuest(quest: quest, answerIndex: index);
+    try {
+      await outbox.persist();
+    } on ApiException {
+      return QuestOutcome.storageFailed;
+    }
     ref.read(pendingVisitsProvider.notifier).state = outbox.pending;
     await ref.read(syncOutboxProvider)();
     return outbox.pending.contains(event)

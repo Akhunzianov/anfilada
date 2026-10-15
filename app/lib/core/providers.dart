@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_client.dart';
 import 'api_client_stub.dart';
@@ -15,6 +16,7 @@ import 'session.dart';
 final bool kUseStubApi = serverBaseUrl() == null;
 
 final localeProvider = StateProvider<String>((ref) => 'ru');
+final preferencesProvider = Provider<SharedPreferences?>((ref) => null);
 
 /// The content bundle, loaded once in main() before the app starts.
 final bundledContentProvider = Provider<BundledContent>(
@@ -63,6 +65,7 @@ final apiClientProvider = Provider<ApiClient>((ref) {
       content: ref.watch(bundledContentProvider),
       locale: () => ref.read(localeProvider),
       isOffline: () => ref.read(demoOfflineProvider),
+      preferences: ref.watch(preferencesProvider),
     );
   }
   ref.watch(signedInUserEpochProvider);
@@ -72,6 +75,7 @@ final apiClientProvider = Provider<ApiClient>((ref) {
     content: ref.watch(bundledContentProvider),
     session: () => ref.read(sessionProvider),
     refreshSession: () => ref.read(refreshSessionProvider)(),
+    preferences: ref.watch(preferencesProvider),
   );
 });
 
@@ -126,8 +130,12 @@ final signOutProvider = Provider<Future<void> Function()>(
   (ref) => () => _startSession(ref, null),
 );
 
-final outboxProvider =
-    Provider<Outbox>((ref) => Outbox(ref.watch(apiClientProvider)));
+final outboxProvider = Provider<Outbox>((ref) => Outbox(
+      ref.watch(apiClientProvider),
+      preferences: ref.watch(preferencesProvider),
+      owner: ref.watch(sessionProvider.select((session) => session?.userId)) ??
+          (kUseStubApi ? 'demo' : 'guest'),
+    ));
 
 final coursesProvider = FutureProvider<List<Course>>(
   (ref) => ref.watch(apiClientProvider).listCourses(place: 'hermitage'),
@@ -166,8 +174,8 @@ final setLocaleProvider = Provider<void Function(String)>(
 
 /// Check-ins recorded on this device that the server has not answered yet. Kept in
 /// step with the outbox so screens can show them as visited before they sync.
-final pendingVisitsProvider =
-    StateProvider<List<OutboxEvent>>((ref) => const []);
+final pendingVisitsProvider = StateProvider<List<OutboxEvent>>(
+    (ref) => ref.watch(outboxProvider).pending);
 
 final pendingHallSlugsProvider = Provider<Set<String>>(
   (ref) => {
@@ -236,7 +244,7 @@ final syncOutboxProvider = Provider<Future<FlushResult> Function()>(
   },
 );
 
-enum CheckInOutcome { synced, pending, rejected }
+enum CheckInOutcome { synced, pending, rejected, storageFailed }
 
 /// Records a check-in locally, then tries to sync. The hall shows as visited from the
 /// local write, so it updates instantly and correctly with no network.
@@ -245,6 +253,11 @@ final checkInProvider = Provider<
   (ref) => (hallSlug, mode, {answer}) async {
     final outbox = ref.read(outboxProvider);
     final event = outbox.record(hallSlug: hallSlug, mode: mode, answer: answer);
+    try {
+      await outbox.persist();
+    } on ApiException {
+      return CheckInOutcome.storageFailed;
+    }
     ref.read(pendingVisitsProvider.notifier).state = outbox.pending;
 
     final result = await ref.read(syncOutboxProvider)();

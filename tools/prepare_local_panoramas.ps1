@@ -17,7 +17,7 @@ if (-not (Test-Path -LiteralPath $configPath)) {
 [xml]$configuration = Get-Content -Raw -LiteralPath $configPath
 $provenance = @()
 foreach ($location in $catalogue.locations) {
-    if ($location.node -notmatch '^node[0-9]+$' -or $location.asset -notmatch '^assets/panoramas/pano-0[1-6]\.jpg$') {
+    if ($location.node -notmatch '^node[0-9]+$' -or $location.asset -notmatch '^assets/panoramas/pano-[0-9]{2}\.jpg$') {
         throw 'Unexpected location metadata.'
     }
     $node = $configuration.SelectSingleNode('//panorama[@id="' + $location.node + '"]')

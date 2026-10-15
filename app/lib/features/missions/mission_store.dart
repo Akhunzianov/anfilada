@@ -8,6 +8,13 @@ class MissionStore {
   final LocalDatabase database;
   final String owner;
 
+  Future<Set<String>> trophies() async {
+    final rows = await (database.select(database.missionMemories)
+          ..where((row) => row.owner.equals(owner) & row.trophyUnlocked.equals(true)))
+        .get();
+    return rows.map((row) => row.missionId).toSet();
+  }
+
   Future<MissionProgress> load(String id) async {
     final row = await (database.select(database.missionMemories)
           ..where((t) => t.owner.equals(owner) & t.missionId.equals(id)))

@@ -18,8 +18,12 @@ class StudioStore {
   final LocalDatabase database;
   final String owner;
   Future<StudioDocument?> loadDraft() async {
+    return load('draft');
+  }
+
+  Future<StudioDocument?> load(String id) async {
     final row = await (database.select(database.studioPieces)
-          ..where((t) => t.owner.equals(owner) & t.pieceId.equals('draft')))
+          ..where((t) => t.owner.equals(owner) & t.pieceId.equals(id)))
         .getSingleOrNull();
     return row == null ? null : StudioDocument.decode(row.document);
   }

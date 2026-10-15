@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/models.dart';
 import '../../design/tokens.dart';
@@ -18,7 +19,11 @@ class ReviewScreen extends ConsumerWidget {
     final session = ref.watch(reviewSessionProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.reviewTitle)),
+      appBar: AppBar(title: Text(l10n.reviewTitle), actions: [
+        IconButton(tooltip: l10n.activityCopyTitle,
+            icon: const Icon(Icons.brush_outlined),
+            onPressed: () => context.push('/review/copy')),
+      ]),
       body: session != null
           ? session.finished
               ? _DoneView(learned: session.learned, practice: session.practice)
@@ -94,6 +99,11 @@ class _StartView extends ConsumerWidget {
           child: Text(l10n.reviewPractice)),
       const SizedBox(height: AppSpacing.sm),
       Text(l10n.reviewPracticeHint, textAlign: TextAlign.center),
+      const SizedBox(height: AppSpacing.md),
+      OutlinedButton.icon(
+          onPressed: () => context.push('/review/copy'),
+          icon: const Icon(Icons.brush_outlined),
+          label: Text(l10n.activityCopyTitle)),
     ]);
   }
 }
