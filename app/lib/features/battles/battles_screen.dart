@@ -55,7 +55,7 @@ class BattlesScreen extends ConsumerWidget {
           GradientHeader(
             child: Row(
               children: [
-                const Text('⚔️', style: TextStyle(fontSize: 44)),
+                const VasilyAvatar(skin: 'vasily.crown', size: 48),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Text(l10n.battlesHero,
@@ -69,30 +69,30 @@ class BattlesScreen extends ConsumerWidget {
             UnverifiedContentBanner(message: l10n.battleNeedsServer),
           ],
           const SizedBox(height: AppSpacing.lg),
-          _ModeButton(
-            emoji: '🐈',
+          ModeCard(
+            leading: const VasilyAvatar(skin: 'vasily.default', size: 40),
             title: l10n.battlePractice,
             subtitle: l10n.battlePracticeHint,
-            color: AppColors.palaceGreen,
+            filled: true,
             onTap: () => context.push('/battles/practice'),
           ),
-          const SizedBox(height: AppSpacing.md),
-          _ModeButton(
-            emoji: '⚡',
+          const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
+          ModeCard(
+            icon: Icons.bolt,
+            accent: AppColors.terracotta,
             title: l10n.battleLive,
             subtitle: l10n.battleLiveHint,
-            color: AppColors.questOptions[1],
             onTap: () => context.push('/battles/new?mode=live'),
           ),
-          const SizedBox(height: AppSpacing.md),
-          _ModeButton(
-            emoji: '📬',
+          const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
+          ModeCard(
+            icon: Icons.mark_email_unread_outlined,
+            accent: AppColors.amethyst,
             title: l10n.battleTurnBased,
             subtitle: l10n.battleTurnBasedHint,
-            color: AppColors.questOptions[0],
             onTap: () => context.push('/battles/new?mode=async'),
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
           const TerritoryEntry(),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.battleJoinTitle, style: text.titleLarge),
@@ -106,7 +106,6 @@ class BattlesScreen extends ConsumerWidget {
                   decoration: InputDecoration(
                     hintText: l10n.battleCodeHint,
                     counterText: '',
-                    border: const OutlineInputBorder(),
                   ),
                   onChanged: (v) =>
                       ref.read(_joinCodeProvider.notifier).state = v,
@@ -132,58 +131,6 @@ class BattlesScreen extends ConsumerWidget {
             ],
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _ModeButton extends StatelessWidget {
-  const _ModeButton({
-    required this.emoji,
-    required this.title,
-    required this.subtitle,
-    required this.color,
-    required this.onTap,
-  });
-
-  final String emoji;
-  final String title;
-  final String subtitle;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Material(
-      color: color,
-      borderRadius: AppRadius.all,
-      child: InkWell(
-        borderRadius: AppRadius.all,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Row(
-            children: [
-              Text(emoji, style: const TextStyle(fontSize: 36)),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style:
-                            text.titleLarge?.copyWith(color: AppColors.card)),
-                    Text(subtitle,
-                        style:
-                            text.bodyMedium?.copyWith(color: AppColors.card)),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right, color: AppColors.card),
-            ],
-          ),
-        ),
       ),
     );
   }

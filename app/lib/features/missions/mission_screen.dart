@@ -24,26 +24,12 @@ class MissionEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
-    return GradientHeader(
-        onTap: () => context.push('/missions'),
-        child: Row(children: [
-          const Icon(Icons.travel_explore,
-              color: AppColors.goldLight, size: AppSpacing.xl),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                Text(l10n.activityMissions,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleLarge
-                        ?.copyWith(color: AppColors.card)),
-                const SizedBox(height: AppSpacing.sm),
-                Text(l10n.activityMissionTeaser),
-              ])),
-          const Icon(Icons.arrow_forward, color: AppColors.goldLight),
-        ]));
+    return ModeCard(
+        icon: Icons.travel_explore,
+        title: l10n.activityMissions,
+        subtitle: l10n.activityMissionTeaser,
+        filled: true,
+        onTap: () => context.push('/missions'));
   }
 }
 
