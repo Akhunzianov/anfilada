@@ -39,6 +39,7 @@ flutter:
     - assets/maps/
     - assets/pictures/
     - assets/panoramas/
+    - assets/vasily/
   fonts:
     - family: PlayfairDisplay
       fonts:

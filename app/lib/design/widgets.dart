@@ -206,7 +206,7 @@ class AppEmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('🐈', style: TextStyle(fontSize: 48)),
+            const VasilyAvatar(skin: 'vasily.default', size: 48),
             const SizedBox(height: AppSpacing.md),
             Text(message, textAlign: TextAlign.center),
             if (onRetry != null) ...[
@@ -248,8 +248,9 @@ class UnverifiedContentBanner extends StatelessWidget {
   }
 }
 
-/// Vasily, wearing whatever outfit is equipped. Emoji until the illustration set lands;
-/// the equipped skin slug is what selects the look either way.
+/// Vasily, wearing whatever outfit is equipped. The illustrations are rendered from
+/// assets/vasily/src/vasily.svg by tools/render_vasily.py; an unknown skin falls back
+/// to Vasily without an outfit.
 class VasilyAvatar extends StatelessWidget {
   const VasilyAvatar({required this.skin, required this.size, super.key});
 
@@ -257,28 +258,21 @@ class VasilyAvatar extends StatelessWidget {
   final double size;
 
   static const Map<String, String> outfits = {
-    'vasily.bow': '🎀',
-    'vasily.top_hat': '🎩',
-    'vasily.crown': '👑',
+    'vasily.bow': 'bow',
+    'vasily.top_hat': 'top_hat',
+    'vasily.crown': 'crown',
   };
 
   @override
   Widget build(BuildContext context) {
-    final outfit = outfits[skin];
-    return SizedBox(
+    final outfit = outfits[skin] ?? 'default';
+    return Image.asset(
+      'assets/vasily/$outfit.png',
       width: size * 1.3,
       height: size * 1.5,
-      child: Stack(
-        alignment: Alignment.bottomCenter,
-        children: [
-          Text('🐈', style: TextStyle(fontSize: size)),
-          if (outfit != null)
-            Positioned(
-              top: 0,
-              child: Text(outfit, style: TextStyle(fontSize: size * 0.5)),
-            ),
-        ],
-      ),
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
     );
   }
 }
