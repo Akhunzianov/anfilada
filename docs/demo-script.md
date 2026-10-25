@@ -157,3 +157,19 @@ look up/down, zoom and enter Immersive view. Start an expedition, place six pins
 on the plan, compare reveals and inspect the recap. It works without a backend.
 The six official viewpoints ship only for this private educational project;
 review rights before public redistribution. See panorama-demo.md and ADR 0011.
+
+## Available now — The path with Vasily (guided mode)
+
+1. Start without a backend. The app opens on the **Path** tab: Vasily names the one
+   next thing to do, with a single button; the chapters below show what is done,
+   what is next and what is still locked.
+2. Introduce yourself — the header greets you by name and the counter moves to 1 of 13.
+3. Press *Let's go* on the course introduction, come back: the next step is your
+   first hall. Check in virtually and return — the step ticks off by itself.
+4. Open **Explore**: every place and mode is still there for users who prefer to
+   choose. Anything done there also counts on the path.
+
+Steps are derived from real progress (profile, visits, quests, review, missions,
+photo/copy/panorama scores, studio gallery). Only "read the intro" and "challenge
+Vasily" are remembered as "started from the path", locally on the device. The path
+awards no XP of its own: the server stays the only source of XP and coins.
