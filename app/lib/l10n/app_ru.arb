@@ -119,6 +119,8 @@
   "homeVasilyGreeting": "Василий: «Добро пожаловать в мой дворец, {name}. Лапы вытирайте.»",
   "homeVasilyAsksName": "Василий: «А вы, собственно, кто? Представьтесь.»",
   "homeIntroduceYourself": "Представиться",
+  "homeGamesTitle": "Игры с Василием",
+  "homeGamesHint": "Можно в музее или с дивана",
   "profileCompanion": "Ваш спутник — кот Василий, самопровозглашённый хозяин Зимнего дворца",
   "profileNamePrompt": "Как вас зовут?",
   "profileNameHint": "Ваше имя",

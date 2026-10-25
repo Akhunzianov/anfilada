@@ -135,6 +135,8 @@
   "@homeVasilyGreeting": { "placeholders": { "name": { "type": "String" } } },
   "homeVasilyAsksName": "Vasily: “And who might you be? Introduce yourself.”",
   "homeIntroduceYourself": "Introduce yourself",
+  "homeGamesTitle": "Games with Vasily",
+  "homeGamesHint": "Play in the museum or from your sofa",
   "profileCompanion": "Your companion: Vasily the cat, self-appointed master of the Winter Palace",
   "profileNamePrompt": "What should we call you?",
   "profileNameHint": "Your name",

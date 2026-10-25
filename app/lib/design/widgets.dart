@@ -446,3 +446,260 @@ class PictureGallery extends StatelessWidget {
     );
   }
 }
+
+/// A heading for a group of cards, with an optional line under it.
+class SectionTitle extends StatelessWidget {
+  const SectionTitle({required this.title, this.subtitle, super.key});
+
+  final String title;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final line = subtitle;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm + AppSpacing.xs),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: text.titleLarge),
+          if (line != null)
+            Text(line, style: text.bodySmall?.copyWith(color: AppColors.muted)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The one card every game mode is entered through, so the menus read as one app.
+/// [accent] tints the badge; [filled] paints the whole card in it for the mode a
+/// screen most wants the user to pick.
+class ModeCard extends StatelessWidget {
+  const ModeCard({
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.icon,
+    this.leading,
+    this.footer,
+    this.accent = AppColors.palaceGreen,
+    this.filled = false,
+    super.key,
+  });
+
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  final IconData? icon;
+
+  /// Shown instead of [icon], for example Vasily himself.
+  final Widget? leading;
+
+  /// A short status line under the subtitle, such as "Solved 3 of 16".
+  final String? footer;
+  final Color accent;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final foreground = filled ? AppColors.card : AppColors.ink;
+    final secondary =
+        filled ? AppColors.card.withValues(alpha: 0.85) : AppColors.muted;
+    final status = footer;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: filled ? accent : AppColors.card,
+        borderRadius: AppRadius.all,
+        border: Border.all(color: filled ? accent : AppColors.border, width: 1),
+        boxShadow: AppShadows.card,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: AppRadius.all,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: [
+                leading ??
+                    _ModeBadge(
+                      icon: icon ?? Icons.auto_awesome,
+                      accent: accent,
+                      filled: filled,
+                    ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: text.titleMedium?.copyWith(
+                          color: foreground,
+                          fontSize: 18,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: text.bodySmall?.copyWith(color: secondary),
+                      ),
+                      if (status != null) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          status,
+                          style: text.labelMedium?.copyWith(
+                            color: filled ? AppColors.goldLight : accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Icon(
+                  Icons.chevron_right,
+                  color: filled ? AppColors.card : AppColors.muted,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ModeBadge extends StatelessWidget {
+  const _ModeBadge({
+    required this.icon,
+    required this.accent,
+    required this.filled,
+  });
+
+  final IconData icon;
+  final Color accent;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 52,
+      height: 52,
+      decoration: BoxDecoration(
+        color: filled
+            ? AppColors.card.withValues(alpha: 0.16)
+            : accent.withValues(alpha: 0.12),
+        borderRadius: AppRadius.button,
+      ),
+      child: Icon(
+        icon,
+        color: filled ? AppColors.goldLight : accent,
+        size: AppSpacing.lg + 4,
+      ),
+    );
+  }
+}
+
+/// Vasily saying something to the user, with at most one thing to do about it.
+/// This is how the app tells people what to do next instead of leaving them to guess.
+class VasilySays extends StatelessWidget {
+  const VasilySays({
+    required this.message,
+    this.title,
+    this.actionLabel,
+    this.onAction,
+    this.skin = 'vasily.default',
+    super.key,
+  });
+
+  final String message;
+  final String? title;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final String skin;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final heading = title;
+    final label = actionLabel;
+    return GradientHeader(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              VasilyAvatar(skin: skin, size: 64),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (heading != null) ...[
+                      Text(
+                        heading,
+                        style: text.titleLarge?.copyWith(color: AppColors.card),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                    _SpeechBubble(message: message),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (label != null && onAction != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.palaceGold,
+                foregroundColor: AppColors.ink,
+              ),
+              onPressed: onAction,
+              child: Text(label),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SpeechBubble extends StatelessWidget {
+  const _SpeechBubble({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md - 2,
+        vertical: AppSpacing.sm + 2,
+      ),
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.only(
+          topLeft: AppRadius.card,
+          topRight: AppRadius.card,
+          bottomRight: AppRadius.card,
+          bottomLeft: Radius.circular(AppSpacing.xs),
+        ),
+      ),
+      child: Text(
+        message,
+        style: Theme.of(context)
+            .textTheme
+            .bodyMedium
+            ?.copyWith(color: AppColors.ink, fontWeight: FontWeight.w500),
+      ),
+    );
+  }
+}

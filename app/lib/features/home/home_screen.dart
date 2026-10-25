@@ -21,111 +21,58 @@ class HomeScreen extends StatelessWidget {
     final l10n = AppL10n.of(context);
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.md),
-          children: [
-            const _Hero(),
-            const SizedBox(height: AppSpacing.lg),
-            const MissionEntry(),
-            const SizedBox(height: AppSpacing.lg),
-            const StudioEntry(),
-            const SizedBox(height: AppSpacing.lg),
-            const TerritoryEntry(),
-            const SizedBox(height: AppSpacing.lg),
-            Text(l10n.homeWhereTo,
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.md),
-            const _HermitageCard(),
-            const SizedBox(height: AppSpacing.lg),
-            Center(
-              child: Text(
-                l10n.homeMorePlacesSoon,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: AppColors.muted),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _Greeting(),
+              const SizedBox(height: AppSpacing.lg),
+              SectionTitle(title: l10n.homeWhereTo),
+              const _HermitageCard(),
+              const SizedBox(height: AppSpacing.lg),
+              SectionTitle(
+                  title: l10n.homeGamesTitle, subtitle: l10n.homeGamesHint),
+              const MissionEntry(),
+              const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
+              const StudioEntry(),
+              const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
+              const TerritoryEntry(),
+              const SizedBox(height: AppSpacing.lg),
+              Center(
+                child: Text(
+                  l10n.homeMorePlacesSoon,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: AppColors.muted),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _Hero extends ConsumerWidget {
-  const _Hero();
+class _Greeting extends ConsumerWidget {
+  const _Greeting();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final profile = ref.watch(profileProvider).valueOrNull;
-    final skin = profile?.equippedSkin ?? 'vasily.default';
     final name = profile?.displayName ?? '';
-    final text = Theme.of(context).textTheme;
-    return GradientHeader(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.commonAppName,
-                      style:
-                          text.headlineMedium?.copyWith(color: AppColors.card),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      l10n.homeTagline,
-                      style:
-                          text.bodyMedium?.copyWith(color: AppColors.goldLight),
-                    ),
-                  ],
-                ),
-              ),
-              VasilyAvatar(skin: skin, size: 52),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(AppSpacing.md - 4),
-            decoration: BoxDecoration(
-              color: AppColors.card.withValues(alpha: 0.12),
-              borderRadius: AppRadius.button,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name.isEmpty
-                      ? l10n.homeVasilyAsksName
-                      : l10n.homeVasilyGreeting(name),
-                  style: text.bodyMedium?.copyWith(
-                    color: AppColors.card,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-                if (profile != null && name.isEmpty) ...[
-                  const SizedBox(height: AppSpacing.sm),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.palaceGold,
-                      foregroundColor: AppColors.ink,
-                    ),
-                    onPressed: () => askForDisplayName(context, ref),
-                    child: Text(l10n.homeIntroduceYourself),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
+    final asksName = profile != null && name.isEmpty;
+    return VasilySays(
+      title: l10n.commonAppName,
+      skin: profile?.equippedSkin ?? 'vasily.default',
+      message: name.isEmpty
+          ? l10n.homeVasilyAsksName
+          : l10n.homeVasilyGreeting(name),
+      actionLabel: asksName ? l10n.homeIntroduceYourself : null,
+      onAction: asksName ? () => askForDisplayName(context, ref) : null,
     );
   }
 }
