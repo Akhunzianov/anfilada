@@ -86,77 +86,76 @@ class _HermitageCard extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final courses = ref.watch(coursesViewProvider).valueOrNull ?? const [];
     final cover = courses.isEmpty ? null : courses.first.cover;
-    return AppCard(
-      padding: EdgeInsets.zero,
-      onTap: () => context.push('/hermitage'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            height: cover == null ? 112 : 180,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadius.all,
+        boxShadow: AppShadows.floating,
+        gradient: AppGradients.gilded,
+        image: cover == null
+            ? null
+            : DecorationImage(
+                image: AssetImage(cover.asset),
+                fit: BoxFit.cover,
+              ),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: AppRadius.all,
+          onTap: () => context.push('/hermitage'),
+          child: Ink(
+            height: 240,
             decoration: BoxDecoration(
-              gradient: AppGradients.gilded,
-              image: cover == null
-                  ? null
-                  : DecorationImage(
-                      image: AssetImage(cover.asset),
-                      fit: BoxFit.cover,
-                    ),
+              borderRadius: AppRadius.all,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: const [0.3, 1],
+                colors: [
+                  AppColors.ink.withValues(alpha: 0),
+                  AppColors.ink.withValues(alpha: 0.8),
+                ],
+              ),
             ),
-            child: Stack(
-              children: [
-                if (cover == null)
-                  Positioned(
-                    right: -AppSpacing.md,
-                    bottom: -AppSpacing.lg,
-                    child: Icon(
-                      Icons.account_balance,
-                      size: 140,
-                      color: AppColors.card.withValues(alpha: 0.35),
-                    ),
-                  ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.ink.withValues(alpha: 0),
-                          AppColors.ink
-                              .withValues(alpha: cover == null ? 0 : 0.6),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: AppSpacing.md,
-                  bottom: AppSpacing.md,
-                  child: Text(
-                    l10n.homeHermitage,
-                    style: text.headlineSmall?.copyWith(
-                        color: cover == null ? AppColors.ink : AppColors.card),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(AppSpacing.md + 4),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
-                  child: Text(
-                    l10n.homeHermitageSubtitle,
-                    style: text.bodyMedium?.copyWith(color: AppColors.muted),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.homeHermitage,
+                        style: text.headlineMedium
+                            ?.copyWith(color: AppColors.card),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        l10n.homeHermitageSubtitle,
+                        style: text.bodyMedium?.copyWith(
+                          color: AppColors.card.withValues(alpha: 0.85),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const Icon(Icons.arrow_forward, color: AppColors.palaceGreen),
+                const SizedBox(width: AppSpacing.md),
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: const BoxDecoration(
+                    color: AppColors.palaceGold,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.arrow_forward_rounded,
+                      color: AppColors.ink),
+                ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

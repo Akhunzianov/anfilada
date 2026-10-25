@@ -25,12 +25,13 @@ class JourneyScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md, AppSpacing.lg, AppSpacing.md, AppSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _ProgressHeader(steps: steps),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: AppSpacing.lg),
               if (current.isEmpty)
                 VasilySays(
                   skin: 'vasily.crown',
@@ -40,10 +41,18 @@ class JourneyScreen extends ConsumerWidget {
               else
                 _NextStep(step: current.first),
               for (final chapter in JourneyChapter.values) ...[
+                const SizedBox(height: AppSpacing.xl),
+                _ChapterBanner(
+                  chapter: chapter,
+                  steps: [
+                    for (final step in steps)
+                      if (step.chapter == chapter) step,
+                  ],
+                ),
                 const SizedBox(height: AppSpacing.lg),
-                SectionTitle(title: _chapterTitle(l10n, chapter)),
-                for (final step in steps)
-                  if (step.chapter == chapter) _StepTile(step: step),
+                for (final (index, step) in steps.indexed)
+                  if (step.chapter == chapter)
+                    _PathNode(step: step, offset: _snakeOffset(index)),
               ],
               const SizedBox(height: AppSpacing.md),
               Text(
@@ -93,21 +102,25 @@ class _ProgressHeader extends ConsumerWidget {
     final name = ref.watch(profileProvider).valueOrNull?.displayName ?? '';
     final done =
         steps.where((step) => step.status == JourneyStepStatus.done).length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(name.isEmpty ? l10n.journeyTitle : l10n.journeyHello(name),
-            style: text.headlineSmall),
-        const SizedBox(height: AppSpacing.sm),
-        Row(
-          children: [
-            Expanded(child: AppProgressBar(value: done / steps.length)),
-            const SizedBox(width: AppSpacing.sm),
-            Text(l10n.journeyProgress(done, steps.length),
-                style: text.labelMedium?.copyWith(color: AppColors.muted)),
-          ],
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(name.isEmpty ? l10n.journeyTitle : l10n.journeyHello(name),
+              style: text.headlineSmall?.copyWith(fontSize: 28)),
+          const SizedBox(height: AppSpacing.md - 4),
+          Row(
+            children: [
+              Expanded(child: AppProgressBar(value: done / steps.length)),
+              const SizedBox(width: AppSpacing.sm + 4),
+              Text(l10n.journeyProgress(done, steps.length),
+                  style: text.labelMedium?.copyWith(
+                      color: AppColors.muted, fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -134,10 +147,87 @@ class _NextStep extends ConsumerWidget {
   }
 }
 
-class _StepTile extends ConsumerWidget {
-  const _StepTile({required this.step});
+/// How far left or right the node at [index] sits, so the path winds down the screen
+/// instead of running as a list.
+double _snakeOffset(int index) {
+  const offsets = [0.0, 0.45, 0.7, 0.45, 0.0, -0.45, -0.7, -0.45];
+  return offsets[index % offsets.length];
+}
+
+Color _chapterColor(JourneyChapter chapter) => switch (chapter) {
+      JourneyChapter.acquaintance => AppColors.palaceGreen,
+      JourneyChapter.firstFinds => AppColors.lapis,
+      JourneyChapter.connoisseur => AppColors.amethyst,
+    };
+
+class _ChapterBanner extends StatelessWidget {
+  const _ChapterBanner({required this.chapter, required this.steps});
+
+  final JourneyChapter chapter;
+  final List<JourneyStep> steps;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+    final text = Theme.of(context).textTheme;
+    final color = _chapterColor(chapter);
+    final done =
+        steps.where((step) => step.status == JourneyStepStatus.done).length;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg - 4, vertical: AppSpacing.md),
+      decoration: BoxDecoration(
+        gradient: AppGradients.accent(color),
+        borderRadius: AppRadius.all,
+        boxShadow: [
+          BoxShadow(
+            color: color.withValues(alpha: 0.3),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              _chapterTitle(l10n, chapter),
+              style: text.titleMedium?.copyWith(
+                color: AppColors.card,
+                fontSize: 17,
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Container(
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm + 2, vertical: AppSpacing.xs),
+            decoration: BoxDecoration(
+              color: AppColors.card.withValues(alpha: 0.2),
+              borderRadius: AppRadius.pill,
+            ),
+            child: Text(
+              '$done/${steps.length}',
+              style: text.labelMedium?.copyWith(
+                color: AppColors.card,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One step on the path: a round button with the step's name under it.
+class _PathNode extends ConsumerWidget {
+  const _PathNode({required this.step, required this.offset});
 
   final JourneyStep step;
+
+  /// -1.0 is the left edge, 1.0 the right.
+  final double offset;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -145,42 +235,39 @@ class _StepTile extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final locked = step.status == JourneyStepStatus.locked;
     final current = step.status == JourneyStepStatus.current;
-    final subtitle = switch (step.status) {
+    final status = switch (step.status) {
       JourneyStepStatus.done => l10n.journeyStepDone,
       JourneyStepStatus.current => l10n.journeyNextStep,
       JourneyStepStatus.locked => l10n.journeyStepLocked,
     };
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Opacity(
-        opacity: locked ? 0.55 : 1,
-        child: AppCard(
-          onTap: locked ? null : () => startJourneyStep(context, ref, step.id),
-          padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md, vertical: AppSpacing.sm + 4),
-          child: Row(
-            children: [
-              _StepMarker(step: step),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(_stepTitle(l10n, step.id),
-                        style: text.titleMedium?.copyWith(fontSize: 16)),
-                    Text(subtitle,
-                        style: text.bodySmall?.copyWith(
-                            color: current
-                                ? AppColors.palaceGold
-                                : AppColors.muted,
-                            fontWeight:
-                                current ? FontWeight.w700 : FontWeight.w400)),
-                  ],
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Align(
+        alignment: Alignment(offset, 0),
+        child: SizedBox(
+          width: 150,
+          child: Semantics(
+            hint: status,
+            child: Column(
+              children: [
+                _NodeButton(
+                  step: step,
+                  onTap: locked
+                      ? null
+                      : () => startJourneyStep(context, ref, step.id),
                 ),
-              ),
-              if (!locked)
-                const Icon(Icons.chevron_right, color: AppColors.muted),
-            ],
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  _stepTitle(l10n, step.id),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: text.labelLarge?.copyWith(
+                    color: locked ? AppColors.muted : AppColors.ink,
+                    fontWeight: current ? FontWeight.w700 : FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -188,35 +275,67 @@ class _StepTile extends ConsumerWidget {
   }
 }
 
-class _StepMarker extends StatelessWidget {
-  const _StepMarker({required this.step});
+class _NodeButton extends StatelessWidget {
+  const _NodeButton({required this.step, required this.onTap});
 
   final JourneyStep step;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final (background, foreground, icon) = switch (step.status) {
+    final current = step.status == JourneyStepStatus.current;
+    final size = current ? 76.0 : 64.0;
+    // The hard shadow straight below is the "pressable coin" look of game maps.
+    final (gradient, edge, foreground, icon) = switch (step.status) {
       JourneyStepStatus.done => (
-          AppColors.palaceGreen,
+          AppGradients.accent(_chapterColor(step.chapter)),
+          AppColors.palaceGreenDark,
           AppColors.card,
-          Icons.check
+          Icons.check_rounded,
         ),
       JourneyStepStatus.current => (
+          AppGradients.gilded,
           AppColors.palaceGold,
           AppColors.ink,
-          _stepIcon(step.id)
+          _stepIcon(step.id),
         ),
       JourneyStepStatus.locked => (
-          AppColors.surfaceDeep,
+          const LinearGradient(
+              colors: [AppColors.surfaceDeep, AppColors.surfaceDeep]),
+          AppColors.border,
           AppColors.muted,
-          Icons.lock_outline
+          Icons.lock_outline_rounded,
         ),
     };
+    final coin = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: gradient,
+        shape: BoxShape.circle,
+        boxShadow: [BoxShadow(color: edge, offset: const Offset(0, 5))],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Icon(icon, color: foreground, size: size * 0.42),
+        ),
+      ),
+    );
+    if (!current) return coin;
     return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(color: background, shape: BoxShape.circle),
-      child: Icon(icon, color: foreground, size: AppSpacing.lg),
+      padding: const EdgeInsets.all(AppSpacing.xs + 2),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: AppColors.palaceGold.withValues(alpha: 0.35),
+          width: 3,
+        ),
+      ),
+      child: coin,
     );
   }
 }

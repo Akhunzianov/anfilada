@@ -34,7 +34,8 @@ class AppCard extends StatelessWidget {
   }
 }
 
-/// A banner in palace green with a gold hairline: screen headers and hero cards.
+/// A palace-green banner with soft gold light in the corner: screen headers and hero
+/// cards.
 class GradientHeader extends StatelessWidget {
   const GradientHeader({required this.child, this.onTap, super.key});
 
@@ -47,28 +48,65 @@ class GradientHeader extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: AppGradients.palace,
         borderRadius: AppRadius.all,
-        boxShadow: AppShadows.card,
+        boxShadow: AppShadows.floating,
       ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          borderRadius: AppRadius.all,
-          onTap: onTap,
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: AppRadius.all,
-              border: Border.all(
-                  color: AppColors.palaceGold.withValues(alpha: 0.6)),
+      child: ClipRRect(
+        borderRadius: AppRadius.all,
+        child: Stack(
+          children: [
+            const Positioned(
+              top: -70,
+              right: -50,
+              child: _Glow(size: 200, color: AppColors.palaceGold, alpha: 0.28),
             ),
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(color: AppColors.card),
-              child: IconTheme.merge(
-                data: const IconThemeData(color: AppColors.goldLight),
-                child: child,
+            const Positioned(
+              bottom: -90,
+              left: -40,
+              child: _Glow(size: 180, color: AppColors.card, alpha: 0.07),
+            ),
+            Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: DefaultTextStyle.merge(
+                    style: const TextStyle(color: AppColors.card),
+                    child: IconTheme.merge(
+                      data: const IconThemeData(color: AppColors.goldLight),
+                      child: child,
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A soft round light that fades out to its edge.
+class _Glow extends StatelessWidget {
+  const _Glow({required this.size, required this.color, required this.alpha});
+
+  final double size;
+  final Color color;
+  final double alpha;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: RadialGradient(
+          colors: [
+            color.withValues(alpha: alpha),
+            color.withValues(alpha: 0),
+          ],
         ),
       ),
     );
@@ -126,7 +164,13 @@ class StatTile extends StatelessWidget {
         children: [
           IconBadge(icon: icon, color: color, size: 40),
           const SizedBox(height: AppSpacing.sm),
-          Text(value, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            value,
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
           Text(
             label,
             textAlign: TextAlign.center,
@@ -150,10 +194,11 @@ class AppProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(AppSpacing.xs),
+      borderRadius: AppRadius.pill,
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
-        minHeight: AppSpacing.sm,
+        minHeight: AppSpacing.sm + 2,
+        borderRadius: AppRadius.pill,
         backgroundColor: AppColors.palaceGold.withValues(alpha: 0.18),
         color: AppColors.palaceGold,
       ),
@@ -459,13 +504,15 @@ class SectionTitle extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final line = subtitle;
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm + AppSpacing.xs),
+      padding: const EdgeInsets.only(bottom: AppSpacing.md - 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: text.titleLarge),
-          if (line != null)
+          Text(title, style: text.titleLarge?.copyWith(fontSize: 22)),
+          if (line != null) ...[
+            const SizedBox(height: 2),
             Text(line, style: text.bodySmall?.copyWith(color: AppColors.muted)),
+          ],
         ],
       ),
     );
@@ -510,10 +557,18 @@ class ModeCard extends StatelessWidget {
     final status = footer;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: filled ? accent : AppColors.card,
+        color: filled ? null : AppColors.card,
+        gradient: filled ? AppGradients.accent(accent) : null,
         borderRadius: AppRadius.all,
-        border: Border.all(color: filled ? accent : AppColors.border, width: 1),
-        boxShadow: AppShadows.card,
+        boxShadow: filled
+            ? [
+                BoxShadow(
+                  color: accent.withValues(alpha: 0.35),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ]
+            : AppShadows.card,
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -521,7 +576,7 @@ class ModeCard extends StatelessWidget {
           borderRadius: AppRadius.all,
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(AppSpacing.md + 2),
             child: Row(
               children: [
                 leading ??
@@ -539,7 +594,7 @@ class ModeCard extends StatelessWidget {
                         title,
                         style: text.titleMedium?.copyWith(
                           color: foreground,
-                          fontSize: 18,
+                          fontSize: 17,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -561,10 +616,7 @@ class ModeCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Icon(
-                  Icons.chevron_right,
-                  color: filled ? AppColors.card : AppColors.muted,
-                ),
+                _Arrow(filled: filled, accent: accent),
               ],
             ),
           ),
@@ -588,18 +640,52 @@ class _ModeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 52,
-      height: 52,
+      width: 56,
+      height: 56,
       decoration: BoxDecoration(
-        color: filled
-            ? AppColors.card.withValues(alpha: 0.16)
-            : accent.withValues(alpha: 0.12),
+        color: filled ? AppColors.card.withValues(alpha: 0.18) : null,
+        gradient: filled ? null : AppGradients.accent(accent),
         borderRadius: AppRadius.button,
+        boxShadow: filled
+            ? null
+            : [
+                BoxShadow(
+                  color: accent.withValues(alpha: 0.3),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       child: Icon(
         icon,
-        color: filled ? AppColors.goldLight : accent,
+        color: filled ? AppColors.goldLight : AppColors.card,
         size: AppSpacing.lg + 4,
+      ),
+    );
+  }
+}
+
+class _Arrow extends StatelessWidget {
+  const _Arrow({required this.filled, required this.accent});
+
+  final bool filled;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(
+        color: filled
+            ? AppColors.card.withValues(alpha: 0.18)
+            : accent.withValues(alpha: 0.1),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(
+        Icons.arrow_forward_rounded,
+        size: AppSpacing.md + 2,
+        color: filled ? AppColors.card : accent,
       ),
     );
   }
@@ -635,8 +721,8 @@ class VasilySays extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              VasilyAvatar(skin: skin, size: 64),
-              const SizedBox(width: AppSpacing.sm),
+              VasilyAvatar(skin: skin, size: 72),
+              const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -644,7 +730,10 @@ class VasilySays extends StatelessWidget {
                     if (heading != null) ...[
                       Text(
                         heading,
-                        style: text.titleLarge?.copyWith(color: AppColors.card),
+                        style: text.headlineSmall?.copyWith(
+                          color: AppColors.card,
+                          fontSize: 22,
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
                     ],
@@ -656,13 +745,15 @@ class VasilySays extends StatelessWidget {
           ),
           if (label != null && onAction != null) ...[
             const SizedBox(height: AppSpacing.md),
-            FilledButton(
+            FilledButton.icon(
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.palaceGold,
                 foregroundColor: AppColors.ink,
+                iconAlignment: IconAlignment.end,
               ),
               onPressed: onAction,
-              child: Text(label),
+              icon: const Icon(Icons.arrow_forward_rounded),
+              label: Text(label),
             ),
           ],
         ],
@@ -685,7 +776,7 @@ class _SpeechBubble extends StatelessWidget {
         vertical: AppSpacing.sm + 2,
       ),
       decoration: const BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.card,
         borderRadius: BorderRadius.only(
           topLeft: AppRadius.card,
           topRight: AppRadius.card,
