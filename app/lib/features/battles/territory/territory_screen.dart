@@ -19,13 +19,12 @@ import 'territory_widgets.dart';
 class TerritoryEntry extends StatelessWidget {
   const TerritoryEntry({super.key});
   @override
-  Widget build(BuildContext context) => AppCard(
-      onTap: () => context.push('/battles/territory'),
-      child: ListTile(
-          leading: const Icon(Icons.explore, color: AppColors.palaceGold),
-          title: Text(AppL10n.of(context).territoryTitle),
-          subtitle: Text(AppL10n.of(context).territoryTagline),
-          trailing: const Icon(Icons.arrow_forward)));
+  Widget build(BuildContext context) => ModeCard(
+      icon: Icons.explore_outlined,
+      accent: AppColors.lapis,
+      title: AppL10n.of(context).territoryTitle,
+      subtitle: AppL10n.of(context).territoryTagline,
+      onTap: () => context.push('/battles/territory'));
 }
 
 class TerritoryScreen extends ConsumerStatefulWidget {

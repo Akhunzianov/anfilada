@@ -9,6 +9,7 @@ import '../features/battles/practice_screen.dart';
 import '../features/battles/territory/territory_screen.dart';
 import '../features/battles/territory/panorama/panorama_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/journey/presentation/journey_screen.dart';
 import '../features/missions/mission_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quests/quest_play_screen.dart';
@@ -29,23 +30,28 @@ import 'shell.dart';
 /// All routes live here. Slice 1 owns this file; other slices request additions.
 ///
 /// [needsSignIn] is asked on every navigation and whenever [authChanges] fires: a
-/// signed-out user on a server build is sent to /login, and back home after signing in.
+/// signed-out user on a server build is sent to /login, and to the path after signing in.
 GoRouter buildRouter({
   required bool Function() needsSignIn,
   Listenable? authChanges,
+  String initialLocation = '/journey',
 }) {
   return GoRouter(
-    initialLocation: '/home',
+    initialLocation: initialLocation,
     refreshListenable: authChanges,
     redirect: (context, state) {
       final atLogin = state.matchedLocation == '/login';
       if (needsSignIn()) return atLogin ? null : '/login';
-      return atLogin ? '/home' : null;
+      return atLogin ? '/journey' : null;
     },
     routes: [
-      GoRoute(path: '/review/copy', builder: (context, state) => const CopyScreen()),
-      GoRoute(path: '/course/:slug/photos', builder: (context, state) =>
-          PhotoQuestScreen(courseSlug: state.pathParameters['slug']!)),
+      GoRoute(
+          path: '/review/copy',
+          builder: (context, state) => const CopyScreen()),
+      GoRoute(
+          path: '/course/:slug/photos',
+          builder: (context, state) =>
+              PhotoQuestScreen(courseSlug: state.pathParameters['slug']!)),
       GoRoute(
           path: '/studio', builder: (context, state) => const StudioScreen()),
       GoRoute(
@@ -69,6 +75,10 @@ GoRouter buildRouter({
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [
+          GoRoute(
+            path: '/journey',
+            builder: (context, state) => const JourneyScreen(),
+          ),
           GoRoute(
             path: '/home',
             builder: (context, state) => const HomeScreen(),

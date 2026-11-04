@@ -45,5 +45,6 @@ void main() {
     await tester.tap(find.text('Профиль'));
     await tester.pumpAndSettle();
     expect(find.text('Nina'), findsOneWidget);
+    await closeApp(tester);
   });
 }

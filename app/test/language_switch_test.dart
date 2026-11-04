@@ -21,6 +21,7 @@ void main() {
 
     expect(find.text('Language'), findsOneWidget);
     expect(find.text('Profile'), findsWidgets);
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
+    await closeApp(tester);
   });
 }

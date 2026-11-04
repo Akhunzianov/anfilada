@@ -30,7 +30,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final container = studioContainer();
     addTearDown(container.dispose);
-    final router = buildRouter(needsSignIn: () => false);
+    final router =
+        buildRouter(needsSignIn: () => false, initialLocation: '/home');
     addTearDown(router.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(
         container: container,

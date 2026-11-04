@@ -21,22 +21,12 @@ class StudioEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
-    return AppCard(
-        onTap: () => context.push('/studio'),
-        child: Row(children: [
-          const IconBadge(
-              icon: Icons.palette_outlined, color: AppColors.palaceGold),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                Text(l10n.activityStudioTitle,
-                    style: Theme.of(context).textTheme.titleLarge),
-                Text(l10n.activityStudioTeaser)
-              ])),
-          const Icon(Icons.arrow_forward, color: AppColors.palaceGreen)
-        ]));
+    return ModeCard(
+        icon: Icons.palette_outlined,
+        accent: AppColors.terracotta,
+        title: l10n.activityStudioTitle,
+        subtitle: l10n.activityStudioTeaser,
+        onTap: () => context.push('/studio'));
   }
 }
 

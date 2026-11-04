@@ -3,6 +3,8 @@ import 'package:anfilada/core/providers.dart';
 import 'package:anfilada/core/storage/database.dart';
 import 'package:anfilada/core/storage/providers.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 Map<String, String> _both(String text) => {'ru': text, 'en': text};
 
@@ -118,3 +120,10 @@ final fixtureOverrides = [
     return database;
   }),
 ];
+
+/// Unmounts the whole app so the local database closes its streams; otherwise the
+/// test ends with their clean-up timers still pending.
+Future<void> closeApp(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pumpAndSettle();
+}

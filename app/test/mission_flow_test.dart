@@ -131,7 +131,8 @@ void main() {
     await tester.runAsync(() => container
         .read(missionStoreProvider)
         .save(id, const MissionProgress(step: 3, completed: true)));
-    final router = buildRouter(needsSignIn: () => false);
+    final router =
+        buildRouter(needsSignIn: () => false, initialLocation: '/home');
     await tester.pumpWidget(UncontrolledProviderScope(
         container: container,
         child: MaterialApp.router(
@@ -190,7 +191,8 @@ void main() {
   });
   testWidgets('album opened as a root route returns to Home', (tester) async {
     final container = containerForMission();
-    final router = buildRouter(needsSignIn: () => false);
+    final router =
+        buildRouter(needsSignIn: () => false, initialLocation: '/home');
     await tester.pumpWidget(UncontrolledProviderScope(
         container: container,
         child: MaterialApp.router(
