@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,6 +18,24 @@ final bool kUseStubApi = serverBaseUrl() == null;
 
 final localeProvider = StateProvider<String>((ref) => 'ru');
 final preferencesProvider = Provider<SharedPreferences?>((ref) => null);
+final themeModeProvider = StateProvider<ThemeMode>((ref) {
+  final saved = ref.watch(preferencesProvider)?.getString('anfilada.theme');
+  return saved == 'dark' ? ThemeMode.dark : ThemeMode.light;
+});
+final setThemeModeProvider =
+    Provider<Future<bool> Function(ThemeMode)>((ref) => (mode) async {
+          final prefs = ref.read(preferencesProvider);
+          if (prefs != null &&
+              !await prefs.setString('anfilada.theme', mode.name)) {
+            return false;
+          }
+          ref.read(themeModeProvider.notifier).state = mode;
+          return true;
+        });
+final cachedVasilySkinProvider = StateProvider<String>((ref) {
+  ref.watch(signedInUserEpochProvider);
+  return 'vasily.default';
+});
 
 /// The content bundle, loaded once in main() before the app starts.
 final bundledContentProvider = Provider<BundledContent>(
@@ -60,15 +79,18 @@ final authClientProvider = Provider<AuthClient>(
 );
 
 final apiClientProvider = Provider<ApiClient>((ref) {
-  if (kUseStubApi) {
+  ref.watch(signedInUserEpochProvider);
+  final session =
+      ref.watch(sessionProvider.select((session) => session?.userId));
+  if (kUseStubApi || session == null) {
     return StubApiClient(
       content: ref.watch(bundledContentProvider),
       locale: () => ref.read(localeProvider),
       isOffline: () => ref.read(demoOfflineProvider),
       preferences: ref.watch(preferencesProvider),
+      storageKey: kUseStubApi ? 'anfilada.demo' : 'anfilada.guest',
     );
   }
-  ref.watch(signedInUserEpochProvider);
   return HttpApiClient(
     dio: _dio(serverBaseUrl()!),
     locale: () => ref.read(localeProvider),
@@ -146,7 +168,15 @@ final courseProvider = FutureProvider.family<Course, String>(
 );
 
 final profileProvider = FutureProvider<Profile>(
-  (ref) => ref.watch(apiClientProvider).getProfile(),
+  (ref) async {
+    var active = true;
+    ref.onDispose(() => active = false);
+    final profile = await ref.watch(apiClientProvider).getProfile();
+    if (active) {
+      ref.read(cachedVasilySkinProvider.notifier).state = profile.equippedSkin;
+    }
+    return profile;
+  },
 );
 
 /// Renames the user. Returns false if the server refused the name or was unreachable.

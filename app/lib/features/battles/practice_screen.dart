@@ -1,3 +1,4 @@
+import '../../design/game_symbols.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -195,8 +196,8 @@ class _Finished extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       GradientHeader(
           child: Column(children: [
-        Icon(won ? Icons.emoji_events : Icons.auto_awesome,
-            size: AppSpacing.xl * 2, color: AppColors.goldLight),
+        GameIcon(won ? Icons.emoji_events_rounded : Icons.auto_awesome,
+            size: AppSpacing.xl * 2),
         const SizedBox(height: AppSpacing.md),
         Text(
             match.myScore == match.rivalScore

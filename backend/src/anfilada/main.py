@@ -2,7 +2,17 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from anfilada.api.routes import auth, battles, courses, profile, progress, quests, shop, visits
+from anfilada.api.routes import (
+    adventures,
+    auth,
+    battles,
+    courses,
+    profile,
+    progress,
+    quests,
+    shop,
+    visits,
+)
 from anfilada.core.config import get_settings
 from anfilada.core.errors import DomainError
 
@@ -16,6 +26,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(adventures.router)
 app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(progress.router)

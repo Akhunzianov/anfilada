@@ -7,6 +7,7 @@ from anfilada.core.errors import (
     ConflictError,
     InsufficientCoinsError,
     ItemNotOwnedError,
+    LevelRequiredError,
     NotFoundError,
 )
 from anfilada.models.ledger import Currency, EventKind, LedgerEntry
@@ -21,7 +22,15 @@ CATALOGUE: dict[str, int] = {
     "vasily.bow": 10,
     "vasily.top_hat": 20,
     "vasily.crown": 40,
+    "vasily.scarf": 15,
+    "vasily.beret": 25,
+    "vasily.detective": 35,
+    "vasily.astronaut": 60,
+    "vasily.royal": 80,
 }
+
+
+ITEM_LEVELS = {"vasily.beret": 2, "vasily.detective": 3, "vasily.astronaut": 5, "vasily.royal": 8}
 
 
 def owned_items(session: Session, user_id: UUID) -> set[str]:
@@ -54,6 +63,8 @@ def purchase(session: Session, *, user: User, item: str, idempotency_key: str) -
 
     if item in owned_items(session, user.id):
         raise ConflictError(f"{item} is already owned")
+    if ledger.balances(session, user.id)[Currency.XP] // 100 + 1 < ITEM_LEVELS.get(item, 1):
+        raise LevelRequiredError(f"{item} needs explorer level {ITEM_LEVELS[item]}")
     if ledger.balances(session, user.id)[Currency.COINS] < price:
         raise InsufficientCoinsError(f"{item} costs {price} coins")
 

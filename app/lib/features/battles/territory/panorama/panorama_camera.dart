@@ -11,8 +11,8 @@ class PanoramaCamera {
   final double pitch;
   final double fieldOfView;
 
-  (double, double)? project(double directionYaw, double directionPitch,
-      double width, double height) {
+  (double, double)? project(
+      double directionYaw, double directionPitch, double width, double height) {
     final vx = math.sin(directionYaw) * math.cos(directionPitch);
     final vy = math.sin(directionPitch);
     final vz = math.cos(directionYaw) * math.cos(directionPitch);
@@ -25,7 +25,8 @@ class PanoramaCamera {
     final screenX = width / 2 + x / (z * tangent) * height / 2;
     final screenY = height / 2 - y / (z * tangent) * height / 2;
     return screenX < 0 || screenX > width || screenY < 0 || screenY > height
-        ? null : (screenX, screenY);
+        ? null
+        : (screenX, screenY);
   }
 
   PanoramaCamera turn(double horizontal, double vertical) => PanoramaCamera(

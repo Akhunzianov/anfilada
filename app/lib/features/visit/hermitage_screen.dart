@@ -85,7 +85,7 @@ class _CourseCard extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              gradient: AppGradients.palace,
+              color: AppColors.palaceGreenDark,
               // The cover painting, darkened so the title stays readable.
               image: course.cover == null
                   ? null

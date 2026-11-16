@@ -77,7 +77,7 @@ class _XpChip extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       child: CurrencyChip(
-        icon: Icons.star,
+        icon: Icons.star_rounded,
         amount: profile.xp,
         label: AppL10n.of(context).commonXp,
       ),
@@ -299,8 +299,8 @@ class _RouteMarker extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: done ? AppGradients.palace : AppGradients.gilded,
+              borderRadius: AppRadius.button,
+              color: done ? AppColors.palaceGreen : AppColors.palaceGold,
               border: Border.all(color: AppColors.card, width: 3),
               boxShadow: AppShadows.card,
             ),

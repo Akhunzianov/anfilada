@@ -90,7 +90,8 @@ Future<void> closeMission(
 }
 
 Future<void> press(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
+  await Scrollable.ensureVisible(tester.element(finder), alignment: .5);
+  await tester.pumpAndSettle();
   await tester.runAsync(() async {
     await tester.tap(finder);
     await Future<void>.delayed(const Duration(milliseconds: 30));
@@ -147,6 +148,7 @@ void main() {
     });
     await tester.pumpAndSettle();
     expect(find.text('Museum detective seal'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Play again'), 150);
     await press(tester, find.text('Play again'));
     expect(find.text('A clue in the hand'), findsOneWidget);
     expect(container.read(missionProgressProvider(id)).requireValue.completed,

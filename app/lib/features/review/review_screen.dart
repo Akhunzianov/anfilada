@@ -20,7 +20,8 @@ class ReviewScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.reviewTitle), actions: [
-        IconButton(tooltip: l10n.activityCopyTitle,
+        IconButton(
+            tooltip: l10n.activityCopyTitle,
             icon: const Icon(Icons.brush_outlined),
             onPressed: () => context.push('/review/copy')),
       ]),

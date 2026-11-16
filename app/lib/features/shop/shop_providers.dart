@@ -4,22 +4,31 @@ import '../../core/api_client.dart';
 import '../../core/models.dart';
 import '../../core/outbox.dart';
 import '../../core/providers.dart';
+import '../../core/progress_sync.dart';
+import '../expeditions/game_controller.dart';
 
 final shopProvider = FutureProvider<ShopState>(
   (ref) => ref.watch(apiClientProvider).getShop(),
 );
 
-enum ShopOutcome { done, notEnoughCoins, failed }
+enum ShopOutcome { done, notEnoughCoins, levelRequired, failed }
 
 /// The shop is used at home, not inside the museum, so unlike check-ins it talks to the
 /// server directly rather than through the outbox.
 final buyItemProvider = Provider<Future<ShopOutcome> Function(String)>(
   (ref) => (item) async {
+    final owner = ref.read(progressOwnerProvider);
     try {
-      await ref
+      final purchased = await ref
           .read(apiClientProvider)
           .buyItem(item, idempotencyKey: Outbox.newIdempotencyKey());
+      if (owner == ref.read(progressOwnerProvider)) {
+        await ref
+            .read(adventureGameProvider.notifier)
+            .cacheWallet(purchased.coins);
+      }
     } on ApiException catch (e) {
+      if (e.code == 'level_required') return ShopOutcome.levelRequired;
       return e.code == 'insufficient_coins'
           ? ShopOutcome.notEnoughCoins
           : ShopOutcome.failed;

@@ -25,6 +25,8 @@ class EventKind(enum.StrEnum):
     DUEL_PLAYED = "duel_played"
     SHOP_PURCHASE = "shop_purchase"
     CORRECTION = "correction"
+    ADVENTURE_TASK = "adventure_task"
+    CHALLENGE_BONUS = "challenge_bonus"
 
 
 class LedgerEntry(Base, TimestampMixin):

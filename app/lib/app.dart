@@ -55,6 +55,8 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
       title: 'Anfilada',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
+      darkTheme: buildAppTheme(brightness: Brightness.dark),
+      themeMode: ref.watch(themeModeProvider),
       routerConfig: _router,
       locale: Locale(locale),
       supportedLocales: AppL10n.supportedLocales,

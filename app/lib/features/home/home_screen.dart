@@ -90,7 +90,7 @@ class _HermitageCard extends ConsumerWidget {
       decoration: BoxDecoration(
         borderRadius: AppRadius.all,
         boxShadow: AppShadows.floating,
-        gradient: AppGradients.gilded,
+        color: AppColors.palaceGold,
         image: cover == null
             ? null
             : DecorationImage(
@@ -147,7 +147,7 @@ class _HermitageCard extends ConsumerWidget {
                   height: 48,
                   decoration: const BoxDecoration(
                     color: AppColors.palaceGold,
-                    shape: BoxShape.circle,
+                    shape: BoxShape.rectangle,
                   ),
                   child: const Icon(Icons.arrow_forward_rounded,
                       color: AppColors.ink),

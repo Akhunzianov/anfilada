@@ -41,10 +41,12 @@ class Outbox {
 
   Future<void> _save() {
     final snapshot = jsonEncode([
-      for (final event in _pending) {
-        ...event.toJson(), 'mode': event.mode.name,
-        'hall_slug': event.hallSlug,
-      }
+      for (final event in _pending)
+        {
+          ...event.toJson(),
+          'mode': event.mode.name,
+          'hall_slug': event.hallSlug,
+        }
     ]);
     final store = preferences;
     return _writes = _writes.catchError((Object _) {}).then((_) async {
@@ -114,7 +116,8 @@ class Outbox {
   ///
   /// Returns how many were accepted, and the rejected events so the UI can tell the
   /// user — a wrong answer given offline is only discovered here.
-  Future<FlushResult> flush() => _flushing ??= _flush().whenComplete(() => _flushing = null);
+  Future<FlushResult> flush() =>
+      _flushing ??= _flush().whenComplete(() => _flushing = null);
 
   Future<FlushResult> _flush() async {
     await _save();

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../core/models.dart';
 import 'tokens.dart';
+import 'game_symbols.dart';
+import 'story_widgets.dart';
+import '../features/pixel_trial/pixel_art.dart';
 
 /// Shared widget kit. Every other slice builds screens out of these so that five
 /// people who are new to Flutter are not each inventing their own layout.
@@ -16,9 +19,14 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        borderRadius: AppRadius.all,
-        boxShadow: AppShadows.card,
+      decoration: BoxDecoration(
+        border: Border.all(
+            color: Theme.of(context).colorScheme.outlineVariant, width: 2),
+        boxShadow: [
+          BoxShadow(
+              color: Theme.of(context).colorScheme.outlineVariant,
+              offset: const Offset(3, 3))
+        ],
       ),
       child: Card(
         clipBehavior: Clip.antiAlias,
@@ -44,72 +52,20 @@ class GradientHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: AppGradients.palace,
-        borderRadius: AppRadius.all,
-        boxShadow: AppShadows.floating,
-      ),
-      child: ClipRRect(
-        borderRadius: AppRadius.all,
-        child: Stack(
-          children: [
-            const Positioned(
-              top: -70,
-              right: -50,
-              child: _Glow(size: 200, color: AppColors.palaceGold, alpha: 0.28),
-            ),
-            const Positioned(
-              bottom: -90,
-              left: -40,
-              child: _Glow(size: 180, color: AppColors.card, alpha: 0.07),
-            ),
-            Material(
-              type: MaterialType.transparency,
-              child: InkWell(
+    return PixelRoom(
+        dark: true,
+        child: Material(
+            color: Colors.transparent,
+            child: InkWell(
                 onTap: onTap,
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: DefaultTextStyle.merge(
-                    style: const TextStyle(color: AppColors.card),
-                    child: IconTheme.merge(
-                      data: const IconThemeData(color: AppColors.goldLight),
-                      child: child,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A soft round light that fades out to its edge.
-class _Glow extends StatelessWidget {
-  const _Glow({required this.size, required this.color, required this.alpha});
-
-  final double size;
-  final Color color;
-  final double alpha;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            color.withValues(alpha: alpha),
-            color.withValues(alpha: 0),
-          ],
-        ),
-      ),
-    );
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: DefaultTextStyle.merge(
+                        style: const TextStyle(color: AppColors.card),
+                        child: IconTheme.merge(
+                            data:
+                                const IconThemeData(color: AppColors.goldLight),
+                            child: child))))));
   }
 }
 
@@ -133,7 +89,7 @@ class IconBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        shape: BoxShape.circle,
+        borderRadius: AppRadius.button,
       ),
       child: Icon(icon, color: color, size: size * 0.5),
     );
@@ -224,7 +180,7 @@ class CurrencyChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: AppColors.palaceGold),
+          GameIcon(icon, size: 20),
           const SizedBox(width: AppSpacing.xs),
           Text('$amount', style: Theme.of(context).textTheme.labelLarge),
         ],
@@ -293,32 +249,20 @@ class UnverifiedContentBanner extends StatelessWidget {
   }
 }
 
-/// Vasily, wearing whatever outfit is equipped. The illustrations are rendered from
-/// assets/vasily/src/vasily.svg by tools/render_vasily.py; an unknown skin falls back
-/// to Vasily without an outfit.
+/// The native pixel mascot with the currently equipped outfit.
 class VasilyAvatar extends StatelessWidget {
   const VasilyAvatar({required this.skin, required this.size, super.key});
 
   final String skin;
   final double size;
 
-  static const Map<String, String> outfits = {
-    'vasily.bow': 'bow',
-    'vasily.top_hat': 'top_hat',
-    'vasily.crown': 'crown',
-  };
-
   @override
   Widget build(BuildContext context) {
-    final outfit = outfits[skin] ?? 'default';
-    return Image.asset(
-      'assets/vasily/$outfit.png',
-      width: size * 1.3,
-      height: size * 1.5,
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-      excludeFromSemantics: true,
-    );
+    final extent = size < 44 ? 64.0 : size * 1.5;
+    return SizedBox(
+        width: extent,
+        height: extent,
+        child: StoryVasily(skin: skin, size: extent));
   }
 }
 
@@ -558,7 +502,7 @@ class ModeCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: filled ? null : AppColors.card,
-        gradient: filled ? AppGradients.accent(accent) : null,
+        gradient: null,
         borderRadius: AppRadius.all,
         boxShadow: filled
             ? [
@@ -644,7 +588,7 @@ class _ModeBadge extends StatelessWidget {
       height: 56,
       decoration: BoxDecoration(
         color: filled ? AppColors.card.withValues(alpha: 0.18) : null,
-        gradient: filled ? null : AppGradients.accent(accent),
+        gradient: null,
         borderRadius: AppRadius.button,
         boxShadow: filled
             ? null
@@ -680,7 +624,7 @@ class _Arrow extends StatelessWidget {
         color: filled
             ? AppColors.card.withValues(alpha: 0.18)
             : accent.withValues(alpha: 0.1),
-        shape: BoxShape.circle,
+        borderRadius: AppRadius.button,
       ),
       child: Icon(
         Icons.arrow_forward_rounded,
@@ -781,7 +725,7 @@ class _SpeechBubble extends StatelessWidget {
           topLeft: AppRadius.card,
           topRight: AppRadius.card,
           bottomRight: AppRadius.card,
-          bottomLeft: Radius.circular(AppSpacing.xs),
+          bottomLeft: Radius.zero,
         ),
       ),
       child: Text(

@@ -1,3 +1,4 @@
+import '../../../design/game_symbols.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -356,8 +357,7 @@ class _TerritoryOutcome extends StatelessWidget {
     final l10n = AppL10n.of(context);
     return GradientHeader(
         child: Column(children: [
-      const Icon(Icons.emoji_events,
-          color: AppColors.palaceGold, size: AppSpacing.xl),
+      const GameIcon(Icons.emoji_events_rounded, size: AppSpacing.xl),
       Text(
           myScore > rivalScore
               ? l10n.territoryWon

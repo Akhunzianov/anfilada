@@ -35,6 +35,46 @@ Map<String, Object?> _card(String id, String hall, int year) => {
 /// A small, stable content bundle so tests do not depend on the real content, which
 /// changes as it is researched and verified.
 BundledContent fixtureContent() => BundledContent({
+      'stories': [
+        for (final location in ['museum', 'home'])
+          {
+            'id': 'hermitage.$location',
+            'museum_id': 'hermitage',
+            'museum_name': {'ru': 'Эрмитаж', 'en': 'The Hermitage'},
+            'version': 1,
+            'location': location,
+            'course_slug': 'demo.course',
+            'starting_hall': '254',
+            'title': _both('Fixture adventure'),
+            'steps': [
+              {
+                'id': 'intro',
+                'kind': 'introduction',
+                'title': _both('Welcome'),
+                'text': _both('Fixture introduction.'),
+                'discovery': _both('Ready.'),
+                'action': _both('Start')
+              },
+              {
+                'id': 'clue',
+                'kind': 'quest',
+                'quest_id': 'find-the-crab',
+                'title': _both('A clue'),
+                'text': _both('Fixture clue.'),
+                'discovery': _both('Found.'),
+                'action': _both('Continue')
+              },
+              {
+                'id': 'end',
+                'kind': 'ending',
+                'title': _both('Finished'),
+                'text': _both('Fixture ending.'),
+                'discovery': _both('Done.'),
+                'action': _both('Finish')
+              },
+            ],
+          }
+      ],
       'courses': [
         {
           'slug': 'demo.course',

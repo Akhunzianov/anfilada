@@ -31,6 +31,11 @@ def test_catalogue_lists_every_item_as_not_owned(
         "vasily.bow",
         "vasily.top_hat",
         "vasily.crown",
+        "vasily.scarf",
+        "vasily.beret",
+        "vasily.detective",
+        "vasily.astronaut",
+        "vasily.royal",
     }
     assert not any(i["owned"] for i in body["items"])
     assert body["equipped"] == "vasily.default"

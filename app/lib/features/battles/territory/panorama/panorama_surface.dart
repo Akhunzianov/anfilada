@@ -142,27 +142,36 @@ class _PanoramaSurfaceState extends State<PanoramaSurface> {
                                 delta.dy / constraints.maxHeight * 2)
                             .zoom(details.scale));
                       },
-                      child: Stack(fit: StackFit.expand, children: [Semantics(
-                          label: l10n.territoryPanoramaControls,
-                          image: true,
-                          child: RepaintBoundary(
-                              child: CustomPaint(
-                                  key: const ValueKey('panorama-surface'),
-                                  size: Size.infinite,
-                                  painter: _PanoramaPainter(
-                                      shader,
-                                      widget.image,
-                                      _camera,
-                                      widget.cubeAtlas)))),
+                      child: Stack(fit: StackFit.expand, children: [
+                        Semantics(
+                            label: l10n.territoryPanoramaControls,
+                            image: true,
+                            child: RepaintBoundary(
+                                child: CustomPaint(
+                                    key: const ValueKey('panorama-surface'),
+                                    size: Size.infinite,
+                                    painter: _PanoramaPainter(
+                                        shader,
+                                        widget.image,
+                                        _camera,
+                                        widget.cubeAtlas)))),
                         for (final exit in widget.exits)
                           if (_camera.project(exit.yaw, exit.pitch,
-                              constraints.maxWidth, constraints.maxHeight) case final position?)
-                            Positioned(left: (position.$1 - AppSpacing.lg).clamp(0, constraints.maxWidth - AppSpacing.xl * 1.5),
-                                top: (position.$2 - AppSpacing.lg).clamp(0, constraints.maxHeight - AppSpacing.xl * 1.5),
+                                  constraints.maxWidth, constraints.maxHeight)
+                              case final position?)
+                            Positioned(
+                                left: (position.$1 - AppSpacing.lg).clamp(0,
+                                    constraints.maxWidth - AppSpacing.xl * 1.5),
+                                top: (position.$2 - AppSpacing.lg).clamp(
+                                    0,
+                                    constraints.maxHeight -
+                                        AppSpacing.xl * 1.5),
                                 child: IconButton.filled(
                                   tooltip: l10n.territoryPanoramaMove,
                                   icon: const Icon(Icons.arrow_upward),
-                                  onPressed: widget.onMove == null ? null : () => widget.onMove!(exit.target),
+                                  onPressed: widget.onMove == null
+                                      ? null
+                                      : () => widget.onMove!(exit.target),
                                 )),
                       ])));
             }));

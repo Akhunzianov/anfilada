@@ -16,10 +16,17 @@ class BundledContent {
   static const String bundlePath = 'assets/content.json';
 
   List<Map<String, Object?>> get missionDocuments => _list(_json, 'missions');
+  List<Map<String, Object?>> get storyDocuments => _list(_json, 'stories');
+  Map<String, Object?> get expeditionDocument =>
+      _json['expeditions'] as Map<String, Object?>? ?? const {};
   Map<String, Object?> get studioDocument =>
       _json['studio'] as Map<String, Object?>;
   Map<String, Object?> get panoramaDocument =>
       _json['panoramas']! as Map<String, Object?>;
+  Map<String, Object?>? panoramaFor(String museumId) {
+    final collections = _json['panorama_collections'] as Map<String, Object?>?;
+    return collections?[museumId] as Map<String, Object?>?;
+  }
 
   Map<String, Object?> get territoryDocument =>
       _json['territory'] as Map<String, Object?>;

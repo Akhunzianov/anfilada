@@ -1,3 +1,4 @@
+import '../../../../design/game_symbols.dart';
 import 'dart:ui' as ui;
 import 'dart:math' as math;
 
@@ -126,7 +127,7 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
           ] else if (game != null && game.finished && !_exploring) ...[
             AppCard(
                 child: Column(children: [
-              const Icon(Icons.emoji_events, color: AppColors.palaceGold),
+              const GameIcon(Icons.emoji_events_rounded),
               Text(l10n.territoryPanoramaCompleted,
                   style: Theme.of(context).textTheme.headlineSmall),
               Text('${game.correct} / ${game.deck.length}',

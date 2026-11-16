@@ -81,10 +81,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Bow'), findsOneWidget);
-    expect(find.text('Top hat'), findsOneWidget);
-    expect(find.text('Crown'), findsOneWidget);
+    for (final name in ['Wearing', 'Bow', 'Top hat', 'Crown']) {
+      await tester.scrollUntilVisible(find.text(name), 180);
+      expect(find.text(name), findsOneWidget);
+    }
     expect(find.text('Buy for 40'), findsOneWidget);
-    expect(find.text('Wearing'), findsOneWidget);
   });
 }

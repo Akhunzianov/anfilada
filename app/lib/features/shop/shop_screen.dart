@@ -1,11 +1,15 @@
+import '../../design/game_symbols.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
+import '../../design/theme_switch.dart';
 import '../../l10n/app_localizations.dart';
 import 'shop_providers.dart';
+import '../../core/providers.dart';
+import '../expeditions/game_controller.dart';
 
 const String _defaultSkin = 'vasily.default';
 
@@ -28,17 +32,7 @@ class ShopScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.shopTitle),
-        actions: [
-          if (shop.valueOrNull case final data?)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: CurrencyChip(
-                icon: Icons.monetization_on,
-                amount: data.coins,
-                label: l10n.commonCoins,
-              ),
-            ),
-        ],
+        actions: const [AppThemeSwitch()],
       ),
       body: shop.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -47,21 +41,34 @@ class ShopScreen extends ConsumerWidget {
           retryLabel: l10n.commonRetry,
           onRetry: () => ref.invalidate(shopProvider),
         ),
-        data: (data) => ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          children: [
-            Center(child: VasilyAvatar(skin: data.equipped, size: 72)),
-            const SizedBox(height: AppSpacing.lg),
-            _ItemTile(
-              item: const ShopItem(slug: _defaultSkin, price: 0, owned: true),
-              equipped: data.equipped == _defaultSkin,
-            ),
-            for (final item in data.items) ...[
-              const SizedBox(height: AppSpacing.sm),
-              _ItemTile(item: item, equipped: data.equipped == item.slug),
-            ],
-          ],
-        ),
+        data: (data) => Center(
+            child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: ListView(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  children: [
+                    Center(
+                        child: CurrencyChip(
+                            icon: Icons.monetization_on_rounded,
+                            amount: data.coins,
+                            label: l10n.commonCoins)),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(l10n.expShopHint),
+                    const SizedBox(height: AppSpacing.md),
+                    Center(child: VasilyAvatar(skin: data.equipped, size: 144)),
+                    const SizedBox(height: AppSpacing.lg),
+                    _ItemTile(
+                      item: const ShopItem(
+                          slug: _defaultSkin, price: 0, owned: true),
+                      equipped: data.equipped == _defaultSkin,
+                    ),
+                    for (final item in data.items) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      _ItemTile(
+                          item: item, equipped: data.equipped == item.slug),
+                    ],
+                  ],
+                ))),
       ),
     );
   }
@@ -83,6 +90,7 @@ class _ItemTile extends ConsumerWidget {
       ShopOutcome.done => null,
       ShopOutcome.notEnoughCoins => l10n.shopNotEnoughCoins,
       ShopOutcome.failed => l10n.shopFailed,
+      ShopOutcome.levelRequired => l10n.expUnlocks,
     };
     if (message == null) return;
     messenger
@@ -93,6 +101,15 @@ class _ItemTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
+    final catalogue = ref.watch(adventureCatalogueProvider);
+    final data = catalogue.items
+        .where((entry) => entry['slug'] == item.slug)
+        .firstOrNull;
+    final requiredLevel = data?['level'] as int? ?? 1;
+    final level = (ref.watch(profileProvider).valueOrNull?.xp ?? 0) ~/ 100 + 1;
+    final name = data == null
+        ? _itemName(l10n, item.slug)
+        : catalogue.text(data['name'], ref.watch(localeProvider));
     final String label;
     if (equipped) {
       label = l10n.shopEquipped;
@@ -102,28 +119,28 @@ class _ItemTile extends ConsumerWidget {
       label = l10n.shopBuy(item.price);
     }
     return AppCard(
-      child: Row(
-        children: [
-          VasilyAvatar(skin: item.slug, size: 32),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Text(
-              _itemName(l10n, item.slug),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
-          if (item.owned)
-            OutlinedButton(
-              onPressed: equipped ? null : () => _act(context, ref),
-              child: Text(label),
-            )
-          else
-            FilledButton(
-              onPressed: () => _act(context, ref),
-              child: Text(label),
-            ),
-        ],
-      ),
-    );
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        VasilyAvatar(skin: item.slug, size: 44),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+            child: Text(name, style: Theme.of(context).textTheme.titleLarge))
+      ]),
+      if (requiredLevel > 1 && !item.owned)
+        Text('${l10n.expLevel} $requiredLevel'),
+      const SizedBox(height: AppSpacing.md),
+      if (item.owned)
+        OutlinedButton(
+            onPressed: equipped ? null : () => _act(context, ref),
+            child: Text(label))
+      else
+        FilledButton.icon(
+            icon: const GameIcon(Icons.monetization_on_rounded),
+            onPressed: !item.owned && level < requiredLevel
+                ? null
+                : () => _act(context, ref),
+            label: Text(label)),
+    ]));
   }
 }

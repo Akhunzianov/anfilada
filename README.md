@@ -21,6 +21,12 @@ docs/       ADRs, agent guides, demo script
 
 ## Getting started
 
+The app now opens with **At the museum / At home**, followed directly by a guided
+story. You can play both first chapters without a server or an account. Exit the
+story to reach the profile, wardrobe and optional standalone activities. See
+[`docs/demo-script.md`](docs/demo-script.md) for the current presentation sequence and
+[`ADR 0013`](docs/adr/0013-story-first-experience.md) for the navigation/progress rules.
+
 ### One-time: prerequisites
 
 You need **uv** (Python), **Docker**, and the **Flutter SDK**. Flutter is not in apt in a
@@ -33,7 +39,7 @@ exec $SHELL
 flutter --version        # expect 3.47.x or newer
 ```
 
-The app is developed against **Flutter 3.47.5 / Dart 3.13.4**. Older versions will fail
+The app requires **Flutter 3.47.7 or newer**. Older versions will fail
 to compile: the code uses `Color.withValues()` and `CardThemeData`, which are recent.
 
 `flutter doctor` will complain about Android, Chrome and Linux desktop. You do not need
@@ -88,6 +94,12 @@ To point the app at a real backend, pass
 `--dart-define=ANFILADA_SERVER=http://localhost:8000` to `flutter run` or the build
 command. On the Android emulator the host is `10.0.2.2`, not `localhost`.
 
+## What we are building
+
+[`docs/prd.md`](docs/prd.md) is the product definition: the core loop, what is in scope,
+what we have explicitly declined, and the open questions. Read it before proposing a
+feature. The architecture decisions behind it are in [`docs/adr/`](docs/adr/).
+
 ## How the work is divided
 
 Six vertical slices, one owner each, every slice spanning app and backend so nobody is
@@ -108,3 +120,37 @@ blocked and everybody has code they can defend. The table is in
 Demos every 2–3 weeks are the deliverable. [`docs/demo-script.md`](docs/demo-script.md)
 defines what must be clickable next; rehearse it against a release build with the server
 switched off.
+
+### Museum expeditions and rewards
+
+The museum adventure now starts with Vasily choosing an interest, current room and
+visit length. Field tasks keep painting previews off the phone. Home adds battles,
+curation and colour mixing, with a separate daily adventure. See
+[the expedition demo](docs/expeditions-demo.md) and
+[the reward and offline design](docs/adr/0014-field-expeditions-and-rewards.md).
+
+The [expanded adventure catalogue](docs/new-adventure-content.md) includes a connected
+five-clue postcard case in both modes, a three-puzzle **What changed?** home chapter,
+a discovery notebook and museum visit postcards. Museum guidance supports saved
+detours and resuming the original visit. Notebook entries open the whole artwork and
+reward-free practice. See the [playtest script](docs/playtest-guided-adventure.md).
+
+After solving a level, Vasily shares a related fact in a collapsible panel. The
+[current set of 20 bilingual facts](docs/vasily-facts.md) covers all 57 task IDs,
+with expandable museum-source attribution and no extra reward or required action.
+
+[Connected adventures](docs/connected-adventures.md) add an evolving case board,
+two guided opening leads, museum-to-home epilogues, Vasily's collection room and
+anonymous friend puzzles. Friend links require a reachable website for other devices;
+the local preview is not public hosting.
+
+### Local web preview
+
+Build in `app/` with `flutter build web --release --no-web-resources-cdn`, then run
+`python3 tools/preview_web.py` from the repository root. Open
+<http://127.0.0.1:8099/>. This loopback-only helper disables stale preview caching;
+refresh after a rebuild. A build without `ANFILADA_SERVER` uses the demo client.
+
+Personal postcards, short adventures, Vasily’s theories, optional local narration and room arrangement: [try them](docs/personal-adventures.md).
+
+The reference postcard case now connects earned clues to the next dialogue and an animated reveal. See [developer review](docs/connected-case-review.md) and the [prepared playtest](docs/playtest-guided-adventure.md).

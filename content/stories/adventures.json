@@ -1,0 +1,626 @@
+[
+  {
+    "location": "museum",
+    "title": {
+      "ru": "Дело о пропавших заметках",
+      "en": "The missing notes"
+    },
+    "steps": [
+      {
+        "id": "invitation",
+        "kind": "introduction",
+        "title": {
+          "ru": "Мой блокнот попал в переделку",
+          "en": "My notebook is in a pickle"
+        },
+        "text": {
+          "ru": "Я Василий, хранитель самых любопытных мелочей. Перепутал свои заметки — помоги восстановить три страницы! Начнём в зале 249. Это наша выдуманная история; картины и открытия — настоящие.",
+          "en": "I’m Vasily, keeper of curious little details. I mixed up my notes! Help me recover three pages. We’ll start in room 249. Our story is make-believe; the paintings and discoveries are real."
+        },
+        "action": {
+          "ru": "Искать первую улику",
+          "en": "Find the first clue"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        }
+      },
+      {
+        "id": "breakfast",
+        "kind": "quest",
+        "title": {
+          "ru": "Кто-то забыл завтрак",
+          "en": "An abandoned breakfast"
+        },
+        "text": {
+          "ru": "Первая страница пахнет завтраком. Найди картину с крабом в зале 249 и присмотрись к столу.",
+          "en": "The first page smells like breakfast. Find the painting with a crab in room 249 and take a closer look at the table."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        },
+        "quest_id": "crab-for-breakfast"
+      },
+      {
+        "id": "cap",
+        "kind": "quest",
+        "title": {
+          "ru": "Человек в красном колпаке",
+          "en": "The man in the red cap"
+        },
+        "text": {
+          "ru": "Первая заметка на месте! В том же зале найди весёлого человека рядом со спящей женщиной. Кажется, у него что-то в руке…",
+          "en": "One note recovered! In the same room, find a cheerful man beside a sleeping woman. There seems to be something in his hand…"
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        },
+        "quest_id": "man-in-the-red-cap"
+      },
+      {
+        "id": "floor",
+        "kind": "quest",
+        "title": {
+          "ru": "Улика на клетчатом полу",
+          "en": "A clue on a chequered floor"
+        },
+        "text": {
+          "ru": "Осталась одна страница. Не уходи из зала 249: найди картину с полом, похожим на шахматную доску.",
+          "en": "One page left. Stay in room 249 and find a painting with a floor that looks like a chessboard."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        },
+        "quest_id": "the-chessboard-floor"
+      },
+      {
+        "id": "seal",
+        "kind": "lock",
+        "title": {
+          "ru": "Порядок восстановлен",
+          "en": "Put the notes in order"
+        },
+        "text": {
+          "ru": "Теперь закроем блокнот: нажми на три найденные картины в том порядке, в котором мы их рассматривали.",
+          "en": "Let’s close the notebook: choose the three paintings in the order we explored them."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Все страницы на месте. Ты замечаешь то, мимо чего я чуть не прошёл!",
+          "en": "Every page is back. You notice things I nearly walked straight past!"
+        }
+      },
+      {
+        "id": "notebook-fragments",
+        "kind": "mosaic",
+        "title": {
+          "ru": "Страница рассыпалась",
+          "en": "A page in pieces"
+        },
+        "text": {
+          "ru": "Василий рассыпал картинку из блокнота. Коснись двух фрагментов, чтобы поменять их местами. Это игра с копией: настоящую картину трогать не нужно.",
+          "en": "Vasily scrambled a notebook picture. Tap two pieces to swap them. This is a game with a copy: you do not need to touch the real painting."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Картинка снова целая! Можно вернуться взглядом к настоящим картинам.",
+          "en": "The picture is whole again! Time to look up at the real paintings."
+        },
+        "interaction": {
+          "labels": [
+            {
+              "ru": "Верх слева",
+              "en": "Top left"
+            },
+            {
+              "ru": "Верх справа",
+              "en": "Top right"
+            },
+            {
+              "ru": "Низ слева",
+              "en": "Bottom left"
+            },
+            {
+              "ru": "Низ справа",
+              "en": "Bottom right"
+            }
+          ],
+          "solution": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "initial": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "picture_quest_id": "crab-for-breakfast"
+        }
+      },
+      {
+        "id": "notebook-order",
+        "kind": "order",
+        "title": {
+          "ru": "Перепутанные заметки",
+          "en": "Mixed-up notes"
+        },
+        "text": {
+          "ru": "Поставь заметки в том порядке, в котором мы их собирали. Перетаскивай строки или используй кнопки вверх и вниз.",
+          "en": "Put the notes in the order we collected them. Drag the rows or use the up and down buttons."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Теперь у нашего выдуманного расследования есть начало, середина и конец.",
+          "en": "Our make-believe investigation now has a beginning, middle and end."
+        },
+        "interaction": {
+          "labels": [
+            {
+              "ru": "Завтрак с крабом",
+              "en": "Breakfast with a crab"
+            },
+            {
+              "ru": "Человек в красном колпаке",
+              "en": "The man in the red cap"
+            },
+            {
+              "ru": "Улика на клетчатом полу",
+              "en": "A clue on the chequered floor"
+            }
+          ],
+          "solution": [
+            0,
+            1,
+            2
+          ],
+          "initial": [
+            2,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "notebook-signal",
+        "kind": "pattern",
+        "title": {
+          "ru": "Секретный сигнал Василия",
+          "en": "Vasily’s secret signal"
+        },
+        "text": {
+          "ru": "Запомни порядок значков на выдуманной печати Василия, затем повтори его. Не спеши — таймера нет.",
+          "en": "Remember the symbols on Vasily’s make-believe seal, then repeat them. Take your time: there is no timer."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Сигнал принят! Новые страницы можно положить в блокнот.",
+          "en": "Signal received! The new pages can go in the notebook."
+        },
+        "interaction": {
+          "labels": [
+            {
+              "ru": "Лапа",
+              "en": "Paw"
+            },
+            {
+              "ru": "Ключ",
+              "en": "Key"
+            },
+            {
+              "ru": "Звезда",
+              "en": "Star"
+            }
+          ],
+          "solution": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "initial": []
+        }
+      },
+      {
+        "id": "ending",
+        "kind": "ending",
+        "title": {
+          "ru": "Дело раскрыто!",
+          "en": "Case closed!"
+        },
+        "text": {
+          "ru": "Три картины, три открытия — и мой блокнот спасён. Спасибо, напарник. Теперь можно отдохнуть или вернуться к нашему приключению дома.",
+          "en": "Three paintings, three discoveries—and my notebook is saved. Thanks, partner. Take a break, or join me for a different adventure at home."
+        },
+        "action": {
+          "ru": "Сохранить мои открытия",
+          "en": "Keep my discoveries"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        }
+      }
+    ],
+    "id": "hermitage.museum",
+    "museum_id": "hermitage",
+    "museum_name": {
+      "ru": "Эрмитаж",
+      "en": "The Hermitage"
+    },
+    "version": 2,
+    "course_slug": "hermitage.dutch-golden-age",
+    "starting_hall": "249",
+    "previous_ending_step": 5
+  },
+  {
+    "location": "home",
+    "title": {
+      "ru": "Тайник Василия",
+      "en": "Vasily’s secret cabinet"
+    },
+    "steps": [
+      {
+        "id": "invitation",
+        "kind": "introduction",
+        "title": {
+          "ru": "У меня для тебя секрет",
+          "en": "I have a secret for you"
+        },
+        "text": {
+          "ru": "Я спрятал маленький тайник среди картин. Чтобы его открыть, понадобятся зоркие глаза, хорошая память и немного воображения. Устроимся поудобнее? Это наша выдуманная история — в музей идти не нужно.",
+          "en": "I hid a little secret among the paintings. We’ll need sharp eyes, a good memory and a little imagination to open it. Get comfortable! This is our make-believe adventure—you don’t need to visit the museum."
+        },
+        "action": {
+          "ru": "Открыть первую улику",
+          "en": "Uncover the first clue"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        }
+      },
+      {
+        "id": "panorama",
+        "kind": "panorama",
+        "quest_id": "the-tent-roof",
+        "title": {
+          "ru": "Первый ключ — над головой",
+          "en": "The first key is overhead"
+        },
+        "text": {
+          "ru": "Заглянем в зал 249, не выходя из дома. Поверни панораму вверх: необычный потолок подскажет, где начинается наше дело.",
+          "en": "Let’s visit room 249 from home. Look up in the panorama: the unusual ceiling is our first clue."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Теперь мы знаем, где искать тайник. Дальше — ближе к картинам!",
+          "en": "Now we know where to look for the cabinet. Let’s get closer to the paintings!"
+        },
+        "fallback": {
+          "ru": "Подсказка для продолжения: потолок напоминает шатёр.",
+          "en": "A clue so you can continue: the ceiling resembles a tent."
+        }
+      },
+      {
+        "id": "glove",
+        "kind": "spot",
+        "title": {
+          "ru": "Кое-что в руке",
+          "en": "Something in his hand"
+        },
+        "text": {
+          "ru": "Первую подсказку я оставил у этого господина. Найди перчатку прямо на картине — коснись её.",
+          "en": "I left the first clue with this gentleman. Find the glove in the painting and tap it."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Отличный глаз! Первая улика в нашем блокноте.",
+          "en": "Sharp eyes! Our first clue is in the notebook."
+        },
+        "mission_id": "vasily-seal",
+        "mission_step": 0
+      },
+      {
+        "id": "memory",
+        "kind": "memory",
+        "title": {
+          "ru": "Мои лапы всё перепутали",
+          "en": "My paws mixed everything up"
+        },
+        "text": {
+          "ru": "Я разложил фрагменты картины парами и нечаянно перевернул карточки. Поможешь найти все пары? Спешить некуда.",
+          "en": "I paired up the painting fragments, then accidentally turned the cards over. Help me find every pair. There’s no hurry."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Каждая пара нашлась. Ни одна деталь от тебя не спрячется!",
+          "en": "Every pair found. No detail escapes you!"
+        },
+        "mission_id": "vasily-memory",
+        "mission_step": 0
+      },
+      {
+        "id": "restore",
+        "kind": "restore",
+        "title": {
+          "ru": "Картина вверх тормашками",
+          "en": "A mixed-up picture"
+        },
+        "text": {
+          "ru": "Пока я искал тайник, перепутал полоски другой картины. Поменяй их местами и верни всё на свои места.",
+          "en": "While looking for the cabinet I mixed up another painting. Swap its strips and put everything back."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Картина снова целая. У тайника появился ещё один ключ!",
+          "en": "The painting is whole again. Another key to our cabinet!"
+        },
+        "mission_id": "vasily-seal",
+        "mission_step": 1
+      },
+      {
+        "id": "music",
+        "kind": "quest",
+        "title": {
+          "ru": "Услышать картину",
+          "en": "Hear a painting"
+        },
+        "text": {
+          "ru": "Последняя подсказка спряталась у музыканта. Смотри внимательно: картина молчит, но его руки всё расскажут.",
+          "en": "The musician has our last clue. Look closely: the painting is silent, but his hands tell a story."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        },
+        "quest_id": "the-feathered-musician"
+      },
+      {
+        "id": "sketch",
+        "kind": "sketch",
+        "title": {
+          "ru": "Оставь свой след",
+          "en": "Leave your mark"
+        },
+        "text": {
+          "ru": "Прежде чем открыть тайник, нарисуй для моего блокнота маленький знак: лапу, звезду или что придумаешь. Рисовать идеально совсем не нужно.",
+          "en": "Before we open the cabinet, draw a little sign for my notebook: a paw, a star, anything you imagine. It doesn’t have to be perfect."
+        },
+        "action": {
+          "ru": "Добавить мой рисунок",
+          "en": "Add my drawing"
+        },
+        "discovery": {
+          "ru": "Этот рисунок останется в нашем приключении на этом устройстве. Теперь тайник твой!",
+          "en": "Your drawing will stay with this adventure on this device. The cabinet is yours!"
+        }
+      },
+      {
+        "id": "home-puzzle",
+        "kind": "mosaic",
+        "title": {
+          "ru": "Картина-пазл",
+          "en": "Picture puzzle"
+        },
+        "text": {
+          "ru": "Собери картинку из четырёх фрагментов. Меняй их местами касаниями или перетаскиванием.",
+          "en": "Rebuild the picture from four pieces. Swap them by tapping or dragging."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Все фрагменты нашли своё место. Отличная работа реставрационной команды Василия!",
+          "en": "Every piece has found its place. Nice work from Vasily’s make-believe restoration team!"
+        },
+        "interaction": {
+          "labels": [
+            {
+              "ru": "Верх слева",
+              "en": "Top left"
+            },
+            {
+              "ru": "Верх справа",
+              "en": "Top right"
+            },
+            {
+              "ru": "Низ слева",
+              "en": "Bottom left"
+            },
+            {
+              "ru": "Низ справа",
+              "en": "Bottom right"
+            }
+          ],
+          "solution": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "initial": [
+            2,
+            3,
+            1,
+            0
+          ],
+          "picture_quest_id": "the-feathered-musician"
+        }
+      },
+      {
+        "id": "home-storyboard",
+        "kind": "order",
+        "title": {
+          "ru": "Как мы открыли тайник",
+          "en": "How we found the stash"
+        },
+        "text": {
+          "ru": "Собери короткий рассказ о нашем приключении: что было сначала, а что потом? Перемещай заметки.",
+          "en": "Make a short account of our adventure: what happened first, and what came later? Move the notes."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "История собрана. Теперь у тебя есть собственный короткий рассказ о приключении.",
+          "en": "The story is complete. You now have your own short account of the adventure."
+        },
+        "interaction": {
+          "labels": [
+            {
+              "ru": "Осмотреть потолок в панораме",
+              "en": "Explore the ceiling in the panorama"
+            },
+            {
+              "ru": "Найти перчатку",
+              "en": "Find the glove"
+            },
+            {
+              "ru": "Восстановить картину",
+              "en": "Restore the picture"
+            },
+            {
+              "ru": "Оставить свой рисунок",
+              "en": "Leave your drawing"
+            }
+          ],
+          "solution": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "initial": [
+            2,
+            0,
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "id": "home-signal",
+        "kind": "pattern",
+        "title": {
+          "ru": "Постучи как Василий",
+          "en": "Tap like Vasily"
+        },
+        "text": {
+          "ru": "У Василия новый секретный код. Запомни цепочку значков, спрячь подсказку и повтори её. Можно посмотреть ещё раз.",
+          "en": "Vasily has a new secret code. Remember the symbols, hide the clue and repeat them. You can look again."
+        },
+        "action": {
+          "ru": "Продолжить",
+          "en": "Continue"
+        },
+        "discovery": {
+          "ru": "Код совпал! Тайник получил ещё один секрет.",
+          "en": "The code matches! The stash has one more secret."
+        },
+        "interaction": {
+          "labels": [
+            {
+              "ru": "Лапа",
+              "en": "Paw"
+            },
+            {
+              "ru": "Ключ",
+              "en": "Key"
+            },
+            {
+              "ru": "Звезда",
+              "en": "Star"
+            }
+          ],
+          "solution": [
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "initial": []
+        }
+      },
+      {
+        "id": "ending",
+        "kind": "ending",
+        "title": {
+          "ru": "Добро пожаловать в команду",
+          "en": "Welcome to the team"
+        },
+        "text": {
+          "ru": "Секрет тайника? Внимание к мелочам! Ты нашёл улику, запомнил фрагменты, восстановил картину и оставил свой рисунок. Официально назначаю тебя моим напарником.",
+          "en": "The cabinet’s secret? Noticing little things! You found a clue, remembered fragments, restored a painting and left your drawing. You’re officially my partner."
+        },
+        "action": {
+          "ru": "Сохранить мои открытия",
+          "en": "Keep my discoveries"
+        },
+        "discovery": {
+          "ru": "",
+          "en": ""
+        }
+      }
+    ],
+    "id": "hermitage.home",
+    "museum_id": "hermitage",
+    "museum_name": {
+      "ru": "Эрмитаж",
+      "en": "The Hermitage"
+    },
+    "version": 2,
+    "course_slug": "hermitage.dutch-golden-age",
+    "panorama_room": "249",
+    "previous_ending_step": 7
+  }
+]

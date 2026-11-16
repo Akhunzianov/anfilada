@@ -218,7 +218,7 @@ class StudioLighting extends ConsumerWidget {
                         width: AppSpacing.md,
                         height: AppSpacing.md,
                         decoration: BoxDecoration(
-                            color: Color(color), shape: BoxShape.circle))
+                            color: Color(color), shape: BoxShape.rectangle))
                 ]))),
       const SizedBox(height: AppSpacing.md),
       Text(l10n.activityStudioBackdrop,

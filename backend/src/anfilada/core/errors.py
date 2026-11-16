@@ -83,3 +83,8 @@ class BattleCancelledError(ConflictError):
 
 class BattleAlreadyStartedError(ConflictError):
     code = "battle_already_started"
+
+
+class LevelRequiredError(DomainError):
+    code = "level_required"
+    status_code = 409

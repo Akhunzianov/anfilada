@@ -60,7 +60,9 @@ def build() -> dict[str, Any]:
     for course_file in sorted(CONTENT.glob("courses/**/course.yaml")):
         course = load(course_file)
         exercises_file = course_file.with_name("exercises.yaml")
-        course["exercises"] = load(exercises_file)["exercises"] if exercises_file.exists() else []
+        course["exercises"] = (
+            load(exercises_file)["exercises"] if exercises_file.exists() else []
+        )
         quests_file = course_file.with_name("quests.yaml")
         course["quests"] = load(quests_file)["quests"] if quests_file.exists() else []
         for picture in picture_objects(course):
@@ -85,8 +87,15 @@ def build() -> dict[str, Any]:
         "maps": maps,
         "missions": missions,
         "studio": studio,
+        "expeditions": load(CONTENT / "expeditions/catalogue.json"),
         "territory": territory,
         "panoramas": load(CONTENT / "panoramas/hermitage.json"),
+        "panorama_collections": {
+            doc["place"]: doc
+            for path in sorted(CONTENT.glob("panoramas/*.json"))
+            for doc in [load(path)]
+        },
+        "stories": load(CONTENT / "stories/adventures.json"),
     }
 
 
@@ -131,10 +140,13 @@ def main() -> int:
     if args.check:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         stale = current != text or any(
-            not dst.exists() or dst.read_bytes() != src.read_bytes() for src, dst in copies.items()
+            not dst.exists() or dst.read_bytes() != src.read_bytes()
+            for src, dst in copies.items()
         )
         if stale:
-            print("app content bundle is out of date; run this tool and commit the result")
+            print(
+                "app content bundle is out of date; run this tool and commit the result"
+            )
             return 1
         print("app content bundle is up to date")
         return 0

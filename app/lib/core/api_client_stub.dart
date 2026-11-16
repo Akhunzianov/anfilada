@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'api_client.dart';
 import 'bundled_content.dart';
 import 'models.dart';
+import 'adventure_api.dart';
+import '../features/expeditions/game_model.dart';
 
 /// Local demo client; production builds provide preferences to persist its state.
 ///
@@ -14,19 +16,25 @@ import 'models.dart';
 ///
 /// It stands in for the server, so it follows the server's rules: physical check-ins
 /// need the right answer, and XP is decided here, never by the caller.
-class StubApiClient implements ApiClient {
+class StubApiClient implements ApiClient, AdventureGameApi {
   StubApiClient({
     required BundledContent content,
     String Function()? locale,
     this.latency = Duration.zero,
     bool Function()? isOffline,
     this.preferences,
+    this.storageKey = 'anfilada.demo',
   })  : _content = content,
         _locale = locale ?? _russian,
         _isOffline = isOffline ?? _alwaysOnline {
-    final saved = preferences?.getString('anfilada.demo');
+    final saved = preferences?.getString(storageKey);
     if (saved == null) return;
     final data = jsonDecode(saved) as Map<String, Object?>;
+    _adventureEvents.addAll((data['adventure_events'] as List<Object?>? ?? [])
+        .cast<Map<String, Object?>>());
+    _adventureKeys.addAll(
+        (data['adventure_keys'] as Map<String, Object?>? ?? {})
+            .cast<String, String>());
     _displayName = data['name'] as String;
     _xp = data['xp'] as int;
     _coins = data['coins'] as int;
@@ -34,25 +42,34 @@ class StubApiClient implements ApiClient {
     _owned.addAll((data['owned'] as List<Object?>).cast<String>());
     _purchaseKeys.addAll((data['purchases'] as List<Object?>).cast<String>());
     _solvedQuests.addAll((data['quests'] as List<Object?>).cast<String>());
-    _processed.addAll((data['processed'] as Map<String, Object?>).cast<String, bool>());
+    _processed.addAll(
+        (data['processed'] as Map<String, Object?>).cast<String, bool>());
     for (final entry in (data['visits'] as Map<String, Object?>).entries) {
       _visits[entry.key] = VisitMode.values.byName(entry.value as String);
     }
   }
 
   final SharedPreferences? preferences;
+  final String storageKey;
   Future<void> _writes = Future.value();
 
   Future<void> _save() {
     final snapshot = jsonEncode({
-      'name': _displayName, 'xp': _xp, 'coins': _coins, 'equipped': _equipped,
-      'owned': _owned.toList(), 'purchases': _purchaseKeys.toList(),
-      'quests': _solvedQuests.toList(), 'processed': _processed,
+      'adventure_events': _adventureEvents,
+      'adventure_keys': _adventureKeys,
+      'name': _displayName,
+      'xp': _xp,
+      'coins': _coins,
+      'equipped': _equipped,
+      'owned': _owned.toList(),
+      'purchases': _purchaseKeys.toList(),
+      'quests': _solvedQuests.toList(),
+      'processed': _processed,
       'visits': _visits.map((key, value) => MapEntry(key, value.name)),
     });
     final store = preferences;
     return _writes = _writes.catchError((Object _) {}).then((_) async {
-      if (store != null && !await store.setString('anfilada.demo', snapshot)) {
+      if (store != null && !await store.setString(storageKey, snapshot)) {
         throw const ApiException('storage_failed');
       }
     });
@@ -69,6 +86,52 @@ class StubApiClient implements ApiClient {
 
   static String _russian() => 'ru';
   static bool _alwaysOnline() => false;
+
+  final List<Map<String, Object?>> _adventureEvents = [];
+  final Map<String, String> _adventureKeys = {};
+  @override
+  Future<Map<String, Object?>> getAdventureState() async => {
+        'events': [..._adventureEvents],
+        'xp': _xp,
+        'coins': _coins
+      };
+  @override
+  Future<Map<String, Object?>> syncAdventureEvents(
+      List<Map<String, Object?>> events) async {
+    if (_isOffline()) throw const ApiException('offline');
+    final catalogue = AdventureCatalogue(_content.expeditionDocument);
+    final results = <Map<String, Object?>>[];
+    for (final event in events) {
+      final key = event['idempotency_key']! as String;
+      final fingerprint =
+          '${event['task_id']}:${event['occurred_at']}:${event['answers']}';
+      final valid = validateAdventureEvent(catalogue, event, DateTime.now()) &&
+          ((catalogue.task(event['task_id']! as String)?['requires']
+                      as List<Object?>?) ??
+                  [])
+              .every((id) =>
+                  _adventureEvents.any((old) => old['task_id'] == id)) &&
+          (_adventureKeys[key] == null || _adventureKeys[key] == fingerprint);
+      if (valid && !_adventureKeys.containsKey(key)) {
+        _adventureKeys[key] = fingerprint;
+        final before = gameTotals(catalogue, _adventureEvents);
+        if (!_adventureEvents
+            .any((old) => activityKey(old) == activityKey(event))) {
+          _adventureEvents.add({
+            'task_id': event['task_id'],
+            'occurred_at': event['occurred_at']
+          });
+        }
+        final after = gameTotals(catalogue, _adventureEvents);
+        _xp += after.xp - before.xp;
+        _coins += after.coins - before.coins;
+      }
+      results.add(
+          {'idempotency_key': event['idempotency_key'], 'accepted': valid});
+    }
+    await _save();
+    return {'results': results, ...await getAdventureState()};
+  }
 
   final Random _random = Random();
 
@@ -92,11 +155,14 @@ class StubApiClient implements ApiClient {
   String _displayName = '';
 
   // Mirrors backend/src/anfilada/services/shop.py.
-  static const Map<String, int> _catalogue = {
-    'vasily.bow': 10,
-    'vasily.top_hat': 20,
-    'vasily.crown': 40,
-  };
+  Map<String, int> get _catalogue => {
+        'vasily.bow': 10,
+        'vasily.top_hat': 20,
+        'vasily.crown': 40,
+        for (final item
+            in AdventureCatalogue(_content.expeditionDocument).items)
+          item['slug']! as String: item['price']! as int,
+      };
   static const String _defaultSkin = 'vasily.default';
   final Set<String> _owned = {};
   final Set<String> _purchaseKeys = {};
@@ -270,6 +336,14 @@ class StubApiClient implements ApiClient {
     if (price == null) throw const ApiException('not_found', 404);
     if (_purchaseKeys.contains(idempotencyKey)) return _delayed(_shop);
     if (_owned.contains(item)) throw const ApiException('conflict', 409);
+    final requiredLevel = AdventureCatalogue(_content.expeditionDocument)
+            .items
+            .where((entry) => entry['slug'] == item)
+            .firstOrNull?['level'] as int? ??
+        1;
+    if (_xp ~/ 100 + 1 < requiredLevel) {
+      throw const ApiException('level_required', 409);
+    }
     if (_coins < price) throw const ApiException('insufficient_coins', 409);
     _purchaseKeys.add(idempotencyKey);
     _owned.add(item);

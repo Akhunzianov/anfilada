@@ -34,9 +34,21 @@
   "activityMissionMuseumHelp": "Find the work in its course hall and look closely. Use the reproduction to check; this task does not confirm a physical visit.",
   "activityMissionHomeHelp": "Every image is already in the app. Search, assemble and solve the case even without internet.",
   "activityMissionProgress": "Clues: {count} of 3",
-  "@activityMissionProgress": {"placeholders": {"count": {"type": "int"}}},
+  "@activityMissionProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "activityMissionStep": "Step {count} of 3",
-  "@activityMissionStep": {"placeholders": {"count": {"type": "int"}}},
+  "@activityMissionStep": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "commonAppName": "Anfilada",
   "commonRetry": "Try again",
   "commonLoading": "Loading…",
@@ -52,10 +64,23 @@
   "visitContinueCourse": "Continue",
   "visitHallsVisited": "{visited} of {total} halls",
   "@visitHallsVisited": {
-    "placeholders": { "visited": { "type": "int" }, "total": { "type": "int" } }
+    "placeholders": {
+      "visited": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "visitMinutes": "{minutes} min",
-  "@visitMinutes": { "placeholders": { "minutes": { "type": "int" } } },
+  "@visitMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "visitCheckIn": "Check in",
   "visitCheckInVirtual": "Visit virtually",
   "visitCheckInWrongAnswer": "That is not what this room looks like. Have another look.",
@@ -64,9 +89,21 @@
   "visitCheckedIn": "Checked in",
   "visitPendingSync": "Saved on this phone — waiting to sync",
   "visitSynced": "Synced check-ins: {count}",
-  "@visitSynced": { "placeholders": { "count": { "type": "int" } } },
+  "@visitSynced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "visitSyncRejected": "Check-ins not accepted, the answer did not match the room: {count}",
-  "@visitSyncRejected": { "placeholders": { "count": { "type": "int" } } },
+  "@visitSyncRejected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "visitSimulateNoSignal": "Demo: simulate no signal",
   "visitRestoreSignal": "Demo: restore signal",
   "visitGoToHalls": "Go to the halls",
@@ -78,7 +115,13 @@
   "commonUnverifiedContent": "This content has not been verified yet",
   "shopTitle": "Vasily's wardrobe",
   "shopBuy": "Buy for {price}",
-  "@shopBuy": { "placeholders": { "price": { "type": "int" } } },
+  "@shopBuy": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
   "shopEquip": "Wear",
   "shopEquipped": "Wearing",
   "shopNotEnoughCoins": "Not enough coins yet — visit more halls",
@@ -92,24 +135,72 @@
   "reviewIntro": "Cards come only from the halls you have visited. Missed ones come back until you get them.",
   "reviewEmpty": "Visit a hall to unlock its review cards",
   "reviewStart": "{count, plural, one {Start: 1 card} other {Start: {count} cards}}",
-  "@reviewStart": { "placeholders": { "count": { "type": "int" } } },
+  "@reviewStart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reviewCheck": "Check",
   "reviewCorrect": "Correct — {year}",
-  "@reviewCorrect": { "placeholders": { "year": { "type": "int" } } },
+  "@reviewCorrect": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "reviewWrong": "Not quite: it was {year}. This card will come back.",
-  "@reviewWrong": { "placeholders": { "year": { "type": "int" } } },
+  "@reviewWrong": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "reviewNext": "Next",
   "reviewProgress": "Learned: {learned} · Left: {left}",
-  "@reviewProgress": { "placeholders": { "learned": { "type": "int" }, "left": { "type": "int" } } },
+  "@reviewProgress": {
+    "placeholders": {
+      "learned": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
   "reviewDone": "Deck done! Cards learned: {count}",
-  "@reviewDone": { "placeholders": { "count": { "type": "int" } } },
+  "@reviewDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reviewAgain": "Again",
   "reviewScheduleCount": "Due now: {due} · In your collection: {total}",
-  "@reviewScheduleCount": { "placeholders": { "due": { "type": "int" }, "total": { "type": "int" } } },
+  "@reviewScheduleCount": {
+    "placeholders": {
+      "due": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reviewScheduleRules": "Correct answers return after 1, 3, 7, 14 and 30 days. Missed cards are repeated in this session, then return after 10 minutes.",
   "reviewCaughtUp": "All caught up! Let your memory rest.",
   "reviewNextDue": "Next review: {date}",
-  "@reviewNextDue": { "placeholders": { "date": { "type": "String" } } },
+  "@reviewNextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "reviewPractice": "Practise all cards",
   "reviewPracticeHint": "Extra practice keeps your review schedule unchanged.",
   "reviewScheduleSaved": "Your progress is saved on this device. Come back when the cards are due.",
@@ -123,7 +214,13 @@
   "mapNotVerified": "Hall positions on the map have not been checked yet.",
   "mapNotInCourse": "No course visits this hall yet.",
   "mapHallNumber": "Hall {number}",
-  "@mapHallNumber": { "placeholders": { "number": { "type": "String" } } },
+  "@mapHallNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "mapLegendVisited": "Visited",
   "mapLegendPending": "Waiting to sync",
   "mapLegendInCourse": "In a course",
@@ -131,7 +228,13 @@
   "homeTagline": "Petersburg's museums, played like a game",
   "homeWhereTo": "Where shall we go?",
   "homeVasilyGreeting": "Vasily: “Welcome to my palace, {name}. Do wipe your paws.”",
-  "@homeVasilyGreeting": { "placeholders": { "name": { "type": "String" } } },
+  "@homeVasilyGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeVasilyAsksName": "Vasily: “And who might you be? Introduce yourself.”",
   "homeIntroduceYourself": "Introduce yourself",
   "homeGamesTitle": "Games with Vasily",
@@ -146,15 +249,48 @@
   "questsHeroTitle": "Vasily's quests",
   "questsHeroSubtitle": "Help Vasily find the treasures hidden in his palace!",
   "questsProgress": "Solved {solved} of {total}",
-  "@questsProgress": { "placeholders": { "solved": { "type": "int" }, "total": { "type": "int" } } },
+  "@questsProgress": {
+    "placeholders": {
+      "solved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "questsHallSection": "Hall {number} · {title}",
-  "@questsHallSection": { "placeholders": { "number": { "type": "String" }, "title": { "type": "String" } } },
+  "@questsHallSection": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "questsForHall": "Quests in this hall: {solved}/{total}",
-  "@questsForHall": { "placeholders": { "solved": { "type": "int" }, "total": { "type": "int" } } },
+  "@questsForHall": {
+    "placeholders": {
+      "solved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "questsEmpty": "No quests here yet",
   "questTitle": "Quest",
   "questFindInHall": "This quest is in hall {number}. Go there and find the answer!",
-  "@questFindInHall": { "placeholders": { "number": { "type": "String" } } },
+  "@questFindInHall": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "questWrong": "Almost! Look closer 🧐",
   "questSolved": "Hooray, you found it!",
   "questStoryTitle": "Did you know?",
@@ -185,7 +321,13 @@
   "battleWaitingForOpponentShort": "Waiting…",
   "battleGetReady": "Get ready!",
   "battleRound": "Round {number}",
-  "@battleRound": { "placeholders": { "number": { "type": "int" } } },
+  "@battleRound": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "battleAllAnswered": "You've answered everything! Waiting for your friend… ⏳",
   "battleAnswerSent": "Answer sent! Waiting for your friend…",
   "battleRightAnswer": "The right answer",
@@ -200,7 +342,13 @@
   "battleChooseMuseum": "1. Choose a museum",
   "battleChooseTheme": "2. Choose a theme",
   "battleThemeQuestions": "{count} questions",
-  "@battleThemeQuestions": { "placeholders": { "count": { "type": "int" } } },
+  "@battleThemeQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "battleStart": "Start the battle",
   "battleNoQuestions": "This theme has no battle questions yet",
   "battleCancel": "Cancel battle",
@@ -222,14 +370,47 @@
   "battlePracticeYou": "You",
   "battlePracticeVasily": "Vasily",
   "battlePracticeProgress": "Round {number} of {total}",
-  "@battlePracticeProgress": { "placeholders": { "number": { "type": "int" }, "total": { "type": "int" } } },
+  "@battlePracticeProgress": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "battlePracticeTime": "{seconds, plural, one {1 second left} other {{seconds} seconds left}}",
-  "@battlePracticeTime": { "placeholders": { "seconds": { "type": "int" } } },
+  "@battlePracticeTime": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "battlePracticeTimeout": "Time is up! The correct answer:",
   "battlePracticeAnswer": "Your answer: {answer} · +{points} points",
-  "@battlePracticeAnswer": { "placeholders": { "answer": { "type": "String" }, "points": { "type": "int" } } },
+  "@battlePracticeAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "battlePracticeRivalAnswer": "Vasily: {answer} · +{points} points",
-  "@battlePracticeRivalAnswer": { "placeholders": { "answer": { "type": "String" }, "points": { "type": "int" } } },
+  "@battlePracticeRivalAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
   "battlePracticeNoRewards": "Practice points stay in this match. Play with a friend or explore the museum to earn XP and coins.",
   "activityMemoryHelp": "Turn over two cards and find identical fragments. No timer, no penalties.",
   "activityMemoryProgress": "Pairs found: {found} / {total}",
@@ -536,13 +717,28 @@
   "navExplore": "Explore",
   "journeyTitle": "The path with Vasily",
   "journeyHello": "{name}, your path",
-  "@journeyHello": {"placeholders": {"name": {"type": "String"}}},
+  "@journeyHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "journeyNextStep": "Next step",
   "journeyGo": "Let's go",
   "journeyStepDone": "Done",
   "journeyStepLocked": "Unlocks after the previous step",
   "journeyProgress": "{done} of {total} done",
-  "@journeyProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@journeyProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journeyExploreHint": "Prefer your own way? Every mode is in the Explore tab.",
   "journeyFinishedTitle": "Path complete!",
   "journeyFinished": "I admit it: you are a true connoisseur. The palace is still mine, but do drop by — everything else awaits in the Explore tab.",
@@ -574,5 +770,364 @@
   "journeyStudioTitle": "Visit the studio",
   "journeyStudioLine": "Arrange a still life of your own. I shall not pose, do not even ask.",
   "journeyWholeCourseTitle": "Finish the whole course",
-  "journeyWholeCourseLine": "Every hall of the course. Then I might call you a connoisseur."
+  "journeyWholeCourseLine": "Every hall of the course. Then I might call you a connoisseur.",
+  "storyWhere": "Where shall we begin?",
+  "storyWelcome": "I’m Vasily. I have a little secret for you.",
+  "storyMuseum": "I’m at the museum",
+  "storyHome": "I’m at home",
+  "storyMuseumHint": "Find real paintings and notice their little secrets.",
+  "storyHomeHint": "Uncover clues, piece paintings together and play with Vasily.",
+  "storyNoRush": "No hurry. Just you and Vasily.",
+  "storyExit": "Leave the story",
+  "storyContinue": "Continue the adventure",
+  "storyNext": "Next task",
+  "storyRestTitle": "A little pause?",
+  "storyRestHint": "I’ll keep our page safe. Come back whenever you like.",
+  "storyChange": "Choose where to play",
+  "storyMore": "More activities",
+  "storyMoreHint": "For when you feel like exploring on your own.",
+  "storyInfo": "What is this and how do I play?",
+  "storyOpen": "Give it a try",
+  "storyPlay": "Let’s investigate",
+  "storySaved": "Discoveries saved on this device",
+  "storySaveError": "Couldn’t save. Try again—we’ll stay right here.",
+  "storyRetry": "Try again",
+  "storyMissing": "This story isn’t available yet. Return to the location choice.",
+  "storyHallHelp": "I’m not in this room",
+  "storyHallHelpBody": "This short route starts in room 249. Follow museum signs or ask a member of staff for directions. If you’re somewhere else, save this story or choose the at-home adventure.",
+  "storyMuseumNote": "Route: room 249 · explore with an adult",
+  "storyFiction": "Vasily’s story is make-believe. Artwork facts come from recorded sources.",
+  "storyProgress": "Discovered {done} of {total}",
+  "storyMemoryHelp": "Turn over two cards. Find every matching pair.",
+  "storyMemoryReset": "Turn these cards back over",
+  "storyMemoryCard": "Card {number}",
+  "storySketchHelp": "Draw a sign with your finger or mouse. You can also add a star with the button.",
+  "storySketchStar": "Add a star",
+  "storyUndo": "Undo the last stroke",
+  "storyLockHelp": "Choose the paintings in the order we found them.",
+  "storyLockReset": "Start the order again",
+  "storyCabinet": "Our discoveries",
+  "storyProfileHint": "Your name, language and Vasily’s outfits",
+  "storyOptionalMuseum": "Routes, rooms and quests. Choose what to explore yourself. Visits and solved quests are saved.",
+  "storyOptionalMissions": "Little investigations and memory games. Play solo, offline. Progress stays on this device.",
+  "storyOptionalStudio": "Draw and arrange still lifes. Save your work to your gallery on this device.",
+  "storyOptionalBattles": "Play Vasily offline. Playing a friend needs a shared server and an invitation code. Practice points don’t add profile XP.",
+  "storyOptionalPanorama": "Explore panoramas and guess rooms on the floor plan. Play solo offline. This is virtual exploration.",
+  "storyGuestInfo": "You’re playing on this device. Sign in for multiplayer and supported achievement sync. Story checkpoints stay here.",
+  "storyArtworkInfo": "Artwork and source",
+  "storyReplay": "Play the story again",
+  "storyReplayBody": "Start this story again? Its checkpoint and drawing will be cleared. Your other story and profile will stay.",
+  "storyCancel": "Cancel",
+  "@storyProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@storyMemoryCard": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "storyPanoramaHelp": "Drag to look around. Keyboard arrow keys work too.",
+  "storyPanoramaFallback": "The panorama couldn’t load. You can retry. A clue so you can continue: the ceiling resembles a tent.",
+  "storyPanoramaCredit": "© The State Hermitage Museum",
+  "storyLeaveUnsaved": "The last action could not be saved. Leaving may lose it. Stay and try again?",
+  "storyStay": "Stay here",
+  "storyTagline": "Small adventures. Big discoveries.",
+  "storyHeroSticker": "Follow my paws!",
+  "storyRoadTitle": "Your adventure",
+  "storyRoadHint": "One clue at a time. We’ve got this!",
+  "storyRoadComplete": "Every clue collected. Nicely done!",
+  "storyLevelNumber": "Level {number}",
+  "storyLevelDone": "Completed",
+  "storyLevelCurrent": "Next step",
+  "storyLevelLocked": "Still ahead",
+  "storyMuseumChoice": "Your adventure’s museum",
+  "storyRoom": "Room {room}",
+  "storyRoomHelp": "This adventure starts in room {room}. Follow the signs or ask a member of staff. If you’re elsewhere, save your place and choose the at-home adventure.",
+  "storyPanoramaUnavailable": "The panorama couldn’t load. Retry or use the clue below.",
+  "@storyLevelNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@storyRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "@storyRoomHelp": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "commonTheme": "Appearance",
+  "commonThemeLight": "Light",
+  "commonThemeDark": "Dark",
+  "storyYourAdventure": "Your adventure",
+  "storyChooseAdventure": "Choose a museum and a story. Vasily will guide you from there.",
+  "storyBeginAdventure": "Start adventure",
+  "storyChooseMuseum": "Museum",
+  "storyChooseStory": "Story",
+  "pixelTrialTitle": "Vasily’s pixel workshop",
+  "pixelTrialNotice": "Style trial · progress and rewards are not saved",
+  "pixelWelcome": "A palace full of little mysteries. Shall we investigate?",
+  "pixelCelebration": "Found it! Excellent detective work!",
+  "pixelRetry": "Not quite. Take another look—I’m with you.",
+  "pixelClue": "Look closely at the painting. Which answer fits?",
+  "pixelRestart": "Try the welcome screen again",
+  "pixelMapHelp": "Open the next level, or revisit a checked level to see its solution.",
+  "pixelReviewSolution": "View solution",
+  "pixelReviewNotice": "Completed level · viewing this does not change progress or give rewards.",
+  "pixelBackToMap": "Back to the adventure map",
+  "pixelOpenLevel": "Play level {number}",
+  "@pixelOpenLevel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pixelVasily": "Vasily",
+  "pixelStayOnMap": "Stay on the map",
+  "pixelInspect": "Look at the discovery",
+  "pixelAskVasily": "Ask Vasily",
+  "pixelWellDone": "Another clue found! Shall we go back to the map?",
+  "pixelMeetVasily": "Vasily has a story for you",
+  "pixelNavAdventure": "Adventure",
+  "pixelNavLocation": "Play location",
+  "storyChooseLocation": "Where shall we play?",
+  "storyPuzzleRemember": "I remember — hide it",
+  "storyPuzzleLookAgain": "Look again",
+  "storyPuzzleUp": "Move up",
+  "storyPuzzleDown": "Move down",
+  "storyPuzzleCheck": "Check the order",
+  "storyPuzzlePiece": "Piece {number}",
+  "@storyPuzzlePiece": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "expChooseTheme": "What shall we explore today?",
+  "expChooseRoom": "Where are you now?",
+  "expChooseLength": "How much adventure?",
+  "expIntro": "I’ll choose tasks for your interests and room. In the museum, the main game happens around you, not on the screen.",
+  "expEntrance": "At the entrance / not sure",
+  "expShort": "One discovery · 1 task, one room, a complete ending",
+  "expLong": "Longer expedition · up to 6 tasks across several rooms",
+  "expBuild": "Lead the way, Vasily!",
+  "expNext": "Next",
+  "expBack": "Back",
+  "expRoomGuide": "Follow the museum signs to this room. If it is closed or you are unsure, ask a staff member or choose another room.",
+  "expArrived": "I’m in this room",
+  "expReplan": "I’m in another room / change route",
+  "expLook": "Put the phone away and explore",
+  "expReturn": "I’m back with my discoveries",
+  "expAway": "Look around. Vasily will wait.",
+  "expDone": "Save my discovery",
+  "expHonest": "These are your observations, not GPS proof of a visit.",
+  "expReward": "Discovery rewards",
+  "expPending": "Saved on this device · reward awaiting sync",
+  "expReplay": "Replay saved: this task’s reward was already earned.",
+  "expXpPurpose": "Every 100 XP raises your explorer level and unlocks outfits. Coins buy them for Vasily.",
+  "expChallenges": "Challenges and streak",
+  "expDaily": "Today",
+  "expWeekly": "This week",
+  "expMonthly": "This month",
+  "expStreak": "Day streak",
+  "expLevel": "Explorer level",
+  "expNoPressure": "A task at home or in the museum keeps your streak going. A missed day starts a new streak; discoveries and purchases stay.",
+  "expBadges": "Explorer badges",
+  "expBadgeFirst": "First discovery · complete 1 new task",
+  "expBadgeExplorer": "Explorer · explore 2 different rooms",
+  "expBadgeRival": "Cat challenger · finish a Vasily challenge",
+  "expBadgeCurator": "Curator · build your exhibition",
+  "expBadgeCollector": "Collector · complete 10 different tasks",
+  "expBadgeRegular": "Regular visitor · play on 7 different days",
+  "expDuel": "Friendly battle",
+  "expYou": "You",
+  "expVasily": "Vasily",
+  "expRetryDuel": "Try the battle again",
+  "expDuelWin": "You win! Vasily salutes your observation skills.",
+  "expDuelLose": "Vasily is ahead this time. You can retry without losing coins.",
+  "expCuratorChoose": "Choose three paintings, then share your idea.",
+  "expCuratorTitle": "What is your exhibition called?",
+  "expCuratorSave": "Open my exhibition",
+  "expMix": "Mix the selected colours",
+  "expRed": "Red",
+  "expYellow": "Yellow",
+  "expBlue": "Blue",
+  "expOrange": "Orange",
+  "expGreen": "Green",
+  "expPurple": "Purple",
+  "expShopHint": "Discoveries and challenges earn coins. Pick an outfit to save for: Vasily will wear it throughout the game.",
+  "expRouteReady": "Your route is ready. Start with the first open task.",
+  "expSource": "Source: The State Hermitage Museum. Displays and room access can change.",
+  "expPlayDaily": "Today’s adventure · 3 tasks",
+  "expMainAdventure": "Return to the main story",
+  "expFloorPlan": "Room plan",
+  "expReport": "Last reported room",
+  "expUnlocks": "Earn XP to unlock this outfit level.",
+  "expNextUnlock": "Next outfit unlock",
+  "expSyncRetry": "Retry reward sync",
+  "expAnswerReady": "I’m ready to answer",
+  "expLookAgain": "Not quite. Let’s look for another clue!",
+  "expClue": "Clue",
+  "expCannotFind": "Can’t find the exhibit / choose another room",
+  "expSelectEvidence": "Select all the clues that fit.",
+  "expCheckEvidence": "Check the evidence",
+  "expMatchHelp": "Choose a card on the left, then its partner on the right.",
+  "expMatchRetry": "Those details do not match. Try another pair.",
+  "expHuntHelp": "Tap the detail. On a computer you can also use arrow keys and Enter.",
+  "expPrecisionControls": "Precision controls",
+  "expMarkDetail": "Mark this point",
+  "expNewCases": "The postcard with no caption · 5 clues",
+  "expReturnPrevious": "Return to the previous adventure",
+  "caseClues": "Case clues",
+  "caseClueLocked": "Another clue awaits",
+  "caseStartMuseum": "Case: the postcard with no caption · 5 tasks, rooms 249 and 254",
+  "notebookTitle": "My discoveries",
+  "notebookIntro": "Collect real details through adventures. Every discovery stays here, without extra purchases or a required streak.",
+  "notebookLocked": "Undiscovered detail",
+  "notebookFindInAdventure": "Find it in an adventure",
+  "notebookOpen": "Inspect this discovery",
+  "notebookNewEntry": "Added to your notebook",
+  "notebookCollectionComplete": "Collection complete",
+  "changesTitle": "What changed? · 3 puzzles",
+  "changesCopy": "Vasily’s playful copy · not the original",
+  "changesOriginal": "Original for comparison",
+  "changesReady": "Ready! Show the copy",
+  "changesPeek": "Look at the original again",
+  "changesBackCopy": "Return to the copy",
+  "changesTryAgain": "Have another look at the original—there’s no hurry.",
+  "postcardTitle": "My Hermitage postcard",
+  "postcardRooms": "Rooms",
+  "postcardTasks": "Puzzles solved",
+  "postcardMemory": "A souvenir of our adventure. Until next time! — Vasily",
+  "postcardEmpty": "Finish a museum adventure and save your first postcard.",
+  "postcardVisitComplete": "What an adventure!",
+  "postcardFavourite": "Which discovery was your favourite?",
+  "postcardSave": "Save my postcard",
+  "postcardLibrary": "Postcards",
+  "vasilyAdmitsMistake": "You caught me! I jumped to conclusions.",
+  "vasilyOutfit": "Today I’m wearing",
+  "visitResume": "Resume the paused adventure",
+  "visitDestination": "Next stop",
+  "visitReportedRoom": "You reported room",
+  "visitMapNotice": "The destination and your reported room are highlighted. Pinch to zoom. This is not live navigation; ask staff about access and closures.",
+  "visitWalkNotice": "Follow the museum signs to this room number. You can put the phone away while walking. Tap “I’m in the room” when you arrive.",
+  "visitClosedTitle": "Is this room unavailable?",
+  "visitLocationTitle": "Which room are you in?",
+  "visitDetourInfo": "Choose another room you can access. Vasily will offer two puzzles there. Your original adventure and clues stay saved, and you can return at any time. The unavailable task will not count as solved.",
+  "visitChooseReported": "Look for the room number on a sign. This records what you tell us; it does not locate you. Answers and clues stay saved.",
+  "visitUnknownRoom": "I don’t know the number",
+  "visitElsewhere": "I’m somewhere else",
+  "visitRoomClosed": "Room or painting unavailable",
+  "feedbackGentleHint": "Take your time. Check exactly which detail we’re looking for, then compare the choices with what you see. A mistake costs nothing.",
+  "feedbackHint": "I’d like a hint",
+  "feedbackCloserHint": "Show me where to look",
+  "feedbackNoPenalty": "Hints are free. Answer whenever you’re ready.",
+  "feedbackCompare": "Check each choice separately. Which fits all the collected details, and which fits only one?",
+  "feedbackWhy": "Why this fits",
+  "discoveryContext": "See the whole work and practise",
+  "discoveryWholeArtwork": "Where the detail belongs",
+  "discoveryZoomHelp": "The outline marks your discovery. Zoom in to see how it fits the whole painting.",
+  "discoveryPractice": "Practise this puzzle",
+  "discoveryPracticeNotice": "Practice without rewards: XP, coins, adventure progress and the review schedule stay unchanged. Practice answers are not saved.",
+  "discoveryPracticeDone": "You’ve got it!",
+  "discoveryPracticeAgain": "Practise again",
+  "vasilyFactTitle": "Vasily has a little discovery for you",
+  "vasilyFactSource": "Where this fact comes from",
+  "boardPostcard": "Rebuilding the postcard",
+  "boardRestored": "Caption found. Postcard restored!",
+  "boardPieces": "Pieces found: {count} of {total}",
+  "boardCandidates": "Checking the possibilities",
+  "boardUnknown": "Painting not investigated yet",
+  "boardChosen": "The caption fits all the clues",
+  "boardPromising": "A promising lead—check the others too",
+  "boardRuledOut": "Ruled out for our breakfast story",
+  "@boardPieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "epilogueOpen": "Bring this visit home",
+  "epilogueNoRewards": "Revisiting our discoveries: their rewards were already earned.",
+  "caseChooseLead": "Which lead shall we follow?",
+  "caseLeadPeople": "Start with the person in the portrait",
+  "caseLeadObjects": "Start with the strange objects on the table",
+  "caseLeadNotice": "Both paths lead to the solution. We will check all the clues; you choose where to begin.",
+  "roomTitle": "Vasily’s room",
+  "roomLink": "Discoveries on the walls, postcards on the shelf",
+  "roomWelcome": "This is where I keep our discoveries!",
+  "roomGallery": "Our little gallery",
+  "roomGalleryHint": "Tap a discovered detail to inspect it. Empty frames are waiting for new discoveries.",
+  "roomEmptyFrame": "A frame for a future discovery",
+  "roomOutfit": "Vasily welcomes you in his equipped outfit.",
+  "roomShelf": "Collection shelf",
+  "roomShelfEmpty": "Complete a collection to display its trophy here.",
+  "challengeCopy": "Challenge a friend",
+  "challengeTitle": "A puzzle from Vasily",
+  "challengeCopied": "Link copied",
+  "challengeCopyInfo": "Send it to a friend however you like. No registration is needed, and solutions appear only after they solve it. Your friend needs access to this website’s address.",
+  "challengeWebOnly": "Open the web version to copy a challenge link.",
+  "challengeLocalNotice": "This is a local preview: this address works only on this computer. Friends on other devices need a website address they can reach.",
+  "challengeCopyFailed": "Could not copy the link. Please try again.",
+  "challengeUnavailable": "This puzzle is not available on its own. You can start an adventure instead.",
+  "challengeSoloInfo": "One puzzle, one player. Try it without signing in. This is a friendly challenge; rewards and adventure progress stay unchanged.",
+  "challengeDone": "Puzzle solved!",
+  "challengeExplore": "Start your own adventure",
+  "postcardPersonalise": "Personalise postcard",
+  "postcardDownload": "Download PNG",
+  "postcardCaption": "My caption",
+  "postcardStamp": "Vasily’s stamp",
+  "stampPaw": "Paw",
+  "stampStar": "Star",
+  "stampPalace": "Palace",
+  "postcardExportFailed": "Could not create the image. Please try again.",
+  "postcardWebDownload": "Image download is available in the web version.",
+  "quickTitle": "Just one discovery",
+  "quickInfo": "One solo puzzle and its story. A complete little break; practice does not change your main adventure or award XP.",
+  "quickDone": "Your little adventure is complete!",
+  "quickReturn": "Back to my adventure",
+  "theoryGuess": "Vasily’s hunch · help me test it",
+  "theoryCorrected": "You corrected my notes!",
+  "theoryRetry": "A hunch is not evidence. Look again before we decide.",
+  "narrationPlay": "Read aloud",
+  "narrationStop": "Stop reading",
+  "narrationUnavailable": "No offline voice for this language is ready on this device. You can keep reading, or try again after installing a local voice in your browser or system settings.",
+  "roomDisplayHere": "Display here",
+  "roomChangeDisplay": "Change display",
+  "roomClearDisplay": "Leave this space empty",
+  "roomChoosePostcard": "Choose a postcard",
+  "roomPinnedPostcard": "My favourite postcard",
+  "roomArrangeHint": "Three frames for your favourite discoveries. Pick what goes where; only things you have found are available.",
+  "caseRevealTitle": "Your clues restored the postcard",
+  "caseRevealReplay": "Watch the reveal again",
+  "caseRevealSkip": "Show the complete reveal",
+  "visitFirstRoom": "1 · Find this room",
+  "visitAtDestination": "Your current stop",
+  "visitThenFind": "Then · What to look for",
+  "feedbackEvidenceCount": "Check how many clues the question asks for, then compare your selected details with the notes.",
+  "caseRevealInvitation": "Let’s put your discoveries together and restore my little exhibition."
 }

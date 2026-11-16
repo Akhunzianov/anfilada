@@ -18,16 +18,61 @@ roughly "an RPG crossed with Duolingo". The first module is the State Hermitage 
 
 The user journey we are building:
 
-1. Pick a **course** (a themed route through a set of halls), read a short priming lesson.
-2. **Visit** those halls — either physically, or virtually via published panoramas.
-   Physical visits award more XP and a "was there" badge.
-3. Do short **activities** during and after the visit (guess the year, find the detail,
-   attribution, timeline sort).
-4. Review what you saw through a **spaced-repetition deck built from the halls you
-   actually visited**. This is the core retention loop and the most important feature
-   in the product — treat it as load-bearing.
-5. **Compete** asynchronously with other users who finished the same course.
-6. Earn XP and currency, spend currency on cosmetics for the mascot.
+1. Ask **"At the museum or at home?"** on opening. The audience is schoolchildren
+   and preschoolers. Home adventures are single-player: every required task must be
+   completable alone, with Vasily as the virtual guide/opponent. Never require a
+   companion, role swapping, an audience or human judging at home. Evidence, matching
+   and multi-detail hunts are data-driven puzzle types; museum versions never show
+   artwork previews. See `docs/new-adventure-content.md` for the expanded catalogue. Younger children
+   visit the museum with an accompanying adult.
+2. Open the full-screen pixel **Your adventure** map for that location. Choose a
+   museum/story. The first unfinished level opens its task; checked levels show
+   read-only solutions and later levels stay locked. Answered tasks show feedback
+   and a Next task action that advances directly; the footer opens the map. Keep museum choices off the
+   opening location screen. Appearance is a saved app-wide light/dark preference.
+3. Present one task at a time, with Vasily's narration, discovery and a clear Continue
+   action. Use the shared pixel design system across screens. Vasily enters in a
+   foreground dialogue for the first-level introduction and optional help;
+   declining an introduction must not change progress, and advancing a solved
+   task must not award twice. Do not show the level road or story title on tasks. Respect reduced motion. Embed the task; never send the player into a feature catalogue mid-story.
+4. The middle footer destination is **Play location**: Museum/Home choices with
+   animated Vasily, without a pause menu or story summary. Optional activities and
+   their info sheets belong in Profile alongside the wardrobe. Keep the pixel footer (Adventure, Play location, Profile)
+   across the map, tasks and supporting screens. Keep story titles, level trails and
+   story progress inside Adventure; do not repeat them in Profile or Play location.
+5. Keep visits, quests, review, missions, drawing, panoramas and battles available as
+   supporting mechanics or deliberate standalone activities, explained with info sheets.
+6. Adventure task IDs use the sourced expedition catalogue and adventure event journal.
+   The server validates outcomes and awards task/calendar bonuses once; local pending
+   rewards are estimates, not spendable coins. Existing standalone quests keep their outbox.
+   Museum field tasks require correct, sourced observation answers; completion checklists
+   are not allowed. Creative home activities may still be self-reported. Neither
+   mechanism proves physical presence. See ADRs 0014 and 0015.
+
+Connected five-task cases, the discovery notebook, solo altered-copy puzzles,
+visit postcards and contextual Vasily reactions are described in ADR 0016. Museum
+room guidance, resumable detours and reward-free notebook practice follow ADR 0017.
+Use `python3 tools/preview_web.py` for a loopback preview without stale build caching. Keep
+case prerequisites out of random routes. Never show unlocked notebook spoilers.
+Altered artwork must be labelled as a game copy. Postcards are local souvenirs,
+not reward events, and may only be saved after completing that museum run.
+
+Connected case boards, frozen lead choices, reward-free visit epilogues, Vasily's
+collection room and anonymous friend puzzles follow ADR 0018. Never award another
+museum visit for home recall or friend play. Shared URLs contain an opaque public
+puzzle code only; exclude identities, tokens, answers and prerequisite-dependent tasks.
+
+Personal postcards, duration choices, labelled wrong hunches, local-only narration and
+room arrangement follow ADR 0019 and `docs/personal-adventures.md`. Never export
+editing controls or offer unearned room items. Do not silently select remote voices.
+
+The connected reference case and response-specific guidance follow ADR 0020. Reveal
+art only after the final deduction; derive dialogue from this run, preserve alternate
+lead order, and do not report developer inspection as participant testing.
+
+Read `docs/adr/0013-story-first-experience.md` and `docs/story-first-plan.md` for the
+current product direction. They supersede the earlier 13-step tour and menu-first
+onboarding. Stories must be completable offline by a fresh guest without a name form.
 
 The mascot is **Vasily**, a pompous Hermitage cat who believes he owns the Winter Palace.
 Cosmetics are outfits for him, not for the user's avatar.

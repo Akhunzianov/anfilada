@@ -26,23 +26,34 @@ void main() {
     });
   });
 
-  testWidgets('Vasily asks for a name on Home, then uses it everywhere',
+  testWidgets('a name is optional and can be edited from the profile',
       (tester) async {
     await tester.pumpWidget(
       ProviderScope(overrides: fixtureOverrides, child: const AnfiladaApp()),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Представиться'));
+    await tester
+        .ensureVisible(find.byKey(const ValueKey('story-location-home')));
+    await tester.tap(find.byKey(const ValueKey('story-location-home')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('adventure-start')));
+    await tester.tap(find.byKey(const ValueKey('adventure-start')));
+    await tester.pumpAndSettle();
+    await tester
+        .ensureVisible(find.byKey(const ValueKey('vasily-intro-proceed')));
+    await tester.tap(find.byKey(const ValueKey('vasily-intro-proceed')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('story-back')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Профиль'));
+    await tester.tap(find.text('Профиль'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byTooltip('Изменить имя'), 150);
+    await tester.tap(find.byTooltip('Изменить имя'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Nina');
     await tester.tap(find.text('Сохранить'));
-    await tester.pumpAndSettle();
-
-    expect(find.textContaining('Nina'), findsOneWidget);
-    expect(find.text('Представиться'), findsNothing);
-
-    await tester.tap(find.text('Профиль'));
     await tester.pumpAndSettle();
     expect(find.text('Nina'), findsOneWidget);
     await closeApp(tester);

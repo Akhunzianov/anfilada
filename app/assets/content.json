@@ -1410,6 +1410,4379 @@
    }
   }
  ],
+ "expeditions": {
+  "bonus_story": {
+   "ending_text": {
+    "en": "You found details, matched pairs and gathered evidence. More new tasks await in the main story and future daily adventures.",
+    "ru": "Ты нашёл детали, составил пары и собрал улики. Остальные новые задания ждут в большой истории и будущих ежедневных приключениях."
+   },
+   "ending_title": {
+    "en": "Three new cases solved!",
+    "ru": "Три новых дела раскрыты!"
+   },
+   "task_ids": [
+    "home-breakfast-hunt",
+    "home-genre-match",
+    "home-table-evidence"
+   ],
+   "text": {
+    "en": "Three new cases for one detective: find details, match paintings to genres and check my inventory. Your main story and daily adventure will wait where you left them.",
+    "ru": "Три новых дела для одного сыщика: найди детали, соедини картины с жанрами и проверь мою опись. Большая история и ежедневное приключение подождут там, где ты остановился."
+   },
+   "title": {
+    "en": "Vasily’s new cases",
+    "ru": "Новые дела Василия"
+   }
+  },
+  "cases": [
+   {
+    "clues": [
+     {
+      "id": "portrait",
+      "text": {
+       "en": "The portrait’s sitter holds a glove. This is not the breakfast table.",
+       "ru": "На портрете человек держит перчатку. Это не стол с завтраком."
+      },
+      "title": {
+       "en": "The glove",
+       "ru": "Перчатка"
+      }
+     },
+     {
+      "id": "table",
+      "text": {
+       "en": "Heda’s table has a toppled cup beside a peeled lemon. There are no people in this painting.",
+       "ru": "На столе Хеды лежит кубок, рядом — очищенный лимон. Людей на этой картине нет."
+      },
+      "title": {
+       "en": "The toppled cup",
+       "ru": "Опрокинутый кубок"
+      }
+     },
+     {
+      "id": "return",
+      "text": {
+       "en": "Rembrandt’s scene has a bare foot and worn footwear. It is a meeting of father and son, not a breakfast.",
+       "ru": "В сцене Рембрандта видны босая ступня и изношенная обувь. Это встреча отца и сына, а не завтрак."
+      },
+      "title": {
+       "en": "The worn footwear",
+       "ru": "Изношенная обувь"
+      }
+     },
+     {
+      "id": "evidence",
+      "text": {
+       "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
+       "ru": "Опрокинутый кубок и кожура лимона относятся к одной картине. Перчатка и босая ступня — к другим."
+      },
+      "title": {
+       "en": "Two meal clues",
+       "ru": "Две улики обеда"
+      }
+     }
+    ],
+    "connections": {
+     "evidence": {
+      "en": "The cup and lemon belong together. Keep that pair in mind when you choose the missing caption.",
+      "ru": "Кубок и лимон оказались вместе. Вспомни эту пару, когда будешь выбирать потерянную подпись."
+     },
+     "portrait": {
+      "en": "The glove belongs to the portrait, not a breakfast. One possibility ruled out. Let’s keep checking the other pictures.",
+      "ru": "Перчатка оказалась на портрете, а не за завтраком. Одну версию отложили. Проверим остальные картины."
+     },
+     "return": {
+      "en": "The worn footwear led us to a family reunion, not breakfast. Now we can compare what belongs to each painting in our notes.",
+      "ru": "Изношенная обувь привела к встрече семьи, а не к завтраку. Теперь сравним в заметках, какие детали относятся к каждой картине."
+     },
+     "table": {
+      "en": "A cup on its side and lemon peel: this table looks promising. But a good detective checks the remaining evidence before choosing a caption.",
+      "ru": "Кубок на боку и лимонная кожура: этот стол подходит! Но хороший сыщик проверяет остальные улики, прежде чем выбирать подпись."
+     }
+    },
+    "ending_text": {
+     "en": "The postcard has its caption again: Heda’s Breakfast with a Crab! The glove led us to a portrait; the bare foot to a father and son. The toppled cup and peeled lemon belonged to the table. We really observed those details; the story about a recent breakfast was our invention. My exhibition can open now. Without you, I’d have called it Three Completely Puzzling Postcards.",
+     "ru": "Открытка снова с подписью: «Завтрак с крабом» Хеды! Перчатка отвела нас к портрету, босая ступня — к встрече отца и сына. А опрокинутый кубок и очищенный лимон остались на столе. Эти детали мы действительно увидели; историю о недавнем завтраке придумали сами. Теперь мою выставку можно открывать. Без тебя я бы назвал её «Три совершенно непонятные открытки»."
+    },
+    "ending_title": {
+     "en": "The postcard case is solved",
+     "ru": "Дело об открытке раскрыто"
+    },
+    "fiction_notice": {
+     "en": "Vasily’s fictional case · real painting details",
+     "ru": "Выдуманное дело Василия · настоящие детали картин"
+    },
+    "id": "postcard",
+    "intro": {
+     "en": "I had a perfect exhibition of three postcards. Had—until I mixed up the captions! I remember one thing: in the picture I need, breakfast seems to have just ended. Let’s check three paintings, collect four clues and find the caption. You spot the details; I’ll take the notes. Deal?",
+     "ru": "У меня была идеальная выставка из трёх открыток. Была — пока я не перепутал подписи! Помню только одно: на нужной картине будто только что закончился завтрак. Проверим три картины, соберём четыре улики и вернём подпись. Ты замечаешь детали, я веду записи. Договорились?"
+    },
+    "reveal_caption": {
+     "en": "Breakfast with a Crab · Willem Claesz. Heda",
+     "ru": "«Завтрак с крабом» · Виллем Клас Хеда"
+    },
+    "reveal_picture_quest_id": "crab-for-breakfast",
+    "route": {
+     "en": "Two rooms: 249, then 254. Each step gives you a room number, a landmark and a plan. If access is unavailable, choose a temporary detour—your case and clues will stay saved.",
+     "ru": "Два зала: 249, затем 254. В каждом шаге есть номер зала, ориентир и план. Если зал недоступен, выбери временный обход — дело и улики сохранятся."
+    },
+    "tasks": {
+     "home": [
+      "postcard-home-portrait",
+      "postcard-home-table",
+      "postcard-home-return",
+      "postcard-home-evidence",
+      "postcard-home-final"
+     ],
+     "museum": [
+      "postcard-museum-portrait",
+      "postcard-museum-table",
+      "postcard-museum-return",
+      "postcard-museum-evidence",
+      "postcard-museum-final"
+     ]
+    },
+    "title": {
+     "en": "The postcard with no caption",
+     "ru": "Открытка без подписи"
+    }
+   }
+  ],
+  "changes_story": {
+   "ending_text": {
+    "en": "You told the originals from my playful edits. Look for the real artworks in the museum, not these game copies.",
+    "ru": "Ты отличил оригиналы от моих проделок. В музее ищи настоящие произведения, а не эти игровые копии."
+   },
+   "ending_title": {
+    "en": "A sharp eye!",
+    "ru": "Отличный глаз!"
+   },
+   "task_ids": [
+    "home-changes-glove",
+    "home-changes-cup",
+    "home-changes-mirror"
+   ],
+   "text": {
+    "en": "I’ve been playing with copies! Study the originals and work out what changed.",
+    "ru": "Я немного похулиганил с копиями! Рассмотри оригинал и найди, что изменилось."
+   },
+   "title": {
+    "en": "Vasily’s playful copies",
+    "ru": "Шуточные копии Василия"
+   }
+  },
+  "collections": [
+   {
+    "id": "details",
+    "title": {
+     "en": "Tiny details",
+     "ru": "Маленькие детали"
+    }
+   },
+   {
+    "id": "gestures",
+    "title": {
+     "en": "Wordless stories",
+     "ru": "Истории без слов"
+    }
+   },
+   {
+    "id": "palace",
+    "title": {
+     "en": "Palace discoveries",
+     "ru": "Дворцовые открытия"
+    }
+   },
+   {
+    "id": "cases",
+    "title": {
+     "en": "Vasily’s case files",
+     "ru": "Дела Василия"
+    }
+   }
+  ],
+  "daily_story": {
+   "ending_text": {
+    "en": "Three discoveries are yours. Return to the main story or come back tomorrow for another selection.",
+    "ru": "Три открытия уже с тобой. Можешь вернуться к основной истории или заглянуть завтра за новой подборкой."
+   },
+   "ending_title": {
+    "en": "A lovely little adventure!",
+    "ru": "На сегодня — прекрасно!"
+   },
+   "text": {
+    "en": "Today we have three little challenges: look closely, try an idea and make something of your own. No timer—I’m with you!",
+    "ru": "Сегодня у нас три небольших испытания: присмотрись, попробуй свою идею и создай что-нибудь своё. Без таймера — я рядом!"
+   },
+   "title": {
+    "en": "Three discoveries with Vasily",
+    "ru": "Три открытия с Василием"
+   }
+  },
+  "detour_story": {
+   "ending_text": {
+    "en": "New details found! Your first adventure is waiting exactly where you left it.",
+    "ru": "Новые детали найдены! Первое приключение ждёт тебя на том же месте."
+   },
+   "ending_title": {
+    "en": "Detour complete",
+    "ru": "Обход завершён"
+   },
+   "intro": {
+    "en": "The main case can wait. Let’s explore a room you can access.",
+    "ru": "Главное дело подождёт. Посмотрим, что интересного в доступном зале."
+   },
+   "title": {
+    "en": "A little detour with Vasily",
+    "ru": "Небольшой обход с Василием"
+   }
+  },
+  "discoveries": [
+   {
+    "collection": "details",
+    "description": {
+     "en": "The long peel shows that the fruit has been partly peeled. A small detail brings a still life to life.",
+     "ru": "Длинная кожура помогает заметить, что фрукт уже начали очищать. Маленькая деталь оживляет натюрморт."
+    },
+    "icon": "search",
+    "id": "lemon",
+    "image_ratio": 0.995850622406639,
+    "picture_quest_id": "crab-for-breakfast",
+    "rect": [
+     0.18,
+     0.54,
+     0.28,
+     0.73
+    ],
+    "title": {
+     "en": "The lemon spiral",
+     "ru": "Лимонная спираль"
+    },
+    "unlocks": [
+     "249-duel",
+     "home-breakfast-hunt",
+     "postcard-home-table",
+     "postcard-museum-evidence",
+     "postcard-home-evidence"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "details",
+    "description": {
+     "en": "Its round foot helped identify the cup lying on its side.",
+     "ru": "Круглая ножка помогла узнать кубок, лежащий на боку."
+    },
+    "icon": "search",
+    "id": "cup",
+    "image_ratio": 0.995850622406639,
+    "picture_quest_id": "crab-for-breakfast",
+    "rect": [
+     0.5,
+     0.46,
+     0.66,
+     0.6
+    ],
+    "title": {
+     "en": "The toppled cup",
+     "ru": "Опрокинутый кубок"
+    },
+    "unlocks": [
+     "249-table",
+     "home-breakfast-hunt",
+     "postcard-home-table",
+     "postcard-museum-table"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "details",
+    "description": {
+     "en": "You found the crab among the dishes and food in Heda’s painting.",
+     "ru": "Ты нашёл краба среди посуды и еды на картине Хеды."
+    },
+    "icon": "search",
+    "id": "crab",
+    "image_ratio": 0.995850622406639,
+    "picture_quest_id": "crab-for-breakfast",
+    "rect": [
+     0.17,
+     0.45,
+     0.36,
+     0.55
+    ],
+    "title": {
+     "en": "The crab on the dish",
+     "ru": "Краб на блюде"
+    },
+    "unlocks": [
+     "home-breakfast-hunt",
+     "postcard-home-table"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "details",
+    "description": {
+     "en": "The object in the hand is a small clue to the way the artist depicted the sitter.",
+     "ru": "Предмет в руке — маленькая подсказка о том, как художник изобразил человека."
+    },
+    "icon": "search",
+    "id": "glove",
+    "image_ratio": 0.8184143222506394,
+    "picture_quest_id": "the-gentlemans-glove",
+    "rect": [
+     0.7,
+     0.81,
+     0.95,
+     0.995
+    ],
+    "title": {
+     "en": "The portrait’s glove",
+     "ru": "Перчатка портрета"
+    },
+    "unlocks": [
+     "legacy-home-glove",
+     "home-portrait-hunt",
+     "postcard-home-portrait",
+     "postcard-museum-portrait"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "gestures",
+    "description": {
+     "en": "In Return of the Prodigal Son, the father’s hands connect the two main figures.",
+     "ru": "На «Возвращении блудного сына» руки отца связывают две главные фигуры."
+    },
+    "icon": "search",
+    "id": "hands",
+    "image_ratio": 0.7661612130885874,
+    "picture_quest_id": "the-lost-shoe",
+    "rect": [
+     0.15,
+     0.51,
+     0.37,
+     0.66
+    ],
+    "title": {
+     "en": "Hands on a back",
+     "ru": "Руки на спине"
+    },
+    "unlocks": [
+     "254-hands",
+     "home-return-hunt",
+     "postcard-home-return"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "gestures",
+    "description": {
+     "en": "A bare foot and worn footwear stand out when you look at the painting from the bottom upwards.",
+     "ru": "Босая ступня и изношенная обувь становятся заметны, когда рассматриваешь картину снизу вверх."
+    },
+    "icon": "search",
+    "id": "foot",
+    "image_ratio": 0.7661612130885874,
+    "picture_quest_id": "the-lost-shoe",
+    "rect": [
+     0.1,
+     0.84,
+     0.24,
+     0.97
+    ],
+    "title": {
+     "en": "Worn footwear",
+     "ru": "Изношенная обувь"
+    },
+    "unlocks": [
+     "254-memory",
+     "home-return-hunt",
+     "postcard-home-return",
+     "postcard-museum-return"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "gestures",
+    "description": {
+     "en": "A dark painting contains a bright red accent on the father’s shoulders.",
+     "ru": "В тёмной картине можно найти яркий красный цвет на плечах отца."
+    },
+    "icon": "search",
+    "id": "cloak",
+    "image_ratio": 0.7661612130885874,
+    "picture_quest_id": "the-lost-shoe",
+    "rect": [
+     0.32,
+     0.37,
+     0.45,
+     0.52
+    ],
+    "title": {
+     "en": "The red cloak",
+     "ru": "Красный плащ"
+    },
+    "unlocks": [
+     "254-duel",
+     "home-return-hunt",
+     "postcard-home-return"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "palace",
+    "description": {
+     "en": "The Armorial Hall’s columns stand out in gold.",
+     "ru": "Колонны Гербового зала выделяются золотистым цветом."
+    },
+    "icon": "palace",
+    "id": "gold-columns",
+    "title": {
+     "en": "Golden columns",
+     "ru": "Золотистые колонны"
+    },
+    "unlocks": [
+     "195-gold",
+     "195-evidence"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "palace",
+    "description": {
+     "en": "St George Hall’s pale column shafts contrast with golden details.",
+     "ru": "В Георгиевском зале светлые стволы колонн контрастируют с золотистыми деталями."
+    },
+    "icon": "palace",
+    "id": "white-columns",
+    "title": {
+     "en": "Pale columns",
+     "ru": "Светлые колонны"
+    },
+    "unlocks": [
+     "198-columns"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "palace",
+    "description": {
+     "en": "The peacock has two principal neighbours: an owl and a cockerel.",
+     "ru": "У павлина есть два главных соседа: сова и петух."
+    },
+    "icon": "clock",
+    "id": "clock",
+    "title": {
+     "en": "Mechanical neighbours",
+     "ru": "Механические соседи"
+    },
+    "unlocks": [
+     "204-pattern",
+     "204-sound",
+     "204-duel"
+    ],
+    "verified": false
+   },
+   {
+    "collection": "cases",
+    "description": {
+     "en": "You checked four clues and solved Vasily’s fictional case. Observation and an imagined story are different things.",
+     "ru": "Ты проверил четыре улики и решил выдуманное дело Василия. Наблюдение и придуманная история — разные вещи."
+    },
+    "icon": "case",
+    "id": "postcard-case",
+    "title": {
+     "en": "The postcard has its caption",
+     "ru": "Открытке вернули подпись"
+    },
+    "unlocks": [
+     "postcard-home-final",
+     "postcard-museum-final"
+    ],
+    "verified": false
+   }
+  ],
+  "epilogue_pictures": {
+   "249-table": "crab-for-breakfast",
+   "254-hands": "the-lost-shoe",
+   "postcard-museum-portrait": "the-gentlemans-glove",
+   "postcard-museum-return": "the-lost-shoe",
+   "postcard-museum-table": "crab-for-breakfast"
+  },
+  "epilogue_story": {
+   "ending_text": {
+    "en": "Now you have not only a postcard, but your own stories about the discoveries. Until our next case!",
+    "ru": "Теперь у тебя есть не только открытка, но и собственные истории о находках. До следующего дела!"
+   },
+   "ending_title": {
+    "en": "Our visit stays with us",
+    "ru": "Наша прогулка остаётся с нами"
+   },
+   "intro": {
+    "en": "Remember our visit? I prepared a few puzzles about what we saw. This is our home epilogue—take your time remembering the details.",
+    "ru": "Помнишь нашу прогулку? Я приготовил несколько загадок про то, что мы увидели. Это домашнее продолжение — можно спокойно вспомнить детали."
+   },
+   "task_intro": {
+    "en": "Remember this discovery from our visit. Hints are available if a detail has slipped your mind.",
+    "ru": "Вспомни эту находку из нашей прогулки. Подсказки доступны, если что-то забыл."
+   },
+   "title": {
+    "en": "Vasily’s last postcard",
+    "ru": "Последняя открытка Василия"
+   }
+  },
+  "facts": [
+   {
+    "id": "hals-brush",
+    "source_title": {
+     "en": "Rijksmuseum · Frans Hals",
+     "ru": "Рейксмюсеум · Франс Халс"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/collection/node/Frans-Hals--7738329f061a2d20eb864179305c70b2",
+    "text": {
+     "en": "You spotted the portrait’s details! Hals often left his brushstrokes visible: their freedom helped his figures feel alive. I try to look lively too—especially before lunch!",
+     "ru": "Заметил детали портрета? Халс не всегда прятал следы кисти: свободные, видимые мазки помогали его героям выглядеть живыми. Я тоже стараюсь выглядеть живым — особенно перед обедом!"
+    },
+    "title": {
+     "en": "Brushstrokes in plain sight",
+     "ru": "Мазки, которые не прячутся"
+    },
+    "verified": false
+   },
+   {
+    "id": "hals-afterlife",
+    "source_title": {
+     "en": "Rijksmuseum · Frans Hals",
+     "ru": "Рейксмюсеум · Франс Халс"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/collection/node/Frans-Hals--7738329f061a2d20eb864179305c70b2",
+    "text": {
+     "en": "Hals inspired painters who lived long after him, including the Impressionists. A detail someone notices can spark an idea many years later.",
+     "ru": "У Халса учились даже художники, жившие после него: его живопись вдохновляла импрессионистов. Иногда одна замеченная деталь запускает новую идею через много лет."
+    },
+    "title": {
+     "en": "Inspiring later painters",
+     "ru": "Учитель для будущих художников"
+    },
+    "verified": false
+   },
+   {
+    "id": "heda-tones",
+    "source_title": {
+     "en": "National Gallery of Greece · Heda",
+     "ru": "Национальная галерея Греции · Хеда"
+    },
+    "source_url": "https://www.nationalgallery.gr/en/artwork/still-life-with-meet-oysters-smoked-herring-glass-of-wine-and-glass-of-beer/",
+    "text": {
+     "en": "After exploring the table, notice the shades. Heda helped develop still lifes with a restrained, almost monochrome palette: richness came from subtle differences rather than a rainbow of colours.",
+     "ru": "После поисков на столе присмотрись к оттенкам. Хеда был одним из мастеров натюрмортов со сдержанной, почти одноцветной палитрой: богатство получалось из тонких различий, а не из радуги красок."
+    },
+    "title": {
+     "en": "A rich painting with few colours",
+     "ru": "Богатая картина из немногих цветов"
+    },
+    "verified": false
+   },
+   {
+    "id": "rembrandt-print",
+    "source_title": {
+     "en": "Rijksmuseum · Rembrandt’s etchings",
+     "ru": "Рейксмюсеум · Офорты Рембрандта"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/collection/node/Rembrandts-Etchings--532aa31112dc4cc5a0b1e87574d574fd",
+    "text": {
+     "en": "We explored a Rembrandt painting, but he also made drawings and etchings—images printed from a worked plate. One artist could tell stories in several different ways.",
+     "ru": "Мы рассматривали картину Рембрандта, а он ещё создавал рисунки и офорты — изображения, отпечатанные с обработанной пластины. Один художник мог рассказывать истории разными способами."
+    },
+    "title": {
+     "en": "More than a painter",
+     "ru": "Рембрандт рисовал не только красками"
+    },
+    "verified": false
+   },
+   {
+    "id": "rembrandt-emotion",
+    "source_title": {
+     "en": "Rijksmuseum · Rembrandt’s etchings",
+     "ru": "Рейксмюсеум · Офорты Рембрандта"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/collection/node/Rembrandts-Etchings--532aa31112dc4cc5a0b1e87574d574fd",
+    "text": {
+     "en": "You noticed a gesture or expression. In his etchings, Rembrandt also chose moments of powerful emotion: a feeling could help tell a story without a long caption.",
+     "ru": "Ты заметил жест или выражение лица. В своих офортах Рембрандт тоже выбирал моменты сильных переживаний: история могла стать понятнее через эмоцию, а не через длинную подпись."
+    },
+    "title": {
+     "en": "Catching a powerful moment",
+     "ru": "Поймать самый важный миг"
+    },
+    "verified": false
+   },
+   {
+    "id": "dou-tools",
+    "source_title": {
+     "en": "Rijksmuseum · Gerard Dou",
+     "ru": "Рейксмюсеум · Герард Доу"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/stories/dutch-masters/story/gerard-dou-10",
+    "text": {
+     "en": "Dou painted tiny details and even made his own paints and brushes. That’s serious preparation for close looking! I’d start with a brush that fits my paw.",
+     "ru": "Доу умел передавать мельчайшие детали и даже сам делал краски и кисти. Вот это подготовка к поиску мелочей! Я бы начал с кисточки, которую удобно держать лапой."
+    },
+    "title": {
+     "en": "Making your own tools",
+     "ru": "Кисть собственного изготовления"
+    },
+    "verified": false
+   },
+   {
+    "id": "dou-materials",
+    "source_title": {
+     "en": "Rijksmuseum · Gerard Dou",
+     "ru": "Рейксмюсеум · Герард Доу"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/stories/dutch-masters/story/gerard-dou-10",
+    "text": {
+     "en": "We told materials apart by looking. Dou could paint fur, glass and feathers so convincingly that each seemed real—even though they were all paint on a surface.",
+     "ru": "Мы различали материалы глазами. Доу мог так писать мех, стекло и перья, что каждый материал казался настоящим — хотя всё было краской на поверхности."
+    },
+    "title": {
+     "en": "Fur and glass made from paint",
+     "ru": "Мех и стекло из одной краски"
+    },
+    "verified": false
+   },
+   {
+    "id": "dou-curtain",
+    "source_title": {
+     "en": "Rijksmuseum · Gerard Dou",
+     "ru": "Рейксмюсеум · Герард Доу"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/stories/dutch-masters/story/gerard-dou-10",
+    "text": {
+     "en": "Costly paintings were sometimes protected by curtains. In one work, Dou painted both a frame and a curtain into the picture itself: that curtain cannot be pulled aside!",
+     "ru": "Некоторые дорогие картины раньше защищали занавесками. А Доу однажды написал и раму, и занавес прямо внутри картины: потянуть такую занавеску не получится!"
+    },
+    "title": {
+     "en": "A curtain you cannot pull aside",
+     "ru": "Занавес, который нельзя отодвинуть"
+    },
+    "verified": false
+   },
+   {
+    "id": "clock-mushroom",
+    "source_title": {
+     "en": "The State Hermitage Museum · The Peacock Clock",
+     "ru": "Государственный Эрмитаж · Часы «Павлин»"
+    },
+    "source_url": "https://artsandculture.google.com/asset/the-peacock-clock-james-cox/MwHh2POEjQax9g",
+    "text": {
+     "en": "The Peacock Clock’s dial is hidden in the cap of a mushroom. The birds attract so much attention that it is easy to overlook the clock itself. That’s why we need observant detectives!",
+     "ru": "В часах «Павлин» циферблат спрятан в шляпке гриба. Птицы привлекают столько внимания, что саму часть с часами легко не заметить. Вот зачем нужны внимательные сыщики!"
+    },
+    "title": {
+     "en": "A mushroom that tells the time",
+     "ru": "Гриб, который показывает время"
+    },
+    "verified": false
+   },
+   {
+    "id": "clock-team",
+    "source_title": {
+     "en": "The State Hermitage Museum · The Peacock Clock",
+     "ru": "Государственный Эрмитаж · Часы «Павлин»"
+    },
+    "source_url": "https://artsandculture.google.com/asset/the-peacock-clock-james-cox/MwHh2POEjQax9g",
+    "text": {
+     "en": "The clock’s peacock has company: an owl and a cockerel are part of the composition too. James Cox expanded the design by adding them to a mechanical peacock.",
+     "ru": "Павлин в этих часах не один: в композиции есть ещё сова и петух. Мастер Джеймс Кокс расширил замысел, добавив их к механическому павлину."
+    },
+    "title": {
+     "en": "A mechanical company",
+     "ru": "Механическая компания"
+    },
+    "verified": false
+   },
+   {
+    "id": "gold-leaf",
+    "source_title": {
+     "en": "Getty · Gilding and plating",
+     "ru": "Музей Гетти · Золочение"
+    },
+    "source_url": "https://www.getty.edu/publications/bronze-guidelines/vol-1/7/",
+    "text": {
+     "en": "A golden shine does not necessarily mean an object is solid gold. Artists use gold leaf—extremely thin sheets of metal applied to a surface.",
+     "ru": "Золотой блеск не обязательно означает целый золотой предмет. В искусстве используют сусальное золото — очень тонкие листочки металла, которыми покрывают поверхность."
+    },
+    "title": {
+     "en": "A thin secret behind a golden shine",
+     "ru": "Золотой блеск — тонкий секрет"
+    },
+    "verified": false
+   },
+   {
+    "id": "gold-history",
+    "source_title": {
+     "en": "Getty · Gilding and plating",
+     "ru": "Музей Гетти · Золочение"
+    },
+    "source_url": "https://www.getty.edu/publications/bronze-guidelines/vol-1/7/",
+    "text": {
+     "en": "Thin gold leaf was used in ancient Egypt. The love of golden surfaces is much older than these palaces—or even my imaginary crown!",
+     "ru": "Тонкие золотые листочки использовали ещё в Древнем Египте. Так что любовь к золотому блеску гораздо старше наших дворцов — и даже моей воображаемой короны!"
+    },
+    "title": {
+     "en": "An ancient technique",
+     "ru": "Старинный приём"
+    },
+    "verified": false
+   },
+   {
+    "id": "color-screen",
+    "source_title": {
+     "en": "National Gallery of Art · Color",
+     "ru": "Национальная галерея искусства · Цвет"
+    },
+    "source_url": "https://www.nga.gov/educational-resources/elements-art/elements-art-color",
+    "text": {
+     "en": "With paint, we mixed red, yellow and blue. A screen combines red, green and blue light instead! Mixing light and mixing paint are different experiments.",
+     "ru": "С красками мы смешивали красный, жёлтый и синий. А экран складывает свет красного, зелёного и синего цветов! Поэтому смешивание света и красок — не один и тот же опыт."
+    },
+    "title": {
+     "en": "Screens mix colours differently",
+     "ru": "Экран смешивает цвета иначе"
+    },
+    "verified": false
+   },
+   {
+    "id": "color-neighbours",
+    "source_title": {
+     "en": "National Gallery of Art · Color",
+     "ru": "Национальная галерея искусства · Цвет"
+    },
+    "source_url": "https://www.nga.gov/educational-resources/elements-art/elements-art-color",
+    "text": {
+     "en": "Red beside green, or blue beside orange, can seem more vivid. These are opposite pairs on the colour wheel. An artist chooses not only a colour, but its neighbour too!",
+     "ru": "Красный рядом с зелёным, а синий рядом с оранжевым могут казаться ярче. Это пары противоположных цветов на цветовом круге. Художник выбирает не только сам цвет, но и его соседа!"
+    },
+    "title": {
+     "en": "Colours that make each other stand out",
+     "ru": "Цвета-соседи умеют спорить"
+    },
+    "verified": false
+   },
+   {
+    "id": "sculpture-wire",
+    "source_title": {
+     "en": "National Gallery of Art · Form",
+     "ru": "Национальная галерея искусства · Объём"
+    },
+    "source_url": "https://www.nga.gov/educational-resources/elements-art/elements-art-form",
+    "text": {
+     "en": "Sculpture has depth as well as height and width. Even bent wire can become a three-dimensional “drawing”—its form reaches beyond a flat sheet.",
+     "ru": "У скульптуры есть не только высота и ширина, но и глубина. Даже согнутая проволока может стать объёмным «рисунком» — его форма выходит из плоскости листа."
+    },
+    "title": {
+     "en": "A drawing with depth",
+     "ru": "Рисунок, у которого есть глубина"
+    },
+    "verified": false
+   },
+   {
+    "id": "pattern-rhythm",
+    "source_title": {
+     "en": "Getty · Vocabulary for describing an artwork",
+     "ru": "Музей Гетти · Язык искусства"
+    },
+    "source_url": "https://www.getty.edu/education/k-12-learning/describe-listen-draw/vocabulary-for-describing-an-artwork/",
+    "text": {
+     "en": "Repeating a shape can make the parts of an artwork feel connected. The pattern you found is a good reason to notice that technique. I’d use repeated pawprints—but not on museum floors!",
+     "ru": "Когда художник повторяет одну форму, части работы начинают казаться связанными. Твой найденный узор — хороший повод заметить этот приём. Я бы повторял отпечатки лап, но в музее так нельзя!"
+    },
+    "title": {
+     "en": "Repetition connects details",
+     "ru": "Повторение связывает детали"
+    },
+    "verified": false
+   },
+   {
+    "id": "drawing-contour",
+    "source_title": {
+     "en": "National Gallery of Art · Drawing everyday objects",
+     "ru": "Национальная галерея искусства · Рисуем предметы"
+    },
+    "source_url": "https://www.nga.gov/educational-resources/lesson-drawing-everyday-objects",
+    "text": {
+     "en": "A contour drawing describes an object’s shape with long, continuous lines. Sometimes an outline is enough to recognise something—just as in a silhouette or drawing puzzle.",
+     "ru": "Контурный рисунок передаёт форму длинными непрерывными линиями. Чтобы узнать предмет, иногда хватает внешнего очертания — совсем как в твоём задании с силуэтом или рисунком."
+    },
+    "title": {
+     "en": "One line instead of a hundred details",
+     "ru": "Одна линия вместо сотни деталей"
+    },
+    "verified": false
+   },
+   {
+    "id": "hidden-sketch",
+    "source_title": {
+     "en": "Rijksmuseum · A sketch beneath The Night Watch",
+     "ru": "Рейксмюсеум · Набросок под «Ночным дозором»"
+    },
+    "source_url": "https://www.rijksmuseum.nl/en/press/press-releases/preparatory-sketch-discovered-beneath-the-night-watch",
+    "text": {
+     "en": "Museums have detectives too! Researchers discovered a preparatory sketch beneath the paint of Rembrandt’s The Night Watch. It is a different painting, but a great example of finding hidden traces of an artist’s work.",
+     "ru": "Сыщики бывают и среди музейных исследователей! Под красочным слоем «Ночного дозора» Рембрандта обнаружили подготовительный набросок. Это другая картина, но хороший пример того, как исследование открывает скрытые следы работы художника."
+    },
+    "title": {
+     "en": "A sketch beneath a painting",
+     "ru": "Картина под картиной"
+    },
+    "verified": false
+   },
+   {
+    "id": "still-life-everyday",
+    "source_title": {
+     "en": "National Gallery of Greece · Heda",
+     "ru": "Национальная галерея Греции · Хеда"
+    },
+    "source_url": "https://www.nationalgallery.gr/en/artwork/still-life-with-meet-oysters-smoked-herring-glass-of-wine-and-glass-of-beer/",
+    "text": {
+     "en": "Who says a painting needs a person as its star? Still lifes of food, flowers and laid tables were very popular in the Netherlands. Everyday objects could become a whole subject.",
+     "ru": "Кто сказал, что главным героем картины должен быть человек? В Нидерландах были очень популярны натюрморты с едой, цветами и накрытыми столами. Обычные вещи могли стать целым сюжетом."
+    },
+    "title": {
+     "en": "Breakfast in the starring role",
+     "ru": "Главный герой — завтрак"
+    },
+    "verified": false
+   },
+   {
+    "id": "music-light",
+    "source_title": {
+     "en": "National Gallery, London · Ter Brugghen",
+     "ru": "Национальная галерея, Лондон · Тербрюгген"
+    },
+    "source_url": "https://www.nationalgallery.org.uk/paintings/hendrick-ter-brugghen-the-concert",
+    "text": {
+     "en": "Ter Brugghen painted musicians and drew on Caravaggio’s ideas. In a different Concert, held in London, he showed musicians by candlelight: lighting helps make the scene dramatic.",
+     "ru": "Тербрюгген писал музыкантов и учился у идей Караваджо. В другой его картине «Концерт», которая находится в Лондоне, музыканты показаны при свечах: свет помогает сделать сцену выразительной."
+    },
+    "title": {
+     "en": "When music meets light",
+     "ru": "Музыка встретилась со светом"
+    },
+    "verified": false
+   }
+  ],
+  "game": {
+   "goals": {
+    "daily": 1,
+    "monthly": 15,
+    "weekly": 5
+   },
+   "items": [
+    {
+     "level": 1,
+     "name": {
+      "en": "Bow",
+      "ru": "Бант"
+     },
+     "price": 10,
+     "slug": "vasily.bow"
+    },
+    {
+     "level": 1,
+     "name": {
+      "en": "Top hat",
+      "ru": "Цилиндр"
+     },
+     "price": 20,
+     "slug": "vasily.top_hat"
+    },
+    {
+     "level": 1,
+     "name": {
+      "en": "Crown",
+      "ru": "Корона"
+     },
+     "price": 40,
+     "slug": "vasily.crown"
+    },
+    {
+     "level": 1,
+     "name": {
+      "en": "Explorer scarf",
+      "ru": "Шарф исследователя"
+     },
+     "price": 15,
+     "slug": "vasily.scarf"
+    },
+    {
+     "level": 2,
+     "name": {
+      "en": "Artist beret",
+      "ru": "Берет художника"
+     },
+     "price": 25,
+     "slug": "vasily.beret"
+    },
+    {
+     "level": 3,
+     "name": {
+      "en": "Detective cap",
+      "ru": "Кепка детектива"
+     },
+     "price": 35,
+     "slug": "vasily.detective"
+    },
+    {
+     "level": 5,
+     "name": {
+      "en": "Space-cat helmet",
+      "ru": "Шлем космокота"
+     },
+     "price": 60,
+     "slug": "vasily.astronaut"
+    },
+    {
+     "level": 8,
+     "name": {
+      "en": "Royal cloak",
+      "ru": "Королевская мантия"
+     },
+     "price": 80,
+     "slug": "vasily.royal"
+    }
+   ],
+   "rewards": {
+    "daily": {
+     "coins": 6,
+     "xp": 30
+    },
+    "monthly": {
+     "coins": 60,
+     "xp": 300
+    },
+    "task": {
+     "coins": 4,
+     "xp": 20
+    },
+    "weekly": {
+     "coins": 20,
+     "xp": 100
+    }
+   },
+   "xp_per_level": 100
+  },
+  "museum_id": "hermitage",
+  "museum_name": {
+   "en": "The Hermitage",
+   "ru": "Эрмитаж"
+  },
+  "rooms": {
+   "195": {
+    "name": {
+     "en": "Armorial Hall",
+     "ru": "Гербовый зал"
+    },
+    "source": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+   },
+   "198": {
+    "name": {
+     "en": "St George Hall",
+     "ru": "Георгиевский зал"
+    },
+    "source": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+   },
+   "204": {
+    "name": {
+     "en": "Pavilion Hall",
+     "ru": "Павильонный зал"
+    },
+    "source": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+   },
+   "230": {
+    "name": {
+     "en": "Sculpture and silhouette",
+     "ru": "Скульптура и силуэт"
+    },
+    "source": "https://hermitagemuseum.org/digital-collection/50447"
+   },
+   "249": {
+    "name": {
+     "en": "Tent-Roofed Hall",
+     "ru": "Шатровый зал"
+    },
+    "source": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+   },
+   "254": {
+    "name": {
+     "en": "Rembrandt room",
+     "ru": "Зал Рембрандта"
+    },
+    "source": "https://www.hermitagemuseum.org/digital-collection/43413"
+   }
+  },
+  "routes": [
+   {
+    "hint": {
+     "en": "Light, materials and hidden stories",
+     "ru": "Свет, материалы и спрятанные истории"
+    },
+    "id": "details",
+    "rooms": [
+     "249",
+     "254"
+    ],
+    "title": {
+     "en": "Little mysteries",
+     "ru": "Маленькие тайны"
+    }
+   },
+   {
+    "hint": {
+     "en": "Moods, gestures and sculpture",
+     "ru": "Настроения, жесты и скульптура"
+    },
+    "id": "people",
+    "rooms": [
+     "254",
+     "230"
+    ],
+    "title": {
+     "en": "Faces and movement",
+     "ru": "Лица и движения"
+    }
+   },
+   {
+    "hint": {
+     "en": "Patterns, space and imagination",
+     "ru": "Узоры, пространство и воображение"
+    },
+    "id": "palace",
+    "rooms": [
+     "204",
+     "249",
+     "230"
+    ],
+    "title": {
+     "en": "Palace explorer",
+     "ru": "Сам себе дворцовый исследователь"
+    }
+   },
+   {
+    "hint": {
+     "en": "Golden columns, white figures and patterns overhead",
+     "ru": "Золотые колонны, белые фигуры и узоры над головой"
+    },
+    "id": "palace-detectives",
+    "rooms": [
+     "195",
+     "198",
+     "204"
+    ],
+    "title": {
+     "en": "Palace detectives",
+     "ru": "Дворцовые сыщики"
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "actions": [],
+    "activity": "hunt",
+    "brief": {
+     "en": "Find Heda’s Breakfast with a Crab using its label. Inspect the objects near the middle of the table: one has toppled over. Which object is it?",
+     "ru": "Найди «Завтрак с крабом» Хеды по подписи. Рассмотри предметы в середине стола: один из них опрокинут. Что это за предмет?"
+    },
+    "discovery": {
+     "en": "The metal cup has toppled over. Still objects can suggest what has happened at the table.",
+     "ru": "Металлический кубок опрокинут. Даже неподвижные предметы помогают представить, что происходило за столом."
+    },
+    "fact_id": "heda-tones",
+    "id": "249-table",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The metal cup has toppled over. Still objects can suggest what has happened at the table.",
+       "ru": "Металлический кубок опрокинут. Даже неподвижные предметы помогают представить, что происходило за столом."
+      },
+      "hint": {
+       "en": "Look between the tall vessel and the plate on the right. The object has a round foot.",
+       "ru": "Посмотри между высоким сосудом и тарелкой справа. У лежащего предмета есть круглая ножка."
+      },
+      "options": [
+       {
+        "en": "Bread",
+        "ru": "Хлеб"
+       },
+       {
+        "en": "A napkin",
+        "ru": "Салфетка"
+       },
+       {
+        "en": "A metal cup",
+        "ru": "Металлический кубок"
+       }
+      ],
+      "prompt": {
+       "en": "Which object is lying on its side?",
+       "ru": "Какой предмет лежит на боку?"
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+      "theory": {
+       "en": "I think every cup is standing upright. Let’s check the table.",
+       "ru": "Кажется, все кубки стоят прямо. Проверим стол."
+      }
+     }
+    ],
+    "room": "249",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/45257"
+    ],
+    "title": {
+     "en": "Breakfast detective",
+     "ru": "Детектив за завтраком"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "compare",
+    "brief": {
+     "en": "Stay with Breakfast with a Crab. Move your gaze from glass to shining metal. Where did the light come from? Find a reflection that gives it away.",
+     "ru": "Останься у «Завтрака с крабом». Медленно переводи взгляд со стекла на блестящий металл. Откуда в картину попал свет? Найди отражение, которое выдаёт его источник."
+    },
+    "discovery": {
+     "en": "The museum catalogue notes repeated window reflections on the glass and silver. You found a clue to light outside the picture.",
+     "ru": "В музейном каталоге отмечены повторяющиеся отражения окна на стеклянной и серебряной посуде. Ты нашёл подсказку о свете за пределами картины."
+    },
+    "fact_id": "dou-materials",
+    "id": "249-light",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 0,
+      "explanation": {
+       "en": "The museum catalogue notes repeated window reflections on the glass and silver. You found a clue to light outside the picture.",
+       "ru": "В музейном каталоге отмечены повторяющиеся отражения окна на стеклянной и серебряной посуде. Ты нашёл подсказку о свете за пределами картины."
+      },
+      "hint": {
+       "en": "Look for bright patches with straight edges. Compare them on different vessels.",
+       "ru": "Ищи светлые участки с прямыми границами. Сравни их на разных сосудах."
+      },
+      "options": [
+       {
+        "en": "The studio window",
+        "ru": "Окно мастерской"
+       },
+       {
+        "en": "A campfire",
+        "ru": "Пламя костра"
+       },
+       {
+        "en": "The moon over the sea",
+        "ru": "Луна над морем"
+       }
+      ],
+      "prompt": {
+       "en": "What is reflected in the shiny tableware?",
+       "ru": "Что отражается в блестящих поверхностях посуды?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf"
+     }
+    ],
+    "room": "249",
+    "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf",
+    "sources": [
+     "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf"
+    ],
+    "title": {
+     "en": "Catch a reflection",
+     "ru": "Поймай отражение"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "duel",
+    "brief": {
+     "en": "Vasily insists: “Heda put an orange on the table!” Find the fruit with a long curl of peel and check his guess against the real painting.",
+     "ru": "Василий уверен: «На столе у Хеды апельсин!» Найди фрукт с длинной спиралью кожуры и проверь его догадку на настоящей картине."
+    },
+    "discovery": {
+     "en": "It is a lemon. You checked Vasily’s guess against a small detail instead of taking his word for it.",
+     "ru": "Это лимон. Ты проверил догадку Василия по маленькой детали, а не просто поверил ему."
+    },
+    "fact_id": "dou-tools",
+    "id": "249-duel",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "It is a lemon. You checked Vasily’s guess against a small detail instead of taking his word for it.",
+       "ru": "Это лимон. Ты проверил догадку Василия по маленькой детали, а не просто поверил ему."
+      },
+      "hint": {
+       "en": "Inspect the cut fruit near the front edge of the table and the colour of its peel.",
+       "ru": "Рассмотри разрезанный фрукт у переднего края стола и цвет кожуры."
+      },
+      "options": [
+       {
+        "en": "An apple",
+        "ru": "Яблоко"
+       },
+       {
+        "en": "A lemon",
+        "ru": "Лимон"
+       },
+       {
+        "en": "A pear",
+        "ru": "Груша"
+       }
+      ],
+      "prompt": {
+       "en": "Which fruit has the long curl of peel?",
+       "ru": "Какой фрукт оставил длинную спираль кожуры?"
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257"
+     }
+    ],
+    "room": "249",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/45257"
+    ],
+    "title": {
+     "en": "Vasily’s fruit detective challenge",
+     "ru": "Спор с Василием: фруктовая улика"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "invent",
+    "brief": {
+     "en": "Look for the signature and date along the lower edge of the tablecloth in Breakfast with a Crab. If you cannot read them from the permitted distance, check the museum label.",
+     "ru": "Найди на нижнем крае скатерти в «Завтраке с крабом» подпись и дату. Если их не разобрать с разрешённого расстояния, проверь дату на музейной этикетке."
+    },
+    "discovery": {
+     "en": "The museum catalogue records “Heda 1648” along the bottom edge of the tablecloth.",
+     "ru": "В музейном каталоге подпись записана как «Heda 1648» на нижнем крае скатерти."
+    },
+    "fact_id": "pattern-rhythm",
+    "id": "249-ceiling",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The museum catalogue records “Heda 1648” along the bottom edge of the tablecloth.",
+       "ru": "В музейном каталоге подпись записана как «Heda 1648» на нижнем крае скатерти."
+      },
+      "hint": {
+       "en": "Look for four digits after the name. An adult can help read the label.",
+       "ru": "Ищи четыре цифры после имени. Можно попросить взрослого помочь прочитать этикетку."
+      },
+      "options": [
+       {
+        "en": "1748",
+        "ru": "1748"
+       },
+       {
+        "en": "1848",
+        "ru": "1848"
+       },
+       {
+        "en": "1648",
+        "ru": "1648"
+       }
+      ],
+      "prompt": {
+       "en": "Which year appears beside Heda’s name?",
+       "ru": "Какой год указан рядом с именем Хеды?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf"
+     }
+    ],
+    "room": "249",
+    "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf",
+    "sources": [
+     "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf"
+    ],
+    "title": {
+     "en": "The artist’s trace",
+     "ru": "След художника"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "observe",
+    "brief": {
+     "en": "Find Return of the Prodigal Son. Follow the older man’s hands with your eyes: where does his gesture lead?",
+     "ru": "Найди «Возвращение блудного сына». Проследи глазами руки пожилого человека: куда направлен его жест?"
+    },
+    "discovery": {
+     "en": "His hands rest on his son’s back. That visible gesture connects the two principal figures.",
+     "ru": "Руки лежат на спине сына. Этот видимый жест связывает две главные фигуры картины."
+    },
+    "fact_id": "rembrandt-emotion",
+    "id": "254-hands",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 0,
+      "explanation": {
+       "en": "His hands rest on his son’s back. That visible gesture connects the two principal figures.",
+       "ru": "Руки лежат на спине сына. Этот видимый жест связывает две главные фигуры картины."
+      },
+      "hint": {
+       "en": "Look at the two lit hands in front of the red cloak.",
+       "ru": "Посмотри на две освещённые кисти перед красным плащом."
+      },
+      "options": [
+       {
+        "en": "On his son’s back",
+        "ru": "На спине сына"
+       },
+       {
+        "en": "On a book",
+        "ru": "На книге"
+       },
+       {
+        "en": "On the arms of a chair",
+        "ru": "На подлокотниках кресла"
+       }
+      ],
+      "prompt": {
+       "en": "Where are both of the father’s hands resting?",
+       "ru": "На чём лежат обе руки отца?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+      "theory": {
+       "en": "Maybe the father is holding a book. Can his hands tell us?",
+       "ru": "Может быть, отец держит книгу? Посмотрим на его руки."
+      }
+     }
+    ],
+    "room": "254",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+    "sources": [
+     "https://www.hermitagemuseum.org/digital-collection/43413"
+    ],
+    "title": {
+     "en": "A wordless gesture",
+     "ru": "Жест без слов"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "compare",
+    "brief": {
+     "en": "At Return of the Prodigal Son, compare the two principal figures on the left. Follow the son’s body from his head towards the floor: what is his pose?",
+     "ru": "Перед «Возвращением блудного сына» сравни две главные фигуры слева. Проследи от головы сына вниз к полу: в какой он позе?"
+    },
+    "discovery": {
+     "en": "The son is kneeling. The figures’ different heights help convey their meeting without words.",
+     "ru": "Сын стоит на коленях. Разная высота фигур помогает увидеть их встречу и без слов."
+    },
+    "fact_id": "rembrandt-emotion",
+    "id": "254-emotion",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The son is kneeling. The figures’ different heights help convey their meeting without words.",
+       "ru": "Сын стоит на коленях. Разная высота фигур помогает увидеть их встречу и без слов."
+      },
+      "hint": {
+       "en": "Find the bent legs in the lower left of the painting.",
+       "ru": "Найди согнутые ноги в нижней левой части картины."
+      },
+      "options": [
+       {
+        "en": "Standing on a chair",
+        "ru": "Он стоит на стуле"
+       },
+       {
+        "en": "Lying on his back",
+        "ru": "Он лежит на спине"
+       },
+       {
+        "en": "Kneeling",
+        "ru": "Он стоит на коленях"
+       }
+      ],
+      "prompt": {
+       "en": "How is the son positioned before his father?",
+       "ru": "Как изображён сын перед отцом?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/digital-collection/43413"
+     }
+    ],
+    "room": "254",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+    "sources": [
+     "https://www.hermitagemuseum.org/digital-collection/43413"
+    ],
+    "title": {
+     "en": "Who is lower down?",
+     "ru": "Кто стоит ниже?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "duel",
+    "brief": {
+     "en": "Vasily says dark paintings have no bright colours. Check his claim: find the father’s shoulders in Return of the Prodigal Son and inspect his outer garment.",
+     "ru": "Василий сказал, что на тёмной картине нет ярких цветов. Проверь его: найди плечи отца в «Возвращении блудного сына» и посмотри на его верхнюю одежду."
+    },
+    "discovery": {
+     "en": "The cloak is red. You found a colour accent in a dark painting and disproved Vasily’s claim.",
+     "ru": "Плащ красный. Ты нашёл цветовой акцент внутри тёмной картины и опроверг догадку Василия."
+    },
+    "fact_id": "rembrandt-emotion",
+    "id": "254-duel",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "The cloak is red. You found a colour accent in a dark painting and disproved Vasily’s claim.",
+       "ru": "Плащ красный. Ты нашёл цветовой акцент внутри тёмной картины и опроверг догадку Василия."
+      },
+      "hint": {
+       "en": "Compare the fabric above the father’s hands with the dark background behind him.",
+       "ru": "Сравни участок ткани над руками отца с тёмным фоном за ним."
+      },
+      "options": [
+       {
+        "en": "Blue",
+        "ru": "Синий"
+       },
+       {
+        "en": "Red",
+        "ru": "Красный"
+       },
+       {
+        "en": "Green",
+        "ru": "Зелёный"
+       }
+      ],
+      "prompt": {
+       "en": "What colour is the large cloak over the father’s shoulders?",
+       "ru": "Какого цвета большой плащ на плечах отца?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/digital-collection/43413"
+     }
+    ],
+    "room": "254",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+    "sources": [
+     "https://www.hermitagemuseum.org/digital-collection/43413"
+    ],
+    "title": {
+     "en": "Vasily’s colour-in-the-dark challenge",
+     "ru": "Спор с Василием: цвет в темноте"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "memory",
+    "brief": {
+     "en": "Now inspect the son’s feet in Return of the Prodigal Son. Compare the two feet: the painter left an important difference here.",
+     "ru": "Теперь посмотри на ноги сына в «Возвращении блудного сына». Сравни обе ступни: художник оставил здесь важную разницу."
+    },
+    "discovery": {
+     "en": "The bare foot and worn footwear are details you can notice by looking from the bottom of the painting upwards.",
+     "ru": "Босая ступня и изношенная обувь — детали, которые можно заметить, рассматривая картину снизу вверх."
+    },
+    "fact_id": "rembrandt-print",
+    "id": "254-memory",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The bare foot and worn footwear are details you can notice by looking from the bottom of the painting upwards.",
+       "ru": "Босая ступня и изношенная обувь — детали, которые можно заметить, рассматривая картину снизу вверх."
+      },
+      "hint": {
+       "en": "Look at the heels and soles at the bottom of the painting rather than the faces above.",
+       "ru": "Рассмотри пятки и подошвы внизу картины, а не лица наверху."
+      },
+      "options": [
+       {
+        "en": "Two tall boots",
+        "ru": "Два высоких сапога"
+       },
+       {
+        "en": "Two matching new shoes",
+        "ru": "Два одинаковых новых ботинка"
+       },
+       {
+        "en": "A bare foot and worn footwear",
+        "ru": "Босую ступню и изношенную обувь"
+       }
+      ],
+      "prompt": {
+       "en": "What can you see at the son’s feet?",
+       "ru": "Что видно у ног сына?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+      "theory": {
+       "en": "I imagine the son arrived in two shiny new shoes. Look at his feet.",
+       "ru": "Думаю, сын пришёл в двух новых блестящих туфлях. Посмотри на его ноги."
+      }
+     }
+    ],
+    "room": "254",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+    "sources": [
+     "https://www.hermitagemuseum.org/digital-collection/43413"
+    ],
+    "title": {
+     "en": "A clue near the floor",
+     "ru": "Улика у самого пола"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "perspective",
+    "brief": {
+     "en": "Find Crouching Boy. If the way is clear, move to another permitted viewpoint and compare the head and legs. Stay outside barriers.",
+     "ru": "Найди «Скорчившегося мальчика». Если проход свободен, перейди к другой разрешённой точке обзора и сравни положение головы и ног. Не заходи за ограждение."
+    },
+    "discovery": {
+     "en": "The head is lowered towards the feet and the body folds into a compact pose. Another viewpoint helps reveal the silhouette.",
+     "ru": "Голова опущена к ногам, а тело собрано в тесную позу. С другой точки обзора этот силуэт становится понятнее."
+    },
+    "fact_id": "drawing-contour",
+    "id": "230-silhouette",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 0,
+      "explanation": {
+       "en": "The head is lowered towards the feet and the body folds into a compact pose. Another viewpoint helps reveal the silhouette.",
+       "ru": "Голова опущена к ногам, а тело собрано в тесную позу. С другой точки обзора этот силуэт становится понятнее."
+      },
+      "hint": {
+       "en": "Follow the back from the shoulders towards the knees and find the face.",
+       "ru": "Проследи линию спины от плеч к коленям и найди лицо."
+      },
+      "options": [
+       {
+        "en": "Down towards his feet",
+        "ru": "Вниз, к ногам"
+       },
+       {
+        "en": "Back towards the ceiling",
+        "ru": "Назад, к потолку"
+       },
+       {
+        "en": "Upwards, as if singing",
+        "ru": "Вверх, как у поющего"
+       }
+      ],
+      "prompt": {
+       "en": "Where is the boy’s head bent?",
+       "ru": "Куда наклонена голова мальчика?"
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/50447",
+      "theory": {
+       "en": "Perhaps this boy is looking up at the ceiling. Try another viewpoint.",
+       "ru": "Может, мальчик смотрит на потолок? Посмотри с другой стороны."
+      }
+     }
+    ],
+    "room": "230",
+    "source_url": "https://hermitagemuseum.org/digital-collection/50447",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/50447"
+    ],
+    "title": {
+     "en": "The side silhouette",
+     "ru": "Силуэт сбоку"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "gesture",
+    "brief": {
+     "en": "Inspect the surface of Crouching Boy with your eyes, then find the material on its label. Does the label match your first guess? Do not touch it.",
+     "ru": "Рассмотри поверхность «Скорчившегося мальчика» глазами, затем найди материал на этикетке. Совпала ли первая догадка с подписью? Ничего не трогай."
+    },
+    "discovery": {
+     "en": "The museum lists marble. You checked your impression of the surface against the label.",
+     "ru": "Музей указывает мрамор. Ты проверил впечатление от поверхности по музейной подписи."
+    },
+    "fact_id": "sculpture-wire",
+    "id": "230-pose",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The museum lists marble. You checked your impression of the surface against the label.",
+       "ru": "Музей указывает мрамор. Ты проверил впечатление от поверхности по музейной подписи."
+      },
+      "hint": {
+       "en": "Find the word for the material, separate from the artist’s name and date.",
+       "ru": "Найди в подписи слово о материале, отдельно от имени автора и даты."
+      },
+      "options": [
+       {
+        "en": "Bronze",
+        "ru": "Бронза"
+       },
+       {
+        "en": "Wood",
+        "ru": "Дерево"
+       },
+       {
+        "en": "Marble",
+        "ru": "Мрамор"
+       }
+      ],
+      "prompt": {
+       "en": "Which material is named on the label?",
+       "ru": "Какой материал указан на этикетке?"
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/50447"
+     }
+    ],
+    "room": "230",
+    "source_url": "https://hermitagemuseum.org/digital-collection/50447",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/50447"
+    ],
+    "title": {
+     "en": "Stone or metal?",
+     "ru": "Камень или металл?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "duel",
+    "brief": {
+     "en": "Vasily thinks every part of Crouching Boy is as smooth as a mirror. Inspect it in the side light: are there traces of work on the stone?",
+     "ru": "Василий уверен, что вся поверхность «Скорчившегося мальчика» гладкая, как зеркало. Присмотрись при боковом освещении: остались ли следы работы над камнем?"
+    },
+    "discovery": {
+     "en": "The Hermitage curator notes the rough surface and chisel marks. You checked Vasily’s words by looking carefully.",
+     "ru": "Хранитель Эрмитажа отмечает шероховатую поверхность и следы резца. Ты проверил слова Василия внимательным наблюдением."
+    },
+    "fact_id": "sculpture-wire",
+    "id": "230-duel",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "The Hermitage curator notes the rough surface and chisel marks. You checked Vasily’s words by looking carefully.",
+       "ru": "Хранитель Эрмитажа отмечает шероховатую поверхность и следы резца. Ты проверил слова Василия внимательным наблюдением."
+      },
+      "hint": {
+       "en": "Do not touch the stone: compare highlights and shadows on the face and body with your eyes.",
+       "ru": "Не трогай камень: сравни блики и тени на лице и теле глазами."
+      },
+      "options": [
+       {
+        "en": "Mirror-smooth and completely even everywhere",
+        "ru": "Везде зеркальную и совершенно ровную"
+       },
+       {
+        "en": "Rough areas with tool marks",
+        "ru": "Шероховатую, со следами инструмента"
+       },
+       {
+        "en": "Covered in fabric",
+        "ru": "Покрытую тканью"
+       }
+      ],
+      "prompt": {
+       "en": "What surface can you notice on the sculpture?",
+       "ru": "Какую поверхность можно заметить на скульптуре?"
+      },
+      "source_url": "https://m.ok.ru/video/1964503211609"
+     }
+    ],
+    "room": "230",
+    "source_url": "https://m.ok.ru/video/1964503211609",
+    "sources": [
+     "https://m.ok.ru/video/1964503211609"
+    ],
+    "title": {
+     "en": "Vasily’s sculptor-trace challenge",
+     "ru": "Спор с Василием: следы мастера"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "hunt",
+    "brief": {
+     "en": "Find the Peacock Clock. Look at the whole composition, then find the small cage. You do not need to wait for the clock to run.",
+     "ru": "Найди часы «Павлин». Рассмотри композицию целиком, затем найди маленькую клетку. Для ответа не нужно ждать запуска часов."
+    },
+    "discovery": {
+     "en": "The owl is in the cage: it is one of the clock’s mechanical birds.",
+     "ru": "В клетке находится сова — одна из механических птиц часов."
+    },
+    "fact_id": "clock-mushroom",
+    "id": "204-pattern",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The owl is in the cage: it is one of the clock’s mechanical birds.",
+       "ru": "В клетке находится сова — одна из механических птиц часов."
+      },
+      "hint": {
+       "en": "Look for a small round cage rather than the largest tail.",
+       "ru": "Ищи небольшую круглую клетку, а не самый большой хвост."
+      },
+      "options": [
+       {
+        "en": "The peacock",
+        "ru": "Павлин"
+       },
+       {
+        "en": "The cockerel",
+        "ru": "Петух"
+       },
+       {
+        "en": "The owl",
+        "ru": "Сова"
+       }
+      ],
+      "prompt": {
+       "en": "Which bird is in the cage?",
+       "ru": "Какая птица находится в клетке?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en"
+     }
+    ],
+    "room": "204",
+    "source_url": "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en",
+    "sources": [
+     "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en"
+    ],
+    "title": {
+     "en": "Who is in the cage?",
+     "ru": "Кто спрятался в клетке?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "invent",
+    "brief": {
+     "en": "Stay by the Peacock Clock and find its three large bird figures. Ignore small tree decorations: look for the peacock and its two principal neighbours.",
+     "ru": "Останься у часов «Павлин» и найди три крупные фигуры птиц. Не считай мелкие украшения дерева: ищи павлина и двух его главных соседей."
+    },
+    "discovery": {
+     "en": "The composition includes a peacock, an owl and a cockerel. You can find them even while the mechanism is still.",
+     "ru": "В композиции есть павлин, сова и петух. Их можно найти и тогда, когда механизм неподвижен."
+    },
+    "fact_id": "clock-team",
+    "id": "204-sound",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 0,
+      "explanation": {
+       "en": "The composition includes a peacock, an owl and a cockerel. You can find them even while the mechanism is still.",
+       "ru": "В композиции есть павлин, сова и петух. Их можно найти и тогда, когда механизм неподвижен."
+      },
+      "hint": {
+       "en": "Compare the bird in the cage with the bird near the base of the tree.",
+       "ru": "Сравни птицу в клетке с птицей у основания дерева."
+      },
+      "options": [
+       {
+        "en": "An owl and a cockerel",
+        "ru": "Сова и петух"
+       },
+       {
+        "en": "A duck and a swan",
+        "ru": "Утка и лебедь"
+       },
+       {
+        "en": "An eagle and a pigeon",
+        "ru": "Орёл и голубь"
+       }
+      ],
+      "prompt": {
+       "en": "Which two birds accompany the peacock?",
+       "ru": "Какие две птицы составляют компанию павлину?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en"
+     }
+    ],
+    "room": "204",
+    "source_url": "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en",
+    "sources": [
+     "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en"
+    ],
+    "title": {
+     "en": "Mechanical bird census",
+     "ru": "Перепись механических птиц"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "duel",
+    "brief": {
+     "en": "Vasily does not believe this is a clock: “I cannot see a clock face!” Inspect the base of the Peacock Clock from a permitted viewpoint. Where is the time display hidden?",
+     "ru": "Василий не верит, что перед ним часы: «Я не вижу циферблата!» Осмотри основание композиции «Павлин» с разрешённой стороны. Где прячется указатель времени?"
+    },
+    "discovery": {
+     "en": "The dial is hidden on a mushroom cap. A small real detail reveals the unusual clock.",
+     "ru": "Циферблат спрятан на шляпке гриба. Необычные часы удалось узнать по маленькой настоящей детали."
+    },
+    "fact_id": "clock-team",
+    "id": "204-duel",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "The dial is hidden on a mushroom cap. A small real detail reveals the unusual clock.",
+       "ru": "Циферблат спрятан на шляпке гриба. Необычные часы удалось узнать по маленькой настоящей детали."
+      },
+      "hint": {
+       "en": "Look below the birds for a small detail among the plants at the base.",
+       "ru": "Опусти взгляд ниже птиц. Ищи маленькую деталь среди растений у основания."
+      },
+      "options": [
+       {
+        "en": "In the peacock’s tail",
+        "ru": "В хвосте павлина"
+       },
+       {
+        "en": "On a mushroom cap",
+        "ru": "На шляпке гриба"
+       },
+       {
+        "en": "On top of the cage",
+        "ru": "На верхушке клетки"
+       }
+      ],
+      "prompt": {
+       "en": "Where is the Peacock Clock’s dial?",
+       "ru": "Где находится циферблат часов «Павлин»?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en",
+      "theory": {
+       "en": "I would hide a clock dial in the peacock’s tail. Is it really there?",
+       "ru": "Я бы спрятал циферблат в хвосте павлина. А где он на самом деле?"
+      }
+     }
+    ],
+    "room": "204",
+    "source_url": "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en",
+    "sources": [
+     "https://www.hermitagemuseum.org/wps/portalhermitage/learn/interesting_themes/pavo_clock/?l=&lng=en"
+    ],
+    "title": {
+     "en": "Vasily’s hidden-time challenge",
+     "ru": "Спор с Василием: где время?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "duel",
+    "brief": {
+     "en": "Three rounds without a timer. Vasily is a game opponent who sometimes guesses wrong. Get at least two answers right. You can retry.",
+     "ru": "Три раунда без таймера. Василий — игровой соперник, он тоже иногда ошибается. Набери хотя бы два верных ответа. Можно попробовать ещё раз."
+    },
+    "challenge_code": "e299a7f396",
+    "discovery": {
+     "en": "You added a new idea to your exploration!",
+     "ru": "Твоё исследование пополнилось новой идеей!"
+    },
+    "fact_id": "hidden-sketch",
+    "id": "home-vasily-duel",
+    "kind": "duel",
+    "mode": "home",
+    "questions": [
+     {
+      "answer": 0,
+      "hint": {
+       "en": "Compare each option with the details you have found. Open your case clues if you need them.",
+       "ru": "Сопоставь каждый вариант с уже найденными деталями. При необходимости раскрой улики дела."
+      },
+      "options": [
+       {
+        "en": "Marble",
+        "ru": "Мрамор"
+       },
+       {
+        "en": "Glass",
+        "ru": "Стекло"
+       },
+       {
+        "en": "Wood",
+        "ru": "Дерево"
+       }
+      ],
+      "prompt": {
+       "en": "What is Crouching Boy made of?",
+       "ru": "Из чего сделан «Скорчившийся мальчик»?"
+      }
+     },
+     {
+      "answer": 1,
+      "hint": {
+       "en": "Compare each option with the details you have found. Open your case clues if you need them.",
+       "ru": "Сопоставь каждый вариант с уже найденными деталями. При необходимости раскрой улики дела."
+      },
+      "options": [
+       {
+        "en": "Heda",
+        "ru": "Хеда"
+       },
+       {
+        "en": "Rembrandt",
+        "ru": "Рембрандт"
+       },
+       {
+        "en": "Goltzius",
+        "ru": "Голциус"
+       }
+      ],
+      "prompt": {
+       "en": "Who painted Return of the Prodigal Son?",
+       "ru": "Кто написал «Возвращение блудного сына»?"
+      }
+     },
+     {
+      "answer": 2,
+      "hint": {
+       "en": "Compare each option with the details you have found. Open your case clues if you need them.",
+       "ru": "Сопоставь каждый вариант с уже найденными деталями. При необходимости раскрой улики дела."
+      },
+      "options": [
+       {
+        "en": "230",
+        "ru": "230"
+       },
+       {
+        "en": "254",
+        "ru": "254"
+       },
+       {
+        "en": "249",
+        "ru": "249"
+       }
+      ],
+      "prompt": {
+       "en": "Which room does the museum list for Breakfast with a Crab?",
+       "ru": "Какой зал указан музеем для «Завтрака с крабом»?"
+      }
+     }
+    ],
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/50447",
+     "https://www.hermitagemuseum.org/digital-collection/43413",
+     "https://hermitagemuseum.org/digital-collection/45257"
+    ],
+    "title": {
+     "en": "A friendly battle with Vasily",
+     "ru": "Дружеская битва с Василием"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "curate",
+    "brief": {
+     "en": "Choose three paintings for your own exhibition, A Story Without Words. Think about what connects them, invent a title and save your collection. Taste has no wrong answer.",
+     "ru": "Выбери три картины для своей выставки «История без слов». Подумай, что их объединяет, придумай общее название и сохрани подборку. Здесь нет неправильного вкуса."
+    },
+    "discovery": {
+     "en": "Your exhibition is ready. Its title and paintings are saved on this device: revisit them in the level’s solution.",
+     "ru": "Твоя выставка готова. Название и выбранные картины сохранены на этом устройстве — к ним можно вернуться в решении уровня."
+    },
+    "fact_id": "color-neighbours",
+    "id": "home-curator",
+    "kind": "curate",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "You are the curator",
+     "ru": "Ты — куратор"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "palette",
+    "brief": {
+     "en": "Help Vasily mix colours: make orange, green and purple from pairs of red, yellow and blue. This is a simplified game palette; real pigments can behave differently.",
+     "ru": "Помоги Василию смешать краски: собери оранжевый, зелёный и фиолетовый из пар красного, жёлтого и синего. Это условная игровая палитра, настоящие пигменты могут смешиваться иначе."
+    },
+    "challenge_code": "4682c90e3d",
+    "discovery": {
+     "en": "You added a new idea to your exploration!",
+     "ru": "Твоё исследование пополнилось новой идеей!"
+    },
+    "fact_id": "color-screen",
+    "id": "home-palette",
+    "kind": "palette",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Colour laboratory",
+     "ru": "Лаборатория цвета"
+    },
+    "verified": false
+   },
+   {
+    "actions": [
+     {
+      "en": "I tried two moods and chose the one that fits",
+      "ru": "Я попробовал два настроения и выбрал подходящее"
+     }
+    ],
+    "activity": "field",
+    "brief": {
+     "en": "Remember a character from a painting. Try two different moods with your expression or the position of your hands. Decide which suits the character best. You do not need a camera, mirror or audience.",
+     "ru": "Вспомни персонажа картины. Попробуй изобразить два разных настроения выражением лица или положением рук. Подумай, какое подходит персонажу больше. Камера, зеркало и зрители не нужны."
+    },
+    "discovery": {
+     "en": "A small change of gesture can give a character a different mood. You found the expression that fits.",
+     "ru": "Один персонаж может выглядеть совсем по-разному от маленького изменения жеста. Ты сам нашёл подходящее настроение."
+    },
+    "fact_id": "rembrandt-emotion",
+    "id": "home-actor",
+    "kind": "field",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Silent movie",
+     "ru": "Немое кино"
+    },
+    "verified": false
+   },
+   {
+    "actions": [
+     {
+      "en": "I invented both lines and chose the conversation’s mood",
+      "ru": "Я придумал обе реплики и выбрал настроение разговора"
+     }
+    ],
+    "activity": "field",
+    "brief": {
+     "en": "Imagine two characters from paintings meeting and invent a line for each. Both roles are yours: say the lines in different voices or imagine them silently. Decide whether it is an argument, an introduction or a joke.",
+     "ru": "Представь встречу двух персонажей из картин и придумай по одной реплике для каждого. Обе роли твои: можно проговорить реплики разными голосами или придумать их молча. Реши, получился спор, знакомство или шутка."
+    },
+    "discovery": {
+     "en": "You created a little scene for both characters. The paintings now have a story of your own.",
+     "ru": "Ты придумал маленькую сцену сразу за двух персонажей. Теперь у картин есть твоя собственная история."
+    },
+    "fact_id": "rembrandt-emotion",
+    "id": "home-art-dialogue",
+    "kind": "field",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Two paintings talk",
+     "ru": "Разговор двух картин"
+    },
+    "verified": false
+   },
+   {
+    "actions": [
+     {
+      "en": "I found three colour matches and chose the closest",
+      "ru": "Я нашёл три цветовых совпадения и выбрал самое похожее"
+     }
+    ],
+    "activity": "field",
+    "brief": {
+     "en": "Look around for three objects in colours you remember from paintings. Pick the closest colour match. You do not need to buy, move or photograph anything.",
+     "ru": "Посмотри вокруг и найди три предмета с цветами, которые запомнились в картинах. Выбери самое похожее сочетание цветов. Ничего не нужно покупать, передвигать или фотографировать."
+    },
+    "discovery": {
+     "en": "You found colours from paintings around you. A little discovery only needed a closer look.",
+     "ru": "Цветовые сочетания из картин нашлись и вокруг тебя. Для маленького открытия хватило внимательного взгляда."
+    },
+    "fact_id": "dou-curtain",
+    "id": "home-frame-hunt",
+    "kind": "field",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Home gallery",
+     "ru": "Домашняя галерея"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "panorama",
+    "brief": {
+     "en": "Let’s visit room 249 from home. Look up in the panorama: the unusual ceiling is our first clue.",
+     "ru": "Заглянем в зал 249, не выходя из дома. Поверни панораму вверх: необычный потолок подскажет, где начинается наше дело."
+    },
+    "discovery": {
+     "en": "Now we know where to look for the cabinet. Let’s get closer to the paintings!",
+     "ru": "Теперь мы знаем, где искать тайник. Дальше — ближе к картинам!"
+    },
+    "fact_id": "pattern-rhythm",
+    "id": "legacy-home-panorama",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "The first key is overhead",
+     "ru": "Первый ключ — над головой"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "spot",
+    "brief": {
+     "en": "I left the first clue with this gentleman. Find the glove in the painting and tap it.",
+     "ru": "Первую подсказку я оставил у этого господина. Найди перчатку прямо на картине — коснись её."
+    },
+    "discovery": {
+     "en": "Sharp eyes! Our first clue is in the notebook.",
+     "ru": "Отличный глаз! Первая улика в нашем блокноте."
+    },
+    "fact_id": "hals-brush",
+    "id": "legacy-home-glove",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Something in his hand",
+     "ru": "Кое-что в руке"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "memory",
+    "brief": {
+     "en": "I paired up the painting fragments, then accidentally turned the cards over. Help me find every pair. There’s no hurry.",
+     "ru": "Я разложил фрагменты картины парами и нечаянно перевернул карточки. Поможешь найти все пары? Спешить некуда."
+    },
+    "discovery": {
+     "en": "Every pair found. No detail escapes you!",
+     "ru": "Каждая пара нашлась. Ни одна деталь от тебя не спрячется!"
+    },
+    "fact_id": "dou-tools",
+    "id": "legacy-home-memory",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "My paws mixed everything up",
+     "ru": "Мои лапы всё перепутали"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "restore",
+    "brief": {
+     "en": "While looking for the cabinet I mixed up another painting. Swap its strips and put everything back.",
+     "ru": "Пока я искал тайник, перепутал полоски другой картины. Поменяй их местами и верни всё на свои места."
+    },
+    "discovery": {
+     "en": "The painting is whole again. Another key to our cabinet!",
+     "ru": "Картина снова целая. У тайника появился ещё один ключ!"
+    },
+    "fact_id": "hidden-sketch",
+    "id": "legacy-home-restore",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "A mixed-up picture",
+     "ru": "Картина вверх тормашками"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "quest",
+    "brief": {
+     "en": "The musician has our last clue. Look closely: the painting is silent, but his hands tell a story.",
+     "ru": "Последняя подсказка спряталась у музыканта. Смотри внимательно: картина молчит, но его руки всё расскажут."
+    },
+    "discovery": {
+     "en": "",
+     "ru": ""
+    },
+    "fact_id": "music-light",
+    "id": "legacy-home-music",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Hear a painting",
+     "ru": "Услышать картину"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "sketch",
+    "brief": {
+     "en": "Before we open the cabinet, draw a little sign for my notebook: a paw, a star, anything you imagine. It doesn’t have to be perfect.",
+     "ru": "Прежде чем открыть тайник, нарисуй для моего блокнота маленький знак: лапу, звезду или что придумаешь. Рисовать идеально совсем не нужно."
+    },
+    "discovery": {
+     "en": "Your drawing will stay with this adventure on this device. The cabinet is yours!",
+     "ru": "Этот рисунок останется в нашем приключении на этом устройстве. Теперь тайник твой!"
+    },
+    "fact_id": "drawing-contour",
+    "id": "legacy-home-sketch",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Leave your mark",
+     "ru": "Оставь свой след"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "mosaic",
+    "brief": {
+     "en": "Rebuild the picture from four pieces. Swap them by tapping or dragging.",
+     "ru": "Собери картинку из четырёх фрагментов. Меняй их местами касаниями или перетаскиванием."
+    },
+    "discovery": {
+     "en": "Every piece has found its place. Nice work from Vasily’s make-believe restoration team!",
+     "ru": "Все фрагменты нашли своё место. Отличная работа реставрационной команды Василия!"
+    },
+    "fact_id": "pattern-rhythm",
+    "id": "legacy-home-home-puzzle",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Picture puzzle",
+     "ru": "Картина-пазл"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "order",
+    "brief": {
+     "en": "Make a short account of our adventure: what happened first, and what came later? Move the notes.",
+     "ru": "Собери короткий рассказ о нашем приключении: что было сначала, а что потом? Перемещай заметки."
+    },
+    "discovery": {
+     "en": "The story is complete. You now have your own short account of the adventure.",
+     "ru": "История собрана. Теперь у тебя есть собственный короткий рассказ о приключении."
+    },
+    "fact_id": "hidden-sketch",
+    "id": "legacy-home-home-storyboard",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "How we found the stash",
+     "ru": "Как мы открыли тайник"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "pattern",
+    "brief": {
+     "en": "Vasily has a new secret code. Remember the symbols, hide the clue and repeat them. You can look again.",
+     "ru": "У Василия новый секретный код. Запомни цепочку значков, спрячь подсказку и повтори её. Можно посмотреть ещё раз."
+    },
+    "discovery": {
+     "en": "The code matches! The stash has one more secret.",
+     "ru": "Код совпал! Тайник получил ещё один секрет."
+    },
+    "fact_id": "pattern-rhythm",
+    "id": "legacy-home-home-signal",
+    "kind": "legacy",
+    "mode": "home",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Tap like Vasily",
+     "ru": "Постучи как Василий"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "field",
+    "brief": {
+     "en": "In the Armorial Hall, compare the columns with the sculptures by the doors. One colour makes the columns stand out. Find it with your eyes.",
+     "ru": "В Гербовом зале сравни колонны со скульптурами у дверей. Один цвет особенно выделяет колонны. Найди его глазами."
+    },
+    "discovery": {
+     "en": "The columns are golden and the figures by the doors are pale. Comparing them reveals details in a very large room.",
+     "ru": "Колонны золотистые, а фигуры у дверей светлые. Сравнение помогает заметить детали огромного зала."
+    },
+    "fact_id": "gold-leaf",
+    "id": "195-gold",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 0,
+      "explanation": {
+       "en": "The columns are golden and the figures by the doors are pale. Comparing them reveals details in a very large room.",
+       "ru": "Колонны золотистые, а фигуры у дверей светлые. Сравнение помогает заметить детали огромного зала."
+      },
+      "hint": {
+       "en": "Follow one column from bottom to top, separately from the windows behind it.",
+       "ru": "Проследи одну колонну снизу вверх, отдельно от окон за ней."
+      },
+      "options": [
+       {
+        "en": "Gold",
+        "ru": "Золотистый"
+       },
+       {
+        "en": "Blue",
+        "ru": "Синий"
+       },
+       {
+        "en": "Black",
+        "ru": "Чёрный"
+       }
+      ],
+      "prompt": {
+       "en": "Which colour dominates the columns?",
+       "ru": "Какой цвет преобладает на колоннах?"
+      },
+      "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+     }
+    ],
+    "room": "195",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "A golden clue",
+     "ru": "Золотая улика"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "field",
+    "brief": {
+     "en": "Find the white sculptural groups near a doorway in the Armorial Hall. View them from a permitted distance and inspect their figures.",
+     "ru": "Найди в Гербовом зале белые скульптурные группы около дверного проёма. Подойди настолько, насколько разрешено, и рассмотри фигуры."
+    },
+    "discovery": {
+     "en": "There are human figures by the doors. You found sculpture within the room’s architecture.",
+     "ru": "У дверей стоят человеческие фигуры. Ты нашёл скульптуру внутри архитектуры зала."
+    },
+    "fact_id": "gold-history",
+    "id": "195-door-guards",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "There are human figures by the doors. You found sculpture within the room’s architecture.",
+       "ru": "У дверей стоят человеческие фигуры. Ты нашёл скульптуру внутри архитектуры зала."
+      },
+      "hint": {
+       "en": "Look for heads, arms and objects beside the figures.",
+       "ru": "Посмотри на головы, руки и предметы рядом с фигурами."
+      },
+      "options": [
+       {
+        "en": "Plants in pots",
+        "ru": "Растения в горшках"
+       },
+       {
+        "en": "Human figures",
+        "ru": "Человеческие фигуры"
+       },
+       {
+        "en": "Only birds",
+        "ru": "Только птиц"
+       }
+      ],
+      "prompt": {
+       "en": "What do these sculptures depict?",
+       "ru": "Что изображают эти скульптуры?"
+      },
+      "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+     }
+    ],
+    "room": "195",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Who guards the doorway?",
+     "ru": "Кто охраняет дверь?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "evidence",
+    "brief": {
+     "en": "Vasily mixed up his Armorial Hall notes. Look around and select all three details you can actually see.",
+     "ru": "Василий перепутал заметки о Гербовом зале. Осмотрись и выбери все три детали, которые действительно видны вокруг."
+    },
+    "discovery": {
+     "en": "You checked three separate clues: columns, sculptures and parquet.",
+     "ru": "Ты проверил сразу три независимые улики: колонны, скульптуры и паркет."
+    },
+    "fact_id": "gold-leaf",
+    "id": "195-evidence",
+    "kind": "evidence",
+    "mode": "museum",
+    "questions": [
+     {
+      "answers": [
+       0,
+       2,
+       3
+      ],
+      "explanation": {
+       "en": "You checked three separate clues: columns, sculptures and parquet.",
+       "ru": "Ты проверил сразу три независимые улики: колонны, скульптуры и паркет."
+      },
+      "hint": {
+       "en": "Compare a column, a doorway and the floor. One of Vasily’s notes does not fit.",
+       "ru": "Сравни колонну, дверной проём и пол. Одна заметка Василия не подходит."
+      },
+      "options": [
+       {
+        "en": "Golden columns",
+        "ru": "Золотистые колонны"
+       },
+       {
+        "en": "Entirely blue walls",
+        "ru": "Синие стены от пола до потолка"
+       },
+       {
+        "en": "Pale sculptures by doorways",
+        "ru": "Светлые скульптуры у дверей"
+       },
+       {
+        "en": "Wooden parquet",
+        "ru": "Деревянный паркет"
+       }
+      ],
+      "prompt": {
+       "en": "What can you see in this room?",
+       "ru": "Что можно увидеть в этом зале?"
+      },
+      "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+     }
+    ],
+    "room": "195",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Three pieces of evidence for Vasily",
+     "ru": "Три доказательства для Василия"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "field",
+    "brief": {
+     "en": "In St George Hall, inspect the column shafts. Compare their main colour with the Armorial Hall if you have already visited it.",
+     "ru": "В Георгиевском зале рассмотри стволы колонн. Сравни их основной цвет с колоннами Гербового зала, если ты там уже был."
+    },
+    "discovery": {
+     "en": "These columns are pale with golden details. Close comparison helps distinguish grand ceremonial rooms.",
+     "ru": "Здесь светлые колонны с золотистыми деталями. Внимательное сравнение помогает различать похожие парадные залы."
+    },
+    "fact_id": "sculpture-wire",
+    "id": "198-columns",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "These columns are pale with golden details. Close comparison helps distinguish grand ceremonial rooms.",
+       "ru": "Здесь светлые колонны с золотистыми деталями. Внимательное сравнение помогает различать похожие парадные залы."
+      },
+      "hint": {
+       "en": "Look at the middle of a column, rather than its golden base.",
+       "ru": "Смотри на середину колонны, а не на золотистые украшения внизу."
+      },
+      "options": [
+       {
+        "en": "Bright green",
+        "ru": "Ярко-зелёные"
+       },
+       {
+        "en": "Pale white",
+        "ru": "Светлые, белые"
+       },
+       {
+        "en": "Entirely golden",
+        "ru": "Полностью золотые"
+       }
+      ],
+      "prompt": {
+       "en": "What colour are the column shafts here?",
+       "ru": "Какого цвета стволы колонн здесь?"
+      },
+      "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+     }
+    ],
+    "room": "198",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Two halls, two colours",
+     "ru": "Контраст двух залов"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "field",
+    "brief": {
+     "en": "From a permitted part of St George Hall, look along the rows of columns. Find the throne area at the far end.",
+     "ru": "Остановись в разрешённой части прохода Георгиевского зала и посмотри вдоль рядов колонн. Найди тронное место в конце зала."
+    },
+    "discovery": {
+     "en": "Red marks the throne area against the pale room. You used the long view between the columns as a clue.",
+     "ru": "Красный выделяет тронное место на фоне светлого зала. Ты использовал длинный вид вдоль колонн как подсказку."
+    },
+    "fact_id": "gold-history",
+    "id": "198-throne",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 0,
+      "explanation": {
+       "en": "Red marks the throne area against the pale room. You used the long view between the columns as a clue.",
+       "ru": "Красный выделяет тронное место на фоне светлого зала. Ты использовал длинный вид вдоль колонн как подсказку."
+      },
+      "hint": {
+       "en": "Look for a bright area on the far wall between the pale columns.",
+       "ru": "Ищи яркий участок на дальней стене между светлыми колоннами."
+      },
+      "options": [
+       {
+        "en": "Red",
+        "ru": "Красный"
+       },
+       {
+        "en": "Blue",
+        "ru": "Синий"
+       },
+       {
+        "en": "Green",
+        "ru": "Зелёный"
+       }
+      ],
+      "prompt": {
+       "en": "Which bright colour marks the throne area?",
+       "ru": "Какой яркий цвет выделяет тронное место?"
+      },
+      "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+     }
+    ],
+    "room": "198",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "Find the far end",
+     "ru": "Найди конец анфилады"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "field",
+    "brief": {
+     "en": "Compare the border of the floor pattern with the rectangular frames overhead. You do not need to stand in the centre or cross a barrier.",
+     "ru": "Сравни край узора на полу с прямоугольными рамками над головой. Не нужно вставать в центр или заходить за ограждения."
+    },
+    "discovery": {
+     "en": "Rectangular borders appear overhead and in the parquet. You compared two parts of an interior usually seen separately.",
+     "ru": "Прямоугольные рамки можно найти и наверху, и в паркете. Ты сравнил две части интерьера, которые легко рассматривать по отдельности."
+    },
+    "fact_id": "pattern-rhythm",
+    "id": "198-pattern",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "Rectangular borders appear overhead and in the parquet. You compared two parts of an interior usually seen separately.",
+       "ru": "Прямоугольные рамки можно найти и наверху, и в паркете. Ты сравнил две части интерьера, которые легко рассматривать по отдельности."
+      },
+      "hint": {
+       "en": "Follow one border on the floor, then find a similar straight border overhead.",
+       "ru": "Проследи одну границу узора по полу, затем найди похожую прямую границу наверху."
+      },
+      "options": [
+       {
+        "en": "Only wavy lines",
+        "ru": "Только волнистые линии"
+       },
+       {
+        "en": "Only circles without corners",
+        "ru": "Только круги без углов"
+       },
+       {
+        "en": "Angular rectangular borders",
+        "ru": "Угловатые прямоугольные рамки"
+       }
+      ],
+      "prompt": {
+       "en": "Which shape repeats in both decorations?",
+       "ru": "Какая форма повторяется в обоих украшениях?"
+      },
+      "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en"
+     }
+    ],
+    "room": "198",
+    "source_url": "https://hermitagemuseum.org/panorama/pano_1/?floorNum=2&lng=en",
+    "title": {
+     "en": "The floor answers the ceiling",
+     "ru": "Пол отвечает потолку"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "field",
+    "brief": {
+     "en": "Find Willem Kalf’s Dessert using its label. Look below the tableware and fruit: what patterned object covers the table edge?",
+     "ru": "Найди «Десерт» Виллема Калфа по этикетке. Посмотри ниже посуды и фруктов: какая узорчатая вещь покрывает край стола?"
+    },
+    "discovery": {
+     "en": "The museum catalogue describes a rug covering the table. You found not just food but the textile underneath it.",
+     "ru": "В музейном каталоге описан ковёр, покрывающий стол. Ты нашёл не только еду, но и ткань под ней."
+    },
+    "fact_id": "dou-materials",
+    "id": "249-kalf-rug",
+    "kind": "field",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "The museum catalogue describes a rug covering the table. You found not just food but the textile underneath it.",
+       "ru": "В музейном каталоге описан ковёр, покрывающий стол. Ты нашёл не только еду, но и ткань под ней."
+      },
+      "hint": {
+       "en": "Look at the lower left of the painting and compare the pattern with the white fabric on the right.",
+       "ru": "Посмотри на нижнюю левую часть картины и сравни узор с белой тканью справа."
+      },
+      "options": [
+       {
+        "en": "A stone slab",
+        "ru": "Каменная плита"
+       },
+       {
+        "en": "A patterned rug",
+        "ru": "Узорчатый ковёр"
+       },
+       {
+        "en": "An iron grille",
+        "ru": "Железная решётка"
+       }
+      ],
+      "prompt": {
+       "en": "What is under the tableware and hangs over the table edge?",
+       "ru": "Что находится под посудой и свисает со стола?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf"
+     }
+    ],
+    "room": "249",
+    "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf",
+    "title": {
+     "en": "Dessert on fabric",
+     "ru": "Десерт на ткани"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "evidence",
+    "brief": {
+     "en": "At Kalf’s Dessert, check Vasily’s tableware notes. Select every object you can find in the actual painting.",
+     "ru": "У «Десерта» Калфа проверь заметки Василия о посуде. Выбери все предметы, которые находишь на настоящей картине."
+    },
+    "discovery": {
+     "en": "The covered cup, tray and dish are described in the museum catalogue. Three different silhouettes helped build your inventory.",
+     "ru": "Кубок с крышкой, поднос и блюдо описаны в музейном каталоге. Три разных силуэта помогли собрать опись."
+    },
+    "fact_id": "dou-materials",
+    "id": "249-kalf-evidence",
+    "kind": "evidence",
+    "mode": "museum",
+    "questions": [
+     {
+      "answers": [
+       0,
+       1,
+       3
+      ],
+      "explanation": {
+       "en": "The covered cup, tray and dish are described in the museum catalogue. Three different silhouettes helped build your inventory.",
+       "ru": "Кубок с крышкой, поднос и блюдо описаны в музейном каталоге. Три разных силуэта помогли собрать опись."
+      },
+      "hint": {
+       "en": "Look for a tall object above, a flat one on the left and a tilted one on the right.",
+       "ru": "Ищи высокую вещь вверху, плоскую слева и наклонённую справа."
+      },
+      "options": [
+       {
+        "en": "A tall covered cup",
+        "ru": "Высокий кубок с крышкой"
+       },
+       {
+        "en": "A silver tray",
+        "ru": "Серебряный поднос"
+       },
+       {
+        "en": "A violin",
+        "ru": "Скрипка"
+       },
+       {
+        "en": "A patterned dish",
+        "ru": "Узорчатое блюдо"
+       }
+      ],
+      "prompt": {
+       "en": "Which tableware appears?",
+       "ru": "Какая посуда изображена?"
+      },
+      "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf"
+     }
+    ],
+    "room": "249",
+    "source_url": "https://www.hermitagemuseum.org/uploads/files/publications/d41d8cd98f00b204e9800998ecf8427e1731921599.pdf",
+    "title": {
+     "en": "An unusual dessert inventory",
+     "ru": "Опись необычного десерта"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "Find three details in the painting, one at a time. Tap the object itself: Vasily will remember each discovery.",
+     "ru": "Найди на картине три детали по очереди. Коснись самого предмета — Василий запомнит каждую находку."
+    },
+    "challenge_code": "3f6f47b187",
+    "discovery": {
+     "en": "Every detail found. Small clues help reveal a whole story.",
+     "ru": "Все детали найдены. Маленькие улики помогают увидеть целую историю."
+    },
+    "fact_id": "heda-tones",
+    "id": "home-breakfast-hunt",
+    "image_ratio": 0.995850622406639,
+    "kind": "inspect",
+    "mode": "home",
+    "picture_quest_id": "crab-for-breakfast",
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "targets": [
+     {
+      "hint": {
+       "en": "Look near the front edge of the table on the left.",
+       "ru": "Ищи у переднего края стола слева."
+      },
+      "label": {
+       "en": "Find the lemon with a curl of peel",
+       "ru": "Найди лимон со спиралью кожуры"
+      },
+      "rect": [
+       0.18,
+       0.54,
+       0.28,
+       0.73
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look just above the lemon, on the dish to the left.",
+       "ru": "Посмотри чуть выше лимона, на блюдо слева."
+      },
+      "label": {
+       "en": "Find the crab",
+       "ru": "Найди краба"
+      },
+      "rect": [
+       0.17,
+       0.45,
+       0.36,
+       0.55
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look for a round foot near the middle of the table.",
+       "ru": "Ищи круглую ножку в середине стола."
+      },
+      "label": {
+       "en": "Find the toppled cup",
+       "ru": "Найди опрокинутый кубок"
+      },
+      "rect": [
+       0.5,
+       0.46,
+       0.66,
+       0.6
+      ]
+     }
+    ],
+    "title": {
+     "en": "Three breakfast clues",
+     "ru": "Три следа за завтраком"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "Inspect Frans Hals’s portrait and find three different clothing details. There is no hurry.",
+     "ru": "Рассмотри портрет Франса Халса и найди три разные детали одежды. Спешить не нужно."
+    },
+    "challenge_code": "eb0780a025",
+    "discovery": {
+     "en": "Every detail found. Small clues help reveal a whole story.",
+     "ru": "Все детали найдены. Маленькие улики помогают увидеть целую историю."
+    },
+    "fact_id": "hals-brush",
+    "id": "home-portrait-hunt",
+    "image_ratio": 0.8184143222506394,
+    "kind": "inspect",
+    "mode": "home",
+    "picture_quest_id": "the-gentlemans-glove",
+    "room": "",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/44596",
+    "targets": [
+     {
+      "hint": {
+       "en": "Look above the face.",
+       "ru": "Посмотри над лицом."
+      },
+      "label": {
+       "en": "Find the broad hat",
+       "ru": "Найди широкую шляпу"
+      },
+      "rect": [
+       0.24,
+       0.04,
+       0.75,
+       0.27
+      ]
+     },
+     {
+      "hint": {
+       "en": "Check the lower right corner.",
+       "ru": "Проверь нижний правый угол."
+      },
+      "label": {
+       "en": "Find the glove in his hand",
+       "ru": "Найди перчатку в руке"
+      },
+      "rect": [
+       0.7,
+       0.81,
+       0.95,
+       0.995
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look between the face and the dark sleeve.",
+       "ru": "Посмотри между лицом и тёмным рукавом."
+      },
+      "label": {
+       "en": "Find the pale collar",
+       "ru": "Найди светлый воротник"
+      },
+      "rect": [
+       0.12,
+       0.38,
+       0.65,
+       0.59
+      ]
+     }
+    ],
+    "title": {
+     "en": "Portrait detective",
+     "ru": "Портретный сыщик"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "In Return of the Prodigal Son, find three details that make the meeting understandable without words.",
+     "ru": "На «Возвращении блудного сына» найди три детали, которые делают встречу понятной без слов."
+    },
+    "challenge_code": "81de8b2c4c",
+    "discovery": {
+     "en": "Every detail found. Small clues help reveal a whole story.",
+     "ru": "Все детали найдены. Маленькие улики помогают увидеть целую историю."
+    },
+    "fact_id": "rembrandt-print",
+    "id": "home-return-hunt",
+    "image_ratio": 0.7661612130885874,
+    "kind": "inspect",
+    "mode": "home",
+    "picture_quest_id": "the-lost-shoe",
+    "room": "",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+    "targets": [
+     {
+      "hint": {
+       "en": "Look for two lit hands on the son’s back.",
+       "ru": "Ищи две освещённые кисти на спине сына."
+      },
+      "label": {
+       "en": "Find the father’s hands",
+       "ru": "Найди руки отца"
+      },
+      "rect": [
+       0.15,
+       0.51,
+       0.37,
+       0.66
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look at the lower left of the painting.",
+       "ru": "Посмотри в нижнюю левую часть картины."
+      },
+      "label": {
+       "en": "Find the bare foot",
+       "ru": "Найди босую ступню"
+      },
+      "rect": [
+       0.1,
+       0.84,
+       0.24,
+       0.97
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look at the father’s shoulder to the right of his face.",
+       "ru": "Посмотри на плечо отца справа от его лица."
+      },
+      "label": {
+       "en": "Find the red cloak",
+       "ru": "Найди красный плащ"
+      },
+      "rect": [
+       0.32,
+       0.37,
+       0.45,
+       0.52
+      ]
+     }
+    ],
+    "title": {
+     "en": "A story in three details",
+     "ru": "История в трёх деталях"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "match",
+    "brief": {
+     "en": "A still life shows objects, a portrait depicts a person, and an everyday scene shows an event from daily life. Match each painting to its genre.",
+     "ru": "Натюрморт показывает предметы, портрет — человека, бытовая сцена — событие повседневной жизни. Соедини каждую картину с её жанром."
+    },
+    "challenge_code": "aed04d76dd",
+    "discovery": {
+     "en": "Every pair matches. You found a connection for each image or description.",
+     "ru": "Все пары совпали. Ты нашёл связь для каждого изображения или описания."
+    },
+    "fact_id": "still-life-everyday",
+    "id": "home-genre-match",
+    "kind": "match",
+    "left": [
+     {
+      "label": {
+       "en": "Picture 1",
+       "ru": "Картина 1"
+      },
+      "picture_quest_id": "the-gentlemans-glove"
+     },
+     {
+      "label": {
+       "en": "Picture 2",
+       "ru": "Картина 2"
+      },
+      "picture_quest_id": "crab-for-breakfast"
+     },
+     {
+      "label": {
+       "en": "Picture 3",
+       "ru": "Картина 3"
+      },
+      "picture_quest_id": "man-in-the-red-cap"
+     }
+    ],
+    "mode": "home",
+    "right": [
+     {
+      "label": {
+       "en": "Still life",
+       "ru": "Натюрморт"
+      }
+     },
+     {
+      "label": {
+       "en": "Everyday scene",
+       "ru": "Бытовая сцена"
+      }
+     },
+     {
+      "label": {
+       "en": "Portrait",
+       "ru": "Портрет"
+      }
+     }
+    ],
+    "room": "",
+    "solution": [
+     2,
+     0,
+     1
+    ],
+    "source_url": "https://resources.metmuseum.org/resources/metpublications/pdf/Dutch_and_Flemish_Paintings_from_the_Hermitage.pdf",
+    "title": {
+     "en": "Three pictures, three genres",
+     "ru": "Три истории — три жанра"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "match",
+    "brief": {
+     "en": "Match each observed detail to its material. Play solo: choose on the left, then on the right.",
+     "ru": "Сопоставь каждую наблюдаемую деталь с материалом. Это игра для одного: выбирай слева, затем справа."
+    },
+    "challenge_code": "5a83e5d5d1",
+    "discovery": {
+     "en": "Every pair matches. You found a connection for each image or description.",
+     "ru": "Все пары совпали. Ты нашёл связь для каждого изображения или описания."
+    },
+    "fact_id": "dou-materials",
+    "id": "home-material-match",
+    "kind": "match",
+    "left": [
+     {
+      "label": {
+       "en": "A shiny cup reflects light",
+       "ru": "Блестящий кубок отражает свет"
+      }
+     },
+     {
+      "label": {
+       "en": "A soft tablecloth forms folds",
+       "ru": "Мягкая скатерть собрана в складки"
+      }
+     },
+     {
+      "label": {
+       "en": "The drink is visible through the vessel",
+       "ru": "Сквозь стенки бокала виден напиток"
+      }
+     }
+    ],
+    "mode": "home",
+    "right": [
+     {
+      "label": {
+       "en": "Fabric",
+       "ru": "Ткань"
+      }
+     },
+     {
+      "label": {
+       "en": "Glass",
+       "ru": "Стекло"
+      }
+     },
+     {
+      "label": {
+       "en": "Metal",
+       "ru": "Металл"
+      }
+     }
+    ],
+    "room": "",
+    "solution": [
+     2,
+     0,
+     1
+    ],
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Material workshop",
+     "ru": "Мастерская материалов"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "match",
+    "brief": {
+     "en": "Match three written clues to the paintings. Look at details rather than the artists’ names.",
+     "ru": "Соедини три словесные улики с картинами. Смотри на детали, а не на имена художников."
+    },
+    "challenge_code": "b3d3fa02d5",
+    "discovery": {
+     "en": "Every pair matches. You found a connection for each image or description.",
+     "ru": "Все пары совпали. Ты нашёл связь для каждого изображения или описания."
+    },
+    "fact_id": "dou-materials",
+    "id": "home-clue-match",
+    "kind": "match",
+    "left": [
+     {
+      "label": {
+       "en": "A broad hat and a glove",
+       "ru": "Широкая шляпа и перчатка"
+      }
+     },
+     {
+      "label": {
+       "en": "A crab on a laid table",
+       "ru": "Краб на накрытом столе"
+      }
+     },
+     {
+      "label": {
+       "en": "Musicians with instruments",
+       "ru": "Музыканты с инструментами"
+      }
+     }
+    ],
+    "mode": "home",
+    "right": [
+     {
+      "label": {
+       "en": "Picture 1",
+       "ru": "Картина 1"
+      },
+      "picture_quest_id": "crab-for-breakfast"
+     },
+     {
+      "label": {
+       "en": "Picture 2",
+       "ru": "Картина 2"
+      },
+      "picture_quest_id": "the-feathered-musician"
+     },
+     {
+      "label": {
+       "en": "Picture 3",
+       "ru": "Картина 3"
+      },
+      "picture_quest_id": "the-gentlemans-glove"
+     }
+    ],
+    "room": "",
+    "solution": [
+     2,
+     0,
+     1
+    ],
+    "source_url": "https://resources.metmuseum.org/resources/metpublications/pdf/Dutch_and_Flemish_Paintings_from_the_Hermitage.pdf",
+    "title": {
+     "en": "Whose clue is it?",
+     "ru": "Чей это секрет?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "evidence",
+    "brief": {
+     "en": "Inspect Heda’s still life and collect evidence: select every material you can recognise in the depicted objects.",
+     "ru": "Рассмотри натюрморт Хеды и собери доказательства: выбери все материалы, которые узнаёшь в изображённых предметах."
+    },
+    "challenge_code": "a2930bc425",
+    "discovery": {
+     "en": "Transparency, folds and reflections help identify glass, fabric and metal.",
+     "ru": "Прозрачность, складки и отражения помогают узнать стекло, ткань и металл."
+    },
+    "fact_id": "still-life-everyday",
+    "id": "home-table-evidence",
+    "kind": "evidence",
+    "mode": "home",
+    "picture_quest_id": "crab-for-breakfast",
+    "questions": [
+     {
+      "answers": [
+       0,
+       2,
+       3
+      ],
+      "explanation": {
+       "en": "Transparency, folds and reflections help identify glass, fabric and metal.",
+       "ru": "Прозрачность, складки и отражения помогают узнать стекло, ткань и металл."
+      },
+      "hint": {
+       "en": "Compare the transparent vessel, folded tablecloth and shiny cup.",
+       "ru": "Сравни прозрачный бокал, складки скатерти и блестящий кубок."
+      },
+      "options": [
+       {
+        "en": "Glass",
+        "ru": "Стекло"
+       },
+       {
+        "en": "Concrete",
+        "ru": "Бетон"
+       },
+       {
+        "en": "Fabric",
+        "ru": "Ткань"
+       },
+       {
+        "en": "Metal",
+        "ru": "Металл"
+       }
+      ],
+      "prompt": {
+       "en": "Which materials can you recognise in the painting?",
+       "ru": "Какие материалы можно узнать на картине?"
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257"
+     }
+    ],
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Check Vasily’s inventory",
+     "ru": "Проверь опись Василия"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "First inspect the portrait postcard. Find its hat, collar and glove.",
+     "ru": "Первой проверим открытку с портретом. Найди на нём шляпу, воротник и перчатку."
+    },
+    "case_id": "postcard",
+    "challenge_code": "db87faf0a4",
+    "clue_id": "portrait",
+    "discovery": {
+     "en": "The portrait’s sitter holds a glove. This is not the breakfast table.",
+     "ru": "На портрете человек держит перчатку. Это не стол с завтраком."
+    },
+    "fact_id": "hals-afterlife",
+    "id": "postcard-home-portrait",
+    "image_ratio": 0.8184143222506394,
+    "kind": "inspect",
+    "mode": "home",
+    "picture_quest_id": "the-gentlemans-glove",
+    "reaction": {
+     "en": "A glove! A splendid portrait, but no breakfast here. One possibility set aside—let’s check the table.",
+     "ru": "Перчатка найдена! Красивый портрет, но завтрак здесь ни при чём. Первую версию откладываем — и проверяем стол."
+    },
+    "room": "",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/44596",
+    "targets": [
+     {
+      "hint": {
+       "en": "Look above the face.",
+       "ru": "Посмотри над лицом."
+      },
+      "label": {
+       "en": "Find the broad hat",
+       "ru": "Найди широкую шляпу"
+      },
+      "rect": [
+       0.24,
+       0.04,
+       0.75,
+       0.27
+      ]
+     },
+     {
+      "hint": {
+       "en": "Check the lower right corner.",
+       "ru": "Проверь нижний правый угол."
+      },
+      "label": {
+       "en": "Find the glove in his hand",
+       "ru": "Найди перчатку в руке"
+      },
+      "rect": [
+       0.7,
+       0.81,
+       0.95,
+       0.995
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look between the face and the dark sleeve.",
+       "ru": "Посмотри между лицом и тёмным рукавом."
+      },
+      "label": {
+       "en": "Find the pale collar",
+       "ru": "Найди светлый воротник"
+      },
+      "rect": [
+       0.12,
+       0.38,
+       0.65,
+       0.59
+      ]
+     }
+    ],
+    "title": {
+     "en": "Whose glove is in the notes?",
+     "ru": "Чья перчатка попала в заметки?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "Now inspect the postcard of Heda’s still life. Look for the lemon, crab and cup.",
+     "ru": "Теперь проверим открытку с натюрмортом Хеды. Присмотрись к лимону, крабу и кубку."
+    },
+    "case_id": "postcard",
+    "challenge_code": "e244a0dd6a",
+    "clue_id": "table",
+    "discovery": {
+     "en": "Heda’s table has a toppled cup beside a peeled lemon. There are no people in this painting.",
+     "ru": "На столе Хеды лежит кубок, рядом — очищенный лимон. Людей на этой картине нет."
+    },
+    "fact_id": "heda-tones",
+    "id": "postcard-home-table",
+    "image_ratio": 0.995850622406639,
+    "kind": "inspect",
+    "mode": "home",
+    "picture_quest_id": "crab-for-breakfast",
+    "reaction": {
+     "en": "A toppled cup, a lemon someone started peeling… This looks promising. But a good detective checks the last possibility too.",
+     "ru": "Кубок опрокинут, лимон начали очищать… Очень похоже на нашу открытку. Но настоящий сыщик проверяет и последнюю версию."
+    },
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "targets": [
+     {
+      "hint": {
+       "en": "Look near the front edge of the table on the left.",
+       "ru": "Ищи у переднего края стола слева."
+      },
+      "label": {
+       "en": "Find the lemon with a curl of peel",
+       "ru": "Найди лимон со спиралью кожуры"
+      },
+      "rect": [
+       0.18,
+       0.54,
+       0.28,
+       0.73
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look just above the lemon, on the dish to the left.",
+       "ru": "Посмотри чуть выше лимона, на блюдо слева."
+      },
+      "label": {
+       "en": "Find the crab",
+       "ru": "Найди краба"
+      },
+      "rect": [
+       0.17,
+       0.45,
+       0.36,
+       0.55
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look for a round foot near the middle of the table.",
+       "ru": "Ищи круглую ножку в середине стола."
+      },
+      "label": {
+       "en": "Find the toppled cup",
+       "ru": "Найди опрокинутый кубок"
+      },
+      "rect": [
+       0.5,
+       0.46,
+       0.66,
+       0.6
+      ]
+     }
+    ],
+    "title": {
+     "en": "Did someone leave the table?",
+     "ru": "Кто-то встал из-за стола?"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "There is a bare foot in my notes too! Inspect the third postcard, Return of the Prodigal Son. Find the hands, foot and cloak.",
+     "ru": "В моих заметках ещё есть босая ступня! Проверим третью открытку — «Возвращение блудного сына». Найди руки, ступню и плащ."
+    },
+    "case_id": "postcard",
+    "challenge_code": "766fc64c67",
+    "clue_id": "return",
+    "discovery": {
+     "en": "Rembrandt’s scene has a bare foot and worn footwear. It is a meeting of father and son, not a breakfast.",
+     "ru": "В сцене Рембрандта видны босая ступня и изношенная обувь. Это встреча отца и сына, а не завтрак."
+    },
+    "fact_id": "rembrandt-print",
+    "id": "postcard-home-return",
+    "image_ratio": 0.7661612130885874,
+    "kind": "inspect",
+    "mode": "home",
+    "picture_quest_id": "the-lost-shoe",
+    "reaction": {
+     "en": "That foot led us to a different story altogether. We now have details from all three paintings. Time to open our notes.",
+     "ru": "Эта ступня привела нас к совсем другой истории. Теперь у нас есть детали всех трёх картин. Пора открыть заметки."
+    },
+    "room": "",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+    "targets": [
+     {
+      "hint": {
+       "en": "Look for two lit hands on the son’s back.",
+       "ru": "Ищи две освещённые кисти на спине сына."
+      },
+      "label": {
+       "en": "Find the father’s hands",
+       "ru": "Найди руки отца"
+      },
+      "rect": [
+       0.15,
+       0.51,
+       0.37,
+       0.66
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look at the lower left of the painting.",
+       "ru": "Посмотри в нижнюю левую часть картины."
+      },
+      "label": {
+       "en": "Find the bare foot",
+       "ru": "Найди босую ступню"
+      },
+      "rect": [
+       0.1,
+       0.84,
+       0.24,
+       0.97
+      ]
+     },
+     {
+      "hint": {
+       "en": "Look at the father’s shoulder to the right of his face.",
+       "ru": "Посмотри на плечо отца справа от его лица."
+      },
+      "label": {
+       "en": "Find the red cloak",
+       "ru": "Найди красный плащ"
+      },
+      "rect": [
+       0.32,
+       0.37,
+       0.45,
+       0.52
+      ]
+     }
+    ],
+    "title": {
+     "en": "A clue from another story",
+     "ru": "Улика из другой истории"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "evidence",
+    "brief": {
+     "en": "You inspected three paintings. Recall the collected clues: which two belong to the laid table rather than the people?",
+     "ru": "Три картины осмотрены. Вспомни собранные улики: какие две относятся к накрытому столу, а не к людям?"
+    },
+    "case_id": "postcard",
+    "clue_id": "evidence",
+    "discovery": {
+     "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
+     "ru": "Опрокинутый кубок и кожура лимона относятся к одной картине. Перчатка и босая ступня — к другим."
+    },
+    "fact_id": "still-life-everyday",
+    "id": "postcard-home-evidence",
+    "kind": "evidence",
+    "mode": "home",
+    "questions": [
+     {
+      "answers": [
+       0,
+       2
+      ],
+      "explanation": {
+       "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
+       "ru": "Опрокинутый кубок и кожура лимона относятся к одной картине. Перчатка и босая ступня — к другим."
+      },
+      "hint": {
+       "en": "Compare the still-life note with the notes about the two pictures of people.",
+       "ru": "Сверь заметки о натюрморте с заметками о двух картинах с людьми."
+      },
+      "options": [
+       {
+        "en": "A toppled cup",
+        "ru": "Опрокинутый кубок"
+       },
+       {
+        "en": "A glove in a hand",
+        "ru": "Перчатка в руке"
+       },
+       {
+        "en": "Lemon peel",
+        "ru": "Кожура лимона"
+       },
+       {
+        "en": "A bare foot",
+        "ru": "Босая ступня"
+       }
+      ],
+      "prompt": {
+       "en": "Choose the two clues from Heda’s table.",
+       "ru": "Выбери две улики со стола Хеды."
+      },
+      "response_hints": {
+       "1": {
+        "en": "The glove is a real clue, but check which painting it came from before placing it on Heda’s table.",
+        "ru": "Перчатка — настоящая улика. Но проверь, с какой картины она, прежде чем относить её к столу Хеды."
+       },
+       "3": {
+        "en": "The bare foot belongs to a different scene. Reopen the notes and compare the two still-life details.",
+        "ru": "Босая ступня относится к другой сцене. Открой заметки и сравни две детали натюрморта."
+       }
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257"
+     }
+    ],
+    "reaction": {
+     "en": "So: the cup and lemon belong together. The glove and foot belong elsewhere. I’m nearly certain… but you choose the final caption.",
+     "ru": "Итак: кубок и лимон — вместе. Перчатка и ступня — на других картинах. Я почти уверен… но последнюю подпись выбираешь ты."
+    },
+    "requires": [
+     "postcard-home-portrait",
+     "postcard-home-table",
+     "postcard-home-return"
+    ],
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Compare the notebook clues",
+     "ru": "Сверим записную книжку"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "hunt",
+    "brief": {
+     "en": "All four clues are collected. Which postcard fits our make-believe story: “Someone seems to have just left the table”?",
+     "ru": "Все четыре улики собраны. Какая открытка подходит к нашей выдуманной истории: «Кто-то будто только что встал из-за стола»?"
+    },
+    "case_id": "postcard",
+    "discovery": {
+     "en": "The caption belongs to Heda’s Breakfast with a Crab. We observed a cup and a lemon, then imagined someone recently sitting at the table. The details are real; that little story is ours.",
+     "ru": "Подпись нашлась: «Завтрак с крабом» Хеды. Мы увидели кубок и лимон, а затем придумали, что за столом недавно кто-то сидел. Детали настоящие; эта маленькая история — наша с тобой."
+    },
+    "fact_id": "hidden-sketch",
+    "id": "postcard-home-final",
+    "kind": "deduction",
+    "mode": "home",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "Both details match Breakfast with a Crab: the toppled cup and peeled lemon. The glove belongs to Hals’s portrait, and the foot to Rembrandt’s scene. That is why Heda’s caption fits the collected clues.",
+       "ru": "В «Завтраке с крабом» совпали обе детали: опрокинутый кубок и очищенный лимон. В портрете Халса мы нашли перчатку, у Рембрандта — ступню. Поэтому подпись Хеды подходит к собранным уликам."
+      },
+      "hint": {
+       "en": "Look for the cup and lemon, not the glove or bare foot.",
+       "ru": "Нужны кубок и лимон, но не перчатка и не босая ступня."
+      },
+      "options": [
+       {
+        "en": "Young Man Holding a Glove",
+        "ru": "Портрет молодого человека с перчаткой"
+       },
+       {
+        "en": "Return of the Prodigal Son",
+        "ru": "Возвращение блудного сына"
+       },
+       {
+        "en": "Breakfast with a Crab",
+        "ru": "Завтрак с крабом"
+       }
+      ],
+      "prompt": {
+       "en": "Which caption fits the evidence?",
+       "ru": "Какую подпись выберем по уликам?"
+      },
+      "response_hints": {
+       "0": {
+        "en": "You chose the portrait. Check your glove note: does that picture contain both meal clues?",
+        "ru": "Ты выбрал портрет. Проверь заметку о перчатке: есть ли на той картине обе детали завтрака?"
+       },
+       "1": {
+        "en": "You chose the father-and-son scene. Check the footwear note, then compare it with your pair of table clues.",
+        "ru": "Ты выбрал встречу отца и сына. Проверь заметку об обуви и сравни её с парой деталей со стола."
+       }
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+      "theory": {
+       "en": "My first guess was the portrait. Does it account for both the cup and the lemon?",
+       "ru": "Сначала я подумал о портрете. Но объясняет ли он и кубок, и лимон?"
+      }
+     }
+    ],
+    "reaction": {
+     "en": "Exactly! You followed four clues, rather than my very impressive expression. That’s proper detective work.",
+     "ru": "Точно! Ты выбрал не по моему важному виду, а по четырём уликам. Вот это работа сыщика."
+    },
+    "requires": [
+     "postcard-home-portrait",
+     "postcard-home-table",
+     "postcard-home-return",
+     "postcard-home-evidence"
+    ],
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/45257"
+    ],
+    "title": {
+     "en": "Give the postcard its caption",
+     "ru": "Верни открытке подпись"
+    },
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "hunt",
+    "arrival": {
+     "find": {
+      "en": "Use the label to find Frans Hals’s Portrait of a Young Man Holding a Glove. Our question is about where a detail appears, not the painting’s title.",
+      "ru": "Найди по подписи «Портрет молодого человека с перчаткой в руке» Франса Халса. Наш вопрос — о расположении детали, а не о названии картины."
+     },
+     "landmark": {
+      "en": "Look for room number 249 on the doorway or museum plan.",
+      "ru": "Найди номер 249 у входа в зал или на плане музея."
+     }
+    },
+    "brief": {
+     "en": "Use the label to find Frans Hals’s portrait in room 249. Look at the whole figure: there is more to notice than his large hat.",
+     "ru": "Найди в зале 249 портрет Франса Халса по подписи. Рассмотри человека целиком: важна не только его большая шляпа."
+    },
+    "case_id": "postcard",
+    "clue_id": "portrait",
+    "discovery": {
+     "en": "The portrait’s sitter holds a glove. This is not the breakfast table.",
+     "ru": "На портрете человек держит перчатку. Это не стол с завтраком."
+    },
+    "fact_id": "hals-brush",
+    "id": "postcard-museum-portrait",
+    "kind": "observation",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 1,
+      "explanation": {
+       "en": "The glove is by the hand in the lower part of the portrait. The title helped us find the work; looking at it confirmed the detail’s position.",
+       "ru": "Перчатка находится у руки в нижней части портрета. Название помогло найти картину, а расположение детали мы проверили глазами."
+      },
+      "hint": {
+       "en": "Follow the figure’s arm down towards the hand and the bottom edge of the painting.",
+       "ru": "Проследи взглядом от плеча к кисти руки и нижнему краю картины."
+      },
+      "options": [
+       {
+        "en": "Beside the hat",
+        "ru": "Рядом со шляпой"
+       },
+       {
+        "en": "Low down, by the man’s hand",
+        "ru": "Внизу, у руки человека"
+       },
+       {
+        "en": "In the background behind his shoulder",
+        "ru": "На фоне за плечом"
+       }
+      ],
+      "prompt": {
+       "en": "Where in the painting can you see the glove?",
+       "ru": "В какой части картины видна перчатка?"
+      },
+      "response_hints": {
+       "0": {
+        "en": "You chose the hat area. Follow the arm down from the shoulder and check where the held objects are.",
+        "ru": "Ты выбрал область шляпы. Проследи руку от плеча вниз и посмотри, где находятся предметы в руке."
+       },
+       "2": {
+        "en": "You chose the background. Compare what is behind the figure with what the figure is holding.",
+        "ru": "Ты выбрал фон. Сравни предметы за человеком с тем, что он держит."
+       }
+      },
+      "source_url": "https://www.hermitagemuseum.org/digital-collection/44596"
+     }
+    ],
+    "reaction": {
+     "en": "A glove! A splendid portrait, but no breakfast here. One possibility set aside—let’s check the table.",
+     "ru": "Перчатка найдена! Красивый портрет, но завтрак здесь ни при чём. Первую версию откладываем — и проверяем стол."
+    },
+    "room": "249",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/45257"
+    ],
+    "title": {
+     "en": "The first witness",
+     "ru": "Первый свидетель"
+    },
+    "verified": false,
+    "wayfinding": {
+     "en": "Use the label to find Frans Hals’s Portrait of a Young Man Holding a Glove. Our question is about where a detail appears, not the painting’s title.",
+     "ru": "Найди по подписи «Портрет молодого человека с перчаткой в руке» Франса Халса. Наш вопрос — о расположении детали, а не о названии картины."
+    }
+   },
+   {
+    "actions": [],
+    "activity": "hunt",
+    "arrival": {
+     "find": {
+      "en": "In this same room, use the label to find Heda’s Breakfast with a Crab. Look closely at the objects on the table.",
+      "ru": "В этом же зале найди по подписи «Завтрак с крабом» Хеды. Посмотри на предметы на столе."
+     },
+     "landmark": {
+      "en": "Look for room number 249 on the doorway or museum plan.",
+      "ru": "Найди номер 249 у входа в зал или на плане музея."
+     }
+    },
+    "brief": {
+     "en": "In this same room, find Heda’s Breakfast with a Crab using its label. Inspect the laid table: one object is positioned differently from the others.",
+     "ru": "В этом же зале найди «Завтрак с крабом» Хеды по подписи. Рассмотри накрытый стол: один предмет лежит иначе, чем остальные."
+    },
+    "case_id": "postcard",
+    "clue_id": "table",
+    "discovery": {
+     "en": "Heda’s table has a toppled cup beside a peeled lemon. There are no people in this painting.",
+     "ru": "На столе Хеды лежит кубок, рядом — очищенный лимон. Людей на этой картине нет."
+    },
+    "fact_id": "heda-tones",
+    "id": "postcard-museum-table",
+    "kind": "observation",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The metal cup has toppled over. Still objects can suggest what has happened at the table.",
+       "ru": "Металлический кубок опрокинут. Даже неподвижные предметы помогают представить, что происходило за столом."
+      },
+      "hint": {
+       "en": "Look between the tall vessel and the plate on the right. The object has a round foot.",
+       "ru": "Посмотри между высоким сосудом и тарелкой справа. У лежащего предмета есть круглая ножка."
+      },
+      "options": [
+       {
+        "en": "Bread",
+        "ru": "Хлеб"
+       },
+       {
+        "en": "A napkin",
+        "ru": "Салфетка"
+       },
+       {
+        "en": "A metal cup",
+        "ru": "Металлический кубок"
+       }
+      ],
+      "prompt": {
+       "en": "Which object is lying on its side?",
+       "ru": "Какой предмет лежит на боку?"
+      },
+      "response_hints": {
+       "0": {
+        "en": "You chose the bread. Compare its position with the vessels: which objects have an opening or a rim?",
+        "ru": "Ты выбрал хлеб. Сравни его положение с сосудами: у каких предметов есть горлышко или край?"
+       },
+       "1": {
+        "en": "You chose the napkin. Look for the difference between soft folds and a hard, reflective surface.",
+        "ru": "Ты выбрал салфетку. Сравни мягкие складки с твёрдой отражающей поверхностью."
+       }
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+      "theory": {
+       "en": "Maybe nothing has tipped over on this table. Let’s look closely.",
+       "ru": "Возможно, на этом столе ничто не опрокинулось. Приглядимся."
+      }
+     }
+    ],
+    "reaction": {
+     "en": "A toppled cup, a lemon someone started peeling… This looks promising. But a good detective checks the last possibility too.",
+     "ru": "Кубок опрокинут, лимон начали очищать… Очень похоже на нашу открытку. Но настоящий сыщик проверяет и последнюю версию."
+    },
+    "room": "249",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/45257"
+    ],
+    "title": {
+     "en": "Did someone leave the table?",
+     "ru": "Кто-то встал из-за стола?"
+    },
+    "verified": false,
+    "wayfinding": {
+     "en": "In this same room, use the label to find Heda’s Breakfast with a Crab. Look closely at the objects on the table.",
+     "ru": "В этом же зале найди по подписи «Завтрак с крабом» Хеды. Посмотри на предметы на столе."
+    }
+   },
+   {
+    "actions": [],
+    "activity": "memory",
+    "arrival": {
+     "find": {
+      "en": "In room 254, use the label to find Rembrandt’s Return of the Prodigal Son. Look at the lower part of the painting.",
+      "ru": "В зале 254 найди по подписи «Возвращение блудного сына» Рембрандта. Посмотри на нижнюю часть картины."
+     },
+     "landmark": {
+      "en": "Look for room number 254 on the doorway or museum plan.",
+      "ru": "Найди номер 254 у входа в зал или на плане музея."
+     }
+    },
+    "brief": {
+     "en": "Now follow museum signs to room 254. Find Return of the Prodigal Son and inspect the son’s feet: this clue belongs to another story.",
+     "ru": "Теперь иди по указателям в зал 254. Найди «Возвращение блудного сына» и рассмотри ноги сына: эта улика относится к другой истории."
+    },
+    "case_id": "postcard",
+    "clue_id": "return",
+    "discovery": {
+     "en": "Rembrandt’s scene has a bare foot and worn footwear. It is a meeting of father and son, not a breakfast.",
+     "ru": "В сцене Рембрандта видны босая ступня и изношенная обувь. Это встреча отца и сына, а не завтрак."
+    },
+    "fact_id": "rembrandt-emotion",
+    "id": "postcard-museum-return",
+    "kind": "observation",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "The bare foot and worn footwear are details you can notice by looking from the bottom of the painting upwards.",
+       "ru": "Босая ступня и изношенная обувь — детали, которые можно заметить, рассматривая картину снизу вверх."
+      },
+      "hint": {
+       "en": "Look at the heels and soles at the bottom of the painting rather than the faces above.",
+       "ru": "Рассмотри пятки и подошвы внизу картины, а не лица наверху."
+      },
+      "options": [
+       {
+        "en": "Two tall boots",
+        "ru": "Два высоких сапога"
+       },
+       {
+        "en": "Two matching new shoes",
+        "ru": "Два одинаковых новых ботинка"
+       },
+       {
+        "en": "A bare foot and worn footwear",
+        "ru": "Босую ступню и изношенную обувь"
+       }
+      ],
+      "prompt": {
+       "en": "What can you see at the son’s feet?",
+       "ru": "Что видно у ног сына?"
+      },
+      "response_hints": {
+       "0": {
+        "en": "You chose tall boots. Look below the kneeling figure and compare the two feet separately.",
+        "ru": "Ты выбрал высокие сапоги. Посмотри ниже коленопреклонённой фигуры и сравни обе ноги по отдельности."
+       },
+       "1": {
+        "en": "You chose two matching new shoes. Compare the condition of each foot: are both covered in the same way?",
+        "ru": "Ты выбрал два одинаковых новых ботинка. Сравни обе ступни: одинаково ли они обуты?"
+       }
+      },
+      "source_url": "https://www.hermitagemuseum.org/digital-collection/43413"
+     }
+    ],
+    "reaction": {
+     "en": "That foot led us to a different story altogether. We now have details from all three paintings. Time to open our notes.",
+     "ru": "Эта ступня привела нас к совсем другой истории. Теперь у нас есть детали всех трёх картин. Пора открыть заметки."
+    },
+    "room": "254",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/43413",
+    "sources": [
+     "https://www.hermitagemuseum.org/digital-collection/43413"
+    ],
+    "title": {
+     "en": "A clue from another story",
+     "ru": "Улика из другой истории"
+    },
+    "verified": false,
+    "wayfinding": {
+     "en": "In room 254, use the label to find Rembrandt’s Return of the Prodigal Son. Look at the lower part of the painting.",
+     "ru": "В зале 254 найди по подписи «Возвращение блудного сына» Рембрандта. Посмотри на нижнюю часть картины."
+    }
+   },
+   {
+    "actions": [],
+    "activity": "evidence",
+    "arrival": {
+     "find": {
+      "en": "Stay in this room. Your collected notes are enough for the next step—there is no need to walk back.",
+      "ru": "Останься в этом зале. Для следующего шага хватит собранных заметок — возвращаться к картинам не нужно."
+     },
+     "landmark": {
+      "en": "Look for room number 254 on the doorway or museum plan.",
+      "ru": "Найди номер 254 у входа в зал или на плане музея."
+     }
+    },
+    "brief": {
+     "en": "You inspected three paintings. Recall the collected clues: which two belong to the laid table rather than the people?",
+     "ru": "Три картины осмотрены. Вспомни собранные улики: какие две относятся к накрытому столу, а не к людям?"
+    },
+    "case_id": "postcard",
+    "clue_id": "evidence",
+    "discovery": {
+     "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
+     "ru": "Опрокинутый кубок и кожура лимона относятся к одной картине. Перчатка и босая ступня — к другим."
+    },
+    "fact_id": "still-life-everyday",
+    "id": "postcard-museum-evidence",
+    "kind": "evidence",
+    "mode": "museum",
+    "questions": [
+     {
+      "answers": [
+       0,
+       2
+      ],
+      "explanation": {
+       "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
+       "ru": "Опрокинутый кубок и кожура лимона относятся к одной картине. Перчатка и босая ступня — к другим."
+      },
+      "hint": {
+       "en": "Compare the still-life note with the notes about the two pictures of people.",
+       "ru": "Сверь заметки о натюрморте с заметками о двух картинах с людьми."
+      },
+      "options": [
+       {
+        "en": "A toppled cup",
+        "ru": "Опрокинутый кубок"
+       },
+       {
+        "en": "A glove in a hand",
+        "ru": "Перчатка в руке"
+       },
+       {
+        "en": "Lemon peel",
+        "ru": "Кожура лимона"
+       },
+       {
+        "en": "A bare foot",
+        "ru": "Босая ступня"
+       }
+      ],
+      "prompt": {
+       "en": "Choose the two clues from Heda’s table.",
+       "ru": "Выбери две улики со стола Хеды."
+      },
+      "response_hints": {
+       "1": {
+        "en": "The glove is a real clue, but check which painting it came from before placing it on Heda’s table.",
+        "ru": "Перчатка — настоящая улика. Но проверь, с какой картины она, прежде чем относить её к столу Хеды."
+       },
+       "3": {
+        "en": "The bare foot belongs to a different scene. Reopen the notes and compare the two still-life details.",
+        "ru": "Босая ступня относится к другой сцене. Открой заметки и сравни две детали натюрморта."
+       }
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257"
+     }
+    ],
+    "reaction": {
+     "en": "So: the cup and lemon belong together. The glove and foot belong elsewhere. I’m nearly certain… but you choose the final caption.",
+     "ru": "Итак: кубок и лимон — вместе. Перчатка и ступня — на других картинах. Я почти уверен… но последнюю подпись выбираешь ты."
+    },
+    "requires": [
+     "postcard-museum-portrait",
+     "postcard-museum-table",
+     "postcard-museum-return"
+    ],
+    "room": "254",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Compare the notebook clues",
+     "ru": "Сверим записную книжку"
+    },
+    "verified": false,
+    "wayfinding": {
+     "en": "Stay in this room. Your collected notes are enough for the next step—there is no need to walk back.",
+     "ru": "Останься в этом зале. Для следующего шага хватит собранных заметок — возвращаться к картинам не нужно."
+    }
+   },
+   {
+    "actions": [],
+    "activity": "hunt",
+    "arrival": {
+     "find": {
+      "en": "Find a comfortable place without blocking the way. It’s time to put the clues together.",
+      "ru": "Можно остановиться в удобном месте, не мешая проходу. Пора сопоставить улики."
+     },
+     "landmark": {
+      "en": "Look for room number 254 on the doorway or museum plan.",
+      "ru": "Найди номер 254 у входа в зал или на плане музея."
+     }
+    },
+    "brief": {
+     "en": "All four clues are collected. Which postcard fits our make-believe story: “Someone seems to have just left the table”?",
+     "ru": "Все четыре улики собраны. Какая открытка подходит к нашей выдуманной истории: «Кто-то будто только что встал из-за стола»?"
+    },
+    "case_id": "postcard",
+    "discovery": {
+     "en": "The caption belongs to Heda’s Breakfast with a Crab. We observed a cup and a lemon, then imagined someone recently sitting at the table. The details are real; that little story is ours.",
+     "ru": "Подпись нашлась: «Завтрак с крабом» Хеды. Мы увидели кубок и лимон, а затем придумали, что за столом недавно кто-то сидел. Детали настоящие; эта маленькая история — наша с тобой."
+    },
+    "fact_id": "hidden-sketch",
+    "id": "postcard-museum-final",
+    "kind": "deduction",
+    "mode": "museum",
+    "questions": [
+     {
+      "answer": 2,
+      "explanation": {
+       "en": "Both details match Breakfast with a Crab: the toppled cup and peeled lemon. The glove belongs to Hals’s portrait, and the foot to Rembrandt’s scene. That is why Heda’s caption fits the collected clues.",
+       "ru": "В «Завтраке с крабом» совпали обе детали: опрокинутый кубок и очищенный лимон. В портрете Халса мы нашли перчатку, у Рембрандта — ступню. Поэтому подпись Хеды подходит к собранным уликам."
+      },
+      "hint": {
+       "en": "Look for the cup and lemon, not the glove or bare foot.",
+       "ru": "Нужны кубок и лимон, но не перчатка и не босая ступня."
+      },
+      "options": [
+       {
+        "en": "Young Man Holding a Glove",
+        "ru": "Портрет молодого человека с перчаткой"
+       },
+       {
+        "en": "Return of the Prodigal Son",
+        "ru": "Возвращение блудного сына"
+       },
+       {
+        "en": "Breakfast with a Crab",
+        "ru": "Завтрак с крабом"
+       }
+      ],
+      "prompt": {
+       "en": "Which caption fits the evidence?",
+       "ru": "Какую подпись выберем по уликам?"
+      },
+      "response_hints": {
+       "0": {
+        "en": "You chose the portrait. Check your glove note: does that picture contain both meal clues?",
+        "ru": "Ты выбрал портрет. Проверь заметку о перчатке: есть ли на той картине обе детали завтрака?"
+       },
+       "1": {
+        "en": "You chose the father-and-son scene. Check the footwear note, then compare it with your pair of table clues.",
+        "ru": "Ты выбрал встречу отца и сына. Проверь заметку об обуви и сравни её с парой деталей со стола."
+       }
+      },
+      "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+      "theory": {
+       "en": "My first guess was the portrait. Does it account for both the cup and the lemon?",
+       "ru": "Сначала я подумал о портрете. Но объясняет ли он и кубок, и лимон?"
+      }
+     }
+    ],
+    "reaction": {
+     "en": "Exactly! You followed four clues, rather than my very impressive expression. That’s proper detective work.",
+     "ru": "Точно! Ты выбрал не по моему важному виду, а по четырём уликам. Вот это работа сыщика."
+    },
+    "requires": [
+     "postcard-museum-portrait",
+     "postcard-museum-table",
+     "postcard-museum-return",
+     "postcard-museum-evidence"
+    ],
+    "room": "254",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "sources": [
+     "https://hermitagemuseum.org/digital-collection/45257"
+    ],
+    "title": {
+     "en": "Give the postcard its caption",
+     "ru": "Верни открытке подпись"
+    },
+    "verified": false,
+    "wayfinding": {
+     "en": "Find a comfortable place without blocking the way. It’s time to put the clues together.",
+     "ru": "Можно остановиться в удобном месте, не мешая проходу. Пора сопоставить улики."
+    }
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "Study the original, then compare it with Vasily’s playful copy. You can look back as often as you like.",
+     "ru": "Сначала рассмотри оригинал. Потом сравни его с шуточной копией Василия. Можно подсматривать без ограничений."
+    },
+    "challenge_code": "a8727fc6ac",
+    "discovery": {
+     "en": "Vasily’s copy is a game, not a museum exhibit. The original is unchanged.",
+     "ru": "Копия Василия — игра, а не музейный экспонат. Оригинал остался без изменений."
+    },
+    "episode_id": "changes",
+    "fact_id": "hals-afterlife",
+    "id": "home-changes-glove",
+    "image_ratio": 0.8184143222506394,
+    "kind": "difference",
+    "mode": "home",
+    "picture_quest_id": "the-gentlemans-glove",
+    "questions": [
+     {
+      "answer": 0,
+      "hint": {
+       "en": "Compare each option with the details you have found. Open your case clues if you need them.",
+       "ru": "Сопоставь каждый вариант с уже найденными деталями. При необходимости раскрой улики дела."
+      },
+      "options": [
+       {
+        "en": "A glove",
+        "ru": "Перчатка"
+       },
+       {
+        "en": "A hat",
+        "ru": "Шляпа"
+       },
+       {
+        "en": "A book",
+        "ru": "Книга"
+       }
+      ],
+      "prompt": {
+       "en": "Which detail did Vasily cover?",
+       "ru": "Какую деталь закрыл Василий?"
+      }
+     }
+    ],
+    "rect": [
+     0.7,
+     0.81,
+     0.95,
+     0.995
+    ],
+    "room": "",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/44596",
+    "title": {
+     "en": "A stamp on the portrait",
+     "ru": "Штамп на портрете"
+    },
+    "variant": "cover",
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "Study the original, then compare it with Vasily’s playful copy. You can look back as often as you like.",
+     "ru": "Сначала рассмотри оригинал. Потом сравни его с шуточной копией Василия. Можно подсматривать без ограничений."
+    },
+    "challenge_code": "a77e33559f",
+    "discovery": {
+     "en": "Vasily’s copy is a game, not a museum exhibit. The original is unchanged.",
+     "ru": "Копия Василия — игра, а не музейный экспонат. Оригинал остался без изменений."
+    },
+    "episode_id": "changes",
+    "fact_id": "heda-tones",
+    "id": "home-changes-cup",
+    "image_ratio": 0.995850622406639,
+    "kind": "difference",
+    "mode": "home",
+    "picture_quest_id": "crab-for-breakfast",
+    "questions": [
+     {
+      "answer": 1,
+      "hint": {
+       "en": "Compare each option with the details you have found. Open your case clues if you need them.",
+       "ru": "Сопоставь каждый вариант с уже найденными деталями. При необходимости раскрой улики дела."
+      },
+      "options": [
+       {
+        "en": "A lemon",
+        "ru": "Лимон"
+       },
+       {
+        "en": "A cup",
+        "ru": "Бокал"
+       },
+       {
+        "en": "A crab",
+        "ru": "Краб"
+       }
+      ],
+      "prompt": {
+       "en": "Which detail did Vasily cover?",
+       "ru": "Какую деталь закрыл Василий?"
+      }
+     }
+    ],
+    "rect": [
+     0.5,
+     0.46,
+     0.66,
+     0.6
+    ],
+    "room": "",
+    "source_url": "https://hermitagemuseum.org/digital-collection/45257",
+    "title": {
+     "en": "Something missing from the table",
+     "ru": "Пропажа на столе"
+    },
+    "variant": "cover",
+    "verified": false
+   },
+   {
+    "actions": [],
+    "activity": "inspect",
+    "brief": {
+     "en": "Study the original, then compare it with Vasily’s playful copy. You can look back as often as you like.",
+     "ru": "Сначала рассмотри оригинал. Потом сравни его с шуточной копией Василия. Можно подсматривать без ограничений."
+    },
+    "challenge_code": "c6c2aeb2af",
+    "discovery": {
+     "en": "Vasily’s copy is a game, not a museum exhibit. The original is unchanged.",
+     "ru": "Копия Василия — игра, а не музейный экспонат. Оригинал остался без изменений."
+    },
+    "episode_id": "changes",
+    "fact_id": "hals-afterlife",
+    "id": "home-changes-mirror",
+    "image_ratio": 0.8184143222506394,
+    "kind": "difference",
+    "mode": "home",
+    "picture_quest_id": "the-gentlemans-glove",
+    "questions": [
+     {
+      "answer": 0,
+      "hint": {
+       "en": "Compare each option with the details you have found. Open your case clues if you need them.",
+       "ru": "Сопоставь каждый вариант с уже найденными деталями. При необходимости раскрой улики дела."
+      },
+      "options": [
+       {
+        "en": "On the left of the image",
+        "ru": "Слева на изображении"
+       },
+       {
+        "en": "On the right of the image",
+        "ru": "Справа на изображении"
+       }
+      ],
+      "prompt": {
+       "en": "Which side is the glove on in the mirrored copy?",
+       "ru": "С какой стороны теперь перчатка в зеркальной копии?"
+      }
+     }
+    ],
+    "rect": [
+     0.3,
+     0.66,
+     0.58,
+     0.9
+    ],
+    "room": "",
+    "source_url": "https://www.hermitagemuseum.org/digital-collection/44596",
+    "title": {
+     "en": "Vasily’s looking glass",
+     "ru": "В зеркале Василия"
+    },
+    "variant": "mirror",
+    "verified": false
+   }
+  ],
+  "version": 2
+ },
  "maps": [
   {
    "halls": [
@@ -2976,6 +7349,688 @@
    }
   }
  ],
+ "panorama_collections": {
+  "hermitage": {
+   "copyright": {
+    "en": "© The State Hermitage Museum. Private educational project. Public redistribution requires a separate rights review.",
+    "ru": "© Государственный Эрмитаж. Закрытый учебный проект. Публичное распространение требует отдельной проверки прав."
+   },
+   "face_order": [
+    "front",
+    "right",
+    "back",
+    "left",
+    "up",
+    "down"
+   ],
+   "locations": [
+    {
+     "asset": "assets/panoramas/pano-01.jpg",
+     "links": [
+      {
+       "pan_degrees": 0.16,
+       "target": 9,
+       "tilt_degrees": -9.68
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 155,
+      "w": 61,
+      "x": 455,
+      "y": 305
+     },
+     "node": "node393",
+     "number": "195",
+     "title": {
+      "en": "Armorial Hall",
+      "ru": "Гербовый зал"
+     },
+     "yaw_degrees": 3.86
+    },
+    {
+     "asset": "assets/panoramas/pano-02.jpg",
+     "links": [
+      {
+       "pan_degrees": 135.12,
+       "target": 8,
+       "tilt_degrees": -11.05
+      },
+      {
+       "pan_degrees": -45.14,
+       "target": 2,
+       "tilt_degrees": -9.69
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 186,
+      "w": 24,
+      "x": 517,
+      "y": 299
+     },
+     "node": "node11",
+     "number": "197",
+     "title": {
+      "en": "Military Gallery",
+      "ru": "Военная галерея 1812 года"
+     },
+     "yaw_degrees": 45.67
+    },
+    {
+     "asset": "assets/panoramas/pano-03.jpg",
+     "links": [
+      {
+       "pan_degrees": 90.85,
+       "target": 1,
+       "tilt_degrees": -9.2
+      },
+      {
+       "pan_degrees": -90.28,
+       "target": 11,
+       "tilt_degrees": -10.94
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 63,
+      "w": 120,
+      "x": 543,
+      "y": 351
+     },
+     "node": "node398",
+     "number": "198",
+     "title": {
+      "en": "St George’s Hall",
+      "ru": "Георгиевский зал"
+     },
+     "yaw_degrees": -89.65
+    },
+    {
+     "asset": "assets/panoramas/pano-04.jpg",
+     "links": [],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 66,
+      "w": 97,
+      "x": 691,
+      "y": 119
+     },
+     "node": "node182",
+     "number": "204",
+     "title": {
+      "en": "Pavilion Hall",
+      "ru": "Павильонный зал"
+     },
+     "yaw_degrees": 172.14
+    },
+    {
+     "asset": "assets/panoramas/pano-05.jpg",
+     "links": [],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 209,
+      "w": 14,
+      "x": 1114,
+      "y": 239
+     },
+     "node": "node22",
+     "number": "227",
+     "title": {
+      "en": "Raphael Loggias",
+      "ru": "Лоджии Рафаэля"
+     },
+     "yaw_degrees": 90.17
+    },
+    {
+     "asset": "assets/panoramas/pano-06.jpg",
+     "links": [
+      {
+       "pan_degrees": -0.53,
+       "target": 20,
+       "tilt_degrees": -13.08
+      },
+      {
+       "pan_degrees": 179.79,
+       "target": 15,
+       "tilt_degrees": -14.94
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 103,
+      "w": 45,
+      "x": 814,
+      "y": 395
+     },
+     "node": "node158",
+     "number": "249",
+     "title": {
+      "en": "Tent-Roofed Room",
+      "ru": "Шатровый зал"
+     },
+     "yaw_degrees": -178.91
+    },
+    {
+     "asset": "assets/panoramas/pano-07.jpg",
+     "links": [
+      {
+       "pan_degrees": 7.32,
+       "target": 9,
+       "tilt_degrees": -4.36
+      },
+      {
+       "pan_degrees": -45.46,
+       "target": 8,
+       "tilt_degrees": -8.04
+      },
+      {
+       "pan_degrees": -179.67,
+       "target": 7,
+       "tilt_degrees": -10.1
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 155,
+      "w": 61,
+      "x": 455,
+      "y": 305
+     },
+     "node": "node394",
+     "number": "195",
+     "title": {
+      "en": "Armorial Hall",
+      "ru": "Гербовый зал"
+     },
+     "yaw_degrees": 179.43
+    },
+    {
+     "asset": "assets/panoramas/pano-08.jpg",
+     "links": [
+      {
+       "pan_degrees": -89.25,
+       "target": 6,
+       "tilt_degrees": -12.57
+      },
+      {
+       "pan_degrees": 92.9,
+       "target": 10,
+       "tilt_degrees": -3.45
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 155,
+      "w": 61,
+      "x": 455,
+      "y": 305
+     },
+     "node": "node395",
+     "number": "195",
+     "title": {
+      "en": "Armorial Hall",
+      "ru": "Гербовый зал"
+     },
+     "yaw_degrees": 92.49
+    },
+    {
+     "asset": "assets/panoramas/pano-09.jpg",
+     "links": [
+      {
+       "pan_degrees": -126.96,
+       "target": 9,
+       "tilt_degrees": -8.38
+      },
+      {
+       "pan_degrees": -58.73,
+       "target": 6,
+       "tilt_degrees": -7.81
+      },
+      {
+       "pan_degrees": 90.04,
+       "target": 1,
+       "tilt_degrees": -12.17
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 155,
+      "w": 61,
+      "x": 455,
+      "y": 305
+     },
+     "node": "node396",
+     "number": "195",
+     "title": {
+      "en": "Armorial Hall",
+      "ru": "Гербовый зал"
+     },
+     "yaw_degrees": -90.63
+    },
+    {
+     "asset": "assets/panoramas/pano-10.jpg",
+     "links": [
+      {
+       "pan_degrees": 90.69,
+       "target": 0,
+       "tilt_degrees": -13.66
+      },
+      {
+       "pan_degrees": -98.31,
+       "target": 6,
+       "tilt_degrees": -4.48
+      },
+      {
+       "pan_degrees": -44.36,
+       "target": 8,
+       "tilt_degrees": -9.36
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 155,
+      "w": 61,
+      "x": 455,
+      "y": 305
+     },
+     "node": "node9",
+     "number": "195",
+     "title": {
+      "en": "Armorial Hall",
+      "ru": "Гербовый зал"
+     },
+     "yaw_degrees": -89.14
+    },
+    {
+     "asset": "assets/panoramas/pano-11.jpg",
+     "links": [
+      {
+       "pan_degrees": -158.46,
+       "target": 7,
+       "tilt_degrees": 1.59
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 65,
+      "w": 34,
+      "x": 482,
+      "y": 461
+     },
+     "node": "node10",
+     "number": "196",
+     "title": {
+      "en": "Throne Room",
+      "ru": "Тронный зал"
+     },
+     "yaw_degrees": 131.37
+    },
+    {
+     "asset": "assets/panoramas/pano-12.jpg",
+     "links": [
+      {
+       "pan_degrees": -89.96,
+       "target": 2,
+       "tilt_degrees": -10.25
+      },
+      {
+       "pan_degrees": 89.79,
+       "target": 12,
+       "tilt_degrees": -10.43
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 63,
+      "w": 120,
+      "x": 543,
+      "y": 351
+     },
+     "node": "node399",
+     "number": "198",
+     "title": {
+      "en": "St George’s Hall",
+      "ru": "Георгиевский зал"
+     },
+     "yaw_degrees": 89.67
+    },
+    {
+     "asset": "assets/panoramas/pano-13.jpg",
+     "links": [
+      {
+       "pan_degrees": 89.85,
+       "target": 11,
+       "tilt_degrees": -9.23
+      },
+      {
+       "pan_degrees": -89.9,
+       "target": 13,
+       "tilt_degrees": -8.8
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 63,
+      "w": 120,
+      "x": 543,
+      "y": 351
+     },
+     "node": "node12",
+     "number": "198",
+     "title": {
+      "en": "St George’s Hall",
+      "ru": "Георгиевский зал"
+     },
+     "yaw_degrees": -87.37
+    },
+    {
+     "asset": "assets/panoramas/pano-14.jpg",
+     "links": [
+      {
+       "pan_degrees": 90.12,
+       "target": 12,
+       "tilt_degrees": -9.45
+      },
+      {
+       "pan_degrees": -117.64,
+       "target": 14,
+       "tilt_degrees": 1.63
+      },
+      {
+       "pan_degrees": -62.88,
+       "target": 14,
+       "tilt_degrees": 1.33
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 63,
+      "w": 120,
+      "x": 543,
+      "y": 351
+     },
+     "node": "node400",
+     "number": "198",
+     "title": {
+      "en": "St George’s Hall",
+      "ru": "Георгиевский зал"
+     },
+     "yaw_degrees": -90.7
+    },
+    {
+     "asset": "assets/panoramas/pano-15.jpg",
+     "links": [
+      {
+       "pan_degrees": -324.69,
+       "target": 13,
+       "tilt_degrees": -2.85
+      },
+      {
+       "pan_degrees": -215.06,
+       "target": 13,
+       "tilt_degrees": -0.75
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 65,
+      "w": 33,
+      "x": 664,
+      "y": 351
+     },
+     "node": "node436",
+     "number": "260",
+     "title": {
+      "en": "Armorial Gallery",
+      "ru": "Гербовая галерея"
+     },
+     "yaw_degrees": -46.28
+    },
+    {
+     "asset": "assets/panoramas/pano-16.jpg",
+     "links": [
+      {
+       "pan_degrees": 0.05,
+       "target": 5,
+       "tilt_degrees": -16.02
+      },
+      {
+       "pan_degrees": 157.11,
+       "target": 16,
+       "tilt_degrees": -12.15
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 103,
+      "w": 45,
+      "x": 814,
+      "y": 395
+     },
+     "node": "node159",
+     "number": "249",
+     "title": {
+      "en": "Tent-Roofed Room",
+      "ru": "Шатровый зал"
+     },
+     "yaw_degrees": 179.32
+    },
+    {
+     "asset": "assets/panoramas/pano-17.jpg",
+     "links": [
+      {
+       "pan_degrees": -49.05,
+       "target": 15,
+       "tilt_degrees": -12.87
+      },
+      {
+       "pan_degrees": -174.41,
+       "target": 17,
+       "tilt_degrees": -12.07
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 103,
+      "w": 45,
+      "x": 814,
+      "y": 395
+     },
+     "node": "node160",
+     "number": "249",
+     "title": {
+      "en": "Tent-Roofed Room",
+      "ru": "Шатровый зал"
+     },
+     "yaw_degrees": 134.06
+    },
+    {
+     "asset": "assets/panoramas/pano-18.jpg",
+     "links": [
+      {
+       "pan_degrees": 22.51,
+       "target": 16,
+       "tilt_degrees": -10.35
+      },
+      {
+       "pan_degrees": -151.51,
+       "target": 18,
+       "tilt_degrees": -11.06
+      },
+      {
+       "pan_degrees": 179.24,
+       "target": 19,
+       "tilt_degrees": -13.71
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 103,
+      "w": 45,
+      "x": 814,
+      "y": 395
+     },
+     "node": "node32",
+     "number": "249",
+     "title": {
+      "en": "Tent-Roofed Room",
+      "ru": "Шатровый зал"
+     },
+     "yaw_degrees": 178.85
+    },
+    {
+     "asset": "assets/panoramas/pano-19.jpg",
+     "links": [
+      {
+       "pan_degrees": -47.62,
+       "target": 17,
+       "tilt_degrees": -7.17
+      },
+      {
+       "pan_degrees": 6.26,
+       "target": 19,
+       "tilt_degrees": -13.95
+      },
+      {
+       "pan_degrees": 48.82,
+       "target": 21,
+       "tilt_degrees": -3.53
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 103,
+      "w": 45,
+      "x": 814,
+      "y": 395
+     },
+     "node": "node162",
+     "number": "249",
+     "title": {
+      "en": "Tent-Roofed Room",
+      "ru": "Шатровый зал"
+     },
+     "yaw_degrees": -96.03
+    },
+    {
+     "asset": "assets/panoramas/pano-20.jpg",
+     "links": [
+      {
+       "pan_degrees": -82.69,
+       "target": 18,
+       "tilt_degrees": -14.4
+      },
+      {
+       "pan_degrees": 0.0,
+       "target": 17,
+       "tilt_degrees": -8.85
+      },
+      {
+       "pan_degrees": -179.65,
+       "target": 21,
+       "tilt_degrees": -3.54
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 103,
+      "w": 45,
+      "x": 814,
+      "y": 395
+     },
+     "node": "node163",
+     "number": "249",
+     "title": {
+      "en": "Tent-Roofed Room",
+      "ru": "Шатровый зал"
+     },
+     "yaw_degrees": 123.94
+    },
+    {
+     "asset": "assets/panoramas/pano-21.jpg",
+     "links": [
+      {
+       "pan_degrees": 15.48,
+       "target": 5,
+       "tilt_degrees": -9.56
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 26,
+      "w": 45,
+      "x": 806,
+      "y": 366
+     },
+     "node": "node164",
+     "number": "250",
+     "title": {
+      "en": "17th-century Dutch Painting",
+      "ru": "Голландская живопись XVII века"
+     },
+     "yaw_degrees": -43.0
+    },
+    {
+     "asset": "assets/panoramas/pano-22.jpg",
+     "links": [
+      {
+       "pan_degrees": -24.58,
+       "target": 22,
+       "tilt_degrees": -1.04
+      },
+      {
+       "pan_degrees": 89.42,
+       "target": 19,
+       "tilt_degrees": -7.9
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 69,
+      "w": 65,
+      "x": 806,
+      "y": 497
+     },
+     "node": "node33",
+     "number": "248",
+     "title": {
+      "en": "Room of Netherlandish Art of the Late 16th and 17th Centuries",
+      "ru": "Зал фламандской и голландской живописи"
+     },
+     "yaw_degrees": -158.86
+    },
+    {
+     "asset": "assets/panoramas/pano-23.jpg",
+     "links": [
+      {
+       "pan_degrees": 68.58,
+       "target": 21,
+       "tilt_degrees": -4.61
+      }
+     ],
+     "links_source": "https://pano.hermitagemuseum.org/newpano/ru/main/pano.xml?ts=16202025",
+     "map": {
+      "h": 40,
+      "w": 69,
+      "x": 868,
+      "y": 513
+     },
+     "node": "node268",
+     "number": "247",
+     "title": {
+      "en": "The Rubens Room",
+      "ru": "Зал Рубенса"
+     },
+     "yaw_degrees": 89.2
+    }
+   ],
+   "place": "hermitage",
+   "projection": "pano2vr-cube-atlas",
+   "source": "https://pano.hermitagemuseum.org/newpano/ru/main/",
+   "usage_policy": "https://hermitagemuseum.org/about/image_usage_policy"
+  }
+ },
  "panoramas": {
   "copyright": {
    "en": "© The State Hermitage Museum. Private educational project. Public redistribution requires a separate rights review.",
@@ -3656,6 +8711,632 @@
   "source": "https://pano.hermitagemuseum.org/newpano/ru/main/",
   "usage_policy": "https://hermitagemuseum.org/about/image_usage_policy"
  },
+ "stories": [
+  {
+   "course_slug": "hermitage.dutch-golden-age",
+   "id": "hermitage.museum",
+   "location": "museum",
+   "museum_id": "hermitage",
+   "museum_name": {
+    "en": "The Hermitage",
+    "ru": "Эрмитаж"
+   },
+   "previous_ending_step": 5,
+   "starting_hall": "249",
+   "steps": [
+    {
+     "action": {
+      "en": "Find the first clue",
+      "ru": "Искать первую улику"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "invitation",
+     "kind": "introduction",
+     "text": {
+      "en": "I’m Vasily, keeper of curious little details. I mixed up my notes! Help me recover three pages. We’ll start in room 249. Our story is make-believe; the paintings and discoveries are real.",
+      "ru": "Я Василий, хранитель самых любопытных мелочей. Перепутал свои заметки — помоги восстановить три страницы! Начнём в зале 249. Это наша выдуманная история; картины и открытия — настоящие."
+     },
+     "title": {
+      "en": "My notebook is in a pickle",
+      "ru": "Мой блокнот попал в переделку"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "breakfast",
+     "kind": "quest",
+     "quest_id": "crab-for-breakfast",
+     "text": {
+      "en": "The first page smells like breakfast. Find the painting with a crab in room 249 and take a closer look at the table.",
+      "ru": "Первая страница пахнет завтраком. Найди картину с крабом в зале 249 и присмотрись к столу."
+     },
+     "title": {
+      "en": "An abandoned breakfast",
+      "ru": "Кто-то забыл завтрак"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "cap",
+     "kind": "quest",
+     "quest_id": "man-in-the-red-cap",
+     "text": {
+      "en": "One note recovered! In the same room, find a cheerful man beside a sleeping woman. There seems to be something in his hand…",
+      "ru": "Первая заметка на месте! В том же зале найди весёлого человека рядом со спящей женщиной. Кажется, у него что-то в руке…"
+     },
+     "title": {
+      "en": "The man in the red cap",
+      "ru": "Человек в красном колпаке"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "floor",
+     "kind": "quest",
+     "quest_id": "the-chessboard-floor",
+     "text": {
+      "en": "One page left. Stay in room 249 and find a painting with a floor that looks like a chessboard.",
+      "ru": "Осталась одна страница. Не уходи из зала 249: найди картину с полом, похожим на шахматную доску."
+     },
+     "title": {
+      "en": "A clue on a chequered floor",
+      "ru": "Улика на клетчатом полу"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "Every page is back. You notice things I nearly walked straight past!",
+      "ru": "Все страницы на месте. Ты замечаешь то, мимо чего я чуть не прошёл!"
+     },
+     "id": "seal",
+     "kind": "lock",
+     "text": {
+      "en": "Let’s close the notebook: choose the three paintings in the order we explored them.",
+      "ru": "Теперь закроем блокнот: нажми на три найденные картины в том порядке, в котором мы их рассматривали."
+     },
+     "title": {
+      "en": "Put the notes in order",
+      "ru": "Порядок восстановлен"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "The picture is whole again! Time to look up at the real paintings.",
+      "ru": "Картинка снова целая! Можно вернуться взглядом к настоящим картинам."
+     },
+     "id": "notebook-fragments",
+     "interaction": {
+      "initial": [
+       3,
+       0,
+       1,
+       2
+      ],
+      "labels": [
+       {
+        "en": "Top left",
+        "ru": "Верх слева"
+       },
+       {
+        "en": "Top right",
+        "ru": "Верх справа"
+       },
+       {
+        "en": "Bottom left",
+        "ru": "Низ слева"
+       },
+       {
+        "en": "Bottom right",
+        "ru": "Низ справа"
+       }
+      ],
+      "picture_quest_id": "crab-for-breakfast",
+      "solution": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "kind": "mosaic",
+     "text": {
+      "en": "Vasily scrambled a notebook picture. Tap two pieces to swap them. This is a game with a copy: you do not need to touch the real painting.",
+      "ru": "Василий рассыпал картинку из блокнота. Коснись двух фрагментов, чтобы поменять их местами. Это игра с копией: настоящую картину трогать не нужно."
+     },
+     "title": {
+      "en": "A page in pieces",
+      "ru": "Страница рассыпалась"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "Our make-believe investigation now has a beginning, middle and end.",
+      "ru": "Теперь у нашего выдуманного расследования есть начало, середина и конец."
+     },
+     "id": "notebook-order",
+     "interaction": {
+      "initial": [
+       2,
+       0,
+       1
+      ],
+      "labels": [
+       {
+        "en": "Breakfast with a crab",
+        "ru": "Завтрак с крабом"
+       },
+       {
+        "en": "The man in the red cap",
+        "ru": "Человек в красном колпаке"
+       },
+       {
+        "en": "A clue on the chequered floor",
+        "ru": "Улика на клетчатом полу"
+       }
+      ],
+      "solution": [
+       0,
+       1,
+       2
+      ]
+     },
+     "kind": "order",
+     "text": {
+      "en": "Put the notes in the order we collected them. Drag the rows or use the up and down buttons.",
+      "ru": "Поставь заметки в том порядке, в котором мы их собирали. Перетаскивай строки или используй кнопки вверх и вниз."
+     },
+     "title": {
+      "en": "Mixed-up notes",
+      "ru": "Перепутанные заметки"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "Signal received! The new pages can go in the notebook.",
+      "ru": "Сигнал принят! Новые страницы можно положить в блокнот."
+     },
+     "id": "notebook-signal",
+     "interaction": {
+      "initial": [],
+      "labels": [
+       {
+        "en": "Paw",
+        "ru": "Лапа"
+       },
+       {
+        "en": "Key",
+        "ru": "Ключ"
+       },
+       {
+        "en": "Star",
+        "ru": "Звезда"
+       }
+      ],
+      "solution": [
+       0,
+       2,
+       1,
+       2
+      ]
+     },
+     "kind": "pattern",
+     "text": {
+      "en": "Remember the symbols on Vasily’s make-believe seal, then repeat them. Take your time: there is no timer.",
+      "ru": "Запомни порядок значков на выдуманной печати Василия, затем повтори его. Не спеши — таймера нет."
+     },
+     "title": {
+      "en": "Vasily’s secret signal",
+      "ru": "Секретный сигнал Василия"
+     }
+    },
+    {
+     "action": {
+      "en": "Keep my discoveries",
+      "ru": "Сохранить мои открытия"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "ending",
+     "kind": "ending",
+     "text": {
+      "en": "Three paintings, three discoveries—and my notebook is saved. Thanks, partner. Take a break, or join me for a different adventure at home.",
+      "ru": "Три картины, три открытия — и мой блокнот спасён. Спасибо, напарник. Теперь можно отдохнуть или вернуться к нашему приключению дома."
+     },
+     "title": {
+      "en": "Case closed!",
+      "ru": "Дело раскрыто!"
+     }
+    }
+   ],
+   "title": {
+    "en": "The missing notes",
+    "ru": "Дело о пропавших заметках"
+   },
+   "version": 2
+  },
+  {
+   "course_slug": "hermitage.dutch-golden-age",
+   "id": "hermitage.home",
+   "location": "home",
+   "museum_id": "hermitage",
+   "museum_name": {
+    "en": "The Hermitage",
+    "ru": "Эрмитаж"
+   },
+   "panorama_room": "249",
+   "previous_ending_step": 7,
+   "steps": [
+    {
+     "action": {
+      "en": "Uncover the first clue",
+      "ru": "Открыть первую улику"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "invitation",
+     "kind": "introduction",
+     "text": {
+      "en": "I hid a little secret among the paintings. We’ll need sharp eyes, a good memory and a little imagination to open it. Get comfortable! This is our make-believe adventure—you don’t need to visit the museum.",
+      "ru": "Я спрятал маленький тайник среди картин. Чтобы его открыть, понадобятся зоркие глаза, хорошая память и немного воображения. Устроимся поудобнее? Это наша выдуманная история — в музей идти не нужно."
+     },
+     "title": {
+      "en": "I have a secret for you",
+      "ru": "У меня для тебя секрет"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "Now we know where to look for the cabinet. Let’s get closer to the paintings!",
+      "ru": "Теперь мы знаем, где искать тайник. Дальше — ближе к картинам!"
+     },
+     "fallback": {
+      "en": "A clue so you can continue: the ceiling resembles a tent.",
+      "ru": "Подсказка для продолжения: потолок напоминает шатёр."
+     },
+     "id": "panorama",
+     "kind": "panorama",
+     "quest_id": "the-tent-roof",
+     "text": {
+      "en": "Let’s visit room 249 from home. Look up in the panorama: the unusual ceiling is our first clue.",
+      "ru": "Заглянем в зал 249, не выходя из дома. Поверни панораму вверх: необычный потолок подскажет, где начинается наше дело."
+     },
+     "title": {
+      "en": "The first key is overhead",
+      "ru": "Первый ключ — над головой"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "Sharp eyes! Our first clue is in the notebook.",
+      "ru": "Отличный глаз! Первая улика в нашем блокноте."
+     },
+     "id": "glove",
+     "kind": "spot",
+     "mission_id": "vasily-seal",
+     "mission_step": 0,
+     "text": {
+      "en": "I left the first clue with this gentleman. Find the glove in the painting and tap it.",
+      "ru": "Первую подсказку я оставил у этого господина. Найди перчатку прямо на картине — коснись её."
+     },
+     "title": {
+      "en": "Something in his hand",
+      "ru": "Кое-что в руке"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "Every pair found. No detail escapes you!",
+      "ru": "Каждая пара нашлась. Ни одна деталь от тебя не спрячется!"
+     },
+     "id": "memory",
+     "kind": "memory",
+     "mission_id": "vasily-memory",
+     "mission_step": 0,
+     "text": {
+      "en": "I paired up the painting fragments, then accidentally turned the cards over. Help me find every pair. There’s no hurry.",
+      "ru": "Я разложил фрагменты картины парами и нечаянно перевернул карточки. Поможешь найти все пары? Спешить некуда."
+     },
+     "title": {
+      "en": "My paws mixed everything up",
+      "ru": "Мои лапы всё перепутали"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "The painting is whole again. Another key to our cabinet!",
+      "ru": "Картина снова целая. У тайника появился ещё один ключ!"
+     },
+     "id": "restore",
+     "kind": "restore",
+     "mission_id": "vasily-seal",
+     "mission_step": 1,
+     "text": {
+      "en": "While looking for the cabinet I mixed up another painting. Swap its strips and put everything back.",
+      "ru": "Пока я искал тайник, перепутал полоски другой картины. Поменяй их местами и верни всё на свои места."
+     },
+     "title": {
+      "en": "A mixed-up picture",
+      "ru": "Картина вверх тормашками"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "music",
+     "kind": "quest",
+     "quest_id": "the-feathered-musician",
+     "text": {
+      "en": "The musician has our last clue. Look closely: the painting is silent, but his hands tell a story.",
+      "ru": "Последняя подсказка спряталась у музыканта. Смотри внимательно: картина молчит, но его руки всё расскажут."
+     },
+     "title": {
+      "en": "Hear a painting",
+      "ru": "Услышать картину"
+     }
+    },
+    {
+     "action": {
+      "en": "Add my drawing",
+      "ru": "Добавить мой рисунок"
+     },
+     "discovery": {
+      "en": "Your drawing will stay with this adventure on this device. The cabinet is yours!",
+      "ru": "Этот рисунок останется в нашем приключении на этом устройстве. Теперь тайник твой!"
+     },
+     "id": "sketch",
+     "kind": "sketch",
+     "text": {
+      "en": "Before we open the cabinet, draw a little sign for my notebook: a paw, a star, anything you imagine. It doesn’t have to be perfect.",
+      "ru": "Прежде чем открыть тайник, нарисуй для моего блокнота маленький знак: лапу, звезду или что придумаешь. Рисовать идеально совсем не нужно."
+     },
+     "title": {
+      "en": "Leave your mark",
+      "ru": "Оставь свой след"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "Every piece has found its place. Nice work from Vasily’s make-believe restoration team!",
+      "ru": "Все фрагменты нашли своё место. Отличная работа реставрационной команды Василия!"
+     },
+     "id": "home-puzzle",
+     "interaction": {
+      "initial": [
+       2,
+       3,
+       1,
+       0
+      ],
+      "labels": [
+       {
+        "en": "Top left",
+        "ru": "Верх слева"
+       },
+       {
+        "en": "Top right",
+        "ru": "Верх справа"
+       },
+       {
+        "en": "Bottom left",
+        "ru": "Низ слева"
+       },
+       {
+        "en": "Bottom right",
+        "ru": "Низ справа"
+       }
+      ],
+      "picture_quest_id": "the-feathered-musician",
+      "solution": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "kind": "mosaic",
+     "text": {
+      "en": "Rebuild the picture from four pieces. Swap them by tapping or dragging.",
+      "ru": "Собери картинку из четырёх фрагментов. Меняй их местами касаниями или перетаскиванием."
+     },
+     "title": {
+      "en": "Picture puzzle",
+      "ru": "Картина-пазл"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "The story is complete. You now have your own short account of the adventure.",
+      "ru": "История собрана. Теперь у тебя есть собственный короткий рассказ о приключении."
+     },
+     "id": "home-storyboard",
+     "interaction": {
+      "initial": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "labels": [
+       {
+        "en": "Explore the ceiling in the panorama",
+        "ru": "Осмотреть потолок в панораме"
+       },
+       {
+        "en": "Find the glove",
+        "ru": "Найти перчатку"
+       },
+       {
+        "en": "Restore the picture",
+        "ru": "Восстановить картину"
+       },
+       {
+        "en": "Leave your drawing",
+        "ru": "Оставить свой рисунок"
+       }
+      ],
+      "solution": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     "kind": "order",
+     "text": {
+      "en": "Make a short account of our adventure: what happened first, and what came later? Move the notes.",
+      "ru": "Собери короткий рассказ о нашем приключении: что было сначала, а что потом? Перемещай заметки."
+     },
+     "title": {
+      "en": "How we found the stash",
+      "ru": "Как мы открыли тайник"
+     }
+    },
+    {
+     "action": {
+      "en": "Continue",
+      "ru": "Продолжить"
+     },
+     "discovery": {
+      "en": "The code matches! The stash has one more secret.",
+      "ru": "Код совпал! Тайник получил ещё один секрет."
+     },
+     "id": "home-signal",
+     "interaction": {
+      "initial": [],
+      "labels": [
+       {
+        "en": "Paw",
+        "ru": "Лапа"
+       },
+       {
+        "en": "Key",
+        "ru": "Ключ"
+       },
+       {
+        "en": "Star",
+        "ru": "Звезда"
+       }
+      ],
+      "solution": [
+       2,
+       0,
+       1,
+       0,
+       2
+      ]
+     },
+     "kind": "pattern",
+     "text": {
+      "en": "Vasily has a new secret code. Remember the symbols, hide the clue and repeat them. You can look again.",
+      "ru": "У Василия новый секретный код. Запомни цепочку значков, спрячь подсказку и повтори её. Можно посмотреть ещё раз."
+     },
+     "title": {
+      "en": "Tap like Vasily",
+      "ru": "Постучи как Василий"
+     }
+    },
+    {
+     "action": {
+      "en": "Keep my discoveries",
+      "ru": "Сохранить мои открытия"
+     },
+     "discovery": {
+      "en": "",
+      "ru": ""
+     },
+     "id": "ending",
+     "kind": "ending",
+     "text": {
+      "en": "The cabinet’s secret? Noticing little things! You found a clue, remembered fragments, restored a painting and left your drawing. You’re officially my partner.",
+      "ru": "Секрет тайника? Внимание к мелочам! Ты нашёл улику, запомнил фрагменты, восстановил картину и оставил свой рисунок. Официально назначаю тебя моим напарником."
+     },
+     "title": {
+      "en": "Welcome to the team",
+      "ru": "Добро пожаловать в команду"
+     }
+    }
+   ],
+   "title": {
+    "en": "Vasily’s secret cabinet",
+    "ru": "Тайник Василия"
+   },
+   "version": 2
+  }
+ ],
  "studio": {
   "briefs": [
    {

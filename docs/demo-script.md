@@ -1,3 +1,39 @@
+# Story-first demo — current
+
+The app opens with **At the museum / At home**. Start with a fresh browser profile
+or use Choose where to play; a completed story can be replayed from the resting area.
+No backend is needed for these chapters.
+
+## At home
+
+1. Choose At home and accept Vasily's invitation.
+2. Look up in the embedded panorama and answer the ceiling question.
+3. Find the glove directly on the painting (keyboard users can choose its area).
+4. Match the picture fragments, then restore the mixed-up strips.
+5. Answer the musician's question and make a little drawing or add a star.
+6. Show the ending and discoveries. The drawing remains saved on this device.
+
+## At the museum
+
+Choose At the museum. The first chapter starts in **room 249**. It contains three
+observation questions and a final ordering task. For a remote presentation, clearly
+say you are simulating being in the room; this does not create a physical check-in.
+Artwork facts still await human verification, as the app indicates.
+
+## Show the continuity
+
+Exit during a task. Continue is the strongest action on the resting screen. Open
+Profile, change a name or visit the wardrobe, then return to the story. Switch
+locations and show that each has its own checkpoint. Optional activities are under
+More activities and have information buttons; do not tour them during the main demo.
+
+Replay and double submission do not earn the same quest reward twice. Quiz rewards
+sync after leaving the story; practice steps advance the story without XP.
+
+---
+
+# Historical demo notes and standalone activity demonstrations
+
 # Demo script
 
 The sprint demo *is* the grade. Keep this file current: it defines what must be clickable,
@@ -157,19 +193,3 @@ look up/down, zoom and enter Immersive view. Start an expedition, place six pins
 on the plan, compare reveals and inspect the recap. It works without a backend.
 The six official viewpoints ship only for this private educational project;
 review rights before public redistribution. See panorama-demo.md and ADR 0011.
-
-## Available now — The path with Vasily (guided mode)
-
-1. Start without a backend. The app opens on the **Path** tab: Vasily names the one
-   next thing to do, with a single button; the chapters below show what is done,
-   what is next and what is still locked.
-2. Introduce yourself — the header greets you by name and the counter moves to 1 of 13.
-3. Press *Let's go* on the course introduction, come back: the next step is your
-   first hall. Check in virtually and return — the step ticks off by itself.
-4. Open **Explore**: every place and mode is still there for users who prefer to
-   choose. Anything done there also counts on the path.
-
-Steps are derived from real progress (profile, visits, quests, review, missions,
-photo/copy/panorama scores, studio gallery). Only "read the intro" and "challenge
-Vasily" are remembered as "started from the path", locally on the device. The path
-awards no XP of its own: the server stays the only source of XP and coins.

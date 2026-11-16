@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'bundled_content.dart';
 import 'models.dart';
+import 'adventure_api.dart';
 import 'session.dart';
 
 /// Thrown for a server-side domain error. `code` is the stable machine-readable string
@@ -82,7 +83,7 @@ abstract interface class ApiClient {
 /// Talks to the real server. Course content comes from the app's bundle, as in the
 /// museum it must work offline; the server supplies what is personal — which halls
 /// were visited, quests solved, balances — and decides every reward.
-class HttpApiClient implements ApiClient {
+class HttpApiClient implements ApiClient, AdventureGameApi {
   HttpApiClient({
     required Dio dio,
     required String Function() locale,
@@ -97,6 +98,20 @@ class HttpApiClient implements ApiClient {
         _refreshSession = refreshSession;
 
   final SharedPreferences? preferences;
+  @override
+  Future<Map<String, Object?>> getAdventureState() => _guard(() async =>
+      (await _dio.get<Map<String, Object?>>('/adventures/state',
+              options: _options))
+          .data!);
+  @override
+  Future<Map<String, Object?>> syncAdventureEvents(
+          List<Map<String, Object?>> events) =>
+      _guard(() async => (await _dio.post<Map<String, Object?>>(
+              '/adventures/sync',
+              data: {'events': events},
+              options: _options))
+          .data!);
+
   final Dio _dio;
 
   /// Read per request rather than fixed at construction, so switching language does

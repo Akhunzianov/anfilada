@@ -11,27 +11,27 @@ abstract final class AppSpacing {
 }
 
 abstract final class AppRadius {
-  static const Radius card = Radius.circular(24);
+  static const Radius card = Radius.zero;
   static const BorderRadius all = BorderRadius.all(card);
-  static const BorderRadius button = BorderRadius.all(Radius.circular(16));
+  static const BorderRadius button = BorderRadius.all(Radius.zero);
 
-  /// Fully rounded ends, for main buttons, chips and the floating navigation bar.
-  static const BorderRadius pill = BorderRadius.all(Radius.circular(999));
+  /// Shared square geometry for controls and chips.
+  static const BorderRadius pill = BorderRadius.all(Radius.zero);
 }
 
 abstract final class AppColors {
   /// Winter Palace green and gold, which is the one visual cue every Petersburg
   /// resident recognises instantly.
-  static const Color palaceGreen = Color(0xFF2E6B52);
-  static const Color palaceGreenDark = Color(0xFF173F2F);
-  static const Color palaceGold = Color(0xFFC9A227);
-  static const Color goldLight = Color(0xFFF3E6B8);
-  static const Color ink = Color(0xFF1D1B16);
-  static const Color surface = Color(0xFFF8F5EF);
+  static const Color palaceGreen = Color(0xFF146653);
+  static const Color palaceGreenDark = Color(0xFF103E34);
+  static const Color palaceGold = Color(0xFFF3B75C);
+  static const Color goldLight = Color(0xFFFFE8BD);
+  static const Color ink = Color(0xFF172E29);
+  static const Color surface = Color(0xFFF2F5F3);
   static const Color card = Color(0xFFFFFFFF);
-  static const Color muted = Color(0xFF6E6658);
-  static const Color border = Color(0xFFECE4D3);
-  static const Color surfaceDeep = Color(0xFFF2EAD9);
+  static const Color muted = Color(0xFF647971);
+  static const Color border = Color(0xFFDCDDD2);
+  static const Color surfaceDeep = Color(0xFFE8EFEA);
   static const Color danger = Color(0xFFB3261E);
   static const Color visited = palaceGreen;
 
@@ -94,74 +94,80 @@ abstract final class AppGradients {
 
 abstract final class AppShadows {
   static const List<BoxShadow> card = [
-    BoxShadow(color: AppColors.shadow, blurRadius: 24, offset: Offset(0, 8)),
-    BoxShadow(color: AppColors.shadow, blurRadius: 4, offset: Offset(0, 1)),
+    BoxShadow(color: AppColors.shadow, blurRadius: 0, offset: Offset(4, 4)),
+    BoxShadow(color: AppColors.shadow, blurRadius: 0, offset: Offset(1, 1)),
   ];
 
   /// For what floats above the page: the hero banner and the navigation bar.
   static const List<BoxShadow> floating = [
-    BoxShadow(
-        color: AppColors.shadowDeep, blurRadius: 32, offset: Offset(0, 12)),
+    BoxShadow(color: AppColors.shadowDeep, blurRadius: 0, offset: Offset(4, 4)),
   ];
 }
 
 abstract final class AppFonts {
-  /// Display serif for titles, bundled in assets/fonts (SIL Open Font License). It is
-  /// a variable font, so weight is set through a font variation.
-  static const String display = 'PlayfairDisplay';
+  /// The same rounded sans family is used throughout the game, including titles.
+  static const String display = 'Manrope';
 
   /// Body text, bundled as static weights (SIL Open Font License) so that
   /// FontWeight works everywhere without font variations.
   static const String body = 'Manrope';
 
-  static TextStyle displayStyle(double weight) => TextStyle(
+  static TextStyle displayStyle(double weight) => const TextStyle(
         fontFamily: display,
-        fontVariations: [FontVariation('wght', weight)],
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.5,
       );
 }
 
-ThemeData buildAppTheme() {
+ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
+  final dark = brightness == Brightness.dark;
   final scheme = ColorScheme.fromSeed(
+    brightness: brightness,
     seedColor: AppColors.palaceGreen,
-    primary: AppColors.palaceGreen,
+    primary: dark ? const Color(0xFFBFE5C7) : AppColors.palaceGreen,
     secondary: AppColors.palaceGold,
-    surface: AppColors.surface,
+    surface: dark ? const Color(0xFF182C2B) : AppColors.surface,
   );
+  final surface = scheme.surface;
+  final card = dark ? const Color(0xFF223A36) : AppColors.card;
+  final ink = scheme.onSurface;
+  final border = dark ? const Color(0xFF547268) : AppColors.border;
   final base = ThemeData(
       useMaterial3: true, colorScheme: scheme, fontFamily: AppFonts.body);
   final text = base.textTheme;
 
-  TextStyle? display(TextStyle? style, double weight) => style
-      ?.merge(AppFonts.displayStyle(weight))
-      .copyWith(color: AppColors.ink);
+  TextStyle? display(TextStyle? style, double weight) =>
+      style?.merge(AppFonts.displayStyle(weight)).copyWith(color: ink);
 
-  // Serif only for the largest headings; everything a user scans is a tight sans.
   TextStyle? heading(TextStyle? style, double letterSpacing) => style?.copyWith(
         fontFamily: AppFonts.body,
         fontWeight: FontWeight.w700,
         letterSpacing: letterSpacing,
         height: 1.2,
-        color: AppColors.ink,
+        color: ink,
       );
 
   return base.copyWith(
-    scaffoldBackgroundColor: AppColors.surface,
+    scaffoldBackgroundColor: surface,
     textTheme: text.copyWith(
-      displaySmall: display(text.displaySmall, 700),
-      headlineMedium: display(text.headlineMedium, 700),
+      displaySmall:
+          display(text.displaySmall, 700)?.copyWith(fontSize: 40, height: 1.1),
+      headlineMedium:
+          heading(text.headlineMedium, -1)?.copyWith(fontSize: 30, height: 1.1),
       headlineSmall: heading(text.headlineSmall, -0.6),
       titleLarge: heading(text.titleLarge, -0.4),
       titleMedium: heading(text.titleMedium, -0.2),
-      bodyLarge: text.bodyLarge?.copyWith(color: AppColors.ink, height: 1.4),
-      bodyMedium: text.bodyMedium?.copyWith(color: AppColors.ink, height: 1.4),
+      bodyLarge:
+          text.bodyLarge?.copyWith(color: ink, height: 1.5, fontSize: 16),
+      bodyMedium: text.bodyMedium?.copyWith(color: ink, height: 1.4),
       labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
     ),
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       centerTitle: false,
       elevation: 0,
       scrolledUnderElevation: 0,
-      backgroundColor: AppColors.surface,
-      foregroundColor: AppColors.ink,
+      backgroundColor: surface,
+      foregroundColor: ink,
       // Sizes are only filled into the theme's text styles when it is applied, so a
       // style derived from them here would have none: give the size explicitly.
       titleTextStyle: TextStyle(
@@ -169,50 +175,50 @@ ThemeData buildAppTheme() {
         fontWeight: FontWeight.w700,
         fontSize: 22,
         letterSpacing: -0.5,
-        color: AppColors.ink,
+        color: ink,
       ),
     ),
-    cardTheme: const CardThemeData(
+    cardTheme: CardThemeData(
       elevation: 0,
       margin: EdgeInsets.zero,
-      color: AppColors.card,
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.all),
+      color: card,
+      shape: const RoundedRectangleBorder(borderRadius: AppRadius.all),
     ),
-    inputDecorationTheme: const InputDecorationTheme(
+    inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.card,
+      fillColor: card,
       border: OutlineInputBorder(
         borderRadius: AppRadius.button,
-        borderSide: BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: border),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: AppRadius.button,
-        borderSide: BorderSide(color: AppColors.border),
+        borderSide: BorderSide(color: border),
       ),
-      focusedBorder: OutlineInputBorder(
+      focusedBorder: const OutlineInputBorder(
         borderRadius: AppRadius.button,
         borderSide: BorderSide(color: AppColors.palaceGold, width: 1.5),
       ),
     ),
-    dividerTheme: const DividerThemeData(color: AppColors.border),
+    dividerTheme: DividerThemeData(color: border),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.palaceGreen,
-        foregroundColor: AppColors.card,
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
         padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.pill),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.button),
         textStyle: const TextStyle(
             fontFamily: AppFonts.body, fontWeight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.palaceGreen,
-        side: const BorderSide(color: AppColors.palaceGold, width: 1.5),
+        foregroundColor: scheme.primary,
+        side: BorderSide(color: border, width: 2),
         padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-        shape: const RoundedRectangleBorder(borderRadius: AppRadius.pill),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.button),
         textStyle: const TextStyle(
             fontFamily: AppFonts.body, fontWeight: FontWeight.w700),
       ),
@@ -230,7 +236,8 @@ ThemeData buildAppTheme() {
       surfaceTintColor: AppColors.palaceGreenDark,
       elevation: 0,
       height: 70,
-      indicatorShape: const StadiumBorder(),
+      indicatorShape:
+          const RoundedRectangleBorder(borderRadius: AppRadius.button),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
           color: states.contains(WidgetState.selected)
@@ -256,22 +263,29 @@ ThemeData buildAppTheme() {
       activeTrackColor: AppColors.palaceGold,
       thumbColor: AppColors.palaceGreen,
     ),
+    chipTheme: ChipThemeData(
+        shape: const RoundedRectangleBorder(),
+        side: BorderSide(color: border, width: 2)),
+    popupMenuTheme: PopupMenuThemeData(
+        shape:
+            RoundedRectangleBorder(side: BorderSide(color: border, width: 2))),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: SegmentedButton.styleFrom(
+        shape: const RoundedRectangleBorder(),
         selectedBackgroundColor: AppColors.palaceGreen,
-        selectedForegroundColor: AppColors.card,
-        side: const BorderSide(color: AppColors.border),
+        selectedForegroundColor: card,
+        side: BorderSide(color: border),
       ),
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: AppColors.card,
-      shape: RoundedRectangleBorder(
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: card,
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: AppRadius.card),
       ),
     ),
-    dialogTheme: const DialogThemeData(
-      backgroundColor: AppColors.card,
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.all),
+    dialogTheme: DialogThemeData(
+      backgroundColor: card,
+      shape: const RoundedRectangleBorder(borderRadius: AppRadius.all),
     ),
   );
 }

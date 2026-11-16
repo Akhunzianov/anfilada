@@ -1,3 +1,4 @@
+import '../../design/game_symbols.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -127,9 +128,11 @@ class _AlbumPage extends ConsumerWidget {
             ? () => context.push('/mission/${mission.id}/album')
             : null,
         child: Row(children: [
-          Icon(unlocked ? Icons.workspace_premium : Icons.lock_outline,
-              color: unlocked ? AppColors.palaceGold : AppColors.muted,
-              size: AppSpacing.xl * 2),
+          unlocked
+              ? const GameIcon(Icons.emoji_events_rounded,
+                  size: AppSpacing.xl * 2)
+              : const Icon(Icons.lock_outline,
+                  color: AppColors.muted, size: AppSpacing.xl * 2),
           const SizedBox(width: AppSpacing.md),
           Expanded(
               child: Column(
@@ -344,8 +347,7 @@ class _MissionEnding extends StatelessWidget {
     return MissionPage(children: [
       GradientHeader(
           child: Column(children: [
-        const Icon(Icons.workspace_premium,
-            color: AppColors.goldLight, size: AppSpacing.xl * 3),
+        const GameIcon(Icons.emoji_events_rounded, size: AppSpacing.xl * 3),
         const SizedBox(height: AppSpacing.md),
         Text(mission.trophy,
             textAlign: TextAlign.center,
