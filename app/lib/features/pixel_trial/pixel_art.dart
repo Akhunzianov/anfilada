@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class PixelPalette {
   static const ink = Color(0xFF233D35);
@@ -21,6 +21,8 @@ enum VasilyMotion {
   sheepish,
   presenting
 }
+
+enum VasilyTouchReaction { wave, purr, wink }
 
 class PixelVasily extends StatefulWidget {
   const PixelVasily(
@@ -141,10 +143,12 @@ class PixelCatPainter extends CustomPainter {
   PixelCatPainter(this.frame, this.celebrating,
       {this.skin = 'vasily.default',
       this.idleVariant = 0,
+      this.touchReaction,
       this.motion = VasilyMotion.idle});
   final String skin;
   final int frame, idleVariant;
   final VasilyMotion motion;
+  final VasilyTouchReaction? touchReaction;
   final bool celebrating;
   @override
   void paint(Canvas canvas, Size size) {
@@ -242,7 +246,10 @@ class PixelCatPainter extends CustomPainter {
     box(34, 17, 2, 5, PixelPalette.shadow);
     final blink = !celebrating &&
         (phase >= 36 && phase <= 38 || phase >= 42 && phase <= 43);
-    if (blink || celebrating || motion == VasilyMotion.sheepish) {
+    final purring = touchReaction == VasilyTouchReaction.purr;
+    final winking =
+        touchReaction == VasilyTouchReaction.wink && phase >= 8 && phase < 40;
+    if (blink || celebrating || motion == VasilyMotion.sheepish || purring) {
       box(19, 24, 8, 2, ink);
       box(37, 24, 8, 2, ink);
       if (celebrating) {
@@ -251,13 +258,18 @@ class PixelCatPainter extends CustomPainter {
       }
     } else {
       box(18, 21, 10, 8, ink);
-      box(36, 21, 10, 8, ink);
       box(21 + glance, 23, 5, 5, PixelPalette.green);
-      box(38 + glance, 23, 5, 5, PixelPalette.green);
       box(20, 21, 3, 3, Colors.white);
-      box(38, 21, 3, 3, Colors.white);
       box(24, 26, 2, 2, PixelPalette.gold);
-      box(42, 26, 2, 2, PixelPalette.gold);
+      if (winking) {
+        box(36, 24, 10, 2, ink);
+        box(38, 22, 6, 2, ink);
+      } else {
+        box(36, 21, 10, 8, ink);
+        box(38 + glance, 23, 5, 5, PixelPalette.green);
+        box(38, 21, 3, 3, Colors.white);
+        box(42, 26, 2, 2, PixelPalette.gold);
+      }
     }
     box(23, 29, 18, 5, PixelPalette.cream);
     box(29, 28, 6, 3, PixelPalette.shadow);
@@ -276,6 +288,15 @@ class PixelCatPainter extends CustomPainter {
         final dy = (frame ~/ 8) % 2 * 2;
         box(p.dx, p.dy + dy, 2, 6, PixelPalette.gold);
         box(p.dx - 2, p.dy + 2 + dy, 6, 2, PixelPalette.gold);
+      }
+    }
+    if (purring && phase >= 8 && phase < 40) {
+      final rise = (phase ~/ 8 % 2).toDouble();
+      for (final point in [const Offset(5, 14), const Offset(56, 34)]) {
+        box(point.dx, point.dy - rise, 2, 2, PixelPalette.shadow);
+        box(point.dx + 4, point.dy - rise, 2, 2, PixelPalette.shadow);
+        box(point.dx, point.dy + 2 - rise, 6, 2, PixelPalette.shadow);
+        box(point.dx + 2, point.dy + 4 - rise, 2, 2, PixelPalette.shadow);
       }
     }
     if (skin == 'vasily.crown' || skin == 'vasily.royal') {
@@ -348,7 +369,11 @@ class PixelCatPainter extends CustomPainter {
     }
     canvas.restore();
     if (motion != VasilyMotion.walking &&
-        (celebrating || idleVariant == 1 && phase >= 12 && phase < 34)) {
+        (celebrating ||
+            idleVariant == 1 && phase >= 12 && phase < 34 ||
+            touchReaction == VasilyTouchReaction.wave &&
+                phase >= 4 &&
+                phase < 44)) {
       final lift = phase >= 18 && phase < 28 ? 3.0 : 0.0;
       box(10, 35, 7, 13, ink);
       box(12, 36, 4, 10, orange);
@@ -379,6 +404,7 @@ class PixelCatPainter extends CustomPainter {
       old.celebrating != celebrating ||
       old.skin != skin ||
       old.idleVariant != idleVariant ||
+      old.touchReaction != touchReaction ||
       old.motion != motion;
 }
 

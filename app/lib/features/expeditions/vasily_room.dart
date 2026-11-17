@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import '../../design/game_symbols.dart';
+import '../../design/companion_interaction.dart';
 import '../../design/theme_switch.dart';
 import '../../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -56,7 +57,16 @@ class VasilyRoomScreen extends ConsumerWidget {
                                         const SizedBox(height: AppSpacing.lg),
                                         Align(
                                             alignment: Alignment.center,
-                                            child: PixelVasily(
+                                            child: InteractiveVasily(
+                                                key: const ValueKey(
+                                                    'room-companion'),
+                                                label: l10n.pixelVasily,
+                                                hint: l10n.pixelVasilyTouchHint,
+                                                reactions: [
+                                                  l10n.pixelVasilyWave,
+                                                  l10n.pixelVasilyPurr,
+                                                  l10n.pixelVasilyWink,
+                                                ],
                                                 size: 220,
                                                 skin: ref.watch(
                                                     cachedVasilySkinProvider),

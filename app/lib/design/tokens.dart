@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Design tokens. Features must never hardcode a colour, spacing or font size —
 /// if something is missing here, slice 1 adds it.

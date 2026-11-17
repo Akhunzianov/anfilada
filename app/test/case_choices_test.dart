@@ -2,7 +2,7 @@ import 'package:anfilada/features/expeditions/case_choices.dart';
 import 'package:anfilada/features/expeditions/game_controller.dart';
 import 'package:anfilada/features/story/application/story_progress.dart';
 import 'package:anfilada/features/story/domain/story.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'story_flow_test.dart' show openStoryApp;

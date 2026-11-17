@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,6 +7,7 @@ import 'core/progress_sync.dart';
 import 'core/router.dart';
 import 'design/tokens.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/localization_delegates.dart';
 
 class AnfiladaApp extends ConsumerStatefulWidget {
   const AnfiladaApp({super.key});
@@ -60,12 +60,7 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
       routerConfig: _router,
       locale: Locale(locale),
       supportedLocales: AppL10n.supportedLocales,
-      localizationsDelegates: const [
-        AppL10n.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: appLocalizationDelegates,
     );
   }
 }

@@ -1,9 +1,10 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:ui' as ui;
 
 import 'package:anfilada/design/tokens.dart';
 import 'package:anfilada/features/battles/territory/panorama/panorama_surface.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,7 +34,7 @@ void main() {
       await tester.pumpWidget(MaterialApp(
           theme: buildAppTheme(),
           locale: const Locale('en'),
-          localizationsDelegates: AppL10n.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppL10n.supportedLocales,
           home: Scaffold(
               body: PanoramaSurface(image: image!, cubeAtlas: cubeAtlas))));

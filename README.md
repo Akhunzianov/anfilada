@@ -36,11 +36,12 @@ usable version — clone it and put it on your PATH:
 git clone https://github.com/flutter/flutter.git -b stable --depth 1 ~/development/flutter
 echo 'export PATH="$HOME/development/flutter/bin:$PATH"' >> ~/.zshrc   # or ~/.bashrc
 exec $SHELL
-flutter --version        # expect 3.47.x or newer
+flutter --version        # CI uses 3.50.0; use 3.50.x or newer locally
 ```
 
-The app requires **Flutter 3.47.7 or newer**. Older versions will fail
-to compile: the code uses `Color.withValues()` and `CardThemeData`, which are recent.
+The app requires **Flutter 3.50.0 or newer**. CI pins 3.50.0 and enforces the committed
+dependency lockfile. Material and Cupertino widgets use the official standalone
+`material_ui` and `cupertino_ui` packages, including their localisation delegates.
 
 `flutter doctor` will complain about Android, Chrome and Linux desktop. You do not need
 any of them to start — the web target works with nothing else installed. When you do want
@@ -154,3 +155,6 @@ refresh after a rebuild. A build without `ANFILADA_SERVER` uses the demo client.
 Personal postcards, short adventures, Vasily’s theories, optional local narration and room arrangement: [try them](docs/personal-adventures.md).
 
 The reference postcard case now connects earned clues to the next dialogue and an animated reveal. See [developer review](docs/connected-case-review.md) and the [prepared playtest](docs/playtest-guided-adventure.md).
+
+The [pixel companion demo](docs/pixel-companion-demo.md) adds original resource
+artwork, optional greetings for Vasily and a less crowded profile/reward layout.

@@ -1,5 +1,11 @@
 {
   "@@locale": "en",
+  "pixelVasilyTouchHint": "Say hello to Vasily",
+  "pixelVasilyWave": "Purr-hello! Vasily waves a paw.",
+  "pixelVasilyPurr": "Vasily purrs contentedly.",
+  "pixelVasilyWink": "Vasily gives you a knowing wink.",
+  "expProgressDetails": "How rewards work",
+  "expRewardDetails": "Discoveries and achievements",
   "activityMissions": "Vasily's missions",
   "activityMissionTeaser": "Clue hunting and picture games. Choose a Vasily adventure.",
   "activityMissionStart": "Take the case",

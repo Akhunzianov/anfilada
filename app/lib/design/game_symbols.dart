@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'tokens.dart';
+import 'pixel_game_symbol.dart';
 
-/// One glyph and colour for each game resource on every screen.
+/// Resource illustrations shared by counters, rewards and achievements.
 class GameIcon extends StatelessWidget {
   const GameIcon(this.icon, {this.size = 20, super.key});
   final IconData icon;
@@ -25,8 +26,26 @@ class GameIcon extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-      child: Icon(glyph(icon), size: size, color: AppColors.palaceGold));
+  Widget build(BuildContext context) {
+    final symbol = switch (glyph(icon)) {
+      Icons.star_rounded => PixelGameSymbol.star,
+      Icons.monetization_on_rounded => PixelGameSymbol.coin,
+      Icons.emoji_events_rounded => PixelGameSymbol.trophy,
+      Icons.local_fire_department_rounded ||
+      Icons.local_fire_department =>
+        PixelGameSymbol.flame,
+      _ => null,
+    };
+    return ExcludeSemantics(
+        child: symbol == null
+            ? Icon(glyph(icon), size: size, color: AppColors.palaceGold)
+            : RepaintBoundary(
+                child: SizedBox.square(
+                    dimension: size,
+                    child: CustomPaint(
+                        painter: PixelGameSymbolPainter(symbol,
+                            brightness: Theme.of(context).brightness)))));
+  }
 }
 
 class GameStat extends StatelessWidget {
