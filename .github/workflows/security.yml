@@ -1,0 +1,32 @@
+name: security
+
+on:
+  push:
+    paths: ["backend/**", ".github/workflows/security.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/security.yml"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.0"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Known dependency vulnerabilities
+        run: uv audit --locked --preview-features audit-command
+      - name: Security rules for application code
+        run: uv run ruff check src --select S --output-format github

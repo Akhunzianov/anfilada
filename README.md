@@ -62,12 +62,15 @@ docker compose up -d
 cd backend
 uv sync
 cp ../.env.example .env        # then edit ANFILADA_JWT_SECRET
+uv run python -m anfilada.db.migrate # fresh DB: apply Alembic schema
+uv run python -m anfilada.seed
 uv run uvicorn anfilada.main:app --reload    # http://localhost:8000/docs
 
 # Tests, lint, types
 uv run pytest -q
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src
+uv run python ../tools/check_backend_architecture.py
 
 # Content validation
 uv run python ../tools/validate_content.py
@@ -80,6 +83,9 @@ dart run build_runner build   # required: generate the Drift SQLite schema
 flutter analyze && flutter test
 flutter run -d web-server --web-port 8088    # then open http://localhost:8088
 ```
+
+For existing databases, migration adoption and real PostgreSQL tests, see
+[`docs/database-ci.md`](docs/database-ci.md). Do not delete a database to update its schema.
 
 `flutter gen-l10n` is not optional — the generated localisation files are deliberately
 gitignored so that six people editing `.arb` files do not collide. If you see
