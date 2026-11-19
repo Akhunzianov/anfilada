@@ -1,9 +1,9 @@
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
-from anfilada.core.security import create_token
 from anfilada.models.content import Course, GuessYearExercise
 from anfilada.models.quest import Quest, QuestMode
 from anfilada.models.user import User
+from anfilada.services.accounts import issue_session
 
 HALL = "hermitage.hall.254"
 
@@ -16,7 +16,9 @@ def add_user(session: Session, name: str) -> User:
 
 
 def headers_for(user: User) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_token(user.id, 'access')}"}
+    session = object_session(user)
+    assert session is not None
+    return {"Authorization": f"Bearer {issue_session(session, user.id).access_token}"}
 
 
 def add_battle_content(session: Session, course: Course) -> None:

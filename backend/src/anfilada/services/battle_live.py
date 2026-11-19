@@ -21,13 +21,13 @@ from sqlalchemy.orm import Session
 
 from anfilada.core.config import get_settings
 from anfilada.core.errors import AuthError, BattleWrongModeError, DomainError
-from anfilada.core.security import decode_token
 from anfilada.db.base import utcnow
 from anfilada.db.session import SessionFactory
 from anfilada.models.battle import Battle, BattleMode, BattleStatus
 from anfilada.models.user import User
 from anfilada.services import battle as battles
 from anfilada.services import territory
+from anfilada.services.accounts import session_from_token
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,7 @@ _ROUND_FIELDS_HIDDEN_WHILE_PLAYING = {
 
 def authorise(session: Session, code: str, token: str) -> UUID:
     """Who is connecting, checked before the socket is accepted."""
-    user_id = decode_token(token, "access")
+    user_id = session_from_token(session, token).user_id
     if session.get(User, user_id) is None:
         raise AuthError("Token refers to a user that no longer exists")
     battle = battles.find_battle(session, code)

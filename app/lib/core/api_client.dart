@@ -98,6 +98,9 @@ class HttpApiClient implements ApiClient, AdventureGameApi {
         _refreshSession = refreshSession;
 
   final SharedPreferences? preferences;
+  Future<Map<String, Object?>> getLeaderboard() => _guard(() async =>
+      (await _dio.get<Map<String, Object?>>('/leaderboard', options: _options))
+          .data!);
   @override
   Future<Map<String, Object?>> getAdventureState() => _guard(() async =>
       (await _dio.get<Map<String, Object?>>('/adventures/state',
@@ -318,7 +321,7 @@ class HttpApiClient implements ApiClient, AdventureGameApi {
     final base = Uri.parse(_dio.options.baseUrl);
     return base.replace(
       scheme: base.scheme == 'https' ? 'wss' : 'ws',
-      path: '/battles/$code/live',
+      path: '${base.path}/battles/$code/live',
       queryParameters: {'token': _session()?.accessToken ?? ''},
     );
   }

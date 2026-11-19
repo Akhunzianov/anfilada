@@ -17,6 +17,11 @@ jobs:
         working-directory: backend
 
     services:
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
       postgres:
         image: postgres:16
         env:
@@ -38,9 +43,10 @@ jobs:
       - run: uv run mypy src
       - run: uv run python ../tools/check_backend_architecture.py
       - run: uv run pytest ../tools/test_backend_architecture.py -q
+      - run: uv run pytest ../tools/test_check_staging.py -q
       - run: uv run pytest -q
       - name: Tests against Postgres
         # Every test gets an isolated Postgres schema, created through Alembic.
         env:
           ANFILADA_DATABASE_URL: postgresql+psycopg://anfilada:anfilada@localhost:5432/anfilada_test
-        run: uv run pytest -q
+        run: uv run pytest tests tests/integration_redis.py tests/integration_backup.py -q

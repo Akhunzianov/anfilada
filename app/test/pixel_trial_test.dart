@@ -77,8 +77,10 @@ void main() {
     final picture = recording.endRecording();
     final image = await picture.toImage(1024, outfits.length * 256);
     final png = await image.toByteData(format: ui.ImageByteFormat.png);
-    await Directory('/tmp/anfilada-preview').create(recursive: true);
-    await File('/tmp/anfilada-preview/vasily-motion-poses.png')
+    await Directory('${Directory.systemTemp.path}/anfilada-preview')
+        .create(recursive: true);
+    await File(
+            '${Directory.systemTemp.path}/anfilada-preview/vasily-motion-poses.png')
         .writeAsBytes(png!.buffer.asUint8List());
     image.dispose();
     picture.dispose();
@@ -159,7 +161,8 @@ void main() {
           .buffer
           .asUint8List();
       if (frame == 0 && !happy) {
-        File('/tmp/anfilada-pixel-cat.png').writeAsBytesSync(bytes);
+        File('${Directory.systemTemp.path}/anfilada-pixel-cat.png')
+            .writeAsBytesSync(bytes);
       }
       image.dispose();
       picture.dispose();
