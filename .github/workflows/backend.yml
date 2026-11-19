@@ -2,9 +2,12 @@ name: backend
 
 on:
   push:
-    paths: ["backend/**", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "tools/check_backend_architecture.py", "tools/test_backend_architecture.py", ".github/workflows/backend.yml"]
   pull_request:
-    paths: ["backend/**", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "tools/check_backend_architecture.py", "tools/test_backend_architecture.py", ".github/workflows/backend.yml"]
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -33,10 +36,11 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy src
+      - run: uv run python ../tools/check_backend_architecture.py
+      - run: uv run pytest ../tools/test_backend_architecture.py -q
       - run: uv run pytest -q
       - name: Tests against Postgres
-        # The suite defaults to SQLite for speed; running it again against the real engine
-        # is what catches migration and dialect problems before a demo.
+        # Every test gets an isolated Postgres schema, created through Alembic.
         env:
           ANFILADA_DATABASE_URL: postgresql+psycopg://anfilada:anfilada@localhost:5432/anfilada_test
         run: uv run pytest -q

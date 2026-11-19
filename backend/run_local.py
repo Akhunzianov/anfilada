@@ -2,10 +2,9 @@
 
     cd backend && uv run python run_local.py
 
-Uses a SQLite file (backend/local.db) instead of Postgres, creates the tables directly
-because there are no Alembic migrations yet, seeds the content, and serves on
-0.0.0.0:8000. `create_all` never alters an existing table, so after a model change
-delete local.db and start again.
+Uses a SQLite file (backend/local.db) unless a database URL is supplied, applies
+Alembic migrations, seeds the content, and serves on 0.0.0.0:8000.
+Legacy databases require a backup and explicit adoption; see docs/database-ci.md.
 """
 
 import contextlib
@@ -40,15 +39,14 @@ def main() -> None:
     # Imported here so the environment above is in place before settings are read.
     import uvicorn
 
-    import anfilada.models  # noqa: F401  (registers every table with Base.metadata)
-    from anfilada.db.base import Base
+    from anfilada.db.migrate import upgrade_database
     from anfilada.db.session import engine
     from anfilada.seed import main as seed
 
-    Base.metadata.create_all(engine)
+    upgrade_database(engine)
     seed()
 
-    print(f"Database: {engine.url}")
+    print(f"Database: {engine.url.render_as_string(hide_password=True)}")
     print("Open one of these from a phone on the same Wi-Fi:")
     for address in _lan_addresses() or ["<no LAN address found>"]:
         print(f"  http://{address}:{PORT}   (docs: http://{address}:{PORT}/docs)")
