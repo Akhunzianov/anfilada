@@ -12,6 +12,21 @@ from anfilada.db.base import Base
 from anfilada.models.user import User
 
 
+def test_session_migration_preserves_baseline_accounts(engine: Engine) -> None:
+    config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
+    with engine.begin() as connection:
+        config.attributes["connection"] = connection
+        command.downgrade(config, "0001")
+        with Session(bind=connection) as session:
+            user = User(email="baseline@example.org", display_name="Baseline")
+            session.add(user)
+            session.flush()
+            user_id = user.id
+        command.upgrade(config, "head")
+        assert connection.scalar(select(User.display_name).where(User.id == user_id)) == "Baseline"
+        assert compare_metadata(MigrationContext.configure(connection), Base.metadata) == []
+
+
 def test_migrations_round_trip_and_preserve_data(engine: Engine) -> None:
     config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
     with engine.begin() as connection:
@@ -39,7 +54,7 @@ def test_fixture_uses_requested_engine(engine: Engine) -> None:
     assert engine.dialect.name == requested.get_backend_name()
 
 
-def test_legacy_adoption_requires_explicit_consent_and_preserves_users(engine: Engine) -> None:
+def test_legacy_adoption_after_baseline_requires_a_reviewed_plan(engine: Engine) -> None:
     from anfilada.db.migrate import upgrade_database
 
     with engine.begin() as connection:
@@ -54,7 +69,8 @@ def test_legacy_adoption_requires_explicit_consent_and_preserves_users(engine: E
             session.flush()
     with pytest.raises(RuntimeError, match="adopt-existing"):
         upgrade_database(engine)
-    upgrade_database(engine, adopt_existing=True)
+    with pytest.raises(RuntimeError, match="reviewed migration plan"):
+        upgrade_database(engine, adopt_existing=True)
     with engine.connect() as connection:
         assert connection.scalar(select(User.display_name)) == "Legacy"
 

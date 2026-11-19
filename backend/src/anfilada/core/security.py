@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import bcrypt
 import jwt
@@ -22,7 +22,7 @@ def verify_password(raw: str, hashed: str) -> bool:
     return bcrypt.checkpw(raw.encode(), hashed.encode())
 
 
-def create_token(user_id: UUID, kind: TokenKind) -> str:
+def create_token(user_id: UUID, kind: TokenKind, *, session_id: UUID) -> str:
     s = get_settings()
     ttl = (
         timedelta(minutes=s.access_token_ttl_minutes)
@@ -35,14 +35,21 @@ def create_token(user_id: UUID, kind: TokenKind) -> str:
         "kind": kind,
         "iat": now,
         "exp": now + ttl,
+        "jti": str(uuid4()),
     }
+    payload["sid"] = str(session_id)
     return jwt.encode(payload, s.jwt_secret, algorithm=s.jwt_algorithm)
 
 
-def decode_token(token: str, expected_kind: TokenKind) -> UUID:
+def token_payload(token: str, expected_kind: TokenKind) -> dict[str, Any]:
     s = get_settings()
     try:
-        payload = jwt.decode(token, s.jwt_secret, algorithms=[s.jwt_algorithm])
+        payload = jwt.decode(
+            token,
+            s.jwt_secret,
+            algorithms=[s.jwt_algorithm],
+            options={"require": ["sub", "exp", "iat"]},
+        )
     except jwt.PyJWTError as exc:
         raise AuthError("Invalid or expired token") from exc
 
@@ -50,7 +57,4 @@ def decode_token(token: str, expected_kind: TokenKind) -> UUID:
     # kind is part of the signed payload and is checked on every decode.
     if payload.get("kind") != expected_kind:
         raise AuthError(f"Expected a {expected_kind} token")
-    try:
-        return UUID(payload["sub"])
-    except (KeyError, ValueError) as exc:
-        raise AuthError("Malformed token subject") from exc
+    return dict(payload)
