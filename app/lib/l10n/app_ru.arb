@@ -1,5 +1,11 @@
 {
   "@@locale": "ru",
+  "pixelVasilyTouchHint": "Поздоровайся с Василием",
+  "pixelVasilyWave": "Мур-привет! Василий машет лапой.",
+  "pixelVasilyPurr": "Василий довольно мурчит.",
+  "pixelVasilyWink": "Василий заговорщически подмигивает тебе.",
+  "expProgressDetails": "Как получать награды",
+  "expRewardDetails": "Новые находки и достижения",
   "activityMissions": "Миссии Василия",
   "activityMissionTeaser": "Поиск улик и игры с картинами. Выбери приключение Василия.",
   "activityMissionStart": "Принять дело",

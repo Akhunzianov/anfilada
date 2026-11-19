@@ -6,12 +6,13 @@ import '../../expeditions/vasily_fact.dart';
 import '../../expeditions/task_feedback.dart';
 import '../../expeditions/expedition_plan.dart';
 import '../../expeditions/postcards.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/providers.dart';
 import '../../../design/tokens.dart';
 import '../../../design/story_widgets.dart';
+import '../../../design/companion_interaction.dart';
 import '../../../design/widgets.dart';
 import '../../../design/vasily_dialogue.dart';
 import '../../../l10n/app_localizations.dart';
@@ -428,7 +429,15 @@ class PlayLocationScreen extends ConsumerWidget {
                 child: Text(l10n.storyChooseLocation,
                     style: Theme.of(context).textTheme.displaySmall)),
             const SizedBox(width: AppSpacing.sm),
-            StoryVasily(
+            InteractiveVasily(
+                key: const ValueKey('location-companion'),
+                label: l10n.pixelVasily,
+                hint: l10n.pixelVasilyTouchHint,
+                reactions: [
+                  l10n.pixelVasilyWave,
+                  l10n.pixelVasilyPurr,
+                  l10n.pixelVasilyWink,
+                ],
                 size: size,
                 animate: true,
                 skin: ref.watch(cachedVasilySkinProvider)),

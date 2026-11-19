@@ -6,7 +6,7 @@ import 'package:anfilada/core/providers.dart';
 import 'package:anfilada/features/story/application/story_progress.dart';
 import 'package:anfilada/features/story/domain/story.dart';
 import 'package:anfilada/features/story/presentation/story_panorama.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

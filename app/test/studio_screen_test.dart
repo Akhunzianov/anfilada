@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:ui' as ui;
 
 import 'package:anfilada/core/router.dart';
@@ -5,7 +6,7 @@ import 'package:anfilada/features/studio/application/studio_controller.dart';
 import 'package:anfilada/features/studio/presentation/studio_export.dart';
 import 'package:anfilada/features/studio/presentation/studio_screen.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -38,7 +39,7 @@ void main() {
         child: MaterialApp.router(
             routerConfig: router,
             locale: const Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales)));
     router.go('/studio');
     await tester.pump();
@@ -135,7 +136,7 @@ void main() {
                 data: MediaQuery.of(context)
                     .copyWith(textScaler: const TextScaler.linear(1.6)),
                 child: child!),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: const StudioScreen())));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);

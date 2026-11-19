@@ -1,10 +1,11 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:anfilada/design/tokens.dart';
 import 'package:anfilada/features/story/domain/story.dart';
 import 'package:anfilada/features/story/presentation/story_road.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 StoryAdventure story() {
@@ -56,7 +57,7 @@ void main() {
       Widget view(StoryCheckpoint checkpoint) => MaterialApp(
           theme: buildAppTheme(),
           locale: const Locale('en'),
-          localizationsDelegates: AppL10n.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppL10n.supportedLocales,
           home: Scaffold(
               body: SingleChildScrollView(

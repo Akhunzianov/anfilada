@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'package:anfilada/core/models.dart';
 import 'package:anfilada/core/providers.dart';
 import 'package:anfilada/design/tokens.dart';
@@ -7,7 +8,7 @@ import 'package:anfilada/features/review/copy_controller.dart';
 import 'package:anfilada/features/review/copy_screen.dart';
 import 'package:anfilada/features/review/review_providers.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,7 +17,7 @@ import 'fixtures.dart';
 Widget localized(Widget screen) => MaterialApp(
       theme: buildAppTheme(),
       locale: const Locale('en'),
-      localizationsDelegates: AppL10n.localizationsDelegates,
+      localizationsDelegates: appLocalizationDelegates,
       supportedLocales: AppL10n.supportedLocales,
       home: screen,
     );

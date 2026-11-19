@@ -1,10 +1,11 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'package:anfilada/features/missions/mission_memory.dart';
 import 'package:anfilada/core/providers.dart';
 import 'package:anfilada/features/missions/mission_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anfilada/features/missions/mission_providers.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/semantics.dart';
 
@@ -41,7 +42,7 @@ void main() {
         container: container,
         child: const MaterialApp(
             locale: Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: MissionScreen(id: id))));
     await tester.runAsync(() async {
@@ -108,7 +109,7 @@ void main() {
                 .copyWith(textScaler: const TextScaler.linear(1.6)),
             child: child!),
         locale: const Locale('en'),
-        localizationsDelegates: AppL10n.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppL10n.supportedLocales,
         home: Scaffold(
             body: SingleChildScrollView(
@@ -133,7 +134,7 @@ void main() {
     var saves = 0;
     await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),
-        localizationsDelegates: AppL10n.localizationsDelegates,
+        localizationsDelegates: appLocalizationDelegates,
         supportedLocales: AppL10n.supportedLocales,
         home: Scaffold(
             body: SingleChildScrollView(

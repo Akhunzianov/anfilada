@@ -450,3 +450,41 @@ Branch: `slice/4-artist-studio`, based on the pending second-mission PR #5.
   cube orientation/seams, lifecycle disposal, final reveal/replay and image-use
   boundaries. No new package, service, model or migration. ADR 0011 and
   panorama-demo.md describe the demo and handoff. Stop after the PR; do not merge.
+
+### 2026-11-17 — Pixel resources, companion greetings and readable profiles
+
+- Branch: `slice/1-pixel-companion-polish`. The user selected a substantial demo
+  improvement pass and explicitly approved the official Material/Cupertino packages.
+- Added four original 16x16 resource sprites (XP, coins, trophies, streak flame) with
+  shaded palettes and light/dark outlines. Existing shared counter/reward APIs and
+  unknown-icon fallback are preserved. Editable source and a contact sheet are
+  separate from the layout, with no external image service or extra graphics package.
+- Added opt-in finite wave/purr/wink greetings in Profile, Play location and Vasily's
+  room, with outfit preservation, keyboard/screen-reader support and reduced motion.
+  Decorative task/export cats retain their prior behaviour. Greetings do not write
+  events, advance stories, unlock discoveries or change XP/coins.
+- Put the mobile wallet/level/today first; reveal longer goal explanations and task
+  discovery/achievement details on demand. Pending sync and retry remain visible.
+  Language controls and the existing adventure/wardrobe/collection routes remain.
+- Migrated deprecated Flutter SDK design imports to the approved material_ui and
+  cupertino_ui 1.0.0 packages. Kept the user's existing lockfile changes from their
+  SDK update. Shared modern localisation delegates fix Russian test wrappers;
+  explicit modern Material pages fix go_router 14's legacy app-type detection.
+- CI pins Flutter 3.50.0, enforces the lockfile, and now also builds the release web
+  target. No lint suppression, test skips or weakened assertions were introduced.
+- Verification: 315 Flutter tests passed (32 new), analyzer clean, 227 Dart files
+  formatted; 33 Python content tests passed in UTF-8 mode; exported bundle fresh;
+  validator reports 0 errors and 104 existing editorial warnings. New RED checks
+  caught missing resource art, reactions/disclosures and legacy route page selection.
+  Widget tests exercise 320px/200% text, both locales/themes and greeting isolation.
+- Shared/out-of-slice edits: mechanical app/test imports, app/router/localisation
+  wiring, design primitives, profile/reward placements, RU/EN keys, dependency files,
+  app workflow and SDK/docs. Backend, task content, reward rules, account storage
+  and museum sources are unchanged. No new backend-test/PostgreSQL claim is made.
+- Computer-use was stopped at the user's request; interactive browser QA was not
+  completed. The artwork sheet was visually inspected. Native builds, physical
+  devices and assistive-technology hardware were not exercised.
+- ADR 0021 and pixel-companion-demo.md explain the implementation and review path.
+  Stop after the PR and report; do not merge. Sync batching/rejections, actual
+  PostgreSQL tests, account migration, leaderboards and security automation are
+  separate follow-ups rather than unfinished pieces of this UI pass.

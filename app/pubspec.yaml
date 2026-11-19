@@ -5,7 +5,7 @@ version: 0.1.0+1
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
-  flutter: ">=3.47.7"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -21,6 +21,8 @@ dependencies:
   drift: ^2.35.1
   drift_flutter: ^0.3.1
   sqlite3: ^3.7.0
+  material_ui: 1.0.0
+  cupertino_ui: 1.0.0
 
 dev_dependencies:
   flutter_test:

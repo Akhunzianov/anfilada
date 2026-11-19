@@ -3,7 +3,7 @@ import '../features/expeditions/friend_challenge.dart';
 import '../features/expeditions/vasily_room.dart';
 import '../features/expeditions/discovery_detail.dart';
 import '../features/expeditions/notebook.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/auth_screen.dart';
@@ -57,10 +57,10 @@ GoRouter buildRouter({
       return atLogin && !needsSignIn() ? '/rest' : null;
     },
     routes: [
-      GoRoute(
+      _materialRoute(
           path: '/pixel-lab',
           builder: (context, state) => const PixelTrialScreen()),
-      GoRoute(
+      _materialRoute(
           path: '/where',
           builder: (context, state) => const LocationChoiceScreen()),
       ShellRoute(
@@ -109,7 +109,7 @@ GoRouter buildRouter({
                 pageBuilder: (context, state) =>
                     _fadePage(state, const PlayLocationScreen(), context)),
             GoRoute(path: '/journey', redirect: (context, state) => '/where'),
-            GoRoute(
+            _materialRoute(
                 path: '/story/:location',
                 builder: (context, state) {
                   final location = state.pathParameters['location'];
@@ -119,7 +119,7 @@ GoRouter buildRouter({
                   return StoryPlayerScreen(
                       location: StoryLocation.values.byName(location!));
                 }),
-            GoRoute(
+            _materialRoute(
                 path: '/solutions/:location/:level',
                 builder: (context, state) => LevelSolutionScreen(
                     location: state.pathParameters['location'] == 'museum'
@@ -151,71 +151,71 @@ GoRouter buildRouter({
                 path: '/notebook',
                 pageBuilder: (context, state) =>
                     _fadePage(state, const DiscoveryNotebookScreen(), context)),
-            GoRoute(
+            _materialRoute(
                 path: '/login',
                 builder: (context, state) => const AuthScreen()),
             ShellRoute(builder: (context, state, child) => child, routes: [
-              GoRoute(
+              _materialRoute(
                   path: '/review/copy',
                   builder: (context, state) => const CopyScreen()),
-              GoRoute(
+              _materialRoute(
                   path: '/course/:slug/photos',
                   builder: (context, state) => PhotoQuestScreen(
                       courseSlug: state.pathParameters['slug']!)),
-              GoRoute(
+              _materialRoute(
                   path: '/studio',
                   builder: (context, state) => const StudioScreen()),
-              GoRoute(
+              _materialRoute(
                   path: '/studio/gallery',
                   builder: (context, state) => const StudioGalleryScreen()),
-              GoRoute(
+              _materialRoute(
                   path: '/missions',
                   builder: (context, state) => const MissionsScreen()),
-              GoRoute(
+              _materialRoute(
                   path: '/mission/:id',
                   builder: (context, state) =>
                       MissionScreen(id: state.pathParameters['id']!)),
-              GoRoute(
+              _materialRoute(
                   path: '/mission/:id/album',
                   builder: (context, state) => MissionScreen(
                       id: state.pathParameters['id']!, showAlbum: true)),
-              GoRoute(
+              _materialRoute(
                 path: '/home',
                 builder: (context, state) => const HomeScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/battles',
                 builder: (context, state) => const BattlesScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/course/:slug/quests',
                 builder: (context, state) => QuestsScreen(
                   courseSlug: state.pathParameters['slug']!,
                   hallSlug: state.uri.queryParameters['hall'],
                 ),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/quest/:id',
                 builder: (context, state) =>
                     QuestPlayScreen(questId: state.pathParameters['id']!),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/battles/territory',
                 builder: (context, state) => const TerritoryScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/battles/territory/panorama',
                 builder: (context, state) => const PanoramaScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/battles/territory/practice',
                 builder: (context, state) => const TerritoryPracticeScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/battles/practice',
                 builder: (context, state) => const PracticeScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/battles/new',
                 builder: (context, state) => BattleSetupScreen(
                   mode: state.uri.queryParameters['mode'] == 'live'
@@ -223,33 +223,33 @@ GoRouter buildRouter({
                       : BattleMode.turnBased,
                 ),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/battle/:code',
                 builder: (context, state) =>
                     BattleScreen(code: state.pathParameters['code']!),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/map',
                 builder: (context, state) => const MapScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/review',
                 builder: (context, state) => const ReviewScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/shop',
                 builder: (context, state) => const ShopScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/hermitage',
                 builder: (context, state) => const HermitageScreen(),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/course/:slug',
                 builder: (context, state) =>
                     CourseScreen(slug: state.pathParameters['slug']!),
               ),
-              GoRoute(
+              _materialRoute(
                 path: '/course/:slug/intro',
                 builder: (context, state) =>
                     CourseIntroScreen(slug: state.pathParameters['slug']!),
@@ -262,6 +262,25 @@ GoRouter buildRouter({
     ),
   );
 }
+
+// go_router 14 recognises only the legacy SDK MaterialApp, so choose pages explicitly.
+GoRoute _materialRoute({
+  required String path,
+  required GoRouterWidgetBuilder builder,
+}) =>
+    GoRoute(
+      path: path,
+      pageBuilder: (context, state) => MaterialPage<void>(
+        key: state.pageKey,
+        name: state.name ?? state.path,
+        arguments: <String, String>{
+          ...state.pathParameters,
+          ...state.uri.queryParameters,
+        },
+        restorationId: state.pageKey.value,
+        child: builder(context, state),
+      ),
+    );
 
 CustomTransitionPage<void> _fadePage(
         GoRouterState state, Widget child, BuildContext context) =>

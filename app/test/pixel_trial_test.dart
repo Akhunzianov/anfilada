@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:ui' as ui;
 import 'dart:io';
 import 'package:anfilada/core/providers.dart';
@@ -9,7 +10,7 @@ import 'package:anfilada/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'story_flow_test.dart' show openStoryApp;
 import 'package:anfilada/features/pixel_trial/pixel_art.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -113,7 +114,7 @@ void main() {
         child: MaterialApp(
             theme: buildAppTheme(),
             locale: const Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: const MediaQuery(
                 data: MediaQueryData(disableAnimations: true),
