@@ -139,8 +139,9 @@ void main() {
     expect(bytes!.buffer.asUint8List().take(8).toList(),
         [137, 80, 78, 71, 13, 10, 26, 10]);
     expect(bytes.lengthInBytes, greaterThan(1000));
-    await tester.runAsync(() => File('/tmp/anfilada-personal-postcard.png')
-        .writeAsBytes(bytes.buffer.asUint8List()));
+    await tester.runAsync(() =>
+        File('${Directory.systemTemp.path}/anfilada-personal-postcard.png')
+            .writeAsBytes(bytes.buffer.asUint8List()));
     await press(tester, find.byKey(const ValueKey('postcard-personalise')));
     expect(tester.takeException(), isNull);
     await tester.enterText(
