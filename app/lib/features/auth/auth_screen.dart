@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api_client.dart';
 import '../../core/providers.dart';
+import '../../core/session.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
@@ -115,6 +116,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   ref.read(_signingUpProvider.notifier).state = s.first,
             ),
             const SizedBox(height: AppSpacing.lg),
+            TextButton(
+                onPressed: () => context.push('/recover'),
+                child: Text(l10n.accountRecovery)),
+            if (!SessionStore.canPersist) Text(l10n.accountTemporarySession),
             if (signingUp) ...[
               TextField(
                 controller: _name,

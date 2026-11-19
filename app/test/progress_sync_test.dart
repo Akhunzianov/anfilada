@@ -4,6 +4,21 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('each response is durable and rejected events stop retrying', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final journal = ProgressJournal(preferences: prefs, owner: 'one');
+    await journal.record('photo', 'a', 80);
+    await journal.record('photo', 'b', 90);
+    final keys = journal.pending.map((e) => e['idempotency_key']).toList();
+    await journal.acknowledge([
+      {'idempotency_key': keys[0], 'accepted': true},
+      {'idempotency_key': keys[1], 'accepted': false},
+    ]);
+    final restored = ProgressJournal(preferences: prefs, owner: 'one');
+    expect(restored.pending, isEmpty);
+    expect(restored.rejected.single['target'], 'b');
+  });
   test('offline results survive restart and merge the best server score',
       () async {
     SharedPreferences.setMockInitialValues({});

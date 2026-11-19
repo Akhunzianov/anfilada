@@ -122,20 +122,45 @@ class Outbox {
   Future<FlushResult> _flush() async {
     await _save();
     if (_pending.isEmpty) return (accepted: 0, rejected: <OutboxEvent>[]);
-    final batch = List<OutboxEvent>.unmodifiable(_pending);
-    final Map<String, bool> results;
-    try {
-      results = await _api.syncVisits(batch);
-    } on ApiException {
-      // Offline or server error: keep everything queued and try again later.
-      return (accepted: 0, rejected: <OutboxEvent>[]);
+    final snapshot = List<OutboxEvent>.unmodifiable(_pending);
+    var acceptedCount = 0;
+    final rejected = <OutboxEvent>[];
+    for (var offset = 0; offset < snapshot.length; offset += 200) {
+      final batch =
+          snapshot.sublist(offset, min(offset + 200, snapshot.length));
+      final Map<String, bool> results;
+      try {
+        results = await _api.syncVisits(batch);
+      } on ApiException {
+        // Offline or server error: keep everything queued and try again later.
+        return (accepted: acceptedCount, rejected: rejected);
+      }
+      rejected.addAll(batch.where((e) => results[e.idempotencyKey] == false));
+      final store = preferences;
+      if (store != null && rejected.isNotEmpty) {
+        final old =
+            (jsonDecode(store.getString('$_storageKey.rejected') ?? '[]')
+                    as List<Object?>)
+                .cast<Map<String, Object?>>();
+        final all = {
+          for (final event in old) event['idempotency_key']: event,
+          for (final event in rejected) event.idempotencyKey: event.toJson()
+        };
+        if (!await store.setString(
+            '$_storageKey.rejected', jsonEncode(all.values.toList()))) {
+          throw const ApiException('storage_failed');
+        }
+      }
+      final batchKeys = batch.map((event) => event.idempotencyKey).toSet();
+      _pending.removeWhere((e) =>
+          batchKeys.contains(e.idempotencyKey) &&
+          results.containsKey(e.idempotencyKey));
+      await _save();
+      acceptedCount +=
+          batch.where((event) => results[event.idempotencyKey] == true).length;
     }
-    final rejected =
-        batch.where((e) => results[e.idempotencyKey] == false).toList();
-    _pending.removeWhere((e) => results.containsKey(e.idempotencyKey));
-    await _save();
     return (
-      accepted: results.values.where((accepted) => accepted).length,
+      accepted: acceptedCount,
       rejected: rejected,
     );
   }

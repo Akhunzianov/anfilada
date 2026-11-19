@@ -61,9 +61,11 @@ class _OfflineClient implements ApiClient {
 
 class _AcceptingClient implements ApiClient {
   final List<OutboxEvent> received = [];
+  final List<int> batchSizes = [];
 
   @override
   Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) async {
+    batchSizes.add(events.length);
     received.addAll(events);
     return {for (final e in events) e.idempotencyKey: true};
   }
@@ -167,6 +169,18 @@ class _RejectingClient implements ApiClient {
 }
 
 void main() {
+  test('large queues are submitted in server-sized batches', () async {
+    final api = _AcceptingClient();
+    final outbox = Outbox(api);
+    for (var i = 0; i < 451; i++) {
+      outbox.record(hallSlug: 'hall-$i', mode: VisitMode.virtual);
+    }
+    final result = await outbox.flush();
+    expect(result.accepted, 451);
+    expect(outbox.pending, isEmpty);
+    expect(api.received.length, 451);
+    expect(api.batchSizes, [200, 200, 51]);
+  });
   test('recording never throws and queues locally when offline', () {
     final outbox = Outbox(_OfflineClient());
     outbox.record(hallSlug: 'h1', mode: VisitMode.virtual);

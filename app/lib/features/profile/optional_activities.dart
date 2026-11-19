@@ -38,6 +38,12 @@ class OptionalActivities extends StatelessWidget {
         '/battles/territory/panorama',
         Icons.panorama_outlined
       ),
+      (
+        l10n.leaderboardTitle,
+        l10n.leaderboardInfo,
+        '/leaderboard',
+        Icons.leaderboard_outlined
+      ),
     ];
     return ExpansionTile(
         tilePadding: EdgeInsets.zero,

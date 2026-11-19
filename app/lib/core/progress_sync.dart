@@ -18,12 +18,16 @@ class ProgressJournal {
         (document['entries'] as List<Object?>).cast<Map<String, Object?>>();
     _pending =
         (document['pending'] as List<Object?>).cast<Map<String, Object?>>();
+    _rejected = (document['rejected'] as List<Object?>? ?? [])
+        .cast<Map<String, Object?>>();
   }
 
   final SharedPreferences? preferences;
   final String _key;
   List<Map<String, Object?>> _entries = [];
   List<Map<String, Object?>> _pending = [];
+  List<Map<String, Object?>> _rejected = [];
+  List<Map<String, Object?>> get rejected => List.unmodifiable(_rejected);
   Future<void> _writes = Future.value();
   List<Map<String, Object?>> get pending => List.unmodifiable(_pending);
 
@@ -38,7 +42,12 @@ class ProgressJournal {
     final store = preferences;
     if (store != null &&
         !await store.setString(
-            _key, jsonEncode({'entries': entries, 'pending': pending}))) {
+            _key,
+            jsonEncode({
+              'entries': entries,
+              'pending': pending,
+              'rejected': _rejected
+            }))) {
       throw StateError('Could not save progress');
     }
     _entries = entries;
@@ -80,6 +89,29 @@ class ProgressJournal {
           for (final event in _pending)
             if (!accepted.contains(event['idempotency_key'])) event,
         ]);
+      });
+
+  Future<void> acknowledge(List<Map<String, Object?>> results) =>
+      _writes = _writes.catchError((Object _) {}).then((_) async {
+        final answered = {
+          for (final result in results)
+            result['idempotency_key']: result['accepted']
+        };
+        final previous = _rejected;
+        _rejected = [
+          ..._rejected,
+          for (final event in _pending)
+            if (answered[event['idempotency_key']] == false) event
+        ];
+        try {
+          await _save(_entries, [
+            for (final event in _pending)
+              if (!answered.containsKey(event['idempotency_key'])) event
+          ]);
+        } catch (_) {
+          _rejected = previous;
+          rethrow;
+        }
       });
 }
 
@@ -127,22 +159,21 @@ class ProgressSyncController extends Notifier<ProgressSyncStatus> {
     final journal = ref.read(progressJournalProvider);
     state = ProgressSyncStatus.syncing;
     try {
-      final accepted = <String>{};
       var rejected = false;
       final pending = journal.pending;
       for (var i = 0; i < pending.length; i += 100) {
+        if (journal != ref.read(progressJournalProvider)) return;
         final results = await api
             .syncProgress(pending.sublist(i, min(i + 100, pending.length)));
+        await journal.acknowledge(results);
         for (final result in results) {
-          if (result['accepted'] == true) {
-            accepted.add(result['idempotency_key'] as String);
-          } else {
+          if (result['accepted'] != true) {
             rejected = true;
           }
         }
       }
       final remote = await api.getProgress();
-      await journal.merge(remote, accepted);
+      await journal.merge(remote, {});
       if (journal != ref.read(progressJournalProvider)) {
         return;
       }
