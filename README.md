@@ -21,6 +21,10 @@ docs/       ADRs, agent guides, demo script
 
 ## Getting started
 
+Local account/session security, Redis leaderboard, batch sync and prepared staging:
+[`docs/local-followups.md`](docs/local-followups.md). This continuation is based on PR #14;
+no public deployment is implied.
+
 The app now opens with **At the museum / At home**, followed directly by a guided
 story. You can play both first chapters without a server or an account. Exit the
 story to reach the profile, wardrobe and optional standalone activities. See

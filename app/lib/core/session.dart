@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter/foundation.dart';
 
 /// The signed-in user's tokens. Kept on the device so a child signs in once.
 class AuthSession {
@@ -26,26 +28,54 @@ class AuthSession {
 }
 
 class SessionStore {
-  static const String _access = 'anfilada.access_token';
-  static const String _refresh = 'anfilada.refresh_token';
+  Future<void> _writes = Future.value();
+  AuthSession? _memory;
+  static bool get canPersist =>
+      !kIsWeb ||
+      Uri.base.scheme == 'https' ||
+      const ['localhost', '127.0.0.1', '::1'].contains(Uri.base.host);
+  static const _storage = FlutterSecureStorage();
+  static const _key = 'anfilada.session';
+
+  Future<void> _removePlaintext() async {
+    final prefs = await SharedPreferences.getInstance();
+    for (final key in ['anfilada.access_token', 'anfilada.refresh_token']) {
+      if (!await prefs.remove(key)) {
+        throw StateError('Could not remove old credentials');
+      }
+    }
+  }
 
   Future<AuthSession?> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final access = prefs.getString(_access);
-    final refresh = prefs.getString(_refresh);
-    if (access == null || refresh == null) return null;
-    return AuthSession(accessToken: access, refreshToken: refresh);
+    await _removePlaintext();
+    if (!canPersist) return _memory;
+    final raw = await _storage.read(key: _key);
+    if (raw == null) return null;
+    final data = jsonDecode(raw) as Map<String, Object?>;
+    return AuthSession(
+        accessToken: data['access_token'] as String,
+        refreshToken: data['refresh_token'] as String);
   }
 
-  Future<void> save(AuthSession session) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_access, session.accessToken);
-    await prefs.setString(_refresh, session.refreshToken);
-  }
+  Future<void> save(AuthSession session) =>
+      _writes = _writes.catchError((Object _) {}).then((_) async {
+        if (canPersist) {
+          await _storage.write(
+              key: _key,
+              value: jsonEncode({
+                'access_token': session.accessToken,
+                'refresh_token': session.refreshToken,
+              }));
+        } else {
+          _memory = session;
+        }
+        await _removePlaintext();
+      });
 
-  Future<void> clear() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_access);
-    await prefs.remove(_refresh);
-  }
+  Future<void> clear() =>
+      _writes = _writes.catchError((Object _) {}).then((_) async {
+        _memory = null;
+        if (canPersist) await _storage.delete(key: _key);
+        await _removePlaintext();
+      });
 }

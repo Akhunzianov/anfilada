@@ -1,0 +1,14 @@
+.git
+.venv
+backend/.venv
+backend/*.db
+backend/.env
+app/.dart_tool
+app/build
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.env
+.env
+backups

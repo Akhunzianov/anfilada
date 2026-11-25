@@ -98,10 +98,10 @@ def user(session: Session) -> User:
 
 
 @pytest.fixture
-def auth_headers(user: User) -> dict[str, str]:
-    from anfilada.core.security import create_token
+def auth_headers(user: User, session: Session) -> dict[str, str]:
+    from anfilada.services.accounts import issue_session
 
-    return {"Authorization": f"Bearer {create_token(user.id, 'access')}"}
+    return {"Authorization": f"Bearer {issue_session(session, user.id).access_token}"}
 
 
 @pytest.fixture

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/adventure_api.dart';
 import '../../core/api_client_stub.dart';
@@ -189,38 +190,71 @@ class AdventureGameController extends Notifier<AdventureGameState> {
         coins: previous.coins,
         syncing: true);
     try {
-      final response = previous.pending.isEmpty
-          ? await gameApi.getAdventureState()
-          : await gameApi.syncAdventureEvents(previous.pending);
-      if (!valid(account, epoch)) return;
-      await (writes = writes.catchError((Object _) {}).then((_) async {
+      final batches = previous.pending.isEmpty
+          ? <List<Map<String, Object?>>>[[]]
+          : [
+              for (var i = 0; i < previous.pending.length; i += 100)
+                previous.pending
+                    .sublist(i, min(i + 100, previous.pending.length))
+            ];
+      for (final batch in batches) {
         if (!valid(account, epoch)) return;
-        final accepted = {
-          for (final result in (response['results'] as List<Object?>? ?? [])
-              .cast<Map<String, Object?>>())
-            if (result['accepted'] == true) result['idempotency_key']
-        };
-        final pending = state.pending
-            .where((event) => !accepted.contains(event['idempotency_key']))
-            .toList();
-        final merged = <String, Map<String, Object?>>{};
-        for (final event in [
-          ...(response['events']! as List<Object?>)
-              .cast<Map<String, Object?>>(),
-          ...pending
-        ]) {
-          merged[activityKey(event)] = event;
-        }
-        await persist(
-            AdventureGameState(
-                events: merged.values.toList(),
-                pending: pending,
-                failed: pending.isNotEmpty,
-                xp: response['xp']! as int,
-                coins: response['coins']! as int),
-            account,
-            epoch);
-      }));
+        final response = batch.isEmpty
+            ? await gameApi.getAdventureState()
+            : await gameApi.syncAdventureEvents(batch);
+        if (!valid(account, epoch)) return;
+        await (writes = writes.catchError((Object _) {}).then((_) async {
+          if (!valid(account, epoch)) return;
+          final results = (response['results'] as List<Object?>? ?? [])
+              .cast<Map<String, Object?>>();
+          final accepted = {
+            for (final result in (response['results'] as List<Object?>? ?? [])
+                .cast<Map<String, Object?>>())
+              if (result['accepted'] is bool) result['idempotency_key']
+          };
+          final rejectedKeys = {
+            for (final result in results)
+              if (result['accepted'] == false) result['idempotency_key']
+          };
+          final prefs = ref.read(preferencesProvider);
+          final rejectedStorage = 'anfilada.adventure.rejected.$account';
+          final oldRejected =
+              (jsonDecode(prefs?.getString(rejectedStorage) ?? '[]')
+                      as List<Object?>)
+                  .cast<Map<String, Object?>>();
+          final rejected = {
+            for (final event in oldRejected) event['idempotency_key']: event,
+            for (final event in state.pending)
+              if (rejectedKeys.contains(event['idempotency_key']))
+                event['idempotency_key']: event
+          };
+          if (prefs != null &&
+              !await prefs.setString(
+                  rejectedStorage, jsonEncode(rejected.values.toList()))) {
+            throw StateError('Could not save rejected events');
+          }
+          final pending = state.pending
+              .where((event) => !accepted.contains(event['idempotency_key']))
+              .toList();
+          final merged = <String, Map<String, Object?>>{};
+          for (final event in [
+            ...(response['events']! as List<Object?>)
+                .cast<Map<String, Object?>>(),
+            ...pending
+          ]) {
+            merged[activityKey(event)] = event;
+          }
+          await persist(
+              AdventureGameState(
+                  events: merged.values.toList(),
+                  pending: pending,
+                  failed: pending.isNotEmpty || rejected.isNotEmpty,
+                  xp: response['xp']! as int,
+                  coins: response['coins']! as int),
+              account,
+              epoch);
+        }));
+      }
       if (valid(account, epoch)) ref.invalidate(profileProvider);
     } catch (_) {
       if (valid(account, epoch)) {

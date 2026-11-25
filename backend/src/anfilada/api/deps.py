@@ -5,10 +5,10 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from anfilada.core.errors import AuthError
-from anfilada.core.security import decode_token
 from anfilada.db.session import get_session
 from anfilada.models.user import User
 from anfilada.schemas.common import Locale
+from anfilada.services.accounts import session_from_token
 
 _bearer = HTTPBearer(auto_error=False)
 
@@ -21,8 +21,8 @@ def current_user(
 ) -> User:
     if credentials is None:
         raise AuthError("Missing bearer token")
-    user_id = decode_token(credentials.credentials, "access")
-    user = session.get(User, user_id)
+    account = session_from_token(session, credentials.credentials)
+    user = session.get(User, account.user_id)
     if user is None:
         raise AuthError("Token refers to a user that no longer exists")
     return user

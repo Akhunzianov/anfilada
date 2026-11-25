@@ -33,13 +33,13 @@ def test_progress_merges_best_score_and_retries_once(
 def test_progress_isolated_between_accounts(
     client: TestClient, auth_headers: dict[str, str], session: Session
 ) -> None:
-    from anfilada.core.security import create_token
+    from anfilada.services.accounts import issue_session
 
     client.post("/progress/sync", json={"events": [event()]}, headers=auth_headers)
     other = User(email="other@example.org", display_name="Other")
     session.add(other)
     session.flush()
-    headers = {"Authorization": f"Bearer {create_token(other.id, 'access')}"}
+    headers = {"Authorization": f"Bearer {issue_session(session, other.id).access_token}"}
     assert client.get("/progress", headers=headers).json()["entries"] == []
 
 

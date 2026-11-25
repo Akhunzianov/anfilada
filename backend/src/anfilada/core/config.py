@@ -1,6 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +16,25 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_ttl_minutes: int = 30
     refresh_token_ttl_days: int = 30
+    redis_url: str = "redis://127.0.0.1:6379/0"
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""
+
+    @model_validator(mode="after")
+    def production_settings(self) -> "Settings":
+        if self.env == "prod":
+            if len(self.jwt_secret) < 48 or self.jwt_secret.startswith("dev-only"):
+                raise ValueError(
+                    "Production requires a random JWT secret of at least 48 characters"
+                )
+            if not self.cors_origins or any(
+                not origin.startswith("https://") or "*" in origin for origin in self.cors_origins
+            ):
+                raise ValueError("Production requires explicit HTTPS CORS origins")
+        return self
 
     yandex_client_id: str = ""
     yandex_client_secret: str = ""

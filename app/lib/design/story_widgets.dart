@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import 'tokens.dart';
+import 'pixel_atmosphere.dart';
 import 'theme_switch.dart';
 import '../features/pixel_trial/pixel_art.dart';
 
@@ -51,41 +52,44 @@ class StoryFrame extends StatelessWidget {
       bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
         if (bottom != null) bottom!,
       ]),
-      body: SafeArea(
-          child: Column(children: [
-        Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.sm, vertical: AppSpacing.md),
-            child: Row(children: [
-              Expanded(
-                  child: leading ??
-                      Text(AppL10n.of(context).commonAppName,
-                          style: Theme.of(context).textTheme.titleLarge)),
-              if (trailing != null)
-                Flexible(
-                    child: Align(
-                        alignment: Alignment.centerRight, child: trailing!)),
-              const AppThemeSwitch(),
-            ])),
-        Expanded(
-            child: LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                    child: ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
-                        child: Align(
-                            alignment: Alignment.topCenter,
-                            child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                    maxWidth: StoryLayout.maxWidth),
-                                child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        AppSpacing.lg,
-                                        AppSpacing.sm,
-                                        AppSpacing.lg,
-                                        AppSpacing.lg),
-                                    child: child))))))),
-      ])));
+      body: Stack(children: [
+        const Positioned.fill(child: PixelAtmosphere()),
+        SafeArea(
+            child: Column(children: [
+          Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm, vertical: AppSpacing.md),
+              child: Row(children: [
+                Expanded(
+                    child: leading ??
+                        Text(AppL10n.of(context).commonAppName,
+                            style: Theme.of(context).textTheme.titleLarge)),
+                if (trailing != null)
+                  Flexible(
+                      child: Align(
+                          alignment: Alignment.centerRight, child: trailing!)),
+                const AppThemeSwitch(),
+              ])),
+          Expanded(
+              child: LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                          constraints:
+                              BoxConstraints(minHeight: constraints.maxHeight),
+                          child: Align(
+                              alignment: Alignment.topCenter,
+                              child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                      maxWidth: StoryLayout.maxWidth),
+                                  child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                          AppSpacing.lg,
+                                          AppSpacing.sm,
+                                          AppSpacing.lg,
+                                          AppSpacing.lg),
+                                      child: child))))))),
+        ])),
+      ]));
 }
 
 class StoryColumns extends StatelessWidget {
@@ -180,7 +184,7 @@ class StoryPrimary extends StatelessWidget {
               horizontal: AppSpacing.lg, vertical: AppSpacing.md),
           minimumSize: const Size.fromHeight(56),
           textStyle: const TextStyle(
-              fontFamily: AppFonts.body,
+              fontFamily: AppFonts.display,
               fontSize: 16,
               fontWeight: FontWeight.w800)),
       onPressed: onPressed,

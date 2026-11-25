@@ -14,6 +14,7 @@ import '../../design/widgets.dart';
 import '../../design/story_widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'name_dialog.dart';
+import 'account_actions.dart';
 import 'optional_activities.dart';
 import '../expeditions/game_controller.dart';
 import '../expeditions/game_widgets.dart';
@@ -107,6 +108,7 @@ class _ProfileDashboard extends ConsumerWidget {
       const _AchievementsCard(),
       const SizedBox(height: AppSpacing.md),
       const _LanguageCard(),
+      const SyncIssuesCard(),
       const SizedBox(height: AppSpacing.md),
       const AppCard(child: OptionalActivities()),
       if (!kUseStubApi && ref.watch(sessionProvider) != null)
@@ -119,10 +121,7 @@ class _ProfileDashboard extends ConsumerWidget {
             child: Text(l10n.authSignIn)),
       ],
       if (!kUseStubApi && ref.watch(sessionProvider) != null)
-        OutlinedButton.icon(
-            onPressed: () => ref.read(signOutProvider)(),
-            icon: const Icon(Icons.logout),
-            label: Text(l10n.authSignOut)),
+        const AccountActions(),
     ]);
     return LayoutBuilder(
         builder: (context, constraints) => SingleChildScrollView(

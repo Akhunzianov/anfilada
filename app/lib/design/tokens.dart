@@ -105,8 +105,8 @@ abstract final class AppShadows {
 }
 
 abstract final class AppFonts {
-  /// The same rounded sans family is used throughout the game, including titles.
-  static const String display = 'Manrope';
+  /// Pixel headings and controls; Tiny5 includes Cyrillic and Latin glyphs.
+  static const String display = 'Tiny5';
 
   /// Body text, bundled as static weights (SIL Open Font License) so that
   /// FontWeight works everywhere without font variations.
@@ -115,7 +115,7 @@ abstract final class AppFonts {
   static TextStyle displayStyle(double weight) => const TextStyle(
         fontFamily: display,
         fontWeight: FontWeight.w800,
-        letterSpacing: -1.5,
+        letterSpacing: 0.4,
       );
 }
 
@@ -140,9 +140,9 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       style?.merge(AppFonts.displayStyle(weight)).copyWith(color: ink);
 
   TextStyle? heading(TextStyle? style, double letterSpacing) => style?.copyWith(
-        fontFamily: AppFonts.body,
+        fontFamily: AppFonts.display,
         fontWeight: FontWeight.w700,
-        letterSpacing: letterSpacing,
+        letterSpacing: 0.3,
         height: 1.2,
         color: ink,
       );
@@ -160,7 +160,12 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       bodyLarge:
           text.bodyLarge?.copyWith(color: ink, height: 1.5, fontSize: 16),
       bodyMedium: text.bodyMedium?.copyWith(color: ink, height: 1.4),
-      labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+      labelLarge: text.labelLarge?.copyWith(
+          fontFamily: AppFonts.display,
+          fontSize: 18,
+          fontWeight: FontWeight.w700),
+      labelMedium: text.labelMedium
+          ?.copyWith(fontFamily: AppFonts.display, fontSize: 15),
     ),
     appBarTheme: AppBarTheme(
       centerTitle: false,
@@ -171,7 +176,7 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       // Sizes are only filled into the theme's text styles when it is applied, so a
       // style derived from them here would have none: give the size explicitly.
       titleTextStyle: TextStyle(
-        fontFamily: AppFonts.body,
+        fontFamily: AppFonts.display,
         fontWeight: FontWeight.w700,
         fontSize: 22,
         letterSpacing: -0.5,
@@ -209,7 +214,7 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
             horizontal: AppSpacing.lg, vertical: AppSpacing.md),
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.button),
         textStyle: const TextStyle(
-            fontFamily: AppFonts.body, fontWeight: FontWeight.w700),
+            fontFamily: AppFonts.display, fontWeight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -220,7 +225,7 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
             horizontal: AppSpacing.lg, vertical: AppSpacing.md),
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.button),
         textStyle: const TextStyle(
-            fontFamily: AppFonts.body, fontWeight: FontWeight.w700),
+            fontFamily: AppFonts.display, fontWeight: FontWeight.w700),
       ),
     ),
     snackBarTheme: const SnackBarThemeData(

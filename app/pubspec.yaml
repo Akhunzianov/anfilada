@@ -23,6 +23,7 @@ dependencies:
   sqlite3: ^3.7.0
   material_ui: 1.0.0
   cupertino_ui: 1.0.0
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:
@@ -44,6 +45,18 @@ flutter:
     - assets/vasily/
     - assets/illustrations/
   fonts:
+    - family: Tiny5
+      fonts:
+        - asset: assets/fonts/Tiny5.ttf
+          weight: 400
+        - asset: assets/fonts/Tiny5.ttf
+          weight: 500
+        - asset: assets/fonts/Tiny5.ttf
+          weight: 600
+        - asset: assets/fonts/Tiny5.ttf
+          weight: 700
+        - asset: assets/fonts/Tiny5.ttf
+          weight: 800
     - family: PlayfairDisplay
       fonts:
         - asset: assets/fonts/PlayfairDisplay.ttf

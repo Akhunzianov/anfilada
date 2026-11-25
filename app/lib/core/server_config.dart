@@ -10,6 +10,7 @@ const String _serverSetting = String.fromEnvironment('ANFILADA_SERVER');
 
 String? serverBaseUrl() {
   if (_serverSetting.isEmpty) return null;
+  if (_serverSetting == 'same-origin') return '${Uri.base.origin}/api';
   if (_serverSetting == 'auto') return 'http://${Uri.base.host}:8000';
   return _serverSetting;
 }

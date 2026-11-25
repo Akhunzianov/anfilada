@@ -4,6 +4,8 @@ import '../features/expeditions/vasily_room.dart';
 import '../features/expeditions/discovery_detail.dart';
 import '../features/expeditions/notebook.dart';
 import 'package:material_ui/material_ui.dart';
+import '../features/auth/recovery_screen.dart';
+import '../features/leaderboard/leaderboard_screen.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/auth_screen.dart';
@@ -108,6 +110,14 @@ GoRouter buildRouter({
                 path: '/rest',
                 pageBuilder: (context, state) =>
                     _fadePage(state, const PlayLocationScreen(), context)),
+            GoRoute(
+                path: '/leaderboard',
+                pageBuilder: (context, state) =>
+                    _fadePage(state, const LeaderboardScreen(), context)),
+            GoRoute(
+                path: '/recover',
+                pageBuilder: (context, state) =>
+                    _fadePage(state, const RecoveryScreen(), context)),
             GoRoute(path: '/journey', redirect: (context, state) => '/where'),
             _materialRoute(
                 path: '/story/:location',

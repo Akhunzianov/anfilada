@@ -35,4 +35,32 @@ class AuthClient {
 
   Future<AuthSession> refresh(String refreshToken) =>
       _tokens('/auth/refresh', {'refresh_token': refreshToken});
+
+  Future<void> logout(AuthSession session, {bool all = false}) async {
+    try {
+      await _dio.post<Object?>(all ? '/auth/logout-all' : '/auth/logout',
+          options: Options(
+              headers: {'Authorization': 'Bearer ${session.accessToken}'}));
+    } on DioException catch (e) {
+      throw apiExceptionFrom(e);
+    }
+  }
+
+  Future<void> forgotPassword(String email) async {
+    try {
+      await _dio.post<Object?>('/auth/forgot-password',
+          data: {'email': email.trim()});
+    } on DioException catch (e) {
+      throw apiExceptionFrom(e);
+    }
+  }
+
+  Future<void> resetPassword(String token, String password) async {
+    try {
+      await _dio.post<Object?>('/auth/reset-password',
+          data: {'token': token.trim(), 'password': password});
+    } on DioException catch (e) {
+      throw apiExceptionFrom(e);
+    }
+  }
 }

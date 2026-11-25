@@ -102,34 +102,43 @@ final apiClientProvider = Provider<ApiClient>((ref) {
 });
 
 /// Trades the refresh token for new tokens. If that fails the user is signed out.
-final refreshSessionProvider = Provider<Future<AuthSession?> Function()>(
-  (ref) => () async {
+final refreshSessionProvider = Provider<Future<AuthSession?> Function()>((ref) {
+  Future<AuthSession?>? refreshing;
+  Future<AuthSession?> refresh() async {
     final current = ref.read(sessionProvider);
     if (current == null) return null;
     try {
       final fresh =
           await ref.read(authClientProvider).refresh(current.refreshToken);
+      if (!identical(ref.read(sessionProvider), current)) return null;
       await ref.read(sessionStoreProvider).save(fresh);
+      if (!identical(ref.read(sessionProvider), current)) return null;
       ref.read(sessionProvider.notifier).state = fresh;
       return fresh;
     } on ApiException catch (e) {
       // Offline is not a reason to sign out: the tokens may still be good later.
-      if (!e.isOffline) await ref.read(signOutProvider)();
+      if (e.code == 'auth_failed' &&
+          identical(ref.read(sessionProvider), current)) {
+        await _startSession(ref, null);
+      }
       return null;
     }
-  },
-);
+  }
+
+  return () => refreshing ??= refresh().whenComplete(() => refreshing = null);
+});
 
 Future<void> _startSession(Ref ref, AuthSession? session) async {
   final store = ref.read(sessionStoreProvider);
+  ref.read(sessionProvider.notifier).state = null;
+  ref.read(pendingVisitsProvider.notifier).state = const [];
+  ref.read(signedInUserEpochProvider.notifier).state++;
   if (session == null) {
     await store.clear();
   } else {
     await store.save(session);
   }
   ref.read(sessionProvider.notifier).state = session;
-  ref.read(pendingVisitsProvider.notifier).state = const [];
-  ref.read(signedInUserEpochProvider.notifier).state++;
 }
 
 final signInProvider = Provider<Future<void> Function(String, String)>(
@@ -149,8 +158,22 @@ final signUpProvider = Provider<Future<void> Function(String, String, String)>(
 );
 
 final signOutProvider = Provider<Future<void> Function()>(
-  (ref) => () => _startSession(ref, null),
+  (ref) => () async {
+    final session = ref.read(sessionProvider);
+    if (session != null) {
+      await ref.read(authClientProvider).logout(session);
+    }
+    await _startSession(ref, null);
+  },
 );
+
+final signOutAllProvider = Provider<Future<void> Function()>((ref) => () async {
+      final session = ref.read(sessionProvider);
+      if (session != null) {
+        await ref.read(authClientProvider).logout(session, all: true);
+      }
+      await _startSession(ref, null);
+    });
 
 final outboxProvider = Provider<Outbox>((ref) => Outbox(
       ref.watch(apiClientProvider),

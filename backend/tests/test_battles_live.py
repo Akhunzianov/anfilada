@@ -14,7 +14,6 @@ from starlette.websockets import WebSocketDisconnect
 
 from anfilada.core.config import get_settings
 from anfilada.core.errors import BattleRoundNotOpenError
-from anfilada.core.security import create_token
 from anfilada.db.base import utcnow
 from anfilada.db.session import get_session_factory
 from anfilada.main import app
@@ -71,7 +70,7 @@ def _round_answers(session: Session, code: str) -> list[BattleRound]:
 
 
 def _url(code: str, user: User) -> str:
-    return f"/battles/{code}/live?token={create_token(user.id, 'access')}"
+    return f"/battles/{code}/live?token={headers_for(user)['Authorization'].split(' ', 1)[1]}"
 
 
 def _wrong(rnd: BattleRound) -> int:

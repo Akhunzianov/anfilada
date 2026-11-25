@@ -31,6 +31,38 @@ PixelCatPainter catPainter(WidgetTester tester) => tester
     .single;
 
 void main() {
+  testWidgets('roaming stays inside its stage and freezes for reduced motion',
+      (tester) async {
+    for (final reduced in [false, true]) {
+      await tester.pumpWidget(MaterialApp(
+          home: MediaQuery(
+        data: MediaQueryData(disableAnimations: reduced),
+        child: Scaffold(
+            body: InteractiveVasily(
+                size: 192,
+                label: 'Vasily',
+                hint: 'Hello',
+                reactions: const ['Wave', 'Purr', 'Wink'])),
+      )));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      final transform = tester.widget<Transform>(
+          find.byKey(const ValueKey('vasily-roaming-offset')));
+      final x = transform.transform.storage[12];
+      expect(x.abs(), lessThanOrEqualTo(192 * .12 + 2));
+      if (reduced) {
+        expect(x, 0);
+      } else {
+        expect(x, isNot(0));
+      }
+      final stage =
+          tester.getRect(find.byKey(const ValueKey('vasily-roaming-offset')));
+      expect(stage.width, lessThanOrEqualTo(192));
+      await tester.pumpWidget(const SizedBox());
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   test('touch poses are distinct and stay inside the canvas with every outfit',
       () async {
     for (final outfit in [

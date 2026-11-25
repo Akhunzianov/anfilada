@@ -18,6 +18,8 @@ class PixelNavigation extends ConsumerWidget {
             ? segments[2]
             : lastLocation;
     final selected = path.startsWith('/profile') ||
+            path.startsWith('/leaderboard') ||
+            path.startsWith('/recover') ||
             path.startsWith('/room') ||
             path.startsWith('/shop') ||
             path.startsWith('/notebook')
