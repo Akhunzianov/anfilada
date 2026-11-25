@@ -159,7 +159,11 @@ class _StoryQuest extends StatelessWidget {
             borderRadius: AppRadius.button),
         const SizedBox(height: AppSpacing.lg),
       ],
-      Text(quest.prompt, style: Theme.of(context).textTheme.titleLarge),
+      Text(quest.prompt,
+          style: Theme.of(context)
+              .textTheme
+              .bodyLarge
+              ?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: AppSpacing.lg),
       if (checkpoint.attempts.isNotEmpty)
         Padding(

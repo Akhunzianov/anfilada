@@ -52,7 +52,9 @@ class PixelNavigation extends ConsumerWidget {
                     child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 720),
                         child: Padding(
-                            padding: const EdgeInsets.all(AppSpacing.sm),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm,
+                                vertical: AppSpacing.xs),
                             child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -63,6 +65,12 @@ class PixelNavigation extends ConsumerWidget {
                                             child: TextButton(
                                                 key: ValueKey('footer-$index'),
                                                 style: TextButton.styleFrom(
+                                                    minimumSize:
+                                                        const Size(48, 60),
+                                                    textStyle: const TextStyle(
+                                                        fontFamily:
+                                                            AppFonts.display,
+                                                        fontSize: 18),
                                                     backgroundColor: selected ==
                                                             index
                                                         ? colors
@@ -75,10 +83,10 @@ class PixelNavigation extends ConsumerWidget {
                                                         : colors.onSurface,
                                                     shape:
                                                         const RoundedRectangleBorder(),
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        vertical: 10,
-                                                        horizontal: 4)),
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                            vertical: 10,
+                                                            horizontal: 4)),
                                                 onPressed: () => context
                                                     .go(destinations[index]),
                                                 child: Column(

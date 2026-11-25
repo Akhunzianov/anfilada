@@ -93,10 +93,14 @@ class _LocationChoice extends ConsumerWidget {
               }
             },
             child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
+                padding: EdgeInsets.all(AppSpacing.page(context)),
                 child: compact
                     ? Row(children: [
-                        PixelPlace(museum: museum, size: 80),
+                        PixelPlace(
+                            museum: museum,
+                            size: MediaQuery.sizeOf(context).width < 600
+                                ? 64
+                                : 80),
                         const SizedBox(width: AppSpacing.md),
                         Expanded(
                             child: Column(
@@ -112,7 +116,11 @@ class _LocationChoice extends ConsumerWidget {
                             ])),
                       ])
                     : Column(children: [
-                        PixelPlace(museum: museum, size: 164),
+                        PixelPlace(
+                            museum: museum,
+                            size: MediaQuery.sizeOf(context).width < 600
+                                ? 112
+                                : 164),
                         const SizedBox(height: AppSpacing.sm),
                         Text(museum ? l10n.storyMuseum : l10n.storyHome,
                             style: Theme.of(context).textTheme.headlineSmall,

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -35,7 +34,7 @@ class _InteractiveVasilyState extends State<InteractiveVasily>
   late final AnimationController _clock = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1200));
   late final AnimationController _wander =
-      AnimationController(vsync: this, duration: const Duration(seconds: 4));
+      AnimationController(vsync: this, duration: const Duration(seconds: 8));
   bool _hovered = false;
   Timer? _wanderPause;
 
@@ -44,7 +43,7 @@ class _InteractiveVasilyState extends State<InteractiveVasily>
     super.initState();
     _wander.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        _wanderPause = Timer(const Duration(seconds: 4), _syncWander);
+        _wanderPause = Timer(const Duration(seconds: 8), _syncWander);
       }
     });
   }
@@ -163,98 +162,107 @@ class _InteractiveVasilyState extends State<InteractiveVasily>
                                 color: _focused
                                     ? Theme.of(context).colorScheme.primary
                                     : Colors.transparent)),
-                        child:
-                            Column(mainAxisSize: MainAxisSize.min, children: [
-                          MouseRegion(
-                            onEnter: (_) {
-                              _hovered = true;
-                              _syncWander();
-                            },
-                            onExit: (_) {
-                              _hovered = false;
-                              _syncWander();
-                            },
-                            child: SizedBox(
-                              width: widget.size,
-                              height: widget.size,
-                              child: AnimatedBuilder(
-                                animation: Listenable.merge([_wander, _clock]),
-                                builder: (context, _) {
-                                  final roaming = _canAnimate && widget.loop;
-                                  final t = _wander.value;
-                                  final walking = roaming &&
-                                      reaction == null &&
-                                      !_hovered &&
-                                      ((t > .12 && t < .37) ||
-                                          (t > .62 && t < .87));
-                                  final x = roaming
-                                      ? (math.sin(t * math.pi * 2) *
-                                                  widget.size *
-                                                  .12 /
-                                                  3)
-                                              .round() *
-                                          3.0
-                                      : 0.0;
-                                  return Stack(
-                                      clipBehavior: Clip.hardEdge,
-                                      children: [
-                                        if (reaction != null)
-                                          Positioned(
-                                              top: 8,
-                                              right: widget.size * .2,
-                                              child: Text(
-                                                  reaction ==
-                                                          VasilyTouchReaction
-                                                              .purr
-                                                      ? '♥'
-                                                      : '✦',
-                                                  style: const TextStyle(
-                                                      fontFamily:
-                                                          AppFonts.display,
-                                                      fontSize: 26,
-                                                      color: AppColors
-                                                          .palaceGold))),
-                                        Center(
-                                            child: Transform.translate(
-                                                key: const ValueKey(
-                                                    'vasily-roaming-offset'),
-                                                offset: Offset(x, 0),
-                                                child: SizedBox.square(
-                                                    dimension: widget.size,
-                                                    child: reaction == null &&
-                                                            !walking
-                                                        ? idle
-                                                        : CustomPaint(
-                                                            painter: PixelCatPainter(
-                                                                reaction != null
-                                                                    ? (_canAnimate
-                                                                        ? (_clock.value * 47)
-                                                                            .floor()
-                                                                        : 22)
-                                                                    : (t * 768)
-                                                                        .floor(),
-                                                                false,
-                                                                skin:
-                                                                    widget.skin,
-                                                                touchReaction:
-                                                                    reaction,
-                                                                motion: walking ? VasilyMotion.walking : widget.motion))))),
-                                      ]);
+                        child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              MouseRegion(
+                                onEnter: (_) {
+                                  _hovered = true;
+                                  _syncWander();
                                 },
+                                onExit: (_) {
+                                  _hovered = false;
+                                  _syncWander();
+                                },
+                                child: SizedBox(
+                                  width: widget.size,
+                                  height: widget.size,
+                                  child: AnimatedBuilder(
+                                    animation:
+                                        Listenable.merge([_wander, _clock]),
+                                    builder: (context, _) {
+                                      final roaming =
+                                          _canAnimate && widget.loop;
+                                      final t = _wander.value;
+                                      final walking = roaming &&
+                                          reaction == null &&
+                                          !_hovered &&
+                                          ((t > .15 && t < .4) ||
+                                              (t > .6 && t < .9));
+                                      final outward = Curves.easeInOut
+                                          .transform(((t - .15) / .25)
+                                              .clamp(0.0, 1.0));
+                                      final homeward = Curves.easeInOut
+                                          .transform(
+                                              ((t - .6) / .3).clamp(0.0, 1.0));
+                                      final x = roaming
+                                          ? ((outward - homeward) *
+                                                  widget.size *
+                                                  .1)
+                                              .roundToDouble()
+                                          : 0.0;
+                                      final spriteScale = (widget.size / 64)
+                                          .floor()
+                                          .clamp(1, 20);
+                                      // Feet follow distance covered, so they cannot run in place.
+                                      final gaitFrame =
+                                          (x / spriteScale * 3).round();
+                                      return Stack(
+                                          clipBehavior: Clip.hardEdge,
+                                          children: [
+                                            if (reaction != null)
+                                              Positioned(
+                                                  top: 8,
+                                                  right: widget.size * .2,
+                                                  child: Text(
+                                                      reaction ==
+                                                              VasilyTouchReaction
+                                                                  .purr
+                                                          ? '♥'
+                                                          : '✦',
+                                                      style: const TextStyle(
+                                                          fontFamily:
+                                                              AppFonts.display,
+                                                          fontSize: 26,
+                                                          color: AppColors
+                                                              .palaceGold))),
+                                            Center(
+                                                child: Transform.translate(
+                                                    key: const ValueKey(
+                                                        'vasily-roaming-offset'),
+                                                    offset: Offset(x, 0),
+                                                    child: SizedBox.square(
+                                                        dimension: widget.size,
+                                                        child: !roaming &&
+                                                                reaction == null
+                                                            ? idle
+                                                            : CustomPaint(
+                                                                painter: PixelCatPainter(
+                                                                    reaction != null
+                                                                        ? (_canAnimate ? (_clock.value * 47).floor() : 22)
+                                                                        : walking
+                                                                            ? gaitFrame
+                                                                            : (t * 48).floor(),
+                                                                    false,
+                                                                    skin: widget.skin,
+                                                                    touchReaction: reaction,
+                                                                    motion: walking ? VasilyMotion.walking : widget.motion))))),
+                                          ]);
+                                    },
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                          SizedBox(
-                              width: widget.size,
-                              child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: AppSpacing.sm,
-                                      vertical: AppSpacing.xs),
-                                  child: Text(caption,
-                                      textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium))),
-                        ]))))));
+                              SizedBox(
+                                  width: widget.size,
+                                  child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: AppSpacing.sm,
+                                          vertical: AppSpacing.xs),
+                                      child: Text(caption,
+                                          textAlign: TextAlign.center,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelMedium))),
+                            ]))))));
   }
 }

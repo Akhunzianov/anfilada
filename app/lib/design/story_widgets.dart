@@ -42,10 +42,12 @@ class StoryFrame extends StatelessWidget {
       this.trailing,
       this.backgroundColor,
       this.bottom,
+      this.scrollKey,
       super.key});
   final Widget child;
   final Color? backgroundColor;
   final Widget? leading, trailing, bottom;
+  final Key? scrollKey;
   @override
   Widget build(BuildContext context) => Scaffold(
       backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.surface,
@@ -58,7 +60,7 @@ class StoryFrame extends StatelessWidget {
             child: Column(children: [
           Padding(
               padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm, vertical: AppSpacing.md),
+                  horizontal: AppSpacing.sm, vertical: AppSpacing.sm),
               child: Row(children: [
                 Expanded(
                     child: leading ??
@@ -73,6 +75,7 @@ class StoryFrame extends StatelessWidget {
           Expanded(
               child: LayoutBuilder(
                   builder: (context, constraints) => SingleChildScrollView(
+                      key: scrollKey,
                       child: ConstrainedBox(
                           constraints:
                               BoxConstraints(minHeight: constraints.maxHeight),
@@ -82,11 +85,11 @@ class StoryFrame extends StatelessWidget {
                                   constraints: const BoxConstraints(
                                       maxWidth: StoryLayout.maxWidth),
                                   child: Padding(
-                                      padding: const EdgeInsets.fromLTRB(
-                                          AppSpacing.lg,
+                                      padding: EdgeInsets.fromLTRB(
+                                          AppSpacing.page(context),
                                           AppSpacing.sm,
-                                          AppSpacing.lg,
-                                          AppSpacing.lg),
+                                          AppSpacing.page(context),
+                                          AppSpacing.page(context)),
                                       child: child))))))),
         ])),
       ]));
@@ -167,8 +170,8 @@ class StoryPaper extends StatelessWidget {
           borderRadius: AppRadius.all,
           side: BorderSide(
               color: Theme.of(context).colorScheme.outlineVariant, width: 2)),
-      child:
-          Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: child));
+      child: Padding(
+          padding: EdgeInsets.all(AppSpacing.page(context)), child: child));
 }
 
 class StoryPrimary extends StatelessWidget {
@@ -184,7 +187,7 @@ class StoryPrimary extends StatelessWidget {
               horizontal: AppSpacing.lg, vertical: AppSpacing.md),
           minimumSize: const Size.fromHeight(56),
           textStyle: const TextStyle(
-              fontFamily: AppFonts.display,
+              fontFamily: AppFonts.body,
               fontSize: 16,
               fontWeight: FontWeight.w800)),
       onPressed: onPressed,

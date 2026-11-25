@@ -114,12 +114,31 @@ class _StoryPlayerScreenState extends ConsumerState<StoryPlayerScreen> {
     final l10n = AppL10n.of(context);
     final adventure = ref.watch(storyAdventureProvider(widget.location));
     final checkpoint = ref.watch(storyProgressProvider(widget.location));
+    final loadedStory = adventure.valueOrNull;
+    final completedStep = loadedStory != null &&
+            checkpoint.solved &&
+            checkpoint.step < loadedStory.steps.length
+        ? loadedStory.steps[checkpoint.step]
+        : null;
     return PopScope(
         canPop: false,
         onPopInvokedWithResult: (didPop, result) {
           if (!didPop && !busy) backToAdventure();
         },
         child: StoryFrame(
+            scrollKey: ValueKey(
+                'story-scroll-${widget.location.name}-${loadedStory?.id}-${checkpoint.step}'),
+            bottom: completedStep == null
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.all(AppSpacing.sm),
+                    child: StoryPrimary(
+                      label: completedStep.kind == StoryTaskKind.ending ||
+                              completedStep.kind == StoryTaskKind.introduction
+                          ? completedStep.action
+                          : l10n.storyNext,
+                      onPressed: busy ? null : () => save(checkpoint.advance()),
+                    )),
             leading: Row(children: [
               IconButton(
                 key: const ValueKey('story-back'),
@@ -157,12 +176,6 @@ class _StoryPlayerScreenState extends ConsumerState<StoryPlayerScreen> {
                       children: [
                         _StoryNarrator(
                             story: story, step: step, checkpoint: checkpoint),
-                        if (story.caseId != null &&
-                            step.kind != StoryTaskKind.ending)
-                          CaseConnection(story: story, checkpoint: checkpoint),
-                        if (story.caseId != null &&
-                            step.kind != StoryTaskKind.ending)
-                          CaseCluePanel(story: story, checkpoint: checkpoint),
                         const SizedBox(height: AppSpacing.lg),
                         StoryPaper(
                             child: Column(
@@ -204,17 +217,6 @@ class _StoryPlayerScreenState extends ConsumerState<StoryPlayerScreen> {
                                     !story.practice &&
                                     step.taskId != null)
                                   CopyChallengeButton(taskId: step.taskId!),
-                                const SizedBox(height: AppSpacing.lg),
-                                StoryPrimary(
-                                    label: step.kind == StoryTaskKind.ending
-                                        ? step.action
-                                        : step.kind ==
-                                                StoryTaskKind.introduction
-                                            ? step.action
-                                            : l10n.storyNext,
-                                    onPressed: busy
-                                        ? null
-                                        : () => save(checkpoint.advance())),
                               ] else ...[
                                 if (step.kind == StoryTaskKind.introduction ||
                                     step.kind == StoryTaskKind.ending) ...[
@@ -256,6 +258,13 @@ class _StoryPlayerScreenState extends ConsumerState<StoryPlayerScreen> {
                                             color: AppColors.danger))),
                               ],
                             ])),
+                        const SizedBox(height: AppSpacing.md),
+                        if (story.caseId != null &&
+                            step.kind != StoryTaskKind.ending)
+                          CaseConnection(story: story, checkpoint: checkpoint),
+                        if (story.caseId != null &&
+                            step.kind != StoryTaskKind.ending)
+                          CaseCluePanel(story: story, checkpoint: checkpoint),
                       ]);
                 })));
   }
@@ -423,7 +432,7 @@ class PlayLocationScreen extends ConsumerWidget {
     return StoryFrame(
       child: StoryColumns(
         introduction: LayoutBuilder(builder: (context, constraints) {
-          final size = (constraints.maxWidth * .45).clamp(128.0, 260.0);
+          final size = (constraints.maxWidth * .42).clamp(128.0, 260.0);
           return Row(children: [
             Expanded(
                 child: Text(l10n.storyChooseLocation,
@@ -432,7 +441,7 @@ class PlayLocationScreen extends ConsumerWidget {
             InteractiveVasily(
                 key: const ValueKey('location-companion'),
                 label: l10n.pixelVasily,
-                hint: l10n.pixelVasilyTouchHint,
+                hint: l10n.pixelVasilyPetHint,
                 reactions: [
                   l10n.pixelVasilyWave,
                   l10n.pixelVasilyPurr,

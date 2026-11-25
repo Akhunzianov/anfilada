@@ -194,10 +194,12 @@ class _CompanionProfile extends ConsumerWidget {
                   ]),
                   const SizedBox(height: AppSpacing.sm),
                   InteractiveVasily(
-                      size: StoryLayout.compactArtHeight,
+                      size: MediaQuery.sizeOf(context).width < 600
+                          ? 192
+                          : StoryLayout.compactArtHeight,
                       skin: data.equippedSkin,
                       label: l10n.pixelVasily,
-                      hint: l10n.pixelVasilyTouchHint,
+                      hint: l10n.pixelVasilyPetHint,
                       reactions: [
                         l10n.pixelVasilyWave,
                         l10n.pixelVasilyPurr,

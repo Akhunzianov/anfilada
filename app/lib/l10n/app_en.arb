@@ -1154,5 +1154,6 @@
   "visitAtDestination": "Your current stop",
   "visitThenFind": "Then · What to look for",
   "feedbackEvidenceCount": "Check how many clues the question asks for, then compare your selected details with the notes.",
-  "caseRevealInvitation": "Let’s put your discoveries together and restore my little exhibition."
+  "caseRevealInvitation": "Let’s put your discoveries together and restore my little exhibition.",
+  "pixelVasilyPetHint": "Pet the cat"
 }

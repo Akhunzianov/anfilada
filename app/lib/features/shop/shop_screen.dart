@@ -1,5 +1,6 @@
 import '../../design/game_symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models.dart';
@@ -31,6 +32,7 @@ class ShopScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: BackButton(onPressed: () => context.go('/profile')),
         title: Text(l10n.shopTitle),
         actions: const [AppThemeSwitch()],
       ),
@@ -55,7 +57,12 @@ class ShopScreen extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.md),
                     Text(l10n.expShopHint),
                     const SizedBox(height: AppSpacing.md),
-                    Center(child: VasilyAvatar(skin: data.equipped, size: 144)),
+                    Center(
+                        child: VasilyAvatar(
+                            skin: data.equipped,
+                            size: MediaQuery.sizeOf(context).width < 600
+                                ? 96
+                                : 144)),
                     const SizedBox(height: AppSpacing.lg),
                     _ItemTile(
                       item: const ShopItem(

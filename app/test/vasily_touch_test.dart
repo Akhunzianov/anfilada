@@ -45,11 +45,20 @@ void main() {
                 reactions: const ['Wave', 'Purr', 'Wink'])),
       )));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(seconds: 2));
       final transform = tester.widget<Transform>(
           find.byKey(const ValueKey('vasily-roaming-offset')));
       final x = transform.transform.storage[12];
       expect(x.abs(), lessThanOrEqualTo(192 * .12 + 2));
+      if (!reduced) {
+        final frame = catPainter(tester).frame;
+        expect(frame, lessThanOrEqualTo(24),
+            reason: 'A short stroll must not cycle the paws repeatedly');
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(catPainter(tester).frame - frame, inInclusiveRange(0, 4),
+            reason:
+                'Walking must not race through dozens of leg poses per frame');
+      }
       if (reduced) {
         expect(x, 0);
       } else {

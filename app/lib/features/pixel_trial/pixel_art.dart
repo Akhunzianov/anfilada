@@ -49,7 +49,7 @@ class _PixelVasilyState extends State<PixelVasily>
       vsync: this,
       duration: Duration(
           milliseconds: widget.motion == VasilyMotion.walking
-              ? 1600
+              ? 3200
               : widget.celebrating || widget.motion == VasilyMotion.celebration
                   ? 2400
                   : 4200));
@@ -95,7 +95,7 @@ class _PixelVasilyState extends State<PixelVasily>
     idlePause?.cancel();
     clock.duration = Duration(
         milliseconds: widget.motion == VasilyMotion.walking
-            ? 1600
+            ? 3200
             : widget.celebrating || widget.motion == VasilyMotion.celebration
                 ? 2400
                 : 4200);
@@ -179,13 +179,7 @@ class PixelCatPainter extends CustomPainter {
       canvas.translate(
           0, -(math.sin(frame / 48 * math.pi * 4).abs() * hop).floorToDouble());
     } else {
-      canvas.translate(
-          motion == VasilyMotion.walking
-              ? (math.sin(phase / 48 * math.pi * 2) * 2).roundToDouble()
-              : 0,
-          motion == VasilyMotion.walking
-              ? -(phase ~/ 6 % 2).toDouble()
-              : -breathing);
+      canvas.translate(0, motion == VasilyMotion.walking ? 0 : -breathing);
     }
     // Each coordinate is on the same 64-pixel grid; no filtered scaling or rotated sprites.
     final tail =
@@ -200,7 +194,7 @@ class PixelCatPainter extends CustomPainter {
     box(15, 41, 34, 11, orange);
     box(21, 40, 20, 17, PixelPalette.cream);
     final stepLeft = motion == VasilyMotion.walking
-        ? (phase ~/ 6 % 2 == 0 ? -2.0 : 1.0)
+        ? math.sin(phase / 24 * math.pi * 2).roundToDouble()
         : 0.0;
     final stepRight = motion == VasilyMotion.walking ? -stepLeft : 0.0;
     box(16, 54 + stepLeft, 13, 4, ink);

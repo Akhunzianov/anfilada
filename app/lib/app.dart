@@ -53,6 +53,10 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
     final locale = ref.watch(localeProvider);
     return MaterialApp.router(
       title: 'Anfilada',
+      builder: (context, child) => Theme(
+          data: adaptAppTheme(
+              Theme.of(context), MediaQuery.sizeOf(context).width),
+          child: child ?? const SizedBox.shrink()),
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       darkTheme: buildAppTheme(brightness: Brightness.dark),

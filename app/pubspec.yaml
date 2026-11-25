@@ -45,17 +45,25 @@ flutter:
     - assets/vasily/
     - assets/illustrations/
   fonts:
-    - family: Tiny5
+    - family: Rubik
       fonts:
-        - asset: assets/fonts/Tiny5.ttf
+        - asset: assets/fonts/Rubik-400.ttf
           weight: 400
-        - asset: assets/fonts/Tiny5.ttf
+        - asset: assets/fonts/Rubik-500.ttf
           weight: 500
-        - asset: assets/fonts/Tiny5.ttf
+        - asset: assets/fonts/Rubik-600.ttf
           weight: 600
-        - asset: assets/fonts/Tiny5.ttf
+        - asset: assets/fonts/Rubik-700.ttf
           weight: 700
-        - asset: assets/fonts/Tiny5.ttf
+    - family: Handjet
+      fonts:
+        - asset: assets/fonts/Handjet-400.ttf
+          weight: 400
+        - asset: assets/fonts/Handjet-600.ttf
+          weight: 600
+        - asset: assets/fonts/Handjet-700.ttf
+          weight: 700
+        - asset: assets/fonts/Handjet-800.ttf
           weight: 800
     - family: PlayfairDisplay
       fonts:
