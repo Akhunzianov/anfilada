@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
-import '../../design/vasily_companion_card.dart';
-import '../pixel_trial/pixel_art.dart';
 import '../../design/theme_switch.dart';
 import '../../l10n/app_localizations.dart';
 import 'shop_providers.dart';
@@ -23,35 +21,20 @@ String _itemName(AppL10n l10n, String slug) => switch (slug) {
     };
 
 /// Vasily's wardrobe: spend coins earned in the museum on outfits for him.
-class ShopScreen extends ConsumerStatefulWidget {
+class ShopScreen extends ConsumerWidget {
   const ShopScreen({super.key});
-  @override
-  ConsumerState<ShopScreen> createState() => _ShopScreenState();
-}
-
-class _ShopScreenState extends ConsumerState<ShopScreen> {
-  final scroll = ScrollController();
-  @override
-  void dispose() {
-    scroll.dispose();
-    super.dispose();
-  }
-
-  void preview(String skin) {
-    ref.read(shopPreviewSkinProvider.notifier).state = skin;
-    ref.read(wardrobeMomentProvider.notifier).state = WardrobeMoment.exploring;
-    if (MediaQuery.disableAnimationsOf(context)) {
-      scroll.jumpTo(0);
-    } else {
-      scroll.animateTo(0,
-          duration: kThemeAnimationDuration, curve: Curves.easeOut);
-    }
-  }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final shop = ref.watch(shopProvider);
+    final goal = ref.watch(wardrobeGoalProvider);
+    final catalogue = ref.watch(adventureCatalogueProvider);
+    final goalData = catalogue.items
+        .where((entry) => entry['slug'] == goal?.slug)
+        .firstOrNull;
+    final goalName =
+        catalogue.text(goalData?['name'], ref.watch(localeProvider));
 
     return Scaffold(
       appBar: AppBar(
@@ -69,7 +52,6 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
             child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: ListView(
-                  controller: scroll,
                   padding: const EdgeInsets.all(AppSpacing.md),
                   children: [
                     Center(
@@ -80,10 +62,12 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     const SizedBox(height: AppSpacing.md),
                     Text(l10n.expShopHint),
                     const SizedBox(height: AppSpacing.md),
-                    _WardrobeCompanion(
-                        data: data,
-                        preview: ref.watch(shopPreviewSkinProvider),
-                        moment: ref.watch(wardrobeMomentProvider)),
+                    Center(child: VasilyAvatar(skin: data.equipped, size: 144)),
+                    if (goal != null)
+                      Text(goal.price > data.coins
+                          ? l10n.shopGoalRemaining(
+                              goal.price - data.coins, goalName)
+                          : l10n.shopGoalReady),
                     const SizedBox(height: AppSpacing.lg),
                     _ItemTile(
                       item: const ShopItem(
@@ -93,9 +77,7 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
                     for (final item in data.items) ...[
                       const SizedBox(height: AppSpacing.sm),
                       _ItemTile(
-                          item: item,
-                          equipped: data.equipped == item.slug,
-                          onPreview: () => preview(item.slug)),
+                          item: item, equipped: data.equipped == item.slug),
                     ],
                   ],
                 ))),
@@ -104,55 +86,11 @@ class _ShopScreenState extends ConsumerState<ShopScreen> {
   }
 }
 
-class _WardrobeCompanion extends ConsumerWidget {
-  const _WardrobeCompanion(
-      {required this.data, required this.preview, required this.moment});
-  final ShopState data;
-  final String? preview;
-  final WardrobeMoment moment;
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppL10n.of(context);
-    final skin = preview ?? data.equipped;
-    final goal = ref.watch(wardrobeGoalProvider);
-    final catalogue = ref.watch(adventureCatalogueProvider);
-    final name =
-        catalogue.items.where((entry) => entry['slug'] == skin).firstOrNull;
-    final goalData = catalogue.items
-        .where((entry) => entry['slug'] == goal?.slug)
-        .firstOrNull;
-    final locale = ref.watch(localeProvider);
-    return VasilyCompanionCard(
-      key: ValueKey('shop-fitting-$skin'),
-      title: name == null
-          ? l10n.pixelVasily
-          : catalogue.text(name['name'], locale),
-      message: switch (moment) {
-        WardrobeMoment.purchased => l10n.shopVasilyBought,
-        WardrobeMoment.equipped => l10n.shopVasilyWearing,
-        _ => preview == null ? l10n.shopVasilyWelcome : l10n.shopPreviewNotice,
-      },
-      skin: skin,
-      prominent: true,
-      motion: moment == WardrobeMoment.purchased
-          ? VasilyMotion.celebration
-          : VasilyMotion.presenting,
-      child: goal == null
-          ? null
-          : Text(goal.price > data.coins
-              ? l10n.shopGoalRemaining(goal.price - data.coins,
-                  catalogue.text(goalData?['name'], locale))
-              : l10n.shopGoalReady),
-    );
-  }
-}
-
 class _ItemTile extends ConsumerWidget {
-  const _ItemTile({required this.item, required this.equipped, this.onPreview});
+  const _ItemTile({required this.item, required this.equipped});
 
   final ShopItem item;
   final bool equipped;
-  final VoidCallback? onPreview;
 
   Future<void> _act(BuildContext context, WidgetRef ref) async {
     final l10n = AppL10n.of(context);
@@ -204,12 +142,6 @@ class _ItemTile extends ConsumerWidget {
       if (requiredLevel > 1 && !item.owned)
         Text('${l10n.expLevel} $requiredLevel'),
       const SizedBox(height: AppSpacing.md),
-      if (onPreview != null)
-        TextButton.icon(
-            key: ValueKey('shop-preview-${item.slug}'),
-            onPressed: onPreview,
-            icon: const Icon(Icons.visibility_outlined),
-            label: Text(l10n.shopPreview)),
       if (item.owned)
         OutlinedButton(
             onPressed: equipped ? null : () => _act(context, ref),

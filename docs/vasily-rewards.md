@@ -1,20 +1,21 @@
-# Try the Vasily and reward changes
+# Try the coaching and reward changes
 
 Work is on the local branch `slice/2-rewards-and-vasily`, based on the PR #15 work.
 Nothing from this stage has been pushed or deployed.
 
 ## What to try
 
-1. Open a fresh guest session. Vasily greets you above Museum/Home; choosing a location
-   still opens the corresponding adventure. Both controls fit a phone without a
-   compulsory introduction or name form.
-2. Choose the postcard case in Museum. Try different wrong answers: Vasily responds
-   to the selected option. Open the hint, then Help me check my idea to reveal two
+1. Open a fresh guest session and choose Museum/Home to open the corresponding
+   adventure. The location screen uses its original layout, without an added greeting.
+2. Choose the postcard case in Museum. Try different wrong answers: feedback explains
+   the selected option. Open the hint, then Help me check my idea to reveal two
    additional reasoning steps. Solve normally to see the explanation. Help earns and
-   spends nothing. The final picture remains hidden until the deduction is solved.
-3. In Profile → Wardrobe, try on an unowned outfit. The preview scrolls into view,
-   explains fitting and shows the remaining coins. It does not change the worn outfit
-   or ownership. Buying and wearing produce separate reactions from Vasily.
+   spends nothing. Hints use ordinary text. The final picture remains hidden until
+   the deduction is solved.
+3. In Profile → Wardrobe, check the remaining coins for the cheapest unowned outfit.
+   The wardrobe uses its original avatar and purchase/equip controls. The added
+   fitting, enlarged companion card and purchase/equip reactions were removed at
+   the user's request.
 4. Prices are now 10 / 30 / 60 / 90 / 140 / 200 / 280 / 360 coins (bow, scarf, top hat,
    beret, detective, crown, astronaut, royal). Existing purchases remain owned and
    existing wallet entries are not rewritten.
@@ -52,6 +53,7 @@ The bounded audit found two server purchase defects: false success for conflicti
 keys and a concurrent-spending race. Both received failing regression tests before
 their fixes. Further coin-bug investigation stopped at the user's request.
 
-Pricing is a design proposal rather than a playtest finding. The UI reuses existing
-Vasily art. Museum facts and answer keys were not changed; existing content requiring
-human verification keeps that status.
+Pricing is a design proposal rather than a playtest finding. The added "more cat"
+visual changes were removed; pre-existing Vasily appearances remain. Museum facts
+and answer keys were not changed; existing content requiring human verification
+keeps that status.

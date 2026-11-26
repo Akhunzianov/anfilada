@@ -1,7 +1,9 @@
-# Vasily and active-day rewards — local implementation report
+# Coaching and active-day rewards — local implementation report
 
 Date: 2026-11-26. Branch: `slice/2-rewards-and-vasily`, based on `51174db`.
 All changes in this stage are local; nothing was pushed, deployed or merged.
+The user subsequently requested removal of the added "more cat" design work.
+This report describes the resulting scope.
 
 ## What I changed
 
@@ -11,11 +13,12 @@ All changes in this stage are local; nothing was pushed, deployed or merged.
 - `app/lib/features/expeditions/{task_feedback,expedition_tasks,new_puzzles}.dart`
   — Vasily reveals coaching one step at a time, resetting for each question.
   Help does not complete a task or alter rewards.
-- `app/lib/design/vasily_companion_card.dart` and
-  `app/lib/features/story/presentation/story_entry.dart` — reused pixel Vasily for
-  the opening greeting, with both location choices visible on the phone layout.
-- `app/lib/features/shop/{shop_screen,shop_providers}.dart` — larger outfit preview,
-  safe fitting, a saving goal and separate purchase/equip reactions.
+- `app/lib/features/story/presentation/story_entry.dart` — restored the original
+  location choices. The new shared companion card, greeting, illustrated hints,
+  wardrobe fitting and purchase/equip reactions were removed at the user's request.
+  Pre-existing Vasily appearances remain.
+- `app/lib/features/shop/{shop_screen,shop_providers}.dart` — a saving goal for the
+  cheapest unowned outfit, with the original avatar and purchase/equip controls.
 - `backend/src/anfilada/services/{shop,adventure_game}.py` and
   `backend/src/anfilada/api/routes/shop.py` — shared catalogue pricing, serialized
   spending, conflicting-key rejection and one-time rewards for 3/7 distinct active
@@ -29,7 +32,7 @@ All changes in this stage are local; nothing was pushed, deployed or merged.
   when importing guest task events. Guest balances and reward markers are not imported.
 - `app/lib/l10n/{app_ru,app_en}.arb` — both languages for all new interface text.
 - `backend/tests/{test_shop_idempotency,test_shop_economy,test_active_days,integration_shop}.py`,
-  `app/test/{active_days,coach_hint,vasily_experience,guest_transfer}_test.dart` and
+  `app/test/{active_days,coach_hint,guest_transfer}_test.dart` and
   `tools/test_expedition_content.py` — regression coverage for the changed behavior.
   Existing financial fixtures in `backend/tests/test_adventure_game.py`,
   `app/test/fixtures.dart` and `app/test/shop_test.dart` now use the intended prices.
@@ -45,8 +48,8 @@ All changes in this stage are local; nothing was pushed, deployed or merged.
 The user approved the combined UI/content/economy scope. In addition to slice 2's
 profile/reward work, review these paths with their owners:
 
-- Slice 1: additive `app/lib/design/vasily_companion_card.dart`; no existing shared
-  widget signature was changed.
+- Slice 1: the added `app/lib/design/vasily_companion_card.dart` was removed with
+  its callers; no existing shared widget signature was changed.
 - Slice 6: `content/expeditions/catalogue.json`, `app/assets/content.json`,
   `app/lib/l10n/{app_ru,app_en}.arb`, `tools/{validate_content,test_expedition_content}.py`
   and `.github/workflows/backend.yml`.
@@ -57,7 +60,7 @@ profile/reward work, review these paths with their owners:
 
 ## Verification
 
-Executed locally:
+Executed locally during implementation, before the subsequent visual removal:
 
 - Backend `uv run pytest -q` — 114 passed on SQLite.
 - The same full backend suite against PostgreSQL 16 in WSL — 114 passed.
@@ -78,8 +81,25 @@ Executed locally:
   Widget coverage also checks the pending calendar in RU/EN at 320px with 1.5x text.
   These are developer checks, not participant testing.
 
+After removing the added visual features:
+
+- `flutter analyze` — no issues.
+- Focused Flutter run covering shop, coaching, task feedback, story navigation,
+  phone/tablet layouts, themes, original Vasily dialogue, active days and developer
+  screenshot export — 38 passed. Log: `app/build/remove-extra-vasily-tests.log`.
+- Refreshed opening, wardrobe and hint screenshots were inspected. The original
+  location cards/avatar remain; the added greeting, fitting and illustrated hint
+  cards are absent.
+- Dart formatting and `git diff --check` — clean.
+- `flutter build web --release --no-web-resources-cdn` — succeeded; the local
+  preview on port 8100 serves the updated files.
+- Backend and content files were not changed by the removal; their suites and the
+  full Flutter suite were not rerun for this follow-up.
+
 Backend reward tests and new coaching/fitting/calendar tests were exercised in a
-failing state before their implementations. No checks were disabled and no new
+failing state before their implementations. The two greeting/fitting tests in
+`app/test/vasily_experience_test.dart` were removed together with those canceled
+features. The coaching, purchase, story and calendar tests remain. No new
 dependency or service was introduced. The web build emits a CupertinoIcons font
 family warning; the new UI uses MaterialIcons and its inspected screenshots show
 the intended icons. Real-device icon coverage remains a manual review item.
@@ -94,8 +114,8 @@ the intended icons. Real-device icon coverage remains a manual review item.
   reconciles awards even with no pending events. Opening GET state is read-only.
 - Awarded markers come from the ledger response, not the client's estimate.
   Test empty sync, replay, offline recovery and a guest/account transition.
-- Fitting changes only the temporary preview. Check that purchase and equip remain
-  separate deliberate actions and that the current account receives the reaction.
+- Check that the original location and wardrobe presentation is restored and
+  purchase/equip controls still work. The saving goal remains ordinary text.
 - Coaching is bundled text, not an online AI service. Existing answers, sources,
   prerequisites and final artwork reveal order are preserved.
 
@@ -117,4 +137,6 @@ the intended icons. Real-device icon coverage remains a manual review item.
 2. `59a433a` — one shared outfit catalogue and longer-term prices.
 3. `d45ce36` — bilingual reasoning steps, milestone configuration and validation.
 4. `fa52e32` — authoritative lifetime active-day rewards and backend tests.
-5. Final UI commit — Vasily, fitting, calendar, local persistence and review docs.
+5. `5cd8247` — initial UI, calendar, local persistence and review docs.
+6. Design-removal follow-up — remove the added companion visuals and fitting,
+   preserve coaching, saving goals and active-day rewards.

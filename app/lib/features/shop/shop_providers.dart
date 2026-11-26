@@ -11,21 +11,8 @@ final shopProvider = FutureProvider<ShopState>(
   (ref) => ref.watch(apiClientProvider).getShop(),
 );
 
-final shopPreviewSkinProvider =
-    StateProvider.autoDispose<String?>((ref) => null);
-
-enum WardrobeMoment { exploring, purchased, equipped }
-
-final wardrobeMomentProvider = StateProvider.autoDispose<WardrobeMoment>(
-    (ref) => WardrobeMoment.exploring);
 final wardrobeGoalProvider = Provider.autoDispose<ShopItem?>((ref) {
   final items = ref.watch(shopProvider).valueOrNull?.items ?? <ShopItem>[];
-  final preview = ref.watch(shopPreviewSkinProvider);
-  if (preview != null) {
-    return items
-        .where((item) => item.slug == preview && !item.owned)
-        .firstOrNull;
-  }
   final available = items.where((item) => !item.owned).toList()
     ..sort((a, b) => a.price.compareTo(b.price));
   return available.firstOrNull;
@@ -46,9 +33,6 @@ final buyItemProvider = Provider<Future<ShopOutcome> Function(String)>(
         await ref
             .read(adventureGameProvider.notifier)
             .cacheWallet(purchased.coins);
-        ref.read(shopPreviewSkinProvider.notifier).state = item;
-        ref.read(wardrobeMomentProvider.notifier).state =
-            WardrobeMoment.purchased;
       }
     } on ApiException catch (e) {
       if (e.code == 'level_required') return ShopOutcome.levelRequired;
@@ -64,14 +48,8 @@ final buyItemProvider = Provider<Future<ShopOutcome> Function(String)>(
 
 final equipItemProvider = Provider<Future<ShopOutcome> Function(String)>(
   (ref) => (item) async {
-    final owner = ref.read(progressOwnerProvider);
     try {
       await ref.read(apiClientProvider).equipItem(item);
-      if (owner == ref.read(progressOwnerProvider)) {
-        ref.read(shopPreviewSkinProvider.notifier).state = null;
-        ref.read(wardrobeMomentProvider.notifier).state =
-            WardrobeMoment.equipped;
-      }
     } on ApiException {
       return ShopOutcome.failed;
     }

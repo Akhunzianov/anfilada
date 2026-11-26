@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers.dart';
 import '../../design/tokens.dart';
-import '../../design/vasily_companion_card.dart';
 import '../../l10n/app_localizations.dart';
 import '../pixel_trial/pixel_art.dart';
 import 'game_controller.dart';
 
 /// Help is optional and never writes a completion or deducts a reward.
-class ProgressiveHint extends ConsumerStatefulWidget {
+class ProgressiveHint extends StatefulWidget {
   const ProgressiveHint(
       {required this.id,
       required this.hint,
@@ -20,10 +19,10 @@ class ProgressiveHint extends ConsumerStatefulWidget {
   final List<String> steps;
   final bool wrong;
   @override
-  ConsumerState<ProgressiveHint> createState() => _ProgressiveHintState();
+  State<ProgressiveHint> createState() => _ProgressiveHintState();
 }
 
-class _ProgressiveHintState extends ConsumerState<ProgressiveHint> {
+class _ProgressiveHintState extends State<ProgressiveHint> {
   int level = 0;
   @override
   void didUpdateWidget(covariant ProgressiveHint oldWidget) {
@@ -41,18 +40,11 @@ class _ProgressiveHintState extends ConsumerState<ProgressiveHint> {
       if (visible > 0)
         Semantics(
             liveRegion: true,
-            child: VasilyCompanionCard(
-                key: ValueKey('vasily-coach-${widget.id}'),
-                title: visible > 2 ? l10n.coachVerify : l10n.coachThink,
-                skin: ref.watch(cachedVasilySkinProvider),
-                motion: visible > 1
-                    ? VasilyMotion.inspecting
-                    : VasilyMotion.thinking,
-                message: visible == 1
-                    ? (widget.feedback.isEmpty
-                        ? l10n.feedbackGentleHint
-                        : widget.feedback)
-                    : hints[visible - 2])),
+            child: Text(visible == 1
+                ? (widget.feedback.isEmpty
+                    ? l10n.feedbackGentleHint
+                    : widget.feedback)
+                : hints[visible - 2])),
       if (visible >= 2 && widget.wrong && widget.feedback.isNotEmpty)
         Semantics(liveRegion: true, child: Text(widget.feedback)),
       if (visible < maximum)

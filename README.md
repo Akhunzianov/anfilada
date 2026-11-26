@@ -21,7 +21,7 @@ docs/       ADRs, agent guides, demo script
 
 ## Getting started
 
-Vasily coaching, wardrobe fitting and active-day rewards:
+Step-by-step hints, wardrobe saving goals and active-day rewards:
 [`docs/vasily-rewards.md`](docs/vasily-rewards.md).
 
 Local account/session security, Redis leaderboard, batch sync and prepared staging:

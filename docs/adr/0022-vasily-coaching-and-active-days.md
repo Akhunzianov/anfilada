@@ -31,14 +31,14 @@ credits, facts and reveal order are preserved. No new museum fact is introduced.
 
 Vasily's hint panel resets its disclosure when the question changes. Opening help
 never writes progress, spends coins, awards a completion or reveals a later notebook
-entry. It uses bundled RU/EN content and a cached outfit, with no model or network
+entry. It uses bundled RU/EN content, with no model or network
 dependency during a visit. The final artwork remains gated by the solved deduction.
 
-Vasily also greets the player on the location screen and appears in a larger wardrobe
-preview. Trying on an outfit changes only the preview; purchase and equip remain
-explicit actions. The preview survives scrolling and resets on leaving the wardrobe.
-Purchase/equip messages reflect successful responses for the current account.
-Existing pixel assets, theme tokens and reduced-motion behavior are reused.
+The user subsequently removed the "more cat" design work from scope. The added
+opening greeting, illustrated hint cards, wardrobe fitting and purchase/equip
+reactions were removed. The original location and wardrobe presentation remains;
+reasoning steps use ordinary text. The wardrobe still shows a saving goal for the
+cheapest unowned outfit. Pre-existing Vasily dialogue and other appearances remain.
 
 ## Active days
 
@@ -68,10 +68,10 @@ the authoritative response. Weekly/monthly goals remain in the existing panel.
 
 Backend tests cover conflicting keys, concurrent PostgreSQL purchases, distinct days,
 gaps, replay and opening a calendar without completing a task. Widget tests cover
-progressive coaching, safe fitting, pending rewards and narrow RU/EN layouts.
+progressive coaching, wardrobe purchases, pending rewards and narrow RU/EN layouts.
 Content validation checks bilingual coaching and bounded, ordered milestone values.
 
 Developer-rendered screenshots are visual QA, not participant testing. Pricing and
-the visual changes still need feedback from the project team and intended audience.
+coaching still need feedback from the project team and intended audience.
 An online AI assistant, quest administration, additional museum content and public
 deployment are outside this change.
