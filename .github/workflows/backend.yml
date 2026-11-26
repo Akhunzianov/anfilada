@@ -49,4 +49,6 @@ jobs:
         # Every test gets an isolated Postgres schema, created through Alembic.
         env:
           ANFILADA_DATABASE_URL: postgresql+psycopg://anfilada:anfilada@localhost:5432/anfilada_test
-        run: uv run pytest tests tests/integration_redis.py tests/integration_backup.py -q
+        run: |
+          uv run pytest -q
+          uv run pytest tests/integration_redis.py tests/integration_backup.py tests/integration_shop.py -q

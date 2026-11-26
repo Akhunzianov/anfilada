@@ -58,10 +58,24 @@ def activity(session: Session, user_id: UUID) -> list[dict[str, str]]:
 
 def state(session: Session, user_id: UUID) -> dict[str, Any]:
     totals = ledger.balances(session, user_id)
+    subjects = set(
+        session.scalars(
+            select(LedgerEntry.subject).where(
+                LedgerEntry.user_id == user_id,
+                LedgerEntry.kind == EventKind.CHALLENGE_BONUS,
+                LedgerEntry.currency == Currency.COINS,
+            )
+        )
+    )
     return {
         "events": activity(session, user_id),
         "xp": totals[Currency.XP],
         "coins": totals[Currency.COINS],
+        "active_day_rewards": [
+            milestone["days"]
+            for milestone in catalogue()["game"]["active_day_milestones"]
+            if f"active-days:{milestone['days']}" in subjects
+        ],
     }
 
 
@@ -109,6 +123,17 @@ def period_bounds(day: date, kind: str) -> tuple[date, date]:
         if start.month == 12
         else start.replace(month=start.month + 1)
     )
+
+
+def award_active_days(session: Session, user_id: UUID, config: dict[str, Any]) -> None:
+    days = {
+        datetime.fromisoformat(entry["occurred_at"]).astimezone(ZONE).date()
+        for entry in activity(session, user_id)
+    }
+    for milestone in config["active_day_milestones"]:
+        if len(days) >= milestone["days"]:
+            subject = f"active-days:{milestone['days']}"
+            award(session, user_id, subject, milestone, subject, True)
 
 
 def sync(session: Session, user_id: UUID, events: list[AdventureEvent]) -> dict[str, Any]:
@@ -222,4 +247,5 @@ def sync(session: Session, user_id: UUID, events: list[AdventureEvent]) -> dict[
                         )
             accepted = True
         results.append({"idempotency_key": str(event.idempotency_key), "accepted": accepted})
+    award_active_days(session, user_id, config)
     return {"results": results, **state(session, user_id)}
