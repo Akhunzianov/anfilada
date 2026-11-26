@@ -8,9 +8,14 @@ import 'core/router.dart';
 import 'design/tokens.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/localization_delegates.dart';
+import 'telegram/telegram_host.dart';
+import 'telegram/telegram_shell.dart';
 
 class AnfiladaApp extends ConsumerStatefulWidget {
-  const AnfiladaApp({super.key});
+  const AnfiladaApp({super.key, this.telegram});
+
+  /// Present only when Telegram launched the app as a Mini App.
+  final TelegramHost? telegram;
 
   @override
   ConsumerState<AnfiladaApp> createState() => _AnfiladaAppState();
@@ -53,10 +58,16 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
     final locale = ref.watch(localeProvider);
     return MaterialApp.router(
       title: 'Anfilada',
-      builder: (context, child) => Theme(
-          data: adaptAppTheme(
-              Theme.of(context), MediaQuery.sizeOf(context).width),
-          child: child ?? const SizedBox.shrink()),
+      builder: (context, child) {
+        final page = child ?? const SizedBox.shrink();
+        final telegram = widget.telegram;
+        return Theme(
+            data: adaptAppTheme(
+                Theme.of(context), MediaQuery.sizeOf(context).width),
+            child: telegram == null
+                ? page
+                : TelegramShell(host: telegram, router: _router, child: page));
+      },
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       darkTheme: buildAppTheme(brightness: Brightness.dark),
