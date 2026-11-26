@@ -29,6 +29,13 @@ class ShopScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final shop = ref.watch(shopProvider);
+    final goal = ref.watch(wardrobeGoalProvider);
+    final catalogue = ref.watch(adventureCatalogueProvider);
+    final goalData = catalogue.items
+        .where((entry) => entry['slug'] == goal?.slug)
+        .firstOrNull;
+    final goalName =
+        catalogue.text(goalData?['name'], ref.watch(localeProvider));
 
     return Scaffold(
       appBar: AppBar(
@@ -63,6 +70,11 @@ class ShopScreen extends ConsumerWidget {
                             size: MediaQuery.sizeOf(context).width < 600
                                 ? 96
                                 : 144)),
+                    if (goal != null)
+                      Text(goal.price > data.coins
+                          ? l10n.shopGoalRemaining(
+                              goal.price - data.coins, goalName)
+                          : l10n.shopGoalReady),
                     const SizedBox(height: AppSpacing.lg),
                     _ItemTile(
                       item: const ShopItem(

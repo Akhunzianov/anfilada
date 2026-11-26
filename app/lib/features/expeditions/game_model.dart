@@ -10,6 +10,10 @@ class AdventureCatalogue {
   Map<String, Object?> get game => json['game'] as Map<String, Object?>? ?? {};
   Map<String, Object?>? task(String id) =>
       tasks.where((task) => task['id'] == id).firstOrNull;
+  List<String> coachingSteps(Map<String, Object?> question, String locale) => [
+        for (final step in question['coaching_steps'] as List<Object?>? ?? [])
+          text(step, locale)
+      ];
   String text(Object? value, String locale) =>
       (value as Map<String, Object?>? ?? {})[locale] as String? ?? '';
   Map<String, int> reward(String kind) =>
@@ -47,6 +51,9 @@ class AdventureCatalogue {
       };
   List<Map<String, Object?>> get items =>
       (game['items'] as List<Object?>? ?? []).cast<Map<String, Object?>>();
+  List<Map<String, Object?>> get activeDayMilestones =>
+      (game['active_day_milestones'] as List<Object?>? ?? [])
+          .cast<Map<String, Object?>>();
 }
 
 DateTime adventureDay(DateTime value) {
@@ -73,7 +80,8 @@ class GameTotals {
 }
 
 GameTotals gameTotals(
-    AdventureCatalogue catalogue, List<Map<String, Object?>> events) {
+    AdventureCatalogue catalogue, List<Map<String, Object?>> events,
+    {bool includeMilestones = true}) {
   var xp = 0, coins = 0;
   final tasks = <String>{};
   final periods = <String, Set<String>>{};
@@ -98,6 +106,16 @@ GameTotals gameTotals(
       claims.add(period.key);
       xp += catalogue.reward(kind)['xp']!;
       coins += catalogue.reward(kind)['coins']!;
+    }
+  }
+  if (includeMilestones) {
+    final days = events.map(eventDay).toSet().length;
+    for (final milestone in catalogue.activeDayMilestones) {
+      if (days >= (milestone['days']! as int)) {
+        claims.add('active-days:${milestone['days']}');
+        xp += milestone['xp']! as int;
+        coins += milestone['coins']! as int;
+      }
     }
   }
   return GameTotals(xp, coins, claims);
@@ -157,6 +175,34 @@ class AdventureStatus {
         if (taskIds.length >= 10) 'collector',
         if (days.length >= 7) 'regular',
       };
+}
+
+class ActivityCalendarStatus {
+  ActivityCalendarStatus(
+      {required List<Map<String, Object?>> events,
+      required List<Map<String, Object?>> pending,
+      required this.rewardedDays,
+      DateTime? now})
+      : today = adventureDay(now ?? DateTime.now()),
+        days = events.map(eventDay).toSet(),
+        pendingDays = pending.map(eventDay).toSet(),
+        confirmedDays = events
+            .where((event) => !pending
+                .any((queued) => activityKey(queued) == activityKey(event)))
+            .map(eventDay)
+            .toSet();
+  final DateTime today;
+  final Set<String> days, pendingDays, confirmedDays;
+  final Set<int> rewardedDays;
+  String dayKey(DateTime day) => day.toIso8601String().substring(0, 10);
+  List<DateTime> get week => [
+        for (var i = 0; i < 7; i++)
+          periodStart(today, 'weekly').add(Duration(days: i))
+      ];
+  bool get todayConfirmed => confirmedDays.contains(dayKey(today));
+  bool get todayPending => pendingDays.contains(dayKey(today));
+  bool pendingMilestone(int target) =>
+      days.length >= target && !rewardedDays.contains(target);
 }
 
 bool validateAdventureEvent(

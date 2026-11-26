@@ -13,24 +13,13 @@ from anfilada.core.errors import (
 from anfilada.models.ledger import Currency, EventKind, LedgerEntry
 from anfilada.models.user import User
 from anfilada.services import ledger
+from anfilada.services.adventure_game import catalogue
 
 DEFAULT_SKIN = "vasily.default"
 
-# Outfits for Vasily and their price in coins. Like ledger.AWARDS, this is the one place
-# the economy is tuned. Names are localised in the app, keyed by slug.
-CATALOGUE: dict[str, int] = {
-    "vasily.bow": 10,
-    "vasily.top_hat": 20,
-    "vasily.crown": 40,
-    "vasily.scarf": 15,
-    "vasily.beret": 25,
-    "vasily.detective": 35,
-    "vasily.astronaut": 60,
-    "vasily.royal": 80,
-}
 
-
-ITEM_LEVELS = {"vasily.beret": 2, "vasily.detective": 3, "vasily.astronaut": 5, "vasily.royal": 8}
+def prices() -> dict[str, int]:
+    return {item["slug"]: item["price"] for item in catalogue()["game"]["items"]}
 
 
 def owned_items(session: Session, user_id: UUID) -> set[str]:
@@ -48,9 +37,11 @@ def owned_items(session: Session, user_id: UUID) -> set[str]:
 def purchase(session: Session, *, user: User, item: str, idempotency_key: str) -> None:
     """Buy an item. Safe to replay with the same key: a retry after a dropped response
     must not charge twice."""
-    price = CATALOGUE.get(item)
+    price = prices().get(item)
     if price is None:
         raise NotFoundError(f"Unknown item: {item}")
+
+    session.scalar(select(User.id).where(User.id == user.id).with_for_update())
 
     replayed = session.scalar(
         select(LedgerEntry).where(
@@ -59,12 +50,21 @@ def purchase(session: Session, *, user: User, item: str, idempotency_key: str) -
         )
     )
     if replayed is not None:
+        if (
+            replayed.kind != EventKind.SHOP_PURCHASE
+            or replayed.currency != Currency.COINS
+            or replayed.subject != item
+        ):
+            raise ConflictError("Idempotency key belongs to a different event")
         return
 
     if item in owned_items(session, user.id):
         raise ConflictError(f"{item} is already owned")
-    if ledger.balances(session, user.id)[Currency.XP] // 100 + 1 < ITEM_LEVELS.get(item, 1):
-        raise LevelRequiredError(f"{item} needs explorer level {ITEM_LEVELS[item]}")
+    required_level = next(
+        entry["level"] for entry in catalogue()["game"]["items"] if entry["slug"] == item
+    )
+    if ledger.balances(session, user.id)[Currency.XP] // 100 + 1 < required_level:
+        raise LevelRequiredError(f"{item} needs explorer level {required_level}")
     if ledger.balances(session, user.id)[Currency.COINS] < price:
         raise InsufficientCoinsError(f"{item} costs {price} coins")
 

@@ -348,6 +348,7 @@ class _StudioBoard extends ConsumerWidget {
               horizontal: AppSpacing.md, vertical: AppSpacing.sm),
           child: Wrap(
               spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.sm,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 IconButton(
@@ -455,7 +456,7 @@ class _StudioToolbox extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     return Column(children: [
-      Wrap(children: [
+      Wrap(runSpacing: AppSpacing.sm, children: [
         for (final (index, item) in [
           (Icons.category_outlined, l10n.activityStudioObjects),
           (Icons.wb_sunny_outlined, l10n.activityStudioLight),

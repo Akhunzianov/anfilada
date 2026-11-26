@@ -15,7 +15,7 @@ def _state(session: Session, user: User) -> ShopResponse:
     return ShopResponse(
         items=[
             ShopItem(slug=slug, price=price, owned=slug in owned)
-            for slug, price in shop.CATALOGUE.items()
+            for slug, price in shop.prices().items()
         ],
         equipped=user.equipped_skin,
         coins=ledger.balances(session, user.id)[Currency.COINS],

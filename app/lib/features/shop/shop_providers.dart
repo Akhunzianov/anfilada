@@ -11,6 +11,13 @@ final shopProvider = FutureProvider<ShopState>(
   (ref) => ref.watch(apiClientProvider).getShop(),
 );
 
+final wardrobeGoalProvider = Provider.autoDispose<ShopItem?>((ref) {
+  final items = ref.watch(shopProvider).valueOrNull?.items ?? <ShopItem>[];
+  final available = items.where((item) => !item.owned).toList()
+    ..sort((a, b) => a.price.compareTo(b.price));
+  return available.firstOrNull;
+});
+
 enum ShopOutcome { done, notEnoughCoins, levelRequired, failed }
 
 /// The shop is used at home, not inside the museum, so unlike check-ins it talks to the

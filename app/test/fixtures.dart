@@ -35,6 +35,30 @@ Map<String, Object?> _card(String id, String hall, int year) => {
 /// A small, stable content bundle so tests do not depend on the real content, which
 /// changes as it is researched and verified.
 BundledContent fixtureContent() => BundledContent({
+      'expeditions': {
+        'game': {
+          'items': [
+            {
+              'slug': 'vasily.bow',
+              'price': 10,
+              'level': 1,
+              'name': _both('Bow')
+            },
+            {
+              'slug': 'vasily.top_hat',
+              'price': 60,
+              'level': 1,
+              'name': _both('Top hat')
+            },
+            {
+              'slug': 'vasily.crown',
+              'price': 200,
+              'level': 1,
+              'name': _both('Crown')
+            },
+          ]
+        }
+      },
       'stories': [
         for (final location in ['museum', 'home'])
           {

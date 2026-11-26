@@ -13,8 +13,10 @@ class ProgressiveHint extends StatefulWidget {
       required this.hint,
       this.wrong = false,
       this.feedback = '',
+      this.steps = const [],
       super.key});
   final String id, hint, feedback;
+  final List<String> steps;
   final bool wrong;
   @override
   State<ProgressiveHint> createState() => _ProgressiveHintState();
@@ -23,9 +25,17 @@ class ProgressiveHint extends StatefulWidget {
 class _ProgressiveHintState extends State<ProgressiveHint> {
   int level = 0;
   @override
+  void didUpdateWidget(covariant ProgressiveHint oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.id != widget.id) level = 0;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final visible = widget.wrong && level == 0 ? 1 : level;
+    final hints = [widget.hint, ...widget.steps];
+    final maximum = hints.length + 1;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (visible > 0)
         Semantics(
@@ -34,20 +44,22 @@ class _ProgressiveHintState extends State<ProgressiveHint> {
                 ? (widget.feedback.isEmpty
                     ? l10n.feedbackGentleHint
                     : widget.feedback)
-                : widget.hint)),
+                : hints[visible - 2])),
       if (visible >= 2 && widget.wrong && widget.feedback.isNotEmpty)
         Semantics(liveRegion: true, child: Text(widget.feedback)),
-      if (visible < 2)
+      if (visible < maximum)
         Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
                 key: ValueKey('hint-next-${widget.id}'),
                 onPressed: () => setState(() => level = visible + 1),
                 icon: const Icon(Icons.lightbulb_outline),
-                label: Text(visible == 0
-                    ? l10n.feedbackHint
-                    : l10n.feedbackCloserHint))),
-      if (visible >= 2)
+                label: Text(visible > 1
+                    ? l10n.coachNext
+                    : visible == 0
+                        ? l10n.feedbackHint
+                        : l10n.feedbackCloserHint))),
+      if (visible >= maximum)
         Text(l10n.feedbackNoPenalty,
             style: Theme.of(context).textTheme.bodySmall),
     ]);

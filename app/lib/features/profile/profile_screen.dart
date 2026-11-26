@@ -18,6 +18,7 @@ import 'account_actions.dart';
 import 'optional_activities.dart';
 import '../expeditions/game_controller.dart';
 import '../expeditions/game_widgets.dart';
+import '../expeditions/activity_calendar.dart';
 import '../missions/mission_providers.dart';
 import '../quests/photo_controller.dart';
 import '../story/application/story_progress.dart';
@@ -70,6 +71,7 @@ class ProfileScreen extends ConsumerWidget {
                             onTap: () => context.go('/room'))),
                     const SizedBox(height: AppSpacing.md),
                     const AdventureGamePanel(useProfile: true),
+                    const ActivityCalendar(),
                     const SizedBox(height: AppSpacing.md),
                     const _AchievementsCard(),
                     const AppCard(child: OptionalActivities()),
@@ -92,6 +94,13 @@ class _ProfileDashboard extends ConsumerWidget {
         Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppCard(
           child: ListTile(
+              leading: const Icon(Icons.assignment_outlined),
+              title: Text(l10n.orgTitle),
+              subtitle: Text(l10n.orgProfileLink),
+              onTap: () => context.go('/organizer'))),
+      const SizedBox(height: AppSpacing.md),
+      AppCard(
+          child: ListTile(
               leading: const Icon(Icons.auto_stories_outlined),
               title: Text(l10n.notebookTitle),
               subtitle: Text(
@@ -104,6 +113,8 @@ class _ProfileDashboard extends ConsumerWidget {
               title: Text(l10n.roomTitle),
               subtitle: Text(l10n.roomLink),
               onTap: () => context.go('/room'))),
+      const SizedBox(height: AppSpacing.md),
+      const ActivityCalendar(),
       const SizedBox(height: AppSpacing.md),
       const _AchievementsCard(),
       const SizedBox(height: AppSpacing.md),

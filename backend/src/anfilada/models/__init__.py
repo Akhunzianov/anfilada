@@ -5,6 +5,26 @@ model missing from this list is silently absent from `create_all` and from Alemb
 autogenerate. Add new model modules here.
 """
 
-from anfilada.models import account, battle, content, ledger, progress, quest, user, visit
+from anfilada.models import (
+    account,
+    battle,
+    content,
+    ledger,
+    organized,
+    progress,
+    quest,
+    user,
+    visit,
+)
 
-__all__ = ["account", "battle", "content", "ledger", "progress", "quest", "user", "visit"]
+__all__ = [
+    "account",
+    "battle",
+    "content",
+    "ledger",
+    "organized",
+    "progress",
+    "quest",
+    "user",
+    "visit",
+]

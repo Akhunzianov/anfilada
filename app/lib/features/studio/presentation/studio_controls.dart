@@ -69,7 +69,7 @@ class StudioObjects extends ConsumerWidget {
       if (session.document.objects.isNotEmpty) ...[
         Text(l10n.activityStudioLayers,
             style: Theme.of(context).textTheme.titleMedium),
-        Wrap(spacing: AppSpacing.xs, children: [
+        Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
           for (final (index, object) in session.document.objects.indexed)
             ChoiceChip(
                 label: Text(
@@ -129,7 +129,7 @@ class _ObjectEditor extends ConsumerWidget {
           selected: object.color,
           onSelect: (color) =>
               controller.editObject(object.copyWith(color: color))),
-      Wrap(spacing: AppSpacing.xs, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         for (final direction in [
           (Icons.arrow_back, -.02, 0.0, l10n.activityStudioLeft),
           (Icons.arrow_forward, .02, 0.0, l10n.activityStudioRight),
@@ -143,7 +143,7 @@ class _ObjectEditor extends ConsumerWidget {
                   x: (object.x + direction.$2).clamp(.03, .97),
                   y: (object.y + direction.$3).clamp(.06, .94))))
       ]),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         TextButton.icon(
             onPressed: controller.duplicate,
             icon: const Icon(Icons.copy),
@@ -223,7 +223,7 @@ class StudioLighting extends ConsumerWidget {
       const SizedBox(height: AppSpacing.md),
       Text(l10n.activityStudioBackdrop,
           style: Theme.of(context).textTheme.titleMedium),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         for (final item in [
           ('window', l10n.activityStudioWindow),
           ('arch', l10n.activityStudioArch),
@@ -242,7 +242,7 @@ class StudioLighting extends ConsumerWidget {
           onChanged: (v) => controller.change(document.copyWith(cloth: v))),
       Text(l10n.activityStudioFrame,
           style: Theme.of(context).textTheme.titleMedium),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         for (final item in [
           ('gold', l10n.activityStudioGold),
           ('wood', l10n.activityStudioWood),

@@ -122,7 +122,7 @@ class _PersonalPostcardState extends ConsumerState<PersonalPostcard> {
                             'Anfilada · ${l10n.postcardRooms}: ${(card['rooms']! as List<Object?>).join(', ')}',
                             style: Theme.of(context).textTheme.bodySmall),
                       ])))),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         TextButton.icon(
             key: const ValueKey('postcard-personalise'),
             onPressed: () => editPostcard(context, ref, card),
@@ -220,20 +220,24 @@ class _PostcardEditorState extends ConsumerState<_PostcardEditor> {
                         ? null
                         : (value) => setState(() => favourite = value)),
               Text(l10n.postcardStamp),
-              Wrap(spacing: AppSpacing.sm, children: [
-                for (final e in postcardStamps.entries)
-                  ChoiceChip(
-                      key: ValueKey('postcard-stamp-${e.key}'),
-                      label: Icon(e.value),
-                      tooltip: switch (e.key) {
-                        'paw' => l10n.stampPaw,
-                        'star' => l10n.stampStar,
-                        _ => l10n.stampPalace
-                      },
-                      selected: stamp == e.key,
-                      onSelected:
-                          saving ? null : (_) => setState(() => stamp = e.key))
-              ]),
+              Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    for (final e in postcardStamps.entries)
+                      ChoiceChip(
+                          key: ValueKey('postcard-stamp-${e.key}'),
+                          label: Icon(e.value),
+                          tooltip: switch (e.key) {
+                            'paw' => l10n.stampPaw,
+                            'star' => l10n.stampStar,
+                            _ => l10n.stampPalace
+                          },
+                          selected: stamp == e.key,
+                          onSelected: saving
+                              ? null
+                              : (_) => setState(() => stamp = e.key))
+                  ]),
               if (failed) Text(l10n.storySaveError),
             ])),
         actions: [

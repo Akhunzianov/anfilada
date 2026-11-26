@@ -176,37 +176,41 @@ class _PanoramaSurfaceState extends State<PanoramaSurface> {
                       ])));
             }));
       })),
-      Wrap(alignment: WrapAlignment.center, children: [
-        IconButton(
-            tooltip: l10n.territoryLookLeft,
-            onPressed: () => _turn(-0.2, 0),
-            icon: const Icon(Icons.chevron_left)),
-        IconButton(
-            tooltip: l10n.territoryLookUp,
-            onPressed: () => _turn(0, 0.2),
-            icon: const Icon(Icons.keyboard_arrow_up)),
-        IconButton(
-            tooltip: l10n.territoryLookDown,
-            onPressed: () => _turn(0, -0.2),
-            icon: const Icon(Icons.keyboard_arrow_down)),
-        IconButton(
-            tooltip: l10n.territoryLookRight,
-            onPressed: () => _turn(0.2, 0),
-            icon: const Icon(Icons.chevron_right)),
-        IconButton(
-            tooltip: l10n.territoryZoomIn,
-            onPressed: () => _zoom(1.2),
-            icon: const Icon(Icons.add)),
-        IconButton(
-            tooltip: l10n.territoryZoomOut,
-            onPressed: () => _zoom(1 / 1.2),
-            icon: const Icon(Icons.remove)),
-        IconButton(
-            tooltip: l10n.territoryResetView,
-            onPressed: () => setState(
-                () => _camera = PanoramaCamera(yaw: widget.initialYaw)),
-            icon: const Icon(Icons.restart_alt)),
-      ]),
+      Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          alignment: WrapAlignment.center,
+          children: [
+            IconButton(
+                tooltip: l10n.territoryLookLeft,
+                onPressed: () => _turn(-0.2, 0),
+                icon: const Icon(Icons.chevron_left)),
+            IconButton(
+                tooltip: l10n.territoryLookUp,
+                onPressed: () => _turn(0, 0.2),
+                icon: const Icon(Icons.keyboard_arrow_up)),
+            IconButton(
+                tooltip: l10n.territoryLookDown,
+                onPressed: () => _turn(0, -0.2),
+                icon: const Icon(Icons.keyboard_arrow_down)),
+            IconButton(
+                tooltip: l10n.territoryLookRight,
+                onPressed: () => _turn(0.2, 0),
+                icon: const Icon(Icons.chevron_right)),
+            IconButton(
+                tooltip: l10n.territoryZoomIn,
+                onPressed: () => _zoom(1.2),
+                icon: const Icon(Icons.add)),
+            IconButton(
+                tooltip: l10n.territoryZoomOut,
+                onPressed: () => _zoom(1 / 1.2),
+                icon: const Icon(Icons.remove)),
+            IconButton(
+                tooltip: l10n.territoryResetView,
+                onPressed: () => setState(
+                    () => _camera = PanoramaCamera(yaw: widget.initialYaw)),
+                icon: const Icon(Icons.restart_alt)),
+          ]),
       Padding(
           padding: const EdgeInsets.all(AppSpacing.sm),
           child: Text(l10n.territoryPanoramaControls,

@@ -1,5 +1,6 @@
 from functools import lru_cache
 from typing import Literal
+from uuid import UUID
 
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -40,6 +41,7 @@ class Settings(BaseSettings):
     yandex_client_secret: str = ""
 
     content_root: str = "../content"
+    organizer_user_ids: list[UUID] = []
 
     # JSON list in ANFILADA_CORS_ORIGINS. "*" is for dev, where phones on the LAN reach
     # the laptop by IP; production must list its real origins.

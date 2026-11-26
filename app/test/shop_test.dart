@@ -86,6 +86,6 @@ void main() {
       await tester.scrollUntilVisible(find.text(name), 180);
       expect(find.text(name), findsOneWidget);
     }
-    expect(find.text('Buy for 40'), findsOneWidget);
+    expect(find.text('Buy for 200'), findsOneWidget);
   });
 }

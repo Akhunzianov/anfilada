@@ -266,6 +266,7 @@ class _FeedbackCard extends ConsumerWidget {
                 onPressed: () =>
                     ref.read(reviewSessionProvider.notifier).retrySave(),
                 child: Text(l10n.commonRetry)),
+            const SizedBox(height: AppSpacing.sm),
           ],
           FilledButton(
             onPressed: saving || saveFailed

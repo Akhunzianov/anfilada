@@ -352,6 +352,7 @@ class _CopyScreenState extends ConsumerState<CopyScreen> {
                                 }
                               },
                       ),
+                      const SizedBox(height: AppSpacing.sm),
                       FilledButton(
                         onPressed:
                             busy || document.strokes.isEmpty ? null : evaluate,

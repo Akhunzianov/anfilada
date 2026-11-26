@@ -416,6 +416,7 @@ class _Finished extends ConsumerWidget {
               StoryPrimary(
                   label: l10n.navProfile,
                   onPressed: () => context.go('/profile')),
+              const SizedBox(height: AppSpacing.sm),
               TextButton(
                   onPressed: () => context.go('/where'),
                   child: Text(l10n.storyChange)),

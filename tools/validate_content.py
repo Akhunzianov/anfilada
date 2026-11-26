@@ -686,6 +686,31 @@ def check_expeditions(document: dict[str, Any], where: str, report: Report) -> N
             and all(isinstance(text, str) for text in value.values())
         )
 
+    for task in document.get("tasks", []):
+        for entry in [task, *task.get("questions", [])]:
+            if "coaching_steps" in entry:
+                steps = entry["coaching_steps"]
+                if (
+                    not isinstance(steps, list)
+                    or not 1 <= len(steps) <= 3
+                    or not all(bilingual(step) for step in steps)
+                ):
+                    report.error(where, "coaching needs one to three bilingual reasoning steps")
+    milestones = document.get("game", {}).get("active_day_milestones", [])
+    thresholds = []
+    for milestone in milestones:
+        days = milestone.get("days")
+        if type(days) is not int or not 1 <= days <= 3650:
+            report.error(where, "active-day milestones need a bounded positive day count")
+        else:
+            thresholds.append(days)
+        if any(
+            type(milestone.get(key)) is not int or not 0 <= milestone[key] <= 1000
+            for key in ["xp", "coins"]
+        ):
+            report.error(where, "active-day rewards must be bounded non-negative integers")
+    if thresholds != sorted(set(thresholds)):
+        report.error(where, "active-day milestone thresholds must be unique and increasing")
     if any(not bilingual(value) for value in document.get("daily_story", {}).values()):
         report.error(where, "daily story needs bilingual copy")
     bonus = document.get("bonus_story", {})

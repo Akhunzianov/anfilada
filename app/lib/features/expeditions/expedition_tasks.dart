@@ -269,6 +269,7 @@ class _ExpeditionTaskState extends ConsumerState<ExpeditionTask> {
           key: ValueKey(
               'museum-observation-hint-${task['id']}-${answers.length}'),
           id: '${task['id']}-${answers.length}',
+          steps: catalogue.coachingSteps(question, locale),
           wrong: wrong.isNotEmpty,
           feedback: wrong.isEmpty
               ? ''
@@ -431,7 +432,7 @@ class _ExpeditionTaskState extends ConsumerState<ExpeditionTask> {
       Text(targets[goal],
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         for (var index = 0; index < 3; index++)
           FilterChip(
               key: ValueKey('paint-$index'),

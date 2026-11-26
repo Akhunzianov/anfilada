@@ -32,6 +32,8 @@ class StubApiClient implements ApiClient, AdventureGameApi {
     final data = jsonDecode(saved) as Map<String, Object?>;
     _adventureEvents.addAll((data['adventure_events'] as List<Object?>? ?? [])
         .cast<Map<String, Object?>>());
+    _activeDayRewards.addAll(
+        (data['active_day_rewards'] as List<Object?>? ?? []).cast<int>());
     _adventureKeys.addAll(
         (data['adventure_keys'] as Map<String, Object?>? ?? {})
             .cast<String, String>());
@@ -56,6 +58,7 @@ class StubApiClient implements ApiClient, AdventureGameApi {
   Future<void> _save() {
     final snapshot = jsonEncode({
       'adventure_events': _adventureEvents,
+      'active_day_rewards': _activeDayRewards.toList(),
       'adventure_keys': _adventureKeys,
       'name': _displayName,
       'xp': _xp,
@@ -88,10 +91,12 @@ class StubApiClient implements ApiClient, AdventureGameApi {
   static bool _alwaysOnline() => false;
 
   final List<Map<String, Object?>> _adventureEvents = [];
+  final Set<int> _activeDayRewards = {};
   final Map<String, String> _adventureKeys = {};
   @override
   Future<Map<String, Object?>> getAdventureState() async => {
         'events': [..._adventureEvents],
+        'active_day_rewards': _activeDayRewards.toList()..sort(),
         'xp': _xp,
         'coins': _coins
       };
@@ -114,7 +119,8 @@ class StubApiClient implements ApiClient, AdventureGameApi {
           (_adventureKeys[key] == null || _adventureKeys[key] == fingerprint);
       if (valid && !_adventureKeys.containsKey(key)) {
         _adventureKeys[key] = fingerprint;
-        final before = gameTotals(catalogue, _adventureEvents);
+        final before =
+            gameTotals(catalogue, _adventureEvents, includeMilestones: false);
         if (!_adventureEvents
             .any((old) => activityKey(old) == activityKey(event))) {
           _adventureEvents.add({
@@ -122,12 +128,21 @@ class StubApiClient implements ApiClient, AdventureGameApi {
             'occurred_at': event['occurred_at']
           });
         }
-        final after = gameTotals(catalogue, _adventureEvents);
+        final after =
+            gameTotals(catalogue, _adventureEvents, includeMilestones: false);
         _xp += after.xp - before.xp;
         _coins += after.coins - before.coins;
       }
       results.add(
           {'idempotency_key': event['idempotency_key'], 'accepted': valid});
+    }
+    final days = _adventureEvents.map(eventDay).toSet().length;
+    for (final milestone in catalogue.activeDayMilestones) {
+      final requiredDays = milestone['days']! as int;
+      if (days >= requiredDays && _activeDayRewards.add(requiredDays)) {
+        _xp += milestone['xp']! as int;
+        _coins += milestone['coins']! as int;
+      }
     }
     await _save();
     return {'results': results, ...await getAdventureState()};
@@ -154,11 +169,7 @@ class StubApiClient implements ApiClient, AdventureGameApi {
   /// Empty until the user introduces themselves: the stub stands for a fresh install.
   String _displayName = '';
 
-  // Mirrors backend/src/anfilada/services/shop.py.
   Map<String, int> get _catalogue => {
-        'vasily.bow': 10,
-        'vasily.top_hat': 20,
-        'vasily.crown': 40,
         for (final item
             in AdventureCatalogue(_content.expeditionDocument).items)
           item['slug']! as String: item['price']! as int,

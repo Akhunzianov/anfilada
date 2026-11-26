@@ -78,6 +78,7 @@ class EvidencePuzzle extends StatelessWidget {
       ProgressiveHint(
           key: const ValueKey('evidence-hint'),
           id: '${task['id']}-evidence',
+          steps: catalogue.coachingSteps(question, locale),
           wrong: checkpoint.attempts.isNotEmpty,
           feedback: evidenceFeedback(question, chosen, catalogue, locale, l10n),
           hint: catalogue.text(question['hint'], locale)),
@@ -396,29 +397,34 @@ class _DetailHuntState extends ConsumerState<DetailHuntPuzzle> {
       ProgressiveHint(
           key: ValueKey('hunt-hint-$found'),
           id: '${widget.task['id']}-$found',
+          steps: widget.catalogue.coachingSteps(widget.task, widget.locale),
           wrong: widget.checkpoint.attempts.isNotEmpty,
           hint: widget.catalogue.text(targets[found]['hint'], widget.locale)),
       if (widget.checkpoint.attempts.isNotEmpty)
         const SizedBox(key: ValueKey('hunt-hint')),
       ExpansionTile(title: Text(l10n.expPrecisionControls), children: [
-        Wrap(alignment: WrapAlignment.center, children: [
-          IconButton(
-              tooltip: l10n.territoryLookLeft,
-              onPressed: () => move(-.025, 0),
-              icon: const Icon(Icons.chevron_left)),
-          IconButton(
-              tooltip: l10n.territoryLookUp,
-              onPressed: () => move(0, -.025),
-              icon: const Icon(Icons.keyboard_arrow_up)),
-          IconButton(
-              tooltip: l10n.territoryLookDown,
-              onPressed: () => move(0, .025),
-              icon: const Icon(Icons.keyboard_arrow_down)),
-          IconButton(
-              tooltip: l10n.territoryLookRight,
-              onPressed: () => move(.025, 0),
-              icon: const Icon(Icons.chevron_right)),
-        ]),
+        Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            alignment: WrapAlignment.center,
+            children: [
+              IconButton(
+                  tooltip: l10n.territoryLookLeft,
+                  onPressed: () => move(-.025, 0),
+                  icon: const Icon(Icons.chevron_left)),
+              IconButton(
+                  tooltip: l10n.territoryLookUp,
+                  onPressed: () => move(0, -.025),
+                  icon: const Icon(Icons.keyboard_arrow_up)),
+              IconButton(
+                  tooltip: l10n.territoryLookDown,
+                  onPressed: () => move(0, .025),
+                  icon: const Icon(Icons.keyboard_arrow_down)),
+              IconButton(
+                  tooltip: l10n.territoryLookRight,
+                  onPressed: () => move(.025, 0),
+                  icon: const Icon(Icons.chevron_right)),
+            ]),
         FilledButton(
             onPressed: () => hit(cursor), child: Text(l10n.expMarkDetail)),
       ]),

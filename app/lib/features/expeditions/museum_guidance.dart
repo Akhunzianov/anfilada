@@ -142,7 +142,8 @@ class MuseumGuidance extends ConsumerWidget {
               }
             },
             child: Text(l10n.expArrived)),
-      Wrap(spacing: AppSpacing.sm, children: [
+      const SizedBox(height: AppSpacing.sm),
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         TextButton(
             key: const ValueKey('report-other-room'),
             onPressed: () async {

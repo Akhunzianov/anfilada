@@ -108,6 +108,7 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
                   setState(() => _walkRoom = null);
                   saveProgress(() => notifier.start(images.length));
                 }),
+            const SizedBox(height: AppSpacing.sm),
             OutlinedButton.icon(
                 icon: const Icon(Icons.travel_explore),
                 label: Text(l10n.territoryPanoramaExplore),
@@ -172,21 +173,24 @@ class _PanoramaScreenState extends ConsumerState<PanoramaScreen> {
                   catalogue.rooms.map((r) => r.number).toSet().length)),
               Text(room.title,
                   style: Theme.of(context).textTheme.headlineSmall),
-              Wrap(spacing: AppSpacing.sm, children: [
-                for (var index = 0; index < catalogue.rooms.length; index++)
-                  if (index ==
-                      catalogue.rooms.indexWhere(
-                          (r) => r.number == catalogue.rooms[index].number))
-                    ChoiceChip(
-                        label: Text(
-                            '${visited.containsKey(catalogue.rooms[index].number) ? '✓ ' : ''}${catalogue.rooms[index].number} · ${catalogue.rooms[index].title}'),
-                        selected: catalogue.rooms[_scoutRoom].number ==
-                            catalogue.rooms[index].number,
-                        onSelected: (_) {
-                          setState(() => _scoutRoom = index);
-                          enter(index);
-                        }),
-              ]),
+              Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    for (var index = 0; index < catalogue.rooms.length; index++)
+                      if (index ==
+                          catalogue.rooms.indexWhere(
+                              (r) => r.number == catalogue.rooms[index].number))
+                        ChoiceChip(
+                            label: Text(
+                                '${visited.containsKey(catalogue.rooms[index].number) ? '✓ ' : ''}${catalogue.rooms[index].number} · ${catalogue.rooms[index].title}'),
+                            selected: catalogue.rooms[_scoutRoom].number ==
+                                catalogue.rooms[index].number,
+                            onSelected: (_) {
+                              setState(() => _scoutRoom = index);
+                              enter(index);
+                            }),
+                  ]),
               TextButton(
                   onPressed: () => setState(() => _exploring = false),
                   child: Text(game == null

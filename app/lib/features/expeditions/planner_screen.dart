@@ -190,10 +190,12 @@ class _ExpeditionPlannerState extends ConsumerState<ExpeditionPlannerScreen> {
                           child: Text(l10n.expBuild)),
                     ],
                     if (stage > 0)
-                      TextButton(
-                          onPressed:
-                              busy ? null : () => setState(() => stage--),
-                          child: Text(l10n.expBack)),
+                      Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.sm),
+                          child: TextButton(
+                              onPressed:
+                                  busy ? null : () => setState(() => stage--),
+                              child: Text(l10n.expBack))),
                   ]))),
     );
   }

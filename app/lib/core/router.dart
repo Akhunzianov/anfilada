@@ -1,4 +1,5 @@
 import 'challenge_link.dart';
+import '../features/organizer/organizer_screen.dart';
 import '../features/expeditions/friend_challenge.dart';
 import '../features/expeditions/vasily_room.dart';
 import '../features/expeditions/discovery_detail.dart';
@@ -71,6 +72,13 @@ GoRouter buildRouter({
                 bottomNavigationBar: const PixelNavigation(),
               ),
           routes: [
+            GoRoute(
+                path: '/organizer',
+                builder: (context, state) => const OrganizerScreen()),
+            GoRoute(
+                path: '/organized/:code',
+                builder: (context, state) =>
+                    OrganizedPlayer(code: state.pathParameters['code']!)),
             GoRoute(
                 path: '/museum-plan',
                 pageBuilder: (context, state) =>

@@ -254,6 +254,7 @@ class _MuseumVisitFinaleState extends ConsumerState<MuseumVisitFinale> {
               }
             },
             child: Text(l10n.visitResume)),
+      const SizedBox(height: AppSpacing.sm),
       FilledButton(
           key: const ValueKey('epilogue-open'),
           onPressed: () async {
@@ -270,9 +271,11 @@ class _MuseumVisitFinaleState extends ConsumerState<MuseumVisitFinale> {
             }
           },
           child: Text(l10n.epilogueOpen)),
+      const SizedBox(height: AppSpacing.sm),
       OutlinedButton(
           onPressed: () => context.go('/adventures/museum'),
           child: Text(l10n.storyYourAdventure)),
+      const SizedBox(height: AppSpacing.sm),
       if (card != null)
         TextButton(
             onPressed: () => context.go('/notebook?tab=postcards'),

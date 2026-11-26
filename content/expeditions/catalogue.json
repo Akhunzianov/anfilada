@@ -150,7 +150,7 @@
       },
       {
         "slug": "vasily.top_hat",
-        "price": 20,
+        "price": 60,
         "name": {
           "ru": "Цилиндр",
           "en": "Top hat"
@@ -159,7 +159,7 @@
       },
       {
         "slug": "vasily.crown",
-        "price": 40,
+        "price": 200,
         "name": {
           "ru": "Корона",
           "en": "Crown"
@@ -168,7 +168,7 @@
       },
       {
         "slug": "vasily.scarf",
-        "price": 15,
+        "price": 30,
         "name": {
           "ru": "Шарф исследователя",
           "en": "Explorer scarf"
@@ -177,7 +177,7 @@
       },
       {
         "slug": "vasily.beret",
-        "price": 25,
+        "price": 90,
         "name": {
           "ru": "Берет художника",
           "en": "Artist beret"
@@ -186,7 +186,7 @@
       },
       {
         "slug": "vasily.detective",
-        "price": 35,
+        "price": 140,
         "name": {
           "ru": "Кепка детектива",
           "en": "Detective cap"
@@ -195,7 +195,7 @@
       },
       {
         "slug": "vasily.astronaut",
-        "price": 60,
+        "price": 280,
         "name": {
           "ru": "Шлем космокота",
           "en": "Space-cat helmet"
@@ -204,12 +204,24 @@
       },
       {
         "slug": "vasily.royal",
-        "price": 80,
+        "price": 360,
         "name": {
           "ru": "Королевская мантия",
           "en": "Royal cloak"
         },
         "level": 8
+      }
+    ],
+    "active_day_milestones": [
+      {
+        "days": 3,
+        "xp": 30,
+        "coins": 8
+      },
+      {
+        "days": 7,
+        "xp": 70,
+        "coins": 20
       }
     ]
   },
@@ -2532,7 +2544,17 @@
         "en": "A glove! A splendid portrait, but no breakfast here. One possibility set aside—let’s check the table."
       },
       "fact_id": "hals-afterlife",
-      "challenge_code": "db87faf0a4"
+      "challenge_code": "db87faf0a4",
+      "coaching_steps": [
+        {
+          "ru": "Начни с плеча и проследи контур руки. Какие предметы находятся рядом с кистью?",
+          "en": "Start at the shoulder and follow the arm. Which objects are beside the hand?"
+        },
+        {
+          "ru": "Сравни каждый вариант с тем местом, которое нашёл. Оставь вариант, совпадающий с наблюдением.",
+          "en": "Compare each option with the area you found. Keep the option that matches your observation."
+        }
+      ]
     },
     {
       "id": "postcard-home-table",
@@ -2614,7 +2636,17 @@
         "en": "A toppled cup, a lemon someone started peeling… This looks promising. But a good detective checks the last possibility too."
       },
       "fact_id": "heda-tones",
-      "challenge_code": "e244a0dd6a"
+      "challenge_code": "e244a0dd6a",
+      "coaching_steps": [
+        {
+          "ru": "Сравни контуры ткани и твёрдых предметов. Чем они отличаются?",
+          "en": "Compare the outlines of fabric and solid objects. How do they differ?"
+        },
+        {
+          "ru": "У каждого сосуда найди край и основание. На что он опирается: на основание или на бок?",
+          "en": "Find the rim and base of each vessel. Is it resting on its base or on its side?"
+        }
+      ]
     },
     {
       "id": "postcard-home-return",
@@ -2696,7 +2728,17 @@
         "en": "That foot led us to a different story altogether. We now have details from all three paintings. Time to open our notes."
       },
       "fact_id": "rembrandt-print",
-      "challenge_code": "766fc64c67"
+      "challenge_code": "766fc64c67",
+      "coaching_steps": [
+        {
+          "ru": "Рассмотри каждую ступню отдельно. Что именно видно по её контуру?",
+          "en": "Look at each foot separately. What can you see from its outline?"
+        },
+        {
+          "ru": "Сравни наблюдение с каждым вариантом. Не торопись выбирать по общему впечатлению.",
+          "en": "Compare what you observed with each option. Take time to check the details."
+        }
+      ]
     },
     {
       "id": "postcard-home-evidence",
@@ -2765,7 +2807,17 @@
               "en": "The bare foot belongs to a different scene. Reopen the notes and compare the two still-life details.",
               "ru": "Босая ступня относится к другой сцене. Открой заметки и сравни две детали натюрморта."
             }
-          }
+          },
+          "coaching_steps": [
+            {
+              "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл.",
+              "en": "For each selected clue, recall which painting you found it in."
+            },
+            {
+              "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине.",
+              "en": "Check both clues separately. They must belong to the same painting."
+            }
+          ]
         }
       ],
       "case_id": "postcard",
@@ -2779,7 +2831,17 @@
         "ru": "Итак: кубок и лимон — вместе. Перчатка и ступня — на других картинах. Я почти уверен… но последнюю подпись выбираешь ты.",
         "en": "So: the cup and lemon belong together. The glove and foot belong elsewhere. I’m nearly certain… but you choose the final caption."
       },
-      "fact_id": "still-life-everyday"
+      "fact_id": "still-life-everyday",
+      "coaching_steps": [
+        {
+          "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл.",
+          "en": "For each selected clue, recall which painting you found it in."
+        },
+        {
+          "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине.",
+          "en": "Check both clues separately. They must belong to the same painting."
+        }
+      ]
     },
     {
       "id": "postcard-home-final",
@@ -2845,7 +2907,17 @@
               "en": "You chose the father-and-son scene. Check the footwear note, then compare it with your pair of table clues.",
               "ru": "Ты выбрал встречу отца и сына. Проверь заметку об обуви и сравни её с парой деталей со стола."
             }
-          }
+          },
+          "coaching_steps": [
+            {
+              "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую.",
+              "en": "Take one option and compare it with the first clue. Then check the second clue."
+            },
+            {
+              "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант.",
+              "en": "Does the option account for both clues? If one does not fit, check the next option."
+            }
+          ]
         }
       ],
       "sources": [
@@ -2862,7 +2934,17 @@
         "ru": "Точно! Ты выбрал не по моему важному виду, а по четырём уликам. Вот это работа сыщика.",
         "en": "Exactly! You followed four clues, rather than my very impressive expression. That’s proper detective work."
       },
-      "fact_id": "hidden-sketch"
+      "fact_id": "hidden-sketch",
+      "coaching_steps": [
+        {
+          "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую.",
+          "en": "Take one option and compare it with the first clue. Then check the second clue."
+        },
+        {
+          "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант.",
+          "en": "Does the option account for both clues? If one does not fit, check the next option."
+        }
+      ]
     },
     {
       "id": "postcard-museum-portrait",
@@ -2924,7 +3006,17 @@
               "en": "You chose the background. Compare what is behind the figure with what the figure is holding.",
               "ru": "Ты выбрал фон. Сравни предметы за человеком с тем, что он держит."
             }
-          }
+          },
+          "coaching_steps": [
+            {
+              "ru": "Начни с плеча и проследи контур руки. Какие предметы находятся рядом с кистью?",
+              "en": "Start at the shoulder and follow the arm. Which objects are beside the hand?"
+            },
+            {
+              "ru": "Сравни каждый вариант с тем местом, которое нашёл. Оставь вариант, совпадающий с наблюдением.",
+              "en": "Compare each option with the area you found. Keep the option that matches your observation."
+            }
+          ]
         }
       ],
       "sources": [
@@ -2950,7 +3042,17 @@
           "ru": "Найди по подписи «Портрет молодого человека с перчаткой в руке» Франса Халса. Наш вопрос — о расположении детали, а не о названии картины.",
           "en": "Use the label to find Frans Hals’s Portrait of a Young Man Holding a Glove. Our question is about where a detail appears, not the painting’s title."
         }
-      }
+      },
+      "coaching_steps": [
+        {
+          "ru": "Начни с плеча и проследи контур руки. Какие предметы находятся рядом с кистью?",
+          "en": "Start at the shoulder and follow the arm. Which objects are beside the hand?"
+        },
+        {
+          "ru": "Сравни каждый вариант с тем местом, которое нашёл. Оставь вариант, совпадающий с наблюдением.",
+          "en": "Compare each option with the area you found. Keep the option that matches your observation."
+        }
+      ]
     },
     {
       "id": "postcard-museum-table",
@@ -3016,7 +3118,17 @@
               "en": "You chose the napkin. Look for the difference between soft folds and a hard, reflective surface.",
               "ru": "Ты выбрал салфетку. Сравни мягкие складки с твёрдой отражающей поверхностью."
             }
-          }
+          },
+          "coaching_steps": [
+            {
+              "ru": "Сравни контуры ткани и твёрдых предметов. Чем они отличаются?",
+              "en": "Compare the outlines of fabric and solid objects. How do they differ?"
+            },
+            {
+              "ru": "У каждого сосуда найди край и основание. На что он опирается: на основание или на бок?",
+              "en": "Find the rim and base of each vessel. Is it resting on its base or on its side?"
+            }
+          ]
         }
       ],
       "sources": [
@@ -3042,7 +3154,17 @@
           "ru": "В этом же зале найди по подписи «Завтрак с крабом» Хеды. Посмотри на предметы на столе.",
           "en": "In this same room, use the label to find Heda’s Breakfast with a Crab. Look closely at the objects on the table."
         }
-      }
+      },
+      "coaching_steps": [
+        {
+          "ru": "Сравни контуры ткани и твёрдых предметов. Чем они отличаются?",
+          "en": "Compare the outlines of fabric and solid objects. How do they differ?"
+        },
+        {
+          "ru": "У каждого сосуда найди край и основание. На что он опирается: на основание или на бок?",
+          "en": "Find the rim and base of each vessel. Is it resting on its base or on its side?"
+        }
+      ]
     },
     {
       "id": "postcard-museum-return",
@@ -3104,7 +3226,17 @@
               "en": "You chose two matching new shoes. Compare the condition of each foot: are both covered in the same way?",
               "ru": "Ты выбрал два одинаковых новых ботинка. Сравни обе ступни: одинаково ли они обуты?"
             }
-          }
+          },
+          "coaching_steps": [
+            {
+              "ru": "Рассмотри каждую ступню отдельно. Что именно видно по её контуру?",
+              "en": "Look at each foot separately. What can you see from its outline?"
+            },
+            {
+              "ru": "Сравни наблюдение с каждым вариантом. Не торопись выбирать по общему впечатлению.",
+              "en": "Compare what you observed with each option. Take time to check the details."
+            }
+          ]
         }
       ],
       "sources": [
@@ -3130,7 +3262,17 @@
           "ru": "В зале 254 найди по подписи «Возвращение блудного сына» Рембрандта. Посмотри на нижнюю часть картины.",
           "en": "In room 254, use the label to find Rembrandt’s Return of the Prodigal Son. Look at the lower part of the painting."
         }
-      }
+      },
+      "coaching_steps": [
+        {
+          "ru": "Рассмотри каждую ступню отдельно. Что именно видно по её контуру?",
+          "en": "Look at each foot separately. What can you see from its outline?"
+        },
+        {
+          "ru": "Сравни наблюдение с каждым вариантом. Не торопись выбирать по общему впечатлению.",
+          "en": "Compare what you observed with each option. Take time to check the details."
+        }
+      ]
     },
     {
       "id": "postcard-museum-evidence",
@@ -3199,7 +3341,17 @@
               "en": "The bare foot belongs to a different scene. Reopen the notes and compare the two still-life details.",
               "ru": "Босая ступня относится к другой сцене. Открой заметки и сравни две детали натюрморта."
             }
-          }
+          },
+          "coaching_steps": [
+            {
+              "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл.",
+              "en": "For each selected clue, recall which painting you found it in."
+            },
+            {
+              "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине.",
+              "en": "Check both clues separately. They must belong to the same painting."
+            }
+          ]
         }
       ],
       "case_id": "postcard",
@@ -3227,7 +3379,17 @@
           "ru": "Останься в этом зале. Для следующего шага хватит собранных заметок — возвращаться к картинам не нужно.",
           "en": "Stay in this room. Your collected notes are enough for the next step—there is no need to walk back."
         }
-      }
+      },
+      "coaching_steps": [
+        {
+          "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл.",
+          "en": "For each selected clue, recall which painting you found it in."
+        },
+        {
+          "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине.",
+          "en": "Check both clues separately. They must belong to the same painting."
+        }
+      ]
     },
     {
       "id": "postcard-museum-final",
@@ -3293,7 +3455,17 @@
               "en": "You chose the father-and-son scene. Check the footwear note, then compare it with your pair of table clues.",
               "ru": "Ты выбрал встречу отца и сына. Проверь заметку об обуви и сравни её с парой деталей со стола."
             }
-          }
+          },
+          "coaching_steps": [
+            {
+              "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую.",
+              "en": "Take one option and compare it with the first clue. Then check the second clue."
+            },
+            {
+              "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант.",
+              "en": "Does the option account for both clues? If one does not fit, check the next option."
+            }
+          ]
         }
       ],
       "sources": [
@@ -3324,7 +3496,17 @@
           "ru": "Можно остановиться в удобном месте, не мешая проходу. Пора сопоставить улики.",
           "en": "Find a comfortable place without blocking the way. It’s time to put the clues together."
         }
-      }
+      },
+      "coaching_steps": [
+        {
+          "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую.",
+          "en": "Take one option and compare it with the first clue. Then check the second clue."
+        },
+        {
+          "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант.",
+          "en": "Does the option account for both clues? If one does not fit, check the next option."
+        }
+      ]
     },
     {
       "id": "home-changes-glove",

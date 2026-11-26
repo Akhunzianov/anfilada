@@ -399,6 +399,7 @@ class _HallSheet extends ConsumerWidget {
               else
                 Wrap(
                   spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
                   children: [
                     FilledButton(
                       onPressed: () =>
