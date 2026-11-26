@@ -4,6 +4,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('guest transfer preserves confirmed account day rewards', () async {
+    SharedPreferences.setMockInitialValues({
+      'anfilada.adventure.game.guest': jsonEncode({
+        'events': [
+          {
+            'idempotency_key': 'guest-event',
+            'task_id': 'task',
+            'answers': [1]
+          }
+        ],
+        'active_day_rewards': [3, 7]
+      }),
+      'anfilada.adventure.game.alice': jsonEncode({
+        'events': [],
+        'pending': [],
+        'coins': 20,
+        'xp': 100,
+        'active_day_rewards': [3]
+      }),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await transferGuestProgress(prefs, 'alice');
+    final game = jsonDecode(prefs.getString('anfilada.adventure.game.alice')!)
+        as Map<String, Object?>;
+    expect(game['active_day_rewards'], [3]);
+    expect(game['coins'], 20);
+  });
   test('task events keep original keys and balances await server validation',
       () async {
     SharedPreferences.setMockInitialValues({

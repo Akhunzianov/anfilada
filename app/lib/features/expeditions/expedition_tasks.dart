@@ -258,6 +258,7 @@ class _ExpeditionTaskState extends ConsumerState<ExpeditionTask> {
           key: ValueKey(
               'museum-observation-hint-${task['id']}-${answers.length}'),
           id: '${task['id']}-${answers.length}',
+          steps: catalogue.coachingSteps(question, locale),
           wrong: wrong.isNotEmpty,
           feedback: wrong.isEmpty
               ? ''

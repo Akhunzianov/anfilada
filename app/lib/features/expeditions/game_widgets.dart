@@ -71,7 +71,8 @@ class AdventureGamePanel extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         Text(l10n.expChallenges,
             style: Theme.of(context).textTheme.titleMedium),
-        for (final kind in catalogue.goals.keys)
+        for (final kind
+            in catalogue.goals.keys.where((kind) => kind != 'daily'))
           Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
               child: Column(
@@ -193,6 +194,7 @@ class AdventureRewardNotice extends ConsumerWidget {
                 '✓ ${switch (challenge) {
                   'weekly' => l10n.expWeekly,
                   'monthly' => l10n.expMonthly,
+                  'active-days' => l10n.activeMilestonesTitle,
                   _ => l10n.expDaily
                 }} · ${l10n.expChallenges}',
                 style: Theme.of(context).textTheme.bodySmall),

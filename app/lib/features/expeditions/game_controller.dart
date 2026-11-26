@@ -17,10 +17,12 @@ class AdventureGameState {
       this.pending = const [],
       this.xp = 0,
       this.coins = 0,
+      this.activeDayRewards = const {},
       this.syncing = false,
       this.failed = false});
   final List<Map<String, Object?>> events, pending;
   final int xp, coins;
+  final Set<int> activeDayRewards;
   final bool syncing, failed;
 }
 
@@ -58,6 +60,9 @@ class AdventureGameController extends Notifier<AdventureGameState> {
         events: (json['events']! as List<Object?>).cast<Map<String, Object?>>(),
         pending:
             (json['pending']! as List<Object?>).cast<Map<String, Object?>>(),
+        activeDayRewards: (json['active_day_rewards'] as List<Object?>? ?? [])
+            .cast<int>()
+            .toSet(),
         xp: json['xp']! as int,
         coins: json['coins']! as int);
   }
@@ -73,6 +78,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
             jsonEncode({
               'events': next.events,
               'pending': next.pending,
+              'active_day_rewards': next.activeDayRewards.toList(),
               'xp': next.xp,
               'coins': next.coins
             }))) {
@@ -145,6 +151,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
       await persist(
           AdventureGameState(
               events: [...state.events, event],
+              activeDayRewards: state.activeDayRewards,
               pending: [...state.pending, event],
               xp: state.xp,
               coins: state.coins),
@@ -166,6 +173,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
       await persist(
           AdventureGameState(
               events: state.events,
+              activeDayRewards: state.activeDayRewards,
               pending: state.pending,
               xp: state.xp,
               coins: coins,
@@ -185,6 +193,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
     final account = owner, epoch = generation, previous = state;
     state = AdventureGameState(
         events: previous.events,
+        activeDayRewards: previous.activeDayRewards,
         pending: previous.pending,
         xp: previous.xp,
         coins: previous.coins,
@@ -199,9 +208,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
             ];
       for (final batch in batches) {
         if (!valid(account, epoch)) return;
-        final response = batch.isEmpty
-            ? await gameApi.getAdventureState()
-            : await gameApi.syncAdventureEvents(batch);
+        final response = await gameApi.syncAdventureEvents(batch);
         if (!valid(account, epoch)) return;
         await (writes = writes.catchError((Object _) {}).then((_) async {
           if (!valid(account, epoch)) return;
@@ -247,6 +254,10 @@ class AdventureGameController extends Notifier<AdventureGameState> {
           await persist(
               AdventureGameState(
                   events: merged.values.toList(),
+                  activeDayRewards:
+                      (response['active_day_rewards']! as List<Object?>)
+                          .cast<int>()
+                          .toSet(),
                   pending: pending,
                   failed: pending.isNotEmpty || rejected.isNotEmpty,
                   xp: response['xp']! as int,
@@ -260,6 +271,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
       if (valid(account, epoch)) {
         state = AdventureGameState(
             events: state.events,
+            activeDayRewards: state.activeDayRewards,
             pending: state.pending,
             xp: state.xp,
             coins: state.coins,
@@ -274,6 +286,13 @@ class AdventureGameController extends Notifier<AdventureGameState> {
 final adventureStatusProvider = Provider((ref) => AdventureStatus(
     ref.watch(adventureCatalogueProvider),
     ref.watch(adventureGameProvider).events));
+final activityCalendarProvider = Provider((ref) {
+  final game = ref.watch(adventureGameProvider);
+  return ActivityCalendarStatus(
+      events: game.events,
+      pending: game.pending,
+      rewardedDays: game.activeDayRewards);
+});
 final adventureProfileSyncProvider = FutureProvider.autoDispose((ref) async {
   ref.watch(progressOwnerProvider);
   var active = true;

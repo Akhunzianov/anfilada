@@ -98,6 +98,7 @@ Future<void> transferGuestProgress(
               'pending': pending.values.toList(),
               'xp': existing['xp'] ?? 0,
               'coins': existing['coins'] ?? 0,
+              'active_day_rewards': existing['active_day_rewards'] ?? [],
             }))) {
       throw StateError('Adventure transfer failed');
     }

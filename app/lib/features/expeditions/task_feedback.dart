@@ -2,52 +2,72 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers.dart';
 import '../../design/tokens.dart';
+import '../../design/vasily_companion_card.dart';
 import '../../l10n/app_localizations.dart';
 import '../pixel_trial/pixel_art.dart';
 import 'game_controller.dart';
 
 /// Help is optional and never writes a completion or deducts a reward.
-class ProgressiveHint extends StatefulWidget {
+class ProgressiveHint extends ConsumerStatefulWidget {
   const ProgressiveHint(
       {required this.id,
       required this.hint,
       this.wrong = false,
       this.feedback = '',
+      this.steps = const [],
       super.key});
   final String id, hint, feedback;
+  final List<String> steps;
   final bool wrong;
   @override
-  State<ProgressiveHint> createState() => _ProgressiveHintState();
+  ConsumerState<ProgressiveHint> createState() => _ProgressiveHintState();
 }
 
-class _ProgressiveHintState extends State<ProgressiveHint> {
+class _ProgressiveHintState extends ConsumerState<ProgressiveHint> {
   int level = 0;
+  @override
+  void didUpdateWidget(covariant ProgressiveHint oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.id != widget.id) level = 0;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final visible = widget.wrong && level == 0 ? 1 : level;
+    final hints = [widget.hint, ...widget.steps];
+    final maximum = hints.length + 1;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (visible > 0)
         Semantics(
             liveRegion: true,
-            child: Text(visible == 1
-                ? (widget.feedback.isEmpty
-                    ? l10n.feedbackGentleHint
-                    : widget.feedback)
-                : widget.hint)),
+            child: VasilyCompanionCard(
+                key: ValueKey('vasily-coach-${widget.id}'),
+                title: visible > 2 ? l10n.coachVerify : l10n.coachThink,
+                skin: ref.watch(cachedVasilySkinProvider),
+                motion: visible > 1
+                    ? VasilyMotion.inspecting
+                    : VasilyMotion.thinking,
+                message: visible == 1
+                    ? (widget.feedback.isEmpty
+                        ? l10n.feedbackGentleHint
+                        : widget.feedback)
+                    : hints[visible - 2])),
       if (visible >= 2 && widget.wrong && widget.feedback.isNotEmpty)
         Semantics(liveRegion: true, child: Text(widget.feedback)),
-      if (visible < 2)
+      if (visible < maximum)
         Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
                 key: ValueKey('hint-next-${widget.id}'),
                 onPressed: () => setState(() => level = visible + 1),
                 icon: const Icon(Icons.lightbulb_outline),
-                label: Text(visible == 0
-                    ? l10n.feedbackHint
-                    : l10n.feedbackCloserHint))),
-      if (visible >= 2)
+                label: Text(visible > 1
+                    ? l10n.coachNext
+                    : visible == 0
+                        ? l10n.feedbackHint
+                        : l10n.feedbackCloserHint))),
+      if (visible >= maximum)
         Text(l10n.feedbackNoPenalty,
             style: Theme.of(context).textTheme.bodySmall),
     ]);

@@ -78,6 +78,7 @@ class EvidencePuzzle extends StatelessWidget {
       ProgressiveHint(
           key: const ValueKey('evidence-hint'),
           id: '${task['id']}-evidence',
+          steps: catalogue.coachingSteps(question, locale),
           wrong: checkpoint.attempts.isNotEmpty,
           feedback: evidenceFeedback(question, chosen, catalogue, locale, l10n),
           hint: catalogue.text(question['hint'], locale)),
@@ -396,6 +397,7 @@ class _DetailHuntState extends ConsumerState<DetailHuntPuzzle> {
       ProgressiveHint(
           key: ValueKey('hunt-hint-$found'),
           id: '${widget.task['id']}-$found',
+          steps: widget.catalogue.coachingSteps(widget.task, widget.locale),
           wrong: widget.checkpoint.attempts.isNotEmpty,
           hint: widget.catalogue.text(targets[found]['hint'], widget.locale)),
       if (widget.checkpoint.attempts.isNotEmpty)

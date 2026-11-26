@@ -21,6 +21,9 @@ docs/       ADRs, agent guides, demo script
 
 ## Getting started
 
+Vasily coaching, wardrobe fitting and active-day rewards:
+[`docs/vasily-rewards.md`](docs/vasily-rewards.md).
+
 Local account/session security, Redis leaderboard, batch sync and prepared staging:
 [`docs/local-followups.md`](docs/local-followups.md). This continuation is based on PR #14;
 no public deployment is implied.

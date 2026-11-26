@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/providers.dart';
 import '../../../design/tokens.dart';
 import '../../../design/story_widgets.dart';
+import '../../../design/vasily_companion_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/story.dart';
 import '../application/story_progress.dart';
@@ -25,7 +26,17 @@ class LocationChoiceScreen extends ConsumerWidget {
             child: Text(locale == 'ru'
                 ? l10n.profileLanguageEn
                 : l10n.profileLanguageRu)),
-        child: const PlayLocationChoices());
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          VasilyCompanionCard(
+              key: const ValueKey('vasily-opening'),
+              title: l10n.vasilyOpeningTitle,
+              message: l10n.vasilyOpeningMessage,
+              skin: ref.watch(cachedVasilySkinProvider),
+              motion: VasilyMotion.presenting),
+          const SizedBox(height: AppSpacing.lg),
+          const PlayLocationChoices(),
+        ]));
   }
 }
 
@@ -35,10 +46,11 @@ class PlayLocationChoices extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       LayoutBuilder(builder: (context, constraints) {
+        final narrow = compact || constraints.maxWidth < 700;
         final museum =
-            _LocationChoice(location: StoryLocation.museum, compact: compact);
+            _LocationChoice(location: StoryLocation.museum, compact: narrow);
         final home =
-            _LocationChoice(location: StoryLocation.home, compact: compact);
+            _LocationChoice(location: StoryLocation.home, compact: narrow);
         if (compact || constraints.maxWidth < 700) {
           return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

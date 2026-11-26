@@ -17,6 +17,7 @@ import 'account_actions.dart';
 import 'optional_activities.dart';
 import '../expeditions/game_controller.dart';
 import '../expeditions/game_widgets.dart';
+import '../expeditions/activity_calendar.dart';
 import '../missions/mission_providers.dart';
 import '../quests/photo_controller.dart';
 import '../story/application/story_progress.dart';
@@ -69,6 +70,7 @@ class ProfileScreen extends ConsumerWidget {
                             onTap: () => context.go('/room'))),
                     const SizedBox(height: AppSpacing.md),
                     const AdventureGamePanel(useProfile: true),
+                    const ActivityCalendar(),
                     const SizedBox(height: AppSpacing.md),
                     const _AchievementsCard(),
                     const AppCard(child: OptionalActivities()),
@@ -105,6 +107,7 @@ class _ProfileDashboard extends ConsumerWidget {
               onTap: () => context.go('/room'))),
       const SizedBox(height: AppSpacing.md),
       const AdventureGamePanel(useProfile: true),
+      const ActivityCalendar(),
       const SizedBox(height: AppSpacing.md),
       const _AchievementsCard(),
       const SizedBox(height: AppSpacing.md),
