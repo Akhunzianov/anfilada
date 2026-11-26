@@ -21,6 +21,9 @@ docs/       ADRs, agent guides, demo script
 
 ## Getting started
 
+Organizer quest editor, invitations and offline participation:
+[`docs/organizer-quests.md`](docs/organizer-quests.md).
+
 Step-by-step hints, wardrobe saving goals and active-day rewards:
 [`docs/vasily-rewards.md`](docs/vasily-rewards.md).
 

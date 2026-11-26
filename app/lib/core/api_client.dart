@@ -98,6 +98,11 @@ class HttpApiClient implements ApiClient, AdventureGameApi {
         _refreshSession = refreshSession;
 
   final SharedPreferences? preferences;
+  Future<Map<String, Object?>> organizerRequest(String method, String path,
+          [Map<String, Object?>? body]) =>
+      _guard(() async => (await _dio.request<Map<String, Object?>>(path,
+              data: body, options: _options.copyWith(method: method)))
+          .data!);
   Future<Map<String, Object?>> getLeaderboard() => _guard(() async =>
       (await _dio.get<Map<String, Object?>>('/leaderboard', options: _options))
           .data!);
