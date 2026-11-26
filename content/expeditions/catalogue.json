@@ -150,7 +150,7 @@
       },
       {
         "slug": "vasily.top_hat",
-        "price": 20,
+        "price": 60,
         "name": {
           "ru": "Цилиндр",
           "en": "Top hat"
@@ -159,7 +159,7 @@
       },
       {
         "slug": "vasily.crown",
-        "price": 40,
+        "price": 200,
         "name": {
           "ru": "Корона",
           "en": "Crown"
@@ -168,7 +168,7 @@
       },
       {
         "slug": "vasily.scarf",
-        "price": 15,
+        "price": 30,
         "name": {
           "ru": "Шарф исследователя",
           "en": "Explorer scarf"
@@ -177,7 +177,7 @@
       },
       {
         "slug": "vasily.beret",
-        "price": 25,
+        "price": 90,
         "name": {
           "ru": "Берет художника",
           "en": "Artist beret"
@@ -186,7 +186,7 @@
       },
       {
         "slug": "vasily.detective",
-        "price": 35,
+        "price": 140,
         "name": {
           "ru": "Кепка детектива",
           "en": "Detective cap"
@@ -195,7 +195,7 @@
       },
       {
         "slug": "vasily.astronaut",
-        "price": 60,
+        "price": 280,
         "name": {
           "ru": "Шлем космокота",
           "en": "Space-cat helmet"
@@ -204,7 +204,7 @@
       },
       {
         "slug": "vasily.royal",
-        "price": 80,
+        "price": 360,
         "name": {
           "ru": "Королевская мантия",
           "en": "Royal cloak"

@@ -154,11 +154,7 @@ class StubApiClient implements ApiClient, AdventureGameApi {
   /// Empty until the user introduces themselves: the stub stands for a fresh install.
   String _displayName = '';
 
-  // Mirrors backend/src/anfilada/services/shop.py.
   Map<String, int> get _catalogue => {
-        'vasily.bow': 10,
-        'vasily.top_hat': 20,
-        'vasily.crown': 40,
         for (final item
             in AdventureCatalogue(_content.expeditionDocument).items)
           item['slug']! as String: item['price']! as int,

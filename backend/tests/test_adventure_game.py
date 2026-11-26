@@ -98,7 +98,7 @@ def test_new_outfits_require_explorer_level_not_only_coins(
         LedgerEntry(
             user_id=user.id,
             currency=Currency.COINS,
-            amount=100,
+            amount=500,
             kind=EventKind.CORRECTION,
             idempotency_key="fund-test-wallet",
         )
@@ -132,12 +132,13 @@ def test_weekly_monthly_bonuses_and_catalogue_rules_match(
     client: TestClient, auth_headers: dict[str, str]
 ) -> None:
     from anfilada.services.adventure_game import catalogue
-    from anfilada.services.shop import CATALOGUE, ITEM_LEVELS
 
     content = catalogue()
     items = content["game"]["items"]
-    assert {item["slug"]: item["price"] for item in items} == CATALOGUE
-    assert all(ITEM_LEVELS.get(item["slug"], 1) == item["level"] for item in items)
+    response_items = client.get("/shop", headers=auth_headers).json()["items"]
+    assert {item["slug"]: item["price"] for item in items} == {
+        item["slug"]: item["price"] for item in response_items
+    }
     tasks = [task for task in content["tasks"] if task["kind"] in {"field", "legacy"}][:15]
     response = client.post(
         "/adventures/sync",

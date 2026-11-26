@@ -16,7 +16,7 @@ def test_concurrent_purchases_cannot_spend_the_same_coins(engine: Engine) -> Non
         setup.add(user)
         setup.flush()
         user_id = user.id
-        for index in range(2):
+        for index in range(3):
             ledger.award(
                 setup,
                 user_id=user_id,
@@ -53,5 +53,5 @@ def test_concurrent_purchases_cannot_spend_the_same_coins(engine: Engine) -> Non
             first.commit()
         assert future.result(timeout=5) == "insufficient"
     with Session(engine) as verified:
-        assert ledger.balances(verified, user_id)[Currency.COINS] == 10
+        assert ledger.balances(verified, user_id)[Currency.COINS] == 20
         assert shop.owned_items(verified, user_id) == {"vasily.bow"}
