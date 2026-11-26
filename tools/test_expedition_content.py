@@ -5,13 +5,40 @@ from validate_content import CONTENT, Report, check_expeditions
 
 
 def catalogue():
-    return json.loads((CONTENT / "expeditions/catalogue.json").read_text())
+    return json.loads((CONTENT / "expeditions/catalogue.json").read_text(encoding="utf-8"))
 
 
 def test_expedition_catalogue_is_bilingual_sourced_and_referenced():
     report = Report()
     check_expeditions(catalogue(), "expeditions", report)
     assert not report.errors
+
+
+def test_reference_case_has_reasoning_steps_and_distinct_wrong_answer_feedback():
+    content = catalogue()
+    ids = content['cases'][0]['tasks']['museum']
+    for task in content['tasks']:
+        if task['id'] not in ids:
+            continue
+        for question in task['questions']:
+            assert len(question['coaching_steps']) == 2
+            for step in question['coaching_steps']:
+                assert set(step) == {'ru', 'en'}
+            correct = set(question.get('answers', [question.get('answer')]))
+            wrong = {str(index) for index in range(len(question['options'])) if index not in correct}
+            assert set(question['response_hints']) == wrong
+            assert len({value['en'] for value in question['response_hints'].values()}) == len(wrong)
+
+
+def test_invalid_coaching_and_duplicate_day_milestones_are_rejected():
+    content = deepcopy(catalogue())
+    task = next(task for task in content['tasks'] if 'coaching_steps' in task)
+    task['coaching_steps'] = [{'ru': 'Подсказка'}]
+    content['game']['active_day_milestones'] = [
+        {'days': 3, 'xp': 30, 'coins': 8}, {'days': 3, 'xp': 70, 'coins': -1}]
+    report = Report()
+    check_expeditions(content, 'expeditions', report)
+    assert len(report.errors) == 3
 
 
 def test_museum_tasks_cannot_show_paintings_or_point_to_unknown_rooms():

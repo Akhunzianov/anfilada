@@ -2276,6 +2276,18 @@
    }
   ],
   "game": {
+   "active_day_milestones": [
+    {
+     "coins": 8,
+     "days": 3,
+     "xp": 30
+    },
+    {
+     "coins": 20,
+     "days": 7,
+     "xp": 70
+    }
+   ],
    "goals": {
     "daily": 1,
     "monthly": 15,
@@ -4737,6 +4749,16 @@
     "case_id": "postcard",
     "challenge_code": "db87faf0a4",
     "clue_id": "portrait",
+    "coaching_steps": [
+     {
+      "en": "Start at the shoulder and follow the arm. Which objects are beside the hand?",
+      "ru": "Начни с плеча и проследи контур руки. Какие предметы находятся рядом с кистью?"
+     },
+     {
+      "en": "Compare each option with the area you found. Keep the option that matches your observation.",
+      "ru": "Сравни каждый вариант с тем местом, которое нашёл. Оставь вариант, совпадающий с наблюдением."
+     }
+    ],
     "discovery": {
      "en": "The portrait’s sitter holds a glove. This is not the breakfast table.",
      "ru": "На портрете человек держит перчатку. Это не стол с завтраком."
@@ -4819,6 +4841,16 @@
     "case_id": "postcard",
     "challenge_code": "e244a0dd6a",
     "clue_id": "table",
+    "coaching_steps": [
+     {
+      "en": "Compare the outlines of fabric and solid objects. How do they differ?",
+      "ru": "Сравни контуры ткани и твёрдых предметов. Чем они отличаются?"
+     },
+     {
+      "en": "Find the rim and base of each vessel. Is it resting on its base or on its side?",
+      "ru": "У каждого сосуда найди край и основание. На что он опирается: на основание или на бок?"
+     }
+    ],
     "discovery": {
      "en": "Heda’s table has a toppled cup beside a peeled lemon. There are no people in this painting.",
      "ru": "На столе Хеды лежит кубок, рядом — очищенный лимон. Людей на этой картине нет."
@@ -4901,6 +4933,16 @@
     "case_id": "postcard",
     "challenge_code": "766fc64c67",
     "clue_id": "return",
+    "coaching_steps": [
+     {
+      "en": "Look at each foot separately. What can you see from its outline?",
+      "ru": "Рассмотри каждую ступню отдельно. Что именно видно по её контуру?"
+     },
+     {
+      "en": "Compare what you observed with each option. Take time to check the details.",
+      "ru": "Сравни наблюдение с каждым вариантом. Не торопись выбирать по общему впечатлению."
+     }
+    ],
     "discovery": {
      "en": "Rembrandt’s scene has a bare foot and worn footwear. It is a meeting of father and son, not a breakfast.",
      "ru": "В сцене Рембрандта видны босая ступня и изношенная обувь. Это встреча отца и сына, а не завтрак."
@@ -4982,6 +5024,16 @@
     },
     "case_id": "postcard",
     "clue_id": "evidence",
+    "coaching_steps": [
+     {
+      "en": "For each selected clue, recall which painting you found it in.",
+      "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл."
+     },
+     {
+      "en": "Check both clues separately. They must belong to the same painting.",
+      "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине."
+     }
+    ],
     "discovery": {
      "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
      "ru": "Опрокинутый кубок и кожура лимона относятся к одной картине. Перчатка и босая ступня — к другим."
@@ -4995,6 +5047,16 @@
       "answers": [
        0,
        2
+      ],
+      "coaching_steps": [
+       {
+        "en": "For each selected clue, recall which painting you found it in.",
+        "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл."
+       },
+       {
+        "en": "Check both clues separately. They must belong to the same painting.",
+        "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине."
+       }
       ],
       "explanation": {
        "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
@@ -5064,6 +5126,16 @@
      "ru": "Все четыре улики собраны. Какая открытка подходит к нашей выдуманной истории: «Кто-то будто только что встал из-за стола»?"
     },
     "case_id": "postcard",
+    "coaching_steps": [
+     {
+      "en": "Take one option and compare it with the first clue. Then check the second clue.",
+      "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую."
+     },
+     {
+      "en": "Does the option account for both clues? If one does not fit, check the next option.",
+      "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант."
+     }
+    ],
     "discovery": {
      "en": "The caption belongs to Heda’s Breakfast with a Crab. We observed a cup and a lemon, then imagined someone recently sitting at the table. The details are real; that little story is ours.",
      "ru": "Подпись нашлась: «Завтрак с крабом» Хеды. Мы увидели кубок и лимон, а затем придумали, что за столом недавно кто-то сидел. Детали настоящие; эта маленькая история — наша с тобой."
@@ -5075,6 +5147,16 @@
     "questions": [
      {
       "answer": 2,
+      "coaching_steps": [
+       {
+        "en": "Take one option and compare it with the first clue. Then check the second clue.",
+        "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую."
+       },
+       {
+        "en": "Does the option account for both clues? If one does not fit, check the next option.",
+        "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант."
+       }
+      ],
       "explanation": {
        "en": "Both details match Breakfast with a Crab: the toppled cup and peeled lemon. The glove belongs to Hals’s portrait, and the foot to Rembrandt’s scene. That is why Heda’s caption fits the collected clues.",
        "ru": "В «Завтраке с крабом» совпали обе детали: опрокинутый кубок и очищенный лимон. В портрете Халса мы нашли перчатку, у Рембрандта — ступню. Поэтому подпись Хеды подходит к собранным уликам."
@@ -5158,6 +5240,16 @@
     },
     "case_id": "postcard",
     "clue_id": "portrait",
+    "coaching_steps": [
+     {
+      "en": "Start at the shoulder and follow the arm. Which objects are beside the hand?",
+      "ru": "Начни с плеча и проследи контур руки. Какие предметы находятся рядом с кистью?"
+     },
+     {
+      "en": "Compare each option with the area you found. Keep the option that matches your observation.",
+      "ru": "Сравни каждый вариант с тем местом, которое нашёл. Оставь вариант, совпадающий с наблюдением."
+     }
+    ],
     "discovery": {
      "en": "The portrait’s sitter holds a glove. This is not the breakfast table.",
      "ru": "На портрете человек держит перчатку. Это не стол с завтраком."
@@ -5169,6 +5261,16 @@
     "questions": [
      {
       "answer": 1,
+      "coaching_steps": [
+       {
+        "en": "Start at the shoulder and follow the arm. Which objects are beside the hand?",
+        "ru": "Начни с плеча и проследи контур руки. Какие предметы находятся рядом с кистью?"
+       },
+       {
+        "en": "Compare each option with the area you found. Keep the option that matches your observation.",
+        "ru": "Сравни каждый вариант с тем местом, которое нашёл. Оставь вариант, совпадающий с наблюдением."
+       }
+      ],
       "explanation": {
        "en": "The glove is by the hand in the lower part of the portrait. The title helped us find the work; looking at it confirmed the detail’s position.",
        "ru": "Перчатка находится у руки в нижней части портрета. Название помогло найти картину, а расположение детали мы проверили глазами."
@@ -5246,6 +5348,16 @@
     },
     "case_id": "postcard",
     "clue_id": "table",
+    "coaching_steps": [
+     {
+      "en": "Compare the outlines of fabric and solid objects. How do they differ?",
+      "ru": "Сравни контуры ткани и твёрдых предметов. Чем они отличаются?"
+     },
+     {
+      "en": "Find the rim and base of each vessel. Is it resting on its base or on its side?",
+      "ru": "У каждого сосуда найди край и основание. На что он опирается: на основание или на бок?"
+     }
+    ],
     "discovery": {
      "en": "Heda’s table has a toppled cup beside a peeled lemon. There are no people in this painting.",
      "ru": "На столе Хеды лежит кубок, рядом — очищенный лимон. Людей на этой картине нет."
@@ -5257,6 +5369,16 @@
     "questions": [
      {
       "answer": 2,
+      "coaching_steps": [
+       {
+        "en": "Compare the outlines of fabric and solid objects. How do they differ?",
+        "ru": "Сравни контуры ткани и твёрдых предметов. Чем они отличаются?"
+       },
+       {
+        "en": "Find the rim and base of each vessel. Is it resting on its base or on its side?",
+        "ru": "У каждого сосуда найди край и основание. На что он опирается: на основание или на бок?"
+       }
+      ],
       "explanation": {
        "en": "The metal cup has toppled over. Still objects can suggest what has happened at the table.",
        "ru": "Металлический кубок опрокинут. Даже неподвижные предметы помогают представить, что происходило за столом."
@@ -5338,6 +5460,16 @@
     },
     "case_id": "postcard",
     "clue_id": "return",
+    "coaching_steps": [
+     {
+      "en": "Look at each foot separately. What can you see from its outline?",
+      "ru": "Рассмотри каждую ступню отдельно. Что именно видно по её контуру?"
+     },
+     {
+      "en": "Compare what you observed with each option. Take time to check the details.",
+      "ru": "Сравни наблюдение с каждым вариантом. Не торопись выбирать по общему впечатлению."
+     }
+    ],
     "discovery": {
      "en": "Rembrandt’s scene has a bare foot and worn footwear. It is a meeting of father and son, not a breakfast.",
      "ru": "В сцене Рембрандта видны босая ступня и изношенная обувь. Это встреча отца и сына, а не завтрак."
@@ -5349,6 +5481,16 @@
     "questions": [
      {
       "answer": 2,
+      "coaching_steps": [
+       {
+        "en": "Look at each foot separately. What can you see from its outline?",
+        "ru": "Рассмотри каждую ступню отдельно. Что именно видно по её контуру?"
+       },
+       {
+        "en": "Compare what you observed with each option. Take time to check the details.",
+        "ru": "Сравни наблюдение с каждым вариантом. Не торопись выбирать по общему впечатлению."
+       }
+      ],
       "explanation": {
        "en": "The bare foot and worn footwear are details you can notice by looking from the bottom of the painting upwards.",
        "ru": "Босая ступня и изношенная обувь — детали, которые можно заметить, рассматривая картину снизу вверх."
@@ -5426,6 +5568,16 @@
     },
     "case_id": "postcard",
     "clue_id": "evidence",
+    "coaching_steps": [
+     {
+      "en": "For each selected clue, recall which painting you found it in.",
+      "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл."
+     },
+     {
+      "en": "Check both clues separately. They must belong to the same painting.",
+      "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине."
+     }
+    ],
     "discovery": {
      "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
      "ru": "Опрокинутый кубок и кожура лимона относятся к одной картине. Перчатка и босая ступня — к другим."
@@ -5439,6 +5591,16 @@
       "answers": [
        0,
        2
+      ],
+      "coaching_steps": [
+       {
+        "en": "For each selected clue, recall which painting you found it in.",
+        "ru": "Для каждой выбранной улики вспомни, в какой картине ты её нашёл."
+       },
+       {
+        "en": "Check both clues separately. They must belong to the same painting.",
+        "ru": "Проверь две улики по отдельности. Обе должны относиться к одной картине."
+       }
       ],
       "explanation": {
        "en": "The toppled cup and lemon peel belong to one painting. The glove and bare foot belong to the other two.",
@@ -5522,6 +5684,16 @@
      "ru": "Все четыре улики собраны. Какая открытка подходит к нашей выдуманной истории: «Кто-то будто только что встал из-за стола»?"
     },
     "case_id": "postcard",
+    "coaching_steps": [
+     {
+      "en": "Take one option and compare it with the first clue. Then check the second clue.",
+      "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую."
+     },
+     {
+      "en": "Does the option account for both clues? If one does not fit, check the next option.",
+      "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант."
+     }
+    ],
     "discovery": {
      "en": "The caption belongs to Heda’s Breakfast with a Crab. We observed a cup and a lemon, then imagined someone recently sitting at the table. The details are real; that little story is ours.",
      "ru": "Подпись нашлась: «Завтрак с крабом» Хеды. Мы увидели кубок и лимон, а затем придумали, что за столом недавно кто-то сидел. Детали настоящие; эта маленькая история — наша с тобой."
@@ -5533,6 +5705,16 @@
     "questions": [
      {
       "answer": 2,
+      "coaching_steps": [
+       {
+        "en": "Take one option and compare it with the first clue. Then check the second clue.",
+        "ru": "Возьми один вариант и сравни его с первой уликой. Затем проверь вторую."
+       },
+       {
+        "en": "Does the option account for both clues? If one does not fit, check the next option.",
+        "ru": "Подходит ли вариант сразу к обеим уликам? Если одна не совпадает, проверь следующий вариант."
+       }
+      ],
       "explanation": {
        "en": "Both details match Breakfast with a Crab: the toppled cup and peeled lemon. The glove belongs to Hals’s portrait, and the foot to Rembrandt’s scene. That is why Heda’s caption fits the collected clues.",
        "ru": "В «Завтраке с крабом» совпали обе детали: опрокинутый кубок и очищенный лимон. В портрете Халса мы нашли перчатку, у Рембрандта — ступню. Поэтому подпись Хеды подходит к собранным уликам."
