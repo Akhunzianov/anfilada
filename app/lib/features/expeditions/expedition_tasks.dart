@@ -421,7 +421,7 @@ class _ExpeditionTaskState extends ConsumerState<ExpeditionTask> {
       Text(targets[goal],
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         for (var index = 0; index < 3; index++)
           FilterChip(
               key: ValueKey('paint-$index'),

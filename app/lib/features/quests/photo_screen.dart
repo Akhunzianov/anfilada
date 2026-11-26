@@ -168,6 +168,7 @@ class _PhotoQuestScreenState extends ConsumerState<PhotoQuestScreen> {
                     Text(l10n.activityPhotoHint),
                     Wrap(
                       spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.sm,
                       children: [
                         FilledButton.icon(
                           onPressed: busy ? null : () => pick(true),

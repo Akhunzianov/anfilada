@@ -93,7 +93,7 @@ class _ArtworkCard extends ConsumerWidget {
           '${palette.title} · ${MaterialLocalizations.of(context).formatMediumDate(artwork.updated)}',
           style: Theme.of(context).textTheme.bodySmall),
       const SizedBox(height: AppSpacing.sm),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         TextButton.icon(
             icon: const Icon(Icons.edit_outlined),
             label: Text(l10n.activityStudioRemix),

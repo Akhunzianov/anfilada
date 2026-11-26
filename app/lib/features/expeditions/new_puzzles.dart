@@ -403,24 +403,28 @@ class _DetailHuntState extends ConsumerState<DetailHuntPuzzle> {
       if (widget.checkpoint.attempts.isNotEmpty)
         const SizedBox(key: ValueKey('hunt-hint')),
       ExpansionTile(title: Text(l10n.expPrecisionControls), children: [
-        Wrap(alignment: WrapAlignment.center, children: [
-          IconButton(
-              tooltip: l10n.territoryLookLeft,
-              onPressed: () => move(-.025, 0),
-              icon: const Icon(Icons.chevron_left)),
-          IconButton(
-              tooltip: l10n.territoryLookUp,
-              onPressed: () => move(0, -.025),
-              icon: const Icon(Icons.keyboard_arrow_up)),
-          IconButton(
-              tooltip: l10n.territoryLookDown,
-              onPressed: () => move(0, .025),
-              icon: const Icon(Icons.keyboard_arrow_down)),
-          IconButton(
-              tooltip: l10n.territoryLookRight,
-              onPressed: () => move(.025, 0),
-              icon: const Icon(Icons.chevron_right)),
-        ]),
+        Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            alignment: WrapAlignment.center,
+            children: [
+              IconButton(
+                  tooltip: l10n.territoryLookLeft,
+                  onPressed: () => move(-.025, 0),
+                  icon: const Icon(Icons.chevron_left)),
+              IconButton(
+                  tooltip: l10n.territoryLookUp,
+                  onPressed: () => move(0, -.025),
+                  icon: const Icon(Icons.keyboard_arrow_up)),
+              IconButton(
+                  tooltip: l10n.territoryLookDown,
+                  onPressed: () => move(0, .025),
+                  icon: const Icon(Icons.keyboard_arrow_down)),
+              IconButton(
+                  tooltip: l10n.territoryLookRight,
+                  onPressed: () => move(.025, 0),
+                  icon: const Icon(Icons.chevron_right)),
+            ]),
         FilledButton(
             onPressed: () => hit(cursor), child: Text(l10n.expMarkDetail)),
       ]),

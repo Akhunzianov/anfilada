@@ -6,6 +6,7 @@ import '../../core/guest_transfer.dart';
 import '../../core/providers.dart';
 import '../../core/progress_sync.dart';
 import '../../design/widgets.dart';
+import '../../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../story/application/story_progress.dart';
 import '../expeditions/game_controller.dart';
@@ -28,7 +29,7 @@ class AccountActions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    return Column(children: [
+    return Column(spacing: AppSpacing.sm, children: [
       OutlinedButton.icon(
           onPressed: () => run(context, ref.read(signOutProvider)),
           icon: const Icon(Icons.logout),

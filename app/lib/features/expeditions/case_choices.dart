@@ -72,6 +72,7 @@ Future<String?> showCaseLeadChoice(BuildContext context,
                         key: const ValueKey('case-lead-objects'),
                         onPressed: () => Navigator.pop(context, 'objects'),
                         child: Text(l10n.caseLeadObjects)),
+                    const SizedBox(height: AppSpacing.sm),
                     TextButton(
                         key: const ValueKey('vasily-intro-close'),
                         onPressed: () => Navigator.pop(context),

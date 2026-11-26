@@ -159,50 +159,64 @@ class _AdventureMapState extends ConsumerState<AdventureSelectionScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (widget.location == StoryLocation.home)
-                          OutlinedButton.icon(
-                              key: const ValueKey('home-quick'),
-                              onPressed: () {
-                                final tasks = ref
-                                    .read(adventureCatalogueProvider)
-                                    .tasks
-                                    .where(shareableTask)
-                                    .toList();
-                                if (tasks.isEmpty) return;
-                                final task =
-                                    tasks[DateTime.now().day % tasks.length];
-                                context.go('/quick/${task['challenge_code']}');
-                              },
-                              icon: const Icon(Icons.timer_outlined),
-                              label: Text(l10n.quickTitle)),
+                          Padding(
+                              padding:
+                                  const EdgeInsets.only(bottom: AppSpacing.sm),
+                              child: OutlinedButton.icon(
+                                  key: const ValueKey('home-quick'),
+                                  onPressed: () {
+                                    final tasks = ref
+                                        .read(adventureCatalogueProvider)
+                                        .tasks
+                                        .where(shareableTask)
+                                        .toList();
+                                    if (tasks.isEmpty) return;
+                                    final task = tasks[
+                                        DateTime.now().day % tasks.length];
+                                    context
+                                        .go('/quick/${task['challenge_code']}');
+                                  },
+                                  icon: const Icon(Icons.timer_outlined),
+                                  label: Text(l10n.quickTitle))),
                         if (widget.location == StoryLocation.museum &&
                             ref.watch(museumDetourProvider) != null)
-                          OutlinedButton(
-                              key: const ValueKey('resume-museum-visit'),
-                              onPressed: () async {
-                                await ref
-                                    .read(selectMuseumDetourProvider)(null);
-                              },
-                              child: Text(l10n.visitResume)),
+                          Padding(
+                              padding:
+                                  const EdgeInsets.only(bottom: AppSpacing.sm),
+                              child: OutlinedButton(
+                                  key: const ValueKey('resume-museum-visit'),
+                                  onPressed: () async {
+                                    await ref
+                                        .read(selectMuseumDetourProvider)(null);
+                                  },
+                                  child: Text(l10n.visitResume))),
                         if (widget.location == StoryLocation.museum &&
                             ref.watch(museumCaseProvider) != null &&
                             ref.watch(museumDetourProvider) == null)
-                          TextButton(
-                              key: const ValueKey('museum-change-adventure'),
-                              onPressed: () => context.go('/museum-plan'),
-                              child: Text(l10n.expReplan)),
+                          Padding(
+                              padding:
+                                  const EdgeInsets.only(bottom: AppSpacing.sm),
+                              child: TextButton(
+                                  key:
+                                      const ValueKey('museum-change-adventure'),
+                                  onPressed: () => context.go('/museum-plan'),
+                                  child: Text(l10n.expReplan))),
                         if (widget.location == StoryLocation.home &&
                             ref.watch(visitMemoryProvider) != null)
-                          OutlinedButton(
-                              key: const ValueKey('home-epilogue'),
-                              onPressed: () =>
-                                  ref.read(selectHomeEpilogueProvider)(
-                                      ref.read(homeEpilogueProvider) == null
-                                          ? ref.read(visitMemoryProvider)
-                                          : null),
-                              child: Text(
-                                  ref.watch(homeEpilogueProvider) == null
-                                      ? l10n.epilogueOpen
-                                      : l10n.expReturnPrevious)),
+                          Padding(
+                              padding:
+                                  const EdgeInsets.only(bottom: AppSpacing.sm),
+                              child: OutlinedButton(
+                                  key: const ValueKey('home-epilogue'),
+                                  onPressed: () =>
+                                      ref.read(selectHomeEpilogueProvider)(
+                                          ref.read(homeEpilogueProvider) == null
+                                              ? ref.read(visitMemoryProvider)
+                                              : null),
+                                  child: Text(
+                                      ref.watch(homeEpilogueProvider) == null
+                                          ? l10n.epilogueOpen
+                                          : l10n.expReturnPrevious))),
                         const AdventureGamePanel(compact: true),
                         if (story.caseId != null)
                           CaseBoard(
@@ -220,60 +234,73 @@ class _AdventureMapState extends ConsumerState<AdventureSelectionScreen> {
                               title: Text(l10n.expChallenges),
                               children: const [AdventureGamePanel()]),
                           if (widget.location == StoryLocation.home)
-                            OutlinedButton(
-                              key: const ValueKey('home-daily'),
-                              onPressed: () async {
-                                final wasEpilogue =
-                                    ref.read(homeEpilogueProvider) != null;
-                                await ref
-                                    .read(selectHomeEpilogueProvider)(null);
-                                final wasBonus =
-                                    ref.read(homeBonusRunProvider) ||
-                                        ref.read(homeChangesRunProvider) ||
-                                        wasEpilogue;
-                                if (!await ref
-                                    .read(selectHomeChangesProvider)(false)) {
-                                  return;
-                                }
-                                if (!await ref
-                                    .read(selectHomeBonusProvider)(false)) {
-                                  return;
-                                }
-                                await ref.read(selectHomeDailyProvider)(
-                                    wasBonus ||
-                                        ref.read(homeDailyRunProvider).isEmpty);
-                              },
-                              child: Text(
-                                  ref.watch(homeDailyRunProvider).isEmpty ||
+                            Padding(
+                                padding: const EdgeInsets.only(
+                                    bottom: AppSpacing.sm),
+                                child: OutlinedButton(
+                                  key: const ValueKey('home-daily'),
+                                  onPressed: () async {
+                                    final wasEpilogue =
+                                        ref.read(homeEpilogueProvider) != null;
+                                    await ref
+                                        .read(selectHomeEpilogueProvider)(null);
+                                    final wasBonus =
+                                        ref.read(homeBonusRunProvider) ||
+                                            ref.read(homeChangesRunProvider) ||
+                                            wasEpilogue;
+                                    if (!await ref.read(
+                                        selectHomeChangesProvider)(false)) {
+                                      return;
+                                    }
+                                    if (!await ref
+                                        .read(selectHomeBonusProvider)(false)) {
+                                      return;
+                                    }
+                                    await ref.read(selectHomeDailyProvider)(
+                                        wasBonus ||
+                                            ref
+                                                .read(homeDailyRunProvider)
+                                                .isEmpty);
+                                  },
+                                  child: Text(ref
+                                              .watch(homeDailyRunProvider)
+                                              .isEmpty ||
                                           ref.watch(homeBonusRunProvider) ||
                                           (ref.watch(homeChangesRunProvider) ||
                                               ref.watch(homeEpilogueProvider) !=
                                                   null)
                                       ? l10n.expPlayDaily
                                       : l10n.expMainAdventure),
-                            ),
+                                )),
                           if (widget.location == StoryLocation.home)
-                            FilledButton(
-                                key: const ValueKey('home-new-cases'),
-                                onPressed: () async {
-                                  final current = ref
-                                          .read(homeBonusRunProvider) &&
-                                      !ref.read(homeChangesRunProvider) &&
-                                      ref.read(homeEpilogueProvider) == null;
-                                  await ref
-                                      .read(selectHomeEpilogueProvider)(null);
-                                  if (!await ref
-                                      .read(selectHomeChangesProvider)(false)) {
-                                    return;
-                                  }
-                                  await ref
-                                      .read(selectHomeBonusProvider)(!current);
-                                },
-                                child: Text(ref.watch(homeBonusRunProvider) &&
-                                        !ref.watch(homeChangesRunProvider) &&
-                                        ref.watch(homeEpilogueProvider) == null
-                                    ? l10n.expReturnPrevious
-                                    : l10n.expNewCases)),
+                            Padding(
+                                padding: const EdgeInsets.only(
+                                    bottom: AppSpacing.sm),
+                                child: FilledButton(
+                                    key: const ValueKey('home-new-cases'),
+                                    onPressed: () async {
+                                      final current = ref
+                                              .read(homeBonusRunProvider) &&
+                                          !ref.read(homeChangesRunProvider) &&
+                                          ref.read(homeEpilogueProvider) ==
+                                              null;
+                                      await ref.read(
+                                          selectHomeEpilogueProvider)(null);
+                                      if (!await ref.read(
+                                          selectHomeChangesProvider)(false)) {
+                                        return;
+                                      }
+                                      await ref.read(selectHomeBonusProvider)(
+                                          !current);
+                                    },
+                                    child: Text(ref
+                                                .watch(homeBonusRunProvider) &&
+                                            !ref.watch(
+                                                homeChangesRunProvider) &&
+                                            ref.watch(homeEpilogueProvider) ==
+                                                null
+                                        ? l10n.expReturnPrevious
+                                        : l10n.expNewCases))),
                         ],
                         if (widget.location == StoryLocation.home)
                           TextButton(

@@ -529,7 +529,7 @@ class _StorySketchState extends State<StorySketch> {
                                   if (_stroke.isNotEmpty) _stroke
                                 ]))));
                   })))),
-      Wrap(spacing: AppSpacing.sm, children: [
+      Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: [
         TextButton.icon(
             onPressed: widget.busy || lines.length >= 80
                 ? null
