@@ -174,6 +174,7 @@ void main() {
             supportedLocales: AppL10n.supportedLocales,
             home: OrganizedPlayer(code: 'code'))));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Next task'), 180);
     await tester.ensureVisible(find.text('Next task'));
     await tester.pumpAndSettle();
     expect(find.text('Next task').hitTestable(), findsOneWidget);

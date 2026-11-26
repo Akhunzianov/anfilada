@@ -98,3 +98,16 @@ No dependency, infrastructure service or existing task content was added or chan
 
 1. Backend schema/migration, service, API, authorization and regression tests.
 2. Flutter editor/player, persistence, translations, UI tests and walkthrough.
+
+## Button spacing follow-up
+
+At the user's request, `app/lib/features/organizer/organizer_screen.dart` now uses
+the existing spacing tokens: 8px between neighboring actions and 16px before the
+editor action group and task continuation. The invitation form and organizer
+actions also have separate spacing. No shared theme or backend behavior changed.
+
+The six organizer tests passed again and the analyzer stayed clean. The offline
+resume test now scrolls until the lazily built Next button is present before
+checking that it can be tapped; persistence assertions remain unchanged. Refreshed
+cabinet/editor phone screenshots were inspected. No new test was added for this
+layout-only change; backend checks were not repeated.

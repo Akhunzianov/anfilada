@@ -64,9 +64,11 @@ class _OrganizerScreenState extends ConsumerState<OrganizerScreen> {
         appBar: AppBar(title: Text(l.orgTitle)),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
           Text(l.orgIntro),
+          const SizedBox(height: AppSpacing.md),
           TextField(
               controller: code,
               decoration: InputDecoration(labelText: l.orgCode)),
+          const SizedBox(height: AppSpacing.sm),
           FilledButton(
               onPressed: busy
                   ? null
@@ -97,7 +99,9 @@ class _OrganizerScreenState extends ConsumerState<OrganizerScreen> {
                               message = accepted ? l.orgSynced : l.orgFailed;
                               ref.invalidate(profileProvider);
                             }))),
-          const Divider(),
+          const Padding(
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Divider()),
           OutlinedButton(
               onPressed: busy
                   ? null
@@ -108,6 +112,7 @@ class _OrganizerScreenState extends ConsumerState<OrganizerScreen> {
                             .cast<Map<String, Object?>>();
                       }),
               child: Text(l.orgMyQuests)),
+          const SizedBox(height: AppSpacing.sm),
           OutlinedButton(
               onPressed: busy
                   ? null
@@ -324,14 +329,17 @@ class _QuestEditorState extends ConsumerState<QuestEditor> {
               onChanged: busy || tasks.length >= 12
                   ? null
                   : (id) => setState(() => tasks.add(id!))),
+          const SizedBox(height: AppSpacing.md),
           for (final (kind, label) in [
             ('preview', l.orgPreview),
             ('save', l.orgSave),
             ('publish', l.orgPublish)
           ])
-            FilledButton(
-                onPressed: busy ? null : () => execute(kind),
-                child: Text(label)),
+            Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: FilledButton(
+                    onPressed: busy ? null : () => execute(kind),
+                    child: Text(label))),
           if (saved != null)
             OutlinedButton(
                 onPressed: busy
@@ -496,6 +504,7 @@ class _OrganizedRunState extends ConsumerState<OrganizedRun> {
                         save: save))),
             if (checkpoint.solved)
               Text(catalogue.text(task['discovery'], locale)),
+            if (checkpoint.solved) const SizedBox(height: AppSpacing.md),
             if (checkpoint.solved)
               FilledButton(
                   onPressed: busy ? null : advance, child: Text(l.orgNext)),
