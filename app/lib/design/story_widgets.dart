@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import 'tokens.dart';
+import 'pixel_atmosphere.dart';
 import 'theme_switch.dart';
 import '../features/pixel_trial/pixel_art.dart';
 
@@ -41,51 +42,57 @@ class StoryFrame extends StatelessWidget {
       this.trailing,
       this.backgroundColor,
       this.bottom,
+      this.scrollKey,
       super.key});
   final Widget child;
   final Color? backgroundColor;
   final Widget? leading, trailing, bottom;
+  final Key? scrollKey;
   @override
   Widget build(BuildContext context) => Scaffold(
       backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.surface,
       bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
         if (bottom != null) bottom!,
       ]),
-      body: SafeArea(
-          child: Column(children: [
-        Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.sm, vertical: AppSpacing.md),
-            child: Row(children: [
-              Expanded(
-                  child: leading ??
-                      Text(AppL10n.of(context).commonAppName,
-                          style: Theme.of(context).textTheme.titleLarge)),
-              if (trailing != null)
-                Flexible(
-                    child: Align(
-                        alignment: Alignment.centerRight, child: trailing!)),
-              const AppThemeSwitch(),
-            ])),
-        Expanded(
-            child: LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                    child: ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
-                        child: Align(
-                            alignment: Alignment.topCenter,
-                            child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                    maxWidth: StoryLayout.maxWidth),
-                                child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        AppSpacing.lg,
-                                        AppSpacing.sm,
-                                        AppSpacing.lg,
-                                        AppSpacing.lg),
-                                    child: child))))))),
-      ])));
+      body: Stack(children: [
+        const Positioned.fill(child: PixelAtmosphere()),
+        SafeArea(
+            child: Column(children: [
+          Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm, vertical: AppSpacing.sm),
+              child: Row(children: [
+                Expanded(
+                    child: leading ??
+                        Text(AppL10n.of(context).commonAppName,
+                            style: Theme.of(context).textTheme.titleLarge)),
+                if (trailing != null)
+                  Flexible(
+                      child: Align(
+                          alignment: Alignment.centerRight, child: trailing!)),
+                const AppThemeSwitch(),
+              ])),
+          Expanded(
+              child: LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                      key: scrollKey,
+                      child: ConstrainedBox(
+                          constraints:
+                              BoxConstraints(minHeight: constraints.maxHeight),
+                          child: Align(
+                              alignment: Alignment.topCenter,
+                              child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                      maxWidth: StoryLayout.maxWidth),
+                                  child: Padding(
+                                      padding: EdgeInsets.fromLTRB(
+                                          AppSpacing.page(context),
+                                          AppSpacing.sm,
+                                          AppSpacing.page(context),
+                                          AppSpacing.page(context)),
+                                      child: child))))))),
+        ])),
+      ]));
 }
 
 class StoryColumns extends StatelessWidget {
@@ -163,8 +170,8 @@ class StoryPaper extends StatelessWidget {
           borderRadius: AppRadius.all,
           side: BorderSide(
               color: Theme.of(context).colorScheme.outlineVariant, width: 2)),
-      child:
-          Padding(padding: const EdgeInsets.all(AppSpacing.lg), child: child));
+      child: Padding(
+          padding: EdgeInsets.all(AppSpacing.page(context)), child: child));
 }
 
 class StoryPrimary extends StatelessWidget {

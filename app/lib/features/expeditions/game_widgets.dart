@@ -1,6 +1,6 @@
 import '../../design/game_symbols.dart';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../design/tokens.dart';
 import '../../core/providers.dart';
@@ -59,42 +59,80 @@ class AdventureGamePanel extends ConsumerWidget {
                 : () => ref.read(adventureGameProvider.notifier).sync(),
             icon: const Icon(Icons.sync),
             label: Text(l10n.expSyncRetry)),
-      if (!compact && unlocks.isNotEmpty)
-        Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: Text(
-                '${l10n.expNextUnlock}: ${catalogue.text(unlocks.first['name'], locale)} · ${l10n.expLevel} ${unlocks.first['level']}',
-                style: Theme.of(context).textTheme.bodySmall)),
       if (!compact) ...[
-        const SizedBox(height: AppSpacing.sm),
-        Text(l10n.expXpPurpose),
         const SizedBox(height: AppSpacing.md),
-        Text(l10n.expChallenges,
-            style: Theme.of(context).textTheme.titleMedium),
-        for (final kind
-            in catalogue.goals.keys.where((kind) => kind != 'daily'))
-          Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('${switch (kind) {
-                      'weekly' => l10n.expWeekly,
-                      'monthly' => l10n.expMonthly,
-                      _ => l10n.expDaily
-                    }} · ${math.min(status.progress(kind), catalogue.goals[kind]!)} / ${catalogue.goals[kind]}'),
-                    LinearProgressIndicator(
-                        value: math.min(
-                            1, status.progress(kind) / catalogue.goals[kind]!)),
-                    GameReward(
-                        xp: catalogue.reward(kind)['xp']!,
-                        coins: catalogue.reward(kind)['coins']!,
-                        xpLabel: l10n.commonXp,
-                        coinsLabel: l10n.commonCoins),
-                  ])),
-        Text(l10n.expNoPressure, style: Theme.of(context).textTheme.bodySmall),
+        const _GoalProgress(key: ValueKey('daily-goal-summary'), kind: 'daily'),
+        const SizedBox(height: AppSpacing.sm),
+        ExpansionTile(
+            key: const ValueKey('reward-progress-details'),
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: EdgeInsets.zero,
+            title: Text(l10n.expProgressDetails),
+            children: [
+              Text(l10n.expXpPurpose),
+              if (unlocks.isNotEmpty)
+                Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.sm),
+                    child: Text(
+                        '${l10n.expNextUnlock}: ${catalogue.text(unlocks.first['name'], locale)} · ${l10n.expLevel} ${unlocks.first['level']}',
+                        style: Theme.of(context).textTheme.bodySmall)),
+              const SizedBox(height: AppSpacing.md),
+              Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(l10n.expChallenges,
+                      style: Theme.of(context).textTheme.titleMedium)),
+              for (final kind
+                  in catalogue.goals.keys.where((kind) => kind != 'daily'))
+                Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                    child: _GoalProgress(kind: kind, showReward: true)),
+              Text(l10n.expNoPressure,
+                  style: Theme.of(context).textTheme.bodySmall),
+            ]),
       ],
     ]));
+  }
+}
+
+class _GoalProgress extends ConsumerWidget {
+  const _GoalProgress({required this.kind, this.showReward = false, super.key});
+  final String kind;
+  final bool showReward;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final catalogue = ref.watch(adventureCatalogueProvider);
+    final status = ref.watch(adventureStatusProvider);
+    final goal = catalogue.goals[kind]!;
+    final progress = math.min(status.progress(kind), goal);
+    final label = switch (kind) {
+      'weekly' => l10n.expWeekly,
+      'monthly' => l10n.expMonthly,
+      'active-days' => l10n.activeMilestonesTitle,
+      _ => l10n.expDaily,
+    };
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.xs,
+          children: [
+            Text(label, style: Theme.of(context).textTheme.titleSmall),
+            Text('$progress / $goal'),
+          ]),
+      const SizedBox(height: AppSpacing.sm),
+      LinearProgressIndicator(
+          value: progress / goal, semanticsLabel: '$label: $progress / $goal'),
+      if (showReward) ...[
+        const SizedBox(height: AppSpacing.sm),
+        GameReward(
+            xp: catalogue.reward(kind)['xp']!,
+            coins: catalogue.reward(kind)['coins']!,
+            xpLabel: l10n.commonXp,
+            coinsLabel: l10n.commonCoins),
+      ],
+    ]);
   }
 }
 
@@ -144,64 +182,77 @@ class AdventureRewardNotice extends ConsumerWidget {
         ? {'xp': receipt!.xp, 'coins': receipt.coins}
         : {'xp': 0, 'coins': 0};
     return AppCard(
-        child: Row(children: [
-      PixelVasily(
-          size: 96,
-          motion: receipt?.taskId == taskId &&
-                  (receipt!.collections.isNotEmpty ||
-                      ref
-                              .read(adventureCatalogueProvider)
-                              .task(taskId)?['kind'] ==
-                          'deduction')
-              ? VasilyMotion.presenting
-              : VasilyMotion.celebration,
-          skin: ref.watch(cachedVasilySkinProvider),
-          loop: false),
-      const SizedBox(width: AppSpacing.sm),
-      Expanded(
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(
-            reward['xp'] == 0 && reward['coins'] == 0
-                ? l10n.expReplay
-                : l10n.expReward,
-            style: Theme.of(context).textTheme.titleMedium),
-        GameReward(
-            key: const ValueKey('task-reward'),
-            xp: reward['xp']!,
-            coins: reward['coins']!,
-            xpLabel: l10n.commonXp,
-            coinsLabel: l10n.commonCoins),
-        if (receipt?.taskId == taskId) ...[
-          for (final id in receipt!.discoveries)
-            Text(
-                '${l10n.notebookNewEntry}: ${ref.read(adventureCatalogueProvider).text(ref.read(adventureCatalogueProvider).discoveries.firstWhere((item) => item['id'] == id)['title'], ref.watch(localeProvider))}',
-                style: Theme.of(context).textTheme.bodySmall),
-          for (final id in receipt.collections)
-            Text(
-                '${l10n.notebookCollectionComplete}: ${ref.read(adventureCatalogueProvider).text(ref.read(adventureCatalogueProvider).collections.firstWhere((item) => item['id'] == id)['title'], ref.watch(localeProvider))}',
-                style: Theme.of(context).textTheme.bodySmall),
-          for (final badge in receipt.badges)
-            Row(children: [
-              const GameIcon(Icons.emoji_events_rounded),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                  child: Text(badgeLabels(l10n)[badge]!,
-                      style: Theme.of(context).textTheme.bodySmall))
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        PixelVasily(
+            size: 64,
+            motion: receipt?.taskId == taskId &&
+                    (receipt!.collections.isNotEmpty ||
+                        ref
+                                .read(adventureCatalogueProvider)
+                                .task(taskId)?['kind'] ==
+                            'deduction')
+                ? VasilyMotion.presenting
+                : VasilyMotion.celebration,
+            skin: ref.watch(cachedVasilySkinProvider),
+            loop: false),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+            child: Text(
+                reward['xp'] == 0 && reward['coins'] == 0
+                    ? l10n.expReplay
+                    : l10n.expReward,
+                style: Theme.of(context).textTheme.titleMedium)),
+      ]),
+      const SizedBox(height: AppSpacing.sm),
+      GameReward(
+          key: const ValueKey('task-reward'),
+          xp: reward['xp']!,
+          coins: reward['coins']!,
+          xpLabel: l10n.commonXp,
+          coinsLabel: l10n.commonCoins),
+      if (receipt?.taskId == taskId &&
+          (receipt!.discoveries.isNotEmpty ||
+              receipt.collections.isNotEmpty ||
+              receipt.badges.isNotEmpty ||
+              receipt.challenges.isNotEmpty))
+        ExpansionTile(
+            key: const ValueKey('task-reward-details'),
+            tilePadding: EdgeInsets.zero,
+            title: Text(l10n.expRewardDetails),
+            children: [
+              for (final id in receipt.discoveries)
+                Text(
+                    '${l10n.notebookNewEntry}: ${ref.read(adventureCatalogueProvider).text(ref.read(adventureCatalogueProvider).discoveries.firstWhere((item) => item['id'] == id)['title'], ref.watch(localeProvider))}',
+                    style: Theme.of(context).textTheme.bodySmall),
+              for (final id in receipt.collections)
+                Text(
+                    '${l10n.notebookCollectionComplete}: ${ref.read(adventureCatalogueProvider).text(ref.read(adventureCatalogueProvider).collections.firstWhere((item) => item['id'] == id)['title'], ref.watch(localeProvider))}',
+                    style: Theme.of(context).textTheme.bodySmall),
+              for (final badge in receipt.badges)
+                Row(children: [
+                  const GameIcon(Icons.emoji_events_rounded),
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                      child: Text(badgeLabels(l10n)[badge]!,
+                          style: Theme.of(context).textTheme.bodySmall))
+                ]),
+              for (final challenge in receipt.challenges)
+                Text(
+                    '✓ ${switch (challenge) {
+                      'weekly' => l10n.expWeekly,
+                      'monthly' => l10n.expMonthly,
+                      'active-days' => l10n.activeMilestonesTitle,
+                      _ => l10n.expDaily
+                    }} · ${l10n.expChallenges}',
+                    style: Theme.of(context).textTheme.bodySmall),
             ]),
-          for (final challenge in receipt.challenges)
-            Text(
-                '✓ ${switch (challenge) {
-                  'weekly' => l10n.expWeekly,
-                  'monthly' => l10n.expMonthly,
-                  'active-days' => l10n.activeMilestonesTitle,
-                  _ => l10n.expDaily
-                }} · ${l10n.expChallenges}',
-                style: Theme.of(context).textTheme.bodySmall),
-        ],
-        if (game.pending.any((event) => event['task_id'] == taskId))
-          Text(l10n.expPending, style: Theme.of(context).textTheme.bodySmall),
-      ])),
+      if (game.pending.any((event) => event['task_id'] == taskId))
+        Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: Text(l10n.expPending,
+                style: Theme.of(context).textTheme.bodySmall)),
     ]));
   }
 }

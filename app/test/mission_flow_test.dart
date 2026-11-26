@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,7 +14,7 @@ import 'package:anfilada/features/missions/mission_screen.dart';
 import 'package:anfilada/features/missions/mission_store.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -73,7 +74,7 @@ Future<void> mountMission(WidgetTester tester, ProviderContainer container,
                   .copyWith(textScaler: TextScaler.linear(textScale)),
               child: child!),
           locale: const Locale('en'),
-          localizationsDelegates: AppL10n.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppL10n.supportedLocales,
           home: const MissionScreen(id: id))));
   await tester.runAsync(() async {
@@ -139,7 +140,7 @@ void main() {
         child: MaterialApp.router(
             routerConfig: router,
             locale: const Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales)));
     router.go('/mission/$id/album');
     await tester.pump();
@@ -200,7 +201,7 @@ void main() {
         child: MaterialApp.router(
             routerConfig: router,
             locale: const Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales)));
     router.go('/missions');
     await tester.pump();
@@ -221,7 +222,7 @@ void main() {
         container: container,
         child: const MaterialApp(
             locale: Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: MissionScreen(id: id))));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -261,7 +262,7 @@ void main() {
         container: container,
         child: const MaterialApp(
             locale: Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: MissionScreen(id: 'missing'))));
     await tester.pumpAndSettle();

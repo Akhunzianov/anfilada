@@ -39,7 +39,7 @@ python tools/preview_web.py --port 8100
 ```
 
 Open `http://127.0.0.1:8100/`. If needed, create the temporary path without Cyrillic
-using `subst U: C:\Users\Кирилл`. The project uses Flutter 3.47.7.
+using `subst U: C:\Users\Кирилл`. The project uses Flutter 3.50.0.
 
 For server accounts, follow `docs/local-followups.md` and rebuild with
 `--dart-define=ANFILADA_SERVER=http://127.0.0.1:8000`. Deploy backend and client together:

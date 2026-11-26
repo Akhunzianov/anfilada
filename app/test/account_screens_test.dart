@@ -1,7 +1,8 @@
 import 'package:anfilada/features/auth/recovery_screen.dart';
 import 'package:anfilada/features/leaderboard/leaderboard_screen.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:anfilada/l10n/localization_delegates.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -38,7 +39,7 @@ void main() {
             ],
             child: MaterialApp(
                 locale: Locale(language),
-                localizationsDelegates: AppL10n.localizationsDelegates,
+                localizationsDelegates: appLocalizationDelegates,
                 supportedLocales: AppL10n.supportedLocales,
                 home: const LeaderboardScreen())));
         await tester.pump();
@@ -57,7 +58,7 @@ void main() {
       await tester.pumpWidget(ProviderScope(
           child: MaterialApp(
               locale: Locale(language),
-              localizationsDelegates: AppL10n.localizationsDelegates,
+              localizationsDelegates: appLocalizationDelegates,
               supportedLocales: AppL10n.supportedLocales,
               home: const RecoveryScreen())));
       await tester.pumpAndSettle();

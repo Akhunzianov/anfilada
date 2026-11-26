@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -7,7 +8,7 @@ import 'package:anfilada/design/tokens.dart';
 import 'package:anfilada/features/battles/territory/panorama/panorama_providers.dart';
 import 'package:anfilada/features/battles/territory/panorama/panorama_screen.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,7 +36,7 @@ void main() {
           child: MaterialApp(
             theme: buildAppTheme(),
             locale: const Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: const PanoramaScreen(),
           )));
@@ -93,7 +94,7 @@ void main() {
         ],
         child: const MaterialApp(
             locale: Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: PanoramaScreen())));
     await tester.pumpAndSettle();

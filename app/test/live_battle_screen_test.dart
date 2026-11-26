@@ -1,8 +1,9 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'package:anfilada/core/models.dart';
 import 'package:anfilada/features/battles/battle_providers.dart';
 import 'package:anfilada/features/battles/battle_screen.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -58,7 +59,7 @@ void main() {
         container: container,
         child: const MaterialApp(
             locale: Locale('en'),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: BattleScreen(code: 'ABC234'))));
     await tester.pumpAndSettle();

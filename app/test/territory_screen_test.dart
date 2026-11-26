@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:io';
 
 import 'package:anfilada/core/bundled_content.dart';
@@ -6,7 +7,7 @@ import 'package:anfilada/design/tokens.dart';
 import 'package:anfilada/features/battles/territory/territory_providers.dart';
 import 'package:anfilada/features/battles/territory/territory_screen.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -33,7 +34,7 @@ void main() {
           child: MaterialApp(
               theme: buildAppTheme(),
               locale: const Locale('en'),
-              localizationsDelegates: AppL10n.localizationsDelegates,
+              localizationsDelegates: appLocalizationDelegates,
               supportedLocales: AppL10n.supportedLocales,
               home: const TerritoryPracticeScreen())));
       await tester.tap(find.text('Challenge Vasily'));

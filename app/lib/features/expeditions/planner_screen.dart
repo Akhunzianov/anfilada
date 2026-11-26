@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
@@ -41,30 +41,35 @@ class _ExpeditionPlannerState extends ConsumerState<ExpeditionPlannerScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     StoryPaper(
-                        child: Row(children: [
-                      PixelVasily(
-                          motion: stage == 1
-                              ? VasilyMotion.walking
-                              : VasilyMotion.thinking,
-                          size:
-                              MediaQuery.sizeOf(context).width < 360 ? 96 : 144,
-                          skin: ref.watch(cachedVasilySkinProvider)),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                            Text(
-                                switch (stage) {
-                                  1 => l10n.expChooseRoom,
-                                  2 => l10n.expChooseLength,
-                                  _ => l10n.expChooseTheme
-                                },
-                                style:
-                                    Theme.of(context).textTheme.headlineSmall),
-                            if (stage == 0) Text(l10n.expIntro),
-                          ])),
-                    ])),
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                          Row(children: [
+                            PixelVasily(
+                                motion: stage == 1
+                                    ? VasilyMotion.walking
+                                    : VasilyMotion.thinking,
+                                size: MediaQuery.sizeOf(context).width < 600
+                                    ? 80
+                                    : 128,
+                                skin: ref.watch(cachedVasilySkinProvider)),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                                child: Text(
+                                    switch (stage) {
+                                      1 => l10n.expChooseRoom,
+                                      2 => l10n.expChooseLength,
+                                      _ => l10n.expChooseTheme
+                                    },
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineSmall)),
+                          ]),
+                          if (stage == 0) ...[
+                            const SizedBox(height: AppSpacing.sm),
+                            Text(l10n.expIntro),
+                          ],
+                        ])),
                     const SizedBox(height: AppSpacing.lg),
                     if (stage == 0)
                       Padding(

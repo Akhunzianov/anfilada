@@ -5,7 +5,7 @@ version: 0.1.0+1
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
-  flutter: ">=3.47.7"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -21,6 +21,8 @@ dependencies:
   drift: ^2.35.1
   drift_flutter: ^0.3.1
   sqlite3: ^3.7.0
+  material_ui: 1.0.0
+  cupertino_ui: 1.0.0
   flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
@@ -43,6 +45,26 @@ flutter:
     - assets/vasily/
     - assets/illustrations/
   fonts:
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik-400.ttf
+          weight: 400
+        - asset: assets/fonts/Rubik-500.ttf
+          weight: 500
+        - asset: assets/fonts/Rubik-600.ttf
+          weight: 600
+        - asset: assets/fonts/Rubik-700.ttf
+          weight: 700
+    - family: Handjet
+      fonts:
+        - asset: assets/fonts/Handjet-400.ttf
+          weight: 400
+        - asset: assets/fonts/Handjet-600.ttf
+          weight: 600
+        - asset: assets/fonts/Handjet-700.ttf
+          weight: 700
+        - asset: assets/fonts/Handjet-800.ttf
+          weight: 800
     - family: PlayfairDisplay
       fonts:
         - asset: assets/fonts/PlayfairDisplay.ttf

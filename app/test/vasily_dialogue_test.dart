@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:ui' as ui;
 import 'package:anfilada/core/providers.dart';
 import 'package:anfilada/design/tokens.dart';
@@ -6,7 +7,7 @@ import 'package:anfilada/features/pixel_trial/pixel_art.dart';
 import 'package:anfilada/features/story/application/story_progress.dart';
 import 'package:anfilada/features/story/domain/story.dart';
 import 'package:anfilada/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'story_flow_test.dart' show openStoryApp;
@@ -38,7 +39,7 @@ void main() {
         await tester.pumpWidget(MaterialApp(
             theme: buildAppTheme(),
             locale: Locale(locale),
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             home: Builder(
                 builder: (context) => Scaffold(

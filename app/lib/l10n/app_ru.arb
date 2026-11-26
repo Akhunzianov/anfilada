@@ -67,6 +67,12 @@
   "syncIssuesTitle": "Результаты требуют внимания",
   "syncIssuesInfo": "Сервер отклонил эти события. Они сохранены на устройстве и не будут отправляться повторно автоматически.",
   "@@locale": "ru",
+  "pixelVasilyTouchHint": "Поздоровайся с Василием",
+  "pixelVasilyWave": "Мур-привет! Василий машет лапой.",
+  "pixelVasilyPurr": "Василий довольно мурчит.",
+  "pixelVasilyWink": "Василий заговорщически подмигивает тебе.",
+  "expProgressDetails": "Как получать награды",
+  "expRewardDetails": "Новые находки и достижения",
   "activityMissions": "Миссии Василия",
   "activityMissionTeaser": "Поиск улик и игры с картинами. Выбери приключение Василия.",
   "activityMissionStart": "Принять дело",
@@ -984,5 +990,6 @@
   "visitAtDestination": "Твоя остановка",
   "visitThenFind": "Дальше · Что искать",
   "feedbackEvidenceCount": "Проверь, сколько улик нужно выбрать, и сравни выбранные детали с заметками.",
-  "caseRevealInvitation": "Соединим твои открытия и восстановим мою маленькую выставку."
+  "caseRevealInvitation": "Соединим твои открытия и восстановим мою маленькую выставку.",
+  "pixelVasilyPetHint": "Погладь кота"
 }

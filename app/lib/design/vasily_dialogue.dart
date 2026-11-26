@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../features/pixel_trial/pixel_art.dart';
 import '../l10n/app_localizations.dart';
 import 'tokens.dart';

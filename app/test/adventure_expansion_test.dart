@@ -1,3 +1,4 @@
+import 'package:anfilada/l10n/localization_delegates.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -12,7 +13,7 @@ import 'package:anfilada/features/expeditions/game_controller.dart';
 import 'package:anfilada/features/expeditions/postcards.dart';
 import 'package:anfilada/features/story/application/story_progress.dart';
 import 'package:anfilada/features/story/domain/story.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'story_flow_test.dart' show openStoryApp, settleVasily;
 import 'expedition_game_test.dart' show press;
@@ -114,7 +115,7 @@ void main() {
     await tester.pumpWidget(UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-            localizationsDelegates: AppL10n.localizationsDelegates,
+            localizationsDelegates: appLocalizationDelegates,
             supportedLocales: AppL10n.supportedLocales,
             locale: const Locale('en'),
             home: Scaffold(

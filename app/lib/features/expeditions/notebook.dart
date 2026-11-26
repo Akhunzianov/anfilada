@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
@@ -77,13 +77,21 @@ class NotebookCollections extends ConsumerWidget {
     final catalogue = ref.watch(adventureCatalogueProvider);
     final collected = ref.watch(notebookEntriesProvider);
     final locale = ref.watch(localeProvider), l10n = AppL10n.of(context);
+    bool hasCollected(Map<String, Object?> group) =>
+        catalogue.discoveries.any((entry) =>
+            entry['collection'] == group['id'] &&
+            collected.contains(entry['id']));
+    final groups = [
+      ...catalogue.collections.where(hasCollected),
+      ...catalogue.collections.where((group) => !hasCollected(group)),
+    ];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text(l10n.notebookIntro),
       Text('${collected.length} / ${catalogue.discoveries.length}',
           style: Theme.of(context).textTheme.headlineSmall),
       if (ref.watch(adventureGameProvider).pending.isNotEmpty)
         Text(l10n.expPending),
-      for (final group in catalogue.collections) ...[
+      for (final group in groups) ...[
         const SizedBox(height: AppSpacing.lg),
         Text(
             '${catalogue.text(group['title'], locale)} · ${catalogue.discoveries.where((entry) => entry['collection'] == group['id'] && collected.contains(entry['id'])).length} / ${catalogue.discoveries.where((entry) => entry['collection'] == group['id']).length}',
@@ -92,7 +100,7 @@ class NotebookCollections extends ConsumerWidget {
         LayoutBuilder(builder: (context, box) {
           final columns = box.maxWidth >= 640
               ? 3
-              : box.maxWidth >= 360
+              : box.maxWidth >= 320
                   ? 2
                   : 1;
           final width =
@@ -101,8 +109,14 @@ class NotebookCollections extends ConsumerWidget {
               spacing: AppSpacing.md,
               runSpacing: AppSpacing.md,
               children: [
-                for (final entry in catalogue.discoveries
-                    .where((entry) => entry['collection'] == group['id']))
+                for (final entry in [
+                  ...catalogue.discoveries.where((entry) =>
+                      entry['collection'] == group['id'] &&
+                      collected.contains(entry['id'])),
+                  ...catalogue.discoveries.where((entry) =>
+                      entry['collection'] == group['id'] &&
+                      !collected.contains(entry['id'])),
+                ])
                   SizedBox(
                       width: width,
                       child: AppCard(

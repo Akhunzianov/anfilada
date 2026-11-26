@@ -1,6 +1,7 @@
 import '../../design/game_symbols.dart';
+import '../../design/companion_interaction.dart';
 import '../expeditions/notebook.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -113,7 +114,6 @@ class _ProfileDashboard extends ConsumerWidget {
               subtitle: Text(l10n.roomLink),
               onTap: () => context.go('/room'))),
       const SizedBox(height: AppSpacing.md),
-      const AdventureGamePanel(useProfile: true),
       const ActivityCalendar(),
       const SizedBox(height: AppSpacing.md),
       const _AchievementsCard(),
@@ -144,11 +144,21 @@ class _ProfileDashboard extends ConsumerWidget {
                           SizedBox(
                               width: 420, child: _CompanionProfile(data: data)),
                           const SizedBox(width: AppSpacing.xl),
-                          Expanded(child: details)
+                          Expanded(
+                              child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                const AdventureGamePanel(useProfile: true),
+                                const SizedBox(height: AppSpacing.md),
+                                details,
+                              ]))
                         ])
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                          const AdventureGamePanel(useProfile: true),
+                          const SizedBox(height: AppSpacing.lg),
                           _CompanionProfile(data: data),
                           const SizedBox(height: AppSpacing.lg),
                           details
@@ -194,8 +204,18 @@ class _CompanionProfile extends ConsumerWidget {
                             initial: data.displayName)),
                   ]),
                   const SizedBox(height: AppSpacing.sm),
-                  VasilyStage(
-                      size: 250, skin: data.equippedSkin, animate: true),
+                  InteractiveVasily(
+                      size: MediaQuery.sizeOf(context).width < 600
+                          ? 192
+                          : StoryLayout.compactArtHeight,
+                      skin: data.equippedSkin,
+                      label: l10n.pixelVasily,
+                      hint: l10n.pixelVasilyPetHint,
+                      reactions: [
+                        l10n.pixelVasilyWave,
+                        l10n.pixelVasilyPurr,
+                        l10n.pixelVasilyWink,
+                      ]),
                   if (data.equippedSkin != 'vasily.default')
                     Text(
                         '${l10n.vasilyOutfit}: ${ref.watch(adventureCatalogueProvider).text(ref.watch(adventureCatalogueProvider).items.where((item) => item['slug'] == data.equippedSkin).firstOrNull?['name'], ref.watch(localeProvider))}',
@@ -220,14 +240,6 @@ class _CompanionProfile extends ConsumerWidget {
                       spacing: AppSpacing.sm,
                       runSpacing: AppSpacing.sm,
                       children: [
-                        _PassportStat(
-                            icon: Icons.star_rounded,
-                            value: data.xp,
-                            label: l10n.commonXp),
-                        _PassportStat(
-                            icon: Icons.monetization_on_rounded,
-                            value: data.coins,
-                            label: l10n.commonCoins),
                         _PassportStat(
                             icon: Icons.meeting_room_rounded,
                             value: data.hallsVisited,
@@ -264,9 +276,17 @@ class _AchievementsCard extends ConsumerWidget {
     final missions = ref.watch(missionsProvider);
     final visited = ref.watch(profileProvider).valueOrNull?.hallsVisited ?? 0;
     final photos = ref.watch(photoScoresProvider);
+    final badges = ref.watch(adventureStatusProvider).badges.length;
+    final earned = badges +
+        (visited > 0 ? 1 : 0) +
+        (photos.isNotEmpty ? 1 : 0) +
+        (trophies.valueOrNull?.length ?? 0);
+    final total = badgeLabels(l10n).length + 2 + missions.length;
     return AppCard(
         child: ExpansionTile(
+      key: const ValueKey('profile-achievement-details'),
       tilePadding: EdgeInsets.zero,
+      subtitle: Text('$earned / $total'),
       title: Text(l10n.profileAchievements,
           style: Theme.of(context).textTheme.titleLarge),
       children: [

@@ -72,6 +72,12 @@
   "syncIssuesTitle": "Results requiring attention",
   "syncIssuesInfo": "The server rejected these events. They are saved on this device and will not be retried automatically.",
   "@@locale": "en",
+  "pixelVasilyTouchHint": "Say hello to Vasily",
+  "pixelVasilyWave": "Purr-hello! Vasily waves a paw.",
+  "pixelVasilyPurr": "Vasily purrs contentedly.",
+  "pixelVasilyWink": "Vasily gives you a knowing wink.",
+  "expProgressDetails": "How rewards work",
+  "expRewardDetails": "Discoveries and achievements",
   "activityMissions": "Vasily's missions",
   "activityMissionTeaser": "Clue hunting and picture games. Choose a Vasily adventure.",
   "activityMissionStart": "Take the case",
@@ -1201,5 +1207,6 @@
   "visitAtDestination": "Your current stop",
   "visitThenFind": "Then · What to look for",
   "feedbackEvidenceCount": "Check how many clues the question asks for, then compare your selected details with the notes.",
-  "caseRevealInvitation": "Let’s put your discoveries together and restore my little exhibition."
+  "caseRevealInvitation": "Let’s put your discoveries together and restore my little exhibition.",
+  "pixelVasilyPetHint": "Pet the cat"
 }

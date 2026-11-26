@@ -1,6 +1,6 @@
 import 'package:anfilada/core/models.dart';
 import 'package:anfilada/design/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _picture = Picture(

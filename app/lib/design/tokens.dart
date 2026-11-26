@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Design tokens. Features must never hardcode a colour, spacing or font size —
 /// if something is missing here, slice 1 adds it.
@@ -8,6 +8,9 @@ abstract final class AppSpacing {
   static const double md = 16;
   static const double lg = 24;
   static const double xl = 32;
+
+  static double page(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 600 ? md : lg;
 }
 
 abstract final class AppRadius {
@@ -105,17 +108,17 @@ abstract final class AppShadows {
 }
 
 abstract final class AppFonts {
-  /// The same rounded sans family is used throughout the game, including titles.
-  static const String display = 'Manrope';
+  /// Pixel headings and controls; Handjet includes Cyrillic and Latin glyphs.
+  static const String display = 'Handjet';
 
   /// Body text, bundled as static weights (SIL Open Font License) so that
   /// FontWeight works everywhere without font variations.
-  static const String body = 'Manrope';
+  static const String body = 'Rubik';
 
   static TextStyle displayStyle(double weight) => const TextStyle(
         fontFamily: display,
         fontWeight: FontWeight.w800,
-        letterSpacing: -1.5,
+        letterSpacing: 0.4,
       );
 }
 
@@ -140,9 +143,9 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       style?.merge(AppFonts.displayStyle(weight)).copyWith(color: ink);
 
   TextStyle? heading(TextStyle? style, double letterSpacing) => style?.copyWith(
-        fontFamily: AppFonts.body,
+        fontFamily: AppFonts.display,
         fontWeight: FontWeight.w700,
-        letterSpacing: letterSpacing,
+        letterSpacing: 0.3,
         height: 1.2,
         color: ink,
       );
@@ -156,11 +159,21 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
           heading(text.headlineMedium, -1)?.copyWith(fontSize: 30, height: 1.1),
       headlineSmall: heading(text.headlineSmall, -0.6),
       titleLarge: heading(text.titleLarge, -0.4),
-      titleMedium: heading(text.titleMedium, -0.2),
+      titleMedium: text.titleMedium?.copyWith(
+          fontFamily: AppFonts.body,
+          fontWeight: FontWeight.w600,
+          height: 1.35,
+          color: ink),
       bodyLarge:
           text.bodyLarge?.copyWith(color: ink, height: 1.5, fontSize: 16),
-      bodyMedium: text.bodyMedium?.copyWith(color: ink, height: 1.4),
-      labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+      bodyMedium:
+          text.bodyMedium?.copyWith(color: ink, height: 1.45, fontSize: 15),
+      labelLarge: text.labelLarge?.copyWith(
+          fontFamily: AppFonts.display,
+          fontSize: 18,
+          fontWeight: FontWeight.w700),
+      labelMedium: text.labelMedium
+          ?.copyWith(fontFamily: AppFonts.display, fontSize: 18),
     ),
     appBarTheme: AppBarTheme(
       centerTitle: false,
@@ -171,7 +184,7 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       // Sizes are only filled into the theme's text styles when it is applied, so a
       // style derived from them here would have none: give the size explicitly.
       titleTextStyle: TextStyle(
-        fontFamily: AppFonts.body,
+        fontFamily: AppFonts.display,
         fontWeight: FontWeight.w700,
         fontSize: 22,
         letterSpacing: -0.5,
@@ -200,27 +213,40 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
         borderSide: BorderSide(color: AppColors.palaceGold, width: 1.5),
       ),
     ),
+    iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(minimumSize: const Size(48, 48))),
+    textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            textStyle:
+                const TextStyle(fontFamily: AppFonts.body, fontSize: 16))),
     dividerTheme: DividerThemeData(color: border),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        minimumSize: const Size(48, 48),
         backgroundColor: scheme.primary,
         foregroundColor: scheme.onPrimary,
         padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg, vertical: AppSpacing.md),
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.button),
         textStyle: const TextStyle(
-            fontFamily: AppFonts.body, fontWeight: FontWeight.w700),
+            fontFamily: AppFonts.body,
+            fontSize: 16,
+            fontWeight: FontWeight.w600),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
+        minimumSize: const Size(48, 48),
         foregroundColor: scheme.primary,
         side: BorderSide(color: border, width: 2),
         padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg, vertical: AppSpacing.md),
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.button),
         textStyle: const TextStyle(
-            fontFamily: AppFonts.body, fontWeight: FontWeight.w700),
+            fontFamily: AppFonts.body,
+            fontSize: 16,
+            fontWeight: FontWeight.w600),
       ),
     ),
     snackBarTheme: const SnackBarThemeData(
@@ -288,4 +314,15 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       shape: const RoundedRectangleBorder(borderRadius: AppRadius.all),
     ),
   );
+}
+
+ThemeData adaptAppTheme(ThemeData theme, double width) {
+  if (width >= 600) return theme;
+  final text = theme.textTheme;
+  return theme.copyWith(
+      textTheme: text.copyWith(
+    displaySmall: text.displaySmall?.copyWith(fontSize: 32, height: 1.15),
+    headlineMedium: text.headlineMedium?.copyWith(fontSize: 26, height: 1.15),
+    headlineSmall: text.headlineSmall?.copyWith(fontSize: 24, height: 1.2),
+  ));
 }

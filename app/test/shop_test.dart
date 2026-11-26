@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:anfilada/l10n/localization_delegates.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anfilada/core/api_client.dart';
@@ -73,7 +74,7 @@ void main() {
         overrides: fixtureOverrides,
         child: const MaterialApp(
           locale: Locale('en'),
-          localizationsDelegates: AppL10n.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppL10n.supportedLocales,
           home: ShopScreen(),
         ),

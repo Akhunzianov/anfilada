@@ -1,5 +1,5 @@
 import '../../core/narration/narration_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models.dart';
 import '../../core/providers.dart';
@@ -94,12 +94,20 @@ class _ExpeditionTaskState extends ConsumerState<ExpeditionTask> {
         ref.watch(currentMuseumRoomProvider) == room;
     if (!arrived || away) return activity;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      MuseumGuidance(
-          task: task,
-          checkpoint: widget.checkpoint,
-          save: widget.save,
-          arrived: true),
-      activity
+      activity,
+      const SizedBox(height: AppSpacing.md),
+      ExpansionTile(
+        key: ValueKey('arrived-guidance-$room'),
+        title: Text(
+            '${AppL10n.of(context).visitAtDestination} · ${AppL10n.of(context).storyRoom(room)}'),
+        children: [
+          MuseumGuidance(
+              task: task,
+              checkpoint: widget.checkpoint,
+              save: widget.save,
+              arrived: true)
+        ],
+      ),
     ]);
   }
 
@@ -205,7 +213,10 @@ class _ExpeditionTaskState extends ConsumerState<ExpeditionTask> {
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
             child: Text(catalogue.text(question['prompt'], locale),
-                style: Theme.of(context).textTheme.headlineSmall)),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyLarge
+                    ?.copyWith(fontWeight: FontWeight.w600))),
         NarrationButton(
             text: [
           catalogue.text(question['prompt'], locale),

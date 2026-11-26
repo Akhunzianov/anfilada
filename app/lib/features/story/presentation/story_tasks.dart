@@ -1,7 +1,7 @@
 import '../../expeditions/epilogue.dart';
 import '../../expeditions/game_controller.dart';
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/models.dart';
 import '../../../core/providers.dart';
@@ -159,7 +159,11 @@ class _StoryQuest extends StatelessWidget {
             borderRadius: AppRadius.button),
         const SizedBox(height: AppSpacing.lg),
       ],
-      Text(quest.prompt, style: Theme.of(context).textTheme.titleLarge),
+      Text(quest.prompt,
+          style: Theme.of(context)
+              .textTheme
+              .bodyLarge
+              ?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: AppSpacing.lg),
       if (checkpoint.attempts.isNotEmpty)
         Padding(
