@@ -136,10 +136,15 @@ def award_active_days(session: Session, user_id: UUID, config: dict[str, Any]) -
             award(session, user_id, subject, milestone, subject, True)
 
 
-def sync(session: Session, user_id: UUID, events: list[AdventureEvent]) -> dict[str, Any]:
+def sync(
+    session: Session,
+    user_id: UUID,
+    events: list[AdventureEvent],
+    frozen_content: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     # Serialize one account's awards on PostgreSQL, including separate devices.
     session.scalar(select(User.id).where(User.id == user_id).with_for_update())
-    content = catalogue()
+    content = frozen_content if frozen_content is not None else catalogue()
     tasks = {task["id"]: task for task in content["tasks"]}
     config = content["game"]
     results = []

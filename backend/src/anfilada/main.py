@@ -12,6 +12,7 @@ from anfilada.api.routes import (
     battles,
     courses,
     leaderboard,
+    organized,
     profile,
     progress,
     quests,
@@ -34,6 +35,7 @@ app.add_middleware(
 )
 
 app.include_router(adventures.router)
+app.include_router(organized.router)
 app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(progress.router)
