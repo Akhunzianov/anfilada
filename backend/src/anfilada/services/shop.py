@@ -52,6 +52,8 @@ def purchase(session: Session, *, user: User, item: str, idempotency_key: str) -
     if price is None:
         raise NotFoundError(f"Unknown item: {item}")
 
+    session.scalar(select(User.id).where(User.id == user.id).with_for_update())
+
     replayed = session.scalar(
         select(LedgerEntry).where(
             LedgerEntry.user_id == user.id,
@@ -59,6 +61,12 @@ def purchase(session: Session, *, user: User, item: str, idempotency_key: str) -
         )
     )
     if replayed is not None:
+        if (
+            replayed.kind != EventKind.SHOP_PURCHASE
+            or replayed.currency != Currency.COINS
+            or replayed.subject != item
+        ):
+            raise ConflictError("Idempotency key belongs to a different event")
         return
 
     if item in owned_items(session, user.id):
