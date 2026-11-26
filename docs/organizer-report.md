@@ -111,3 +111,9 @@ resume test now scrolls until the lazily built Next button is present before
 checking that it can be tapped; persistence assertions remain unchanged. Refreshed
 cabinet/editor phone screenshots were inspected. No new test was added for this
 layout-only change; backend checks were not repeated.
+
+The profile entry was subsequently changed to the same `AppCard`/`ListTile`
+presentation as My discoveries and Vasily's room, with a bilingual description and
+16px separation. The 12 RU/EN responsive profile checks passed, the analyzer stayed
+clean, and a refreshed phone screenshot was inspected. Only the profile widget and
+both ARB files changed; no backend behavior or shared design component was changed.

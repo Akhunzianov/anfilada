@@ -91,10 +91,13 @@ class _ProfileDashboard extends ConsumerWidget {
     final l10n = AppL10n.of(context);
     final details =
         Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      ListTile(
-          leading: const Icon(Icons.assignment_outlined),
-          title: Text(l10n.orgTitle),
-          onTap: () => context.go('/organizer')),
+      AppCard(
+          child: ListTile(
+              leading: const Icon(Icons.assignment_outlined),
+              title: Text(l10n.orgTitle),
+              subtitle: Text(l10n.orgProfileLink),
+              onTap: () => context.go('/organizer'))),
+      const SizedBox(height: AppSpacing.md),
       AppCard(
           child: ListTile(
               leading: const Icon(Icons.auto_stories_outlined),
