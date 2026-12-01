@@ -109,6 +109,8 @@ abstract final class AppShadows {
 
 abstract final class AppFonts {
   /// Pixel headings and controls; Handjet includes Cyrillic and Latin glyphs.
+  /// Its lowercase is about 0.6 of the size, and heavy weights fill the gaps
+  /// between pixels, so small text needs a larger size and at most weight 600.
   static const String display = 'Handjet';
 
   /// Body text, bundled as static weights (SIL Open Font License) so that
@@ -158,7 +160,7 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       headlineMedium:
           heading(text.headlineMedium, -1)?.copyWith(fontSize: 30, height: 1.1),
       headlineSmall: heading(text.headlineSmall, -0.6),
-      titleLarge: heading(text.titleLarge, -0.4),
+      titleLarge: heading(text.titleLarge, -0.4)?.copyWith(fontSize: 24),
       titleMedium: text.titleMedium?.copyWith(
           fontFamily: AppFonts.body,
           fontWeight: FontWeight.w600,
@@ -170,10 +172,12 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
           text.bodyMedium?.copyWith(color: ink, height: 1.45, fontSize: 15),
       labelLarge: text.labelLarge?.copyWith(
           fontFamily: AppFonts.display,
-          fontSize: 18,
-          fontWeight: FontWeight.w700),
-      labelMedium: text.labelMedium
-          ?.copyWith(fontFamily: AppFonts.display, fontSize: 18),
+          fontSize: 22,
+          fontWeight: FontWeight.w600),
+      labelMedium: text.labelMedium?.copyWith(
+          fontFamily: AppFonts.display,
+          fontSize: 22,
+          fontWeight: FontWeight.w600),
     ),
     appBarTheme: AppBarTheme(
       centerTitle: false,

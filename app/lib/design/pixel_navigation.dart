@@ -70,7 +70,9 @@ class PixelNavigation extends ConsumerWidget {
                                                     textStyle: const TextStyle(
                                                         fontFamily:
                                                             AppFonts.display,
-                                                        fontSize: 18),
+                                                        fontSize: 20,
+                                                        fontWeight:
+                                                            FontWeight.w600),
                                                     backgroundColor: selected ==
                                                             index
                                                         ? colors
@@ -90,8 +92,7 @@ class PixelNavigation extends ConsumerWidget {
                                                 onPressed: () => context
                                                     .go(destinations[index]),
                                                 child: Column(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
+                                                    mainAxisSize: MainAxisSize.min,
                                                     children: [
                                                       CustomPaint(
                                                           size: const Size(
