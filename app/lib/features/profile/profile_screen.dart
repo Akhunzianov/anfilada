@@ -235,35 +235,8 @@ class _CompanionProfile extends ConsumerWidget {
                               Theme.of(context).colorScheme.onPrimary),
                       icon: const Icon(Icons.checkroom_rounded),
                       label: Text(l10n.shopTitle)),
-                  const SizedBox(height: AppSpacing.lg),
-                  Wrap(
-                      spacing: AppSpacing.sm,
-                      runSpacing: AppSpacing.sm,
-                      children: [
-                        _PassportStat(
-                            icon: Icons.meeting_room_rounded,
-                            value: data.hallsVisited,
-                            label: l10n.profileHallsVisited),
-                      ]),
                 ])));
   }
-}
-
-class _PassportStat extends StatelessWidget {
-  const _PassportStat(
-      {required this.icon, required this.value, required this.label});
-  final IconData icon;
-  final int value;
-  final String label;
-  @override
-  Widget build(BuildContext context) => Container(
-      padding: const EdgeInsets.all(AppSpacing.sm + 4),
-      decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          borderRadius: AppRadius.button),
-      child: DefaultTextStyle.merge(
-          style: Theme.of(context).textTheme.labelLarge,
-          child: GameStat(icon: icon, amount: '$value', label: label)));
 }
 
 class _AchievementsCard extends ConsumerWidget {
