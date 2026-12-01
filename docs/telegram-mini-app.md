@@ -3,6 +3,19 @@
 The Mini App is the ordinary web build opened inside Telegram. See ADR 0024 for what
 the app does differently there and what it deliberately does not do.
 
+## 0. Look at it locally first
+
+```bash
+cd app && flutter build web --release --no-web-resources-cdn && cd ..
+python3 tools/preview_web.py
+```
+
+Open `http://127.0.0.1:8099/telegram-preview`. It frames the app with fake, unsigned
+launch data and plays Telegram's part: the header takes the colours the app sends,
+the back button appears when the app asks for it and sends `back_button_pressed`
+back, and every event is logged. Telegram's own script is still fetched from
+telegram.org. This checks the app side only; it is not the real client.
+
 ## 1. Host the web build over HTTPS
 
 Telegram only opens `https://` URLs with a valid certificate.
