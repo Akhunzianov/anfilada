@@ -66,7 +66,11 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
                 Theme.of(context), MediaQuery.sizeOf(context).width),
             child: telegram == null
                 ? page
-                : TelegramShell(host: telegram, router: _router, child: page));
+                : TelegramShell(
+                    host: telegram,
+                    router: _router,
+                    parentLocation: parentLocation,
+                    child: page));
       },
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
