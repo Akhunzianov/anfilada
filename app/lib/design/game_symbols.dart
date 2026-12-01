@@ -61,7 +61,14 @@ class GameStat extends StatelessWidget {
       Row(mainAxisSize: MainAxisSize.min, children: [
         GameIcon(icon),
         const SizedBox(width: AppSpacing.xs),
-        Flexible(child: Text('$amount $label')),
+        Flexible(
+            child: Text.rich(TextSpan(children: [
+          TextSpan(
+              text: amount,
+              style: const TextStyle(
+                  fontFamily: AppFonts.body, fontWeight: FontWeight.w600)),
+          TextSpan(text: ' $label'),
+        ]))),
       ]);
 }
 

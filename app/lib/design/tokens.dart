@@ -109,8 +109,9 @@ abstract final class AppShadows {
 
 abstract final class AppFonts {
   /// Pixel headings and controls; Handjet includes Cyrillic and Latin glyphs.
-  /// Its lowercase is about 0.6 of the size, and heavy weights fill the gaps
-  /// between pixels, so small text needs a larger size and at most weight 600.
+  /// Its lowercase is about 0.6 of the size and heavy weights fill the gaps between
+  /// pixels: keep small text at 20px or more, labels at 400, headings at 600.
+  /// Its only zero carries a dot that reads as 8, so counts use [body].
   static const String display = 'Handjet';
 
   /// Body text, bundled as static weights (SIL Open Font License) so that
@@ -119,7 +120,7 @@ abstract final class AppFonts {
 
   static TextStyle displayStyle(double weight) => const TextStyle(
         fontFamily: display,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         letterSpacing: 0.4,
       );
 }
@@ -146,7 +147,7 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
 
   TextStyle? heading(TextStyle? style, double letterSpacing) => style?.copyWith(
         fontFamily: AppFonts.display,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         letterSpacing: 0.3,
         height: 1.2,
         color: ink,
@@ -173,11 +174,11 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       labelLarge: text.labelLarge?.copyWith(
           fontFamily: AppFonts.display,
           fontSize: 22,
-          fontWeight: FontWeight.w600),
+          fontWeight: FontWeight.w400),
       labelMedium: text.labelMedium?.copyWith(
           fontFamily: AppFonts.display,
           fontSize: 22,
-          fontWeight: FontWeight.w600),
+          fontWeight: FontWeight.w400),
     ),
     appBarTheme: AppBarTheme(
       centerTitle: false,
@@ -189,7 +190,7 @@ ThemeData buildAppTheme({Brightness brightness = Brightness.light}) {
       // style derived from them here would have none: give the size explicitly.
       titleTextStyle: TextStyle(
         fontFamily: AppFonts.display,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         fontSize: 22,
         letterSpacing: -0.5,
         color: ink,

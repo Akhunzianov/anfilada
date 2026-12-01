@@ -72,7 +72,7 @@ class PixelNavigation extends ConsumerWidget {
                                                             AppFonts.display,
                                                         fontSize: 20,
                                                         fontWeight:
-                                                            FontWeight.w600),
+                                                            FontWeight.w400),
                                                     backgroundColor: selected ==
                                                             index
                                                         ? colors
