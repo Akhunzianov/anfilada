@@ -15,6 +15,10 @@ Telegram only opens `https://` URLs with a valid certificate.
 
 ## 2. Create the bot and the Mini App
 
+The team bot already exists: **Анфилада**, [@anfilada_game_bot](https://t.me/anfilada_game_bot),
+created on 2026-12-01. Its token stays in the owner's BotFather chat and never goes into
+this repository. Mini App URL: not set yet (no HTTPS host). Continue from step 2 below.
+
 In Telegram, talk to [@BotFather](https://t.me/BotFather):
 
 1. `/newbot` — choose a name and a username ending in `bot`. Keep the token secret;
