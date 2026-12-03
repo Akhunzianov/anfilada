@@ -9,6 +9,14 @@ from pathlib import Path
 
 class PreviewHandler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
+        if self.path.split("?", 1)[0] == "/telegram-preview":
+            page = (Path(__file__).parent / "telegram_preview.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(page)))
+            self.end_headers()
+            self.wfile.write(page)
+            return
         if self.path.split("?", 1)[0] == "/flutter_service_worker.js":
             # Preview only: do not let an offline worker retain older builds.
             script = (
@@ -40,6 +48,10 @@ def main() -> None:
         ("127.0.0.1", args.port), partial(PreviewHandler, directory=str(root))
     )
     print(f"Preview: http://127.0.0.1:{args.port}/", flush=True)
+    print(
+        f"Inside a Telegram stand-in: http://127.0.0.1:{args.port}/telegram-preview",
+        flush=True,
+    )
     try:
         server.serve_forever()
     except KeyboardInterrupt:

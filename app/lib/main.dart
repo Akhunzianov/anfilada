@@ -7,6 +7,7 @@ import 'app.dart';
 import 'core/bundled_content.dart';
 import 'core/providers.dart';
 import 'core/session.dart';
+import 'telegram/telegram_host.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +23,7 @@ Future<void> main() async {
         sessionProvider.overrideWith((ref) => session),
         preferencesProvider.overrideWithValue(preferences),
       ],
-      child: const AnfiladaApp(),
+      child: AnfiladaApp(telegram: connectTelegram()),
     ),
   );
 }

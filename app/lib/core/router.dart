@@ -281,6 +281,33 @@ GoRouter buildRouter({
   );
 }
 
+/// Where a screen's own back or close control leads, for a host back button such as
+/// Telegram's. Keep in step with those controls. Pushed pages pop instead; null means
+/// a top-level screen, where the host closes the app.
+String? parentLocation(String path) => switch (Uri(path: path).pathSegments) {
+      ['profile'] || ['museum-plan'] || ['adventures', _] => '/rest',
+      ['shop'] ||
+      ['room'] ||
+      ['notebook'] ||
+      ['login'] ||
+      ['leaderboard'] ||
+      ['organizer'] =>
+        '/profile',
+      ['recover'] => '/login',
+      ['organized', _] => '/organizer',
+      ['notebook', _] => '/notebook',
+      ['notebook', final id, 'practice'] => '/notebook/$id',
+      ['story', final location] ||
+      ['solutions', final location, _] =>
+        '/adventures/$location',
+      ['quick', _] => '/adventures/home',
+      ['challenge', _] => '/where',
+      ['missions'] || ['studio'] => '/home',
+      ['mission', ...] => '/missions',
+      ['studio', 'gallery'] => '/studio',
+      _ => null,
+    };
+
 // go_router 14 recognises only the legacy SDK MaterialApp, so choose pages explicitly.
 GoRoute _materialRoute({
   required String path,

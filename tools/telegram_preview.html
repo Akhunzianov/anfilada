@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Telegram Mini App preview</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; background: #e7ebf0; color: #1d1d1f;
+         display: flex; gap: 24px; padding: 24px; box-sizing: border-box; height: 100vh; }
+  .phone { width: 390px; height: 780px; flex: none; display: flex; flex-direction: column;
+           border-radius: 28px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.25);
+           background: #fff; border: 8px solid #1d1d1f; }
+  .header { height: 48px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px;
+            background: #fff; border-bottom: 1px solid rgba(0,0,0,.08); }
+  .header button { border: 0; background: none; font-size: 15px; cursor: pointer; color: inherit; }
+  .header .title { flex: 1; font-weight: 600; text-align: center; }
+  #back[hidden] { visibility: hidden; display: inline-block; }
+  iframe { flex: 1; border: 0; width: 100%; }
+  .bottom { height: 20px; flex: none; }
+  .side { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .side p { margin: 0 0 8px; }
+  #state { font-family: ui-monospace, monospace; margin-bottom: 12px; }
+  #log { flex: 1; overflow: auto; background: #fff; border-radius: 8px; padding: 8px;
+         font: 12px ui-monospace, monospace; white-space: pre-wrap; margin: 0; }
+</style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <div class="header" id="header">
+      <button id="back" hidden>‹ Back</button>
+      <div class="title">Анфилада</div>
+      <button id="reload" title="Restart the Mini App">⟳</button>
+    </div>
+    <iframe id="app" allow="clipboard-write"></iframe>
+    <div class="bottom" id="bottom"></div>
+  </div>
+  <div class="side">
+    <p>Local stand-in for the Telegram client. The app runs in the frame with fake,
+       unsigned launch data; the header, back button and colours react to the events
+       the app sends, as Telegram would.</p>
+    <div id="state"></div>
+    <pre id="log"></pre>
+  </div>
+<script>
+  var frame = document.getElementById('app');
+  var state = {ready: false, expanded: false, verticalSwipes: 'allowed', backButton: 'hidden'};
+  var initData = 'user=' + encodeURIComponent(JSON.stringify({id: 1, first_name: 'Preview'})) +
+      '&auth_date=' + Math.floor(Date.now() / 1000) + '&hash=local-preview-unsigned';
+  var launch = '/#tgWebAppData=' + encodeURIComponent(initData) +
+      '&tgWebAppVersion=8.0&tgWebAppPlatform=weba' +
+      '&tgWebAppThemeParams=' + encodeURIComponent(JSON.stringify({bg_color: '#ffffff', text_color: '#000000'}));
+
+  function textColorFor(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    var luminance = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return luminance > 140 ? '#000' : '#fff';
+  }
+  function show() {
+    document.getElementById('state').textContent = JSON.stringify(state, null, 2);
+  }
+  function log(text) {
+    var line = new Date().toLocaleTimeString() + '  ' + text + '\n';
+    var element = document.getElementById('log');
+    element.textContent = line + element.textContent;
+  }
+  function start() {
+    state = {ready: false, expanded: false, verticalSwipes: 'allowed', backButton: 'hidden'};
+    document.getElementById('back').hidden = true;
+    show();
+    log('— launch —');
+    frame.src = 'about:blank';
+    setTimeout(function () { frame.src = launch; }, 50);
+  }
+
+  window.addEventListener('message', function (event) {
+    if (event.source !== frame.contentWindow) return;
+    var message;
+    try { message = JSON.parse(event.data); } catch (error) { return; }
+    var data = message.eventData || {};
+    log(message.eventType + (message.eventData ? ' ' + JSON.stringify(message.eventData) : ''));
+    var header = document.getElementById('header');
+    switch (message.eventType) {
+      case 'web_app_ready': state.ready = true; break;
+      case 'web_app_expand': state.expanded = true; break;
+      case 'web_app_setup_swipe_behavior':
+        state.verticalSwipes = data.allow_vertical_swipe ? 'allowed' : 'disabled'; break;
+      case 'web_app_set_header_color':
+        if (data.color) { header.style.background = data.color; header.style.color = textColorFor(data.color); }
+        state.headerColor = data.color || data.color_key; break;
+      case 'web_app_set_background_color':
+        document.getElementById('phone').style.background = data.color; state.backgroundColor = data.color; break;
+      case 'web_app_set_bottom_bar_color':
+        document.getElementById('bottom').style.background = data.color; state.bottomBarColor = data.color; break;
+      case 'web_app_setup_back_button':
+        document.getElementById('back').hidden = !data.is_visible;
+        state.backButton = data.is_visible ? 'visible' : 'hidden'; break;
+      case 'web_app_close': log('(the app asked Telegram to close it)'); break;
+    }
+    show();
+  });
+
+  document.getElementById('back').addEventListener('click', function () {
+    log('→ back_button_pressed');
+    frame.contentWindow.postMessage(JSON.stringify({eventType: 'back_button_pressed'}), '*');
+  });
+  document.getElementById('reload').addEventListener('click', start);
+  start();
+</script>
+</body>
+</html>

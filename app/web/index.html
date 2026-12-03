@@ -41,6 +41,34 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    (function () {
+      function startFlutter() {
+        if (startFlutter.done) return;
+        startFlutter.done = true;
+        var bootstrap = document.createElement('script');
+        bootstrap.src = 'flutter_bootstrap.js';
+        bootstrap.async = true;
+        document.body.appendChild(bootstrap);
+      }
+      var launchedByTelegram = /tgWebApp/.test(location.hash + location.search);
+      try {
+        launchedByTelegram = launchedByTelegram ||
+          sessionStorage.getItem('__telegram__initParams') !== null;
+      } catch (error) {}
+      // Ordinary browsers never contact Telegram. Inside Telegram its script must read
+      // the launch parameters from the address before Flutter rewrites it.
+      if (!launchedByTelegram) {
+        startFlutter();
+        return;
+      }
+      var telegram = document.createElement('script');
+      telegram.src = 'https://telegram.org/js/telegram-web-app.js';
+      telegram.onload = startFlutter;
+      telegram.onerror = startFlutter;
+      document.head.appendChild(telegram);
+      setTimeout(startFlutter, 5000);
+    })();
+  </script>
 </body>
 </html>
