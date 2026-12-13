@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import '../../l10n/app_localizations.dart';
+import 'restorer_workshop.dart';
 
 class OptionalActivities extends StatelessWidget {
   const OptionalActivities({super.key});
@@ -75,6 +76,7 @@ class OptionalActivities extends StatelessWidget {
                                       },
                                       child: Text(l10n.storyOpen)),
                                 ])))),
+          const RestorerEntry(),
         ]);
   }
 }
