@@ -14,6 +14,7 @@ import '../../design/widgets.dart';
 import '../../design/story_widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'name_dialog.dart';
+import 'personal_museum.dart';
 import 'account_actions.dart';
 import 'optional_activities.dart';
 import '../expeditions/game_controller.dart';
@@ -54,6 +55,7 @@ class ProfileScreen extends ConsumerWidget {
                         message: l10n.commonOffline,
                         retryLabel: l10n.commonRetry,
                         onRetry: () => ref.invalidate(profileProvider)),
+                    const MuseumActivities(),
                     AppCard(
                         child: ListTile(
                             contentPadding: EdgeInsets.zero,
@@ -92,6 +94,7 @@ class _ProfileDashboard extends ConsumerWidget {
     final l10n = AppL10n.of(context);
     final details =
         Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const MuseumActivities(),
       AppCard(
           child: ListTile(
               leading: const Icon(Icons.assignment_outlined),
