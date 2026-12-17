@@ -1,4 +1,4 @@
-# 02 — Slices and ownership
+# Slices and ownership
 
 The project is divided into six vertical slices, one per team member. Each slice spans
 both app and backend so that no member is blocked waiting on another, and so that every

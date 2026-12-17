@@ -12,7 +12,7 @@ import '../studio/presentation/studio_screen.dart';
 import '../battles/territory/territory_screen.dart';
 
 /// Main menu. One card per place. Today only the Hermitage; when more museums exist this
-/// becomes a map rather than a longer list. See the product notes in AGENTS.md.
+/// becomes a map rather than a longer list. See docs/prd.md.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
