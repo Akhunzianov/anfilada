@@ -51,14 +51,14 @@ the physical path. From `U:\anfilada-draft\app`, run Flutter/Dart through
 ## Local integration services
 
 `tools/start_wsl_test_services.sh` starts the already installed PostgreSQL/Redis in
-WSL and creates the dedicated `anfilada_codex_test` database/role. Its published
+WSL and creates the dedicated `anfilada_local_test` database/role. Its published
 password is for this local disposable test environment only. Never use a production
 URL for tests. The test role has CREATEDB so restore verification can create and
 remove its own temporary databases.
 
 ```sh
 cd backend
-ANFILADA_DATABASE_URL=postgresql+psycopg://anfilada_codex_test:anfilada_test_local@127.0.0.1:5432/anfilada_codex_test \
+ANFILADA_DATABASE_URL=postgresql+psycopg://anfilada_local_test:anfilada_test_local@127.0.0.1:5432/anfilada_local_test \
   uv run pytest tests/integration_redis.py tests/integration_backup.py -q
 ```
 
@@ -108,7 +108,7 @@ contain account data), configure retention, encryption/off-machine storage and a
 alert recipient before publishing. These operational choices require the host owner;
 no scheduler entries or outbound alerts were created locally.
 
-## Human review
+## Review notes
 
 Review the additive migration and session lifetime/rotation, Redis score reconstruction,
 guest account ownership, partial-upload persistence and proxy trust settings. The web

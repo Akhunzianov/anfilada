@@ -82,7 +82,7 @@ supervise the session. No screen recording or personal information is needed.
 
 ### Setup and observer rules
 
-- Use a fresh browser profile or an unused test browser origin. Keep the user's
+- Use a fresh browser profile or an unused test browser origin. Keep the tester's
   existing progress intact. Load the release preview with no backend running.
 - Give this goal only: **“Help Vasily restore the caption on his postcard.”**
 - Let the player choose Home and find the postcard mystery. Do not name buttons,

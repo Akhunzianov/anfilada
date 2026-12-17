@@ -5,7 +5,7 @@ Status: accepted for the private educational project, 2026-10-07.
 ## Context
 
 The six-photo territory activity in ADR 0010 does not let players look around.
-The user requested actual 360° museum guessing without access to game servers.
+The goal is actual 360° museum guessing without access to game servers.
 The official viewer shows room titles and includes network scripts/analytics,
 so embedding it would reveal answers and make offline play impossible.
 

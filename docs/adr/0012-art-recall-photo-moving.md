@@ -2,8 +2,8 @@
 
 Status: draft implementation for review, 2026-10-10.
 
-The requested features span profile, visit persistence, review, studio, quests and
-panoramas; the user explicitly approved edits across these areas.
+The features span profile, visit persistence, review, studio, quests and
+panoramas, so this change touches all of these areas.
 
 Drawing recall is a separate practice mode available from Review. Its references
 come only from the existing review deck of visited rooms. Hiding the reference

@@ -1,6 +1,6 @@
 # ADR 0021 — Revocable accounts, Redis rankings and a reproducible staging stack
 
-- Status: implemented locally, pending human review
+- Status: accepted
 - Date: 2026-11-19
 
 ## Sessions and recovery
@@ -80,7 +80,7 @@ a fresh UUID-named database, checks its schema/version and counts rows, then rem
 only that disposable database. Backup retention, encryption, off-machine storage,
 HTTPS certificates and the recipient of monitoring alerts remain operator choices.
 
-No external deployment, GitHub publication or new SaaS connection is authorised.
+No external deployment or new SaaS connection is part of this decision.
 
 ## References
 

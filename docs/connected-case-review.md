@@ -39,7 +39,7 @@ actual exhibit placement or physical walking directions until those are tested.
 
 ## Browser walkthrough completed
 
-A separate localhost QA origin was used so the user's normal preview progress
+A separate localhost QA origin was used so the normal preview progress
 was untouched. The developer completed the Museum case in objects-first order,
 tried an incorrect napkin answer, observed its tailored comparison hint, followed
 room 249 then 254, combined the evidence and reached the reveal. After reloading,
@@ -50,4 +50,4 @@ The 390-pixel phone preview showed the clue reconstruction, full-proportion
 artwork, caption, credit, narration/replay and souvenir controls without overlap.
 Automated coverage separately checks 320-pixel enlarged-text/reduced-motion states.
 This remains a desk inspection; it does not verify physical exhibit locations or
-replace the later unfamiliar-teammate test requested by the user.
+replace the later unfamiliar-teammate test.

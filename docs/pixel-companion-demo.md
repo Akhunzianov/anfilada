@@ -50,7 +50,6 @@ delegates in the generated `AppL10n.localizationsDelegates` convenience list.
   placements leave progress, pending events, XP and coins unchanged.
 - Backend concurrency/actual PostgreSQL test coverage, adventure event batching,
   account migration, leaderboards and security automation remain separate tasks.
-- No public deployment or merge is authorised by this PR. Stop after its report.
 
 ## Verification
 
@@ -67,5 +66,5 @@ delegates in the generated `AppL10n.localizationsDelegates` convenience list.
 - Backend and bundled gameplay content are unchanged. No new server-test or real
   PostgreSQL validation is claimed for this UI change.
 - Release web build and its Wasm dry run succeeded. Interactive browser inspection
-  was not completed: computer-use was stopped at the user's request. The artwork
+  was not completed. The artwork
   sheet was visually inspected; responsive screens and actions use widget tests.

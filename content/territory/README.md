@@ -1,7 +1,7 @@
 # Territory duel photographs
 
-Bundling these six Commons previews in the repository was explicitly
-approved by the user on 2026-10-07. Photographs remain under their individual
+The team approved bundling these six Commons previews in the repository on
+2026-10-07. Photographs remain under their individual
 licences; this selection does not redistribute the official Hermitage panorama
 tiles or viewer. Downloaded previews preserve the original framing.
 

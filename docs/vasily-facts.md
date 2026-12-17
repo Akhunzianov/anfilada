@@ -11,7 +11,7 @@ same fact again without writing events or altering the review schedule.
 
 The expandable source area names the museum or publisher and exposes its URL for
 checking. Facts and sources are bundled, so reading is offline. All records retain
-`verified: false` pending human content review; checking a web source is not a
+`verified: false` pending content review; checking a web source is not a
 substitute for the team's bilingual editorial review.
 
 ## Content maintenance

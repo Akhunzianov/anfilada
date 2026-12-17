@@ -25,7 +25,7 @@ on existing task IDs, frozen opening choices, checkpoint persistence and rewards
   not the submission-failed marker, to select feedback. Hints direct comparison
   rather than exposing correct indices. Requested closer hints stay available.
 - Keep empirical participant results separate from developer inspection and
-  automated checks. The user requested the observer script for a later session;
+  automated checks. The observer script is for a later session;
   no participant or on-site results are claimed.
 
 No new dependency, backend endpoint, account requirement or telemetry is needed.
