@@ -1,6 +1,6 @@
 # Anfilada: story-first redesign
 
-Status: implementation brief, 2026-11-04. Implementation is on `slice/1-story-first`; see ADR 0013 for current behaviour. This records the user's revised direction;
+Status: implementation brief, 2026-11-04. Implementation is on `slice/1-story-first`; see ADR 0013 for current behaviour. This records the revised direction;
 it describes intended behaviour, not functionality already implemented.
 
 ## Product rule
@@ -258,7 +258,7 @@ Suggested six-person split:
 | 6 | Content/RU/EN review, flow tests, build and rehearsal | Shared translations coordinated through this owner |
 
 These packages cross the old slice boundaries. Record affected shared files in the
-implementation report; the user's redesign explicitly includes those areas.
+implementation report; the redesign explicitly includes those areas.
 
 ## 7. Acceptance checks
 
@@ -287,5 +287,5 @@ implementation report; the user's redesign explicitly includes those areas.
 This plan does not implement any of the above. At the time of writing, the existing
 build opens the 13-step journey, displays four tabs, shares one journey across
 locations and links out to feature hubs. The local PRD and README edits are preserved.
-Existing museum content is sourced but remains unverified until human review.
+Existing museum content is sourced but remains unverified until content review.
 No code, asset, dependency, server or reward change is included in this document.

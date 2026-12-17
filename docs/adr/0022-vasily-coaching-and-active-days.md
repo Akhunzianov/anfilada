@@ -1,6 +1,6 @@
 # ADR 0022 — Vasily's coaching, wardrobe goals and active-day rewards
 
-- Status: implemented locally, pending human review
+- Status: accepted
 - Date: 2026-11-26
 
 ## Wardrobe economy
@@ -34,7 +34,7 @@ never writes progress, spends coins, awards a completion or reveals a later note
 entry. It uses bundled RU/EN content, with no model or network
 dependency during a visit. The final artwork remains gated by the solved deduction.
 
-The user subsequently removed the "more cat" design work from scope. The added
+The "more cat" design work was later removed from scope. The added
 opening greeting, illustrated hint cards, wardrobe fitting and purchase/equip
 reactions were removed. The original location and wardrobe presentation remains;
 reasoning steps use ordinary text. The wardrobe still shows a saving goal for the

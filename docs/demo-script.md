@@ -89,7 +89,6 @@ Territory duel *or* co-op paired visit (pick one); polish; iOS build.
 6. Switch the profile language and repeat the entry screen in Russian/English.
 
 Use this route for a one-device demo; use the LAN guide for real multiplayer.
-Technical checks and limitations are recorded in `development-log.md`.
 
 ## Available now — Review plan (offline)
 

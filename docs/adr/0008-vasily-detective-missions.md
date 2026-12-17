@@ -3,8 +3,8 @@
 - Status: accepted for the university demo
 - Date: 2026-10-05
 
-The user requested a playful demo for children instead of a sequence of art-history
-tests and approved a short detective adventure. The first mission combines finding
+We want a playful demo for children instead of a sequence of art-history
+tests, so the first mission is a short detective adventure. The first mission combines finding
 a detail by tapping a reproduction, rebuilding its shuffled strips and observing a
 musical scene. Three collected symbols open a fictional secret box.
 

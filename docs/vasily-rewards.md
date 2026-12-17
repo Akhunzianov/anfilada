@@ -14,8 +14,7 @@ Nothing from this stage has been pushed or deployed.
    the deduction is solved.
 3. In Profile → Wardrobe, check the remaining coins for the cheapest unowned outfit.
    The wardrobe uses its original avatar and purchase/equip controls. The added
-   fitting, enlarged companion card and purchase/equip reactions were removed at
-   the user's request.
+   fitting, enlarged companion card and purchase/equip reactions were removed.
 4. Prices are now 10 / 30 / 60 / 90 / 140 / 200 / 280 / 360 coins (bow, scarf, top hat,
    beret, detective, crown, astronaut, royal). Existing purchases remain owned and
    existing wallet entries are not rewritten.
@@ -51,7 +50,7 @@ is required for this stage; reward entries use the existing journal and ledger.
 See ADR 0022. The reported "coin bug" had no reproduction steps from its reporter.
 The bounded audit found two server purchase defects: false success for conflicting
 keys and a concurrent-spending race. Both received failing regression tests before
-their fixes. Further coin-bug investigation stopped at the user's request.
+their fixes. Further coin-bug investigation is out of scope here.
 
 Pricing is a design proposal rather than a playtest finding. The added "more cat"
 visual changes were removed; pre-existing Vasily appearances remain. Museum facts

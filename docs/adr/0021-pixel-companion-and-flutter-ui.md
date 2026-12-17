@@ -3,8 +3,7 @@
 Status: accepted, 2026-11-17.
 
 The next demo improves the existing adventure rather than introducing another mode.
-The user authorised the design work and the official standalone Material/Cupertino
-dependencies. Reward rules, task answers and account storage remain unchanged.
+The design work uses the official standalone Material/Cupertino dependencies. Reward rules, task answers and account storage remain unchanged.
 
 ## Resource artwork
 
@@ -47,7 +46,7 @@ factory, preserving route keys/arguments and ordinary back navigation. Existing
 custom transitions, shell routes and redirects retain their previous definitions.
 
 CI pins Flutter 3.50.0 and checks the committed dependency lockfile. The pre-existing
-local lockfile changes made after the user's SDK upgrade are retained. Most changed
+local lockfile changes made after the SDK upgrade are retained. Most changed
 Dart files have an import-only diff; feature changes are confined to the shared
 resource/companion widgets and the profile/reward placements described above.
 

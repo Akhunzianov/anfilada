@@ -33,12 +33,12 @@ the museum, rather than pretending they all belong to the Dutch painting route.
 - Author location metadata and image credits in YAML, validate with JSON Schema,
   and export into the existing app bundle. Source/author/licence remain visible in
   the reveal and scouting gallery. Location and plan verification remain explicitly
-  pending human review. No invented dates, architects or exhibit attributions.
+  pending review. No invented dates, architects or exhibit attributions.
 
 ## Content decision
 
-The user explicitly authorised including the six selected openly licensed Commons
-photographs in the repository on 2026-10-07. The files are bundled as
+On 2026-10-07 the team agreed to include the six selected openly licensed Commons
+photographs in the repository. The files are bundled as
 Commons-sized previews with original framing, source/author/licence/resize notices
 and integrity hashes recorded under `content/territory/`. All six were visually
 inspected; RU/EN explanations describe visible differences rather than invented

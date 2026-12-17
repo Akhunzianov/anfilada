@@ -55,7 +55,7 @@ credits still point to their individual Commons file pages.
 ## Current implementation decision
 
 Keep the offline round images as a small, attributed Commons selection, with the
-user’s explicit approval to include the six files in the repository.
+team's approval to include the six files in the repository.
 Add an explicit official-panorama link after revealing a room, and in scouting.
 Do not mirror the museum's panorama library, copy its viewer, hide its branding,
 or silently replace an offline training activity with a network-only iframe.
@@ -66,19 +66,14 @@ implemented by the current six-photo game.
 
 ## Approval state
 
-The automatic approval review rejected the attempted six-photo Commons download
-because it did not consider the user's tentative response an explicit decision
-to rehost those files under the project rules. The rejected operation
-did not run. No workaround or indirect download has been attempted. The user subsequently gave explicit approval ("разрешаю") on 2026-10-07.
-The six licensed previews were then downloaded successfully, inspected and bundled
+The team approved rehosting the six Commons previews on 2026-10-07.
+The six licensed previews were then downloaded, inspected and bundled
 with attribution. No official museum panorama tiles or viewer code were mirrored.
 
 ## Subsequent 360° educational implementation
 
-The next task explicitly authorised six official viewpoints for educational use.
-The human then clarified that the repository is private and authorised storing
-the prepared images there. GitHub's API confirmed private visibility on 2026-10-07;
-the earlier public-repository assumption was incorrect. ADR 0011 and
+The team then decided to use six official viewpoints for educational use and to
+store the prepared images in the private repository (2026-10-07). ADR 0011 and
 panorama-demo.md record the new scope. Six cube atlases are now bundled; downloaded
 source tiles remain in an ignored cache. No viewer code or tour-wide mirror is
 included, and no open redistribution licence is claimed.

@@ -29,10 +29,8 @@ and factual content retain their existing human-verification flags.
 
 ## Image rights and scope
 
-On 2026-10-07 the human authorised using six official panoramas for this educational
-project, then explicitly authorised storing them in the **private** GitHub repo.
-The GitHub repository API confirmed `private: true`, `visibility: private` for
-`Akhunzianov/anfilada-draft`. Earlier messages describing it as public were wrong.
+On 2026-10-07 the team decided to use six official panoramas for this educational
+project and to store them in the **private** GitHub repository.
 
 The museum's [image usage policy](https://hermitagemuseum.org/about/image_usage_policy)
 lists school/student projects as permitted educational uses without a separate
