@@ -68,7 +68,7 @@ implemented by the current six-photo game.
 
 The automatic approval review rejected the attempted six-photo Commons download
 because it did not consider the user's tentative response an explicit decision
-to rehost those files under `docs/agents/09-forbidden.md`. The rejected operation
+to rehost those files under the project rules. The rejected operation
 did not run. No workaround or indirect download has been attempted. The user subsequently gave explicit approval ("разрешаю") on 2026-10-07.
 The six licensed previews were then downloaded successfully, inspected and bundled
 with attribution. No official museum panorama tiles or viewer code were mirrored.

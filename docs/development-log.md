@@ -359,7 +359,7 @@ Branch: `slice/4-artist-studio`, based on the pending second-mission PR #5.
   After the full suite, a final credit-label change received another targeted UI check.
 - The catalogue records six Wikimedia Commons source pages, authors and open
   licences. No new image files have been downloaded: explicit hosting approval
-  requested under docs/agents/09-forbidden.md is still pending. Content validation
+  requested under the project rules is still pending. Content validation
   correctly reports six missing images; visual explanations and browser/release
   verification remain unfinished. This is not a completed PR.
 - Shared/out-of-slice additions: API client and DTOs, router, Home/Battles entry,

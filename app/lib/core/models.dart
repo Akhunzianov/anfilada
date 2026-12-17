@@ -60,7 +60,7 @@ class Hall {
 
   /// Whether a human has checked this hall's text against the museum's own published
   /// sources. False content still renders, but behind a banner — see
-  /// docs/agents/05-content-authoring.md.
+  /// docs/content-authoring.md.
   final bool verified;
 
   /// Works that hang here; the first leads the hall's card.

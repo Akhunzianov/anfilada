@@ -30,6 +30,6 @@ demo every 2–3 weeks.
 
 ## Consequences
 
-- Content authoring must produce stable, countable questions. See `docs/agents/05-content-authoring.md`.
+- Content authoring must produce stable, countable questions. See `docs/content-authoring.md`.
 - Reward values differ by visit mode, encoded in `services/ledger.py`.
 - Do not accept proposals to add positioning or anti-cheat without superseding this ADR.

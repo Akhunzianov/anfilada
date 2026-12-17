@@ -189,7 +189,7 @@ Stated so that we can decline them quickly and without re-litigating:
   app, not a second product.
 - **Multi-city or multi-museum at launch.** The data model allows it; we ship one place.
 - **iOS before Sprint 4.** Android and web only.
-- **Microservices, GraphQL, event buses.** Six people, one semester. See AGENTS.md §5.
+- **Microservices, GraphQL, event buses.** Six people, one semester.
 
 ## 5. Requirements
 
@@ -270,8 +270,8 @@ precisely because date-recall is not what makes a child enjoy a museum.
 Battles between two children over five rounds, drawn from the course's guess-the-year
 exercises and `anywhere` quests. **Async**: one player starts and gets a short code, a
 friend joins and plays the same rounds whenever they can. **Live**: both play at once over
-a WebSocket, with a round timer and a speed bonus — the one use of WebSockets AGENTS.md
-allows. Plus a weekly leaderboard.
+a WebSocket, with a round timer and a speed bonus — the one use of WebSockets the
+project allows. Plus a weekly leaderboard.
 
 The server holds the answers and scores; the client never sends points.
 
