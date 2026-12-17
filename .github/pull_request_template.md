@@ -4,7 +4,7 @@
 
 ## Slice
 
-<!-- Which of the six slices does this belong to? See docs/agents/02-slices-and-ownership.md -->
+<!-- Which of the six slices does this belong to? See docs/slices-and-ownership.md -->
 Slice: 
 
 ## Checks

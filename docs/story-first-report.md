@@ -26,7 +26,7 @@ Date: 2026-11-04. Branch: `slice/1-story-first`. Changes are local and uncommitt
   consistent with the new character; default Vasily has a celebrating reaction.
 - Stories live in `content/stories/adventures.json`, exported by the existing bundle
   tool. Bilingual text and task references are validated in the content pipeline.
-- Updated AGENTS.md, the current demo script, README and ADR 0013. Earlier PRD notes
+- Updated the current demo script, README and ADR 0013. Earlier PRD notes
   are preserved with a pointer to the superseding navigation decision.
 
 ## Verification actually run

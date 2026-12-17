@@ -1,4 +1,4 @@
-# 05 — Content authoring
+# Content authoring
 
 Content is the project's real asset and its real bottleneck. The code can be written in
 a few weeks; accurate bilingual material about a museum with hundreds of halls cannot.

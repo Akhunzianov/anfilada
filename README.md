@@ -3,11 +3,8 @@
 Gamified museum visiting in Saint Petersburg: somewhere between an RPG and Duolingo.
 The first module is the State Hermitage Museum.
 
-> **This is the draft repository.** Agents work here, history is allowed to be messy, and
-> all AI guidance lives here. The graded repository is `anfilada`, which humans commit to
-> exclusively. See `docs/adr/0005-two-repo-workflow.md`.
-
-**If you are an AI agent, read [`AGENTS.md`](AGENTS.md) first.**
+> **This is the draft repository.** History is allowed to be messy here. The graded
+> repository is `anfilada`. See `docs/adr/0005-two-repo-workflow.md`.
 
 ## Layout
 
@@ -16,7 +13,7 @@ app/        Flutter client (Riverpod, go_router, Drift)
 backend/    FastAPI + SQLAlchemy 2.0 + Postgres, Redis for leaderboards
 content/    Bilingual YAML course content + JSON Schemas, validated in CI
 tools/      Content validator, commit-balance report
-docs/       ADRs, agent guides, demo script
+docs/       ADRs, product and process notes, demo script
 ```
 
 ## Getting started
@@ -121,7 +118,7 @@ feature. The architecture decisions behind it are in [`docs/adr/`](docs/adr/).
 
 Six vertical slices, one owner each, every slice spanning app and backend so nobody is
 blocked and everybody has code they can defend. The table is in
-[`docs/agents/02-slices-and-ownership.md`](docs/agents/02-slices-and-ownership.md).
+[`docs/slices-and-ownership.md`](docs/slices-and-ownership.md).
 
 ## Things that are easy to get wrong
 

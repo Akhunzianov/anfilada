@@ -36,7 +36,7 @@ also asked us to deliver faster.
    - **async**: one player starts a battle and gets a short code; a friend joins and
      plays the same rounds whenever they can.
    - **live**: both play at the same moment over a WebSocket, with a round timer and a
-     speed bonus. This is the one use of WebSockets AGENTS.md allows.
+     speed bonus. This is the one use of WebSockets the project allows.
 
    The server holds the answers and scores; the client never sends points. Rewards use
    the existing `DUEL_WON` / `DUEL_PLAYED` events, once per battle per player.

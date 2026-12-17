@@ -12,7 +12,7 @@ jobs:
       - name: Reject AI attribution trailers in commit messages
         # Draft history is allowed to be messy, but an attribution trailer must never be
         # written anywhere: the cheapest way to keep it out of the graded repo is to make
-        # it impossible to create one here. See docs/agents/09-forbidden.md.
+        # it impossible to create one here.
         run: |
           range="${{ github.event.before }}..${{ github.sha }}"
           git rev-parse --quiet --verify "${{ github.event.before }}" >/dev/null 2>&1 || range="HEAD"
