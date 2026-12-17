@@ -1,7 +1,7 @@
 # 0010 — Museum location duels
 
 Date: 2026-10-07
-Status: accepted for the draft demo
+Status: accepted
 
 ## Context
 
@@ -38,7 +38,7 @@ the museum, rather than pretending they all belong to the Dutch painting route.
 ## Content decision
 
 The user explicitly authorised including the six selected openly licensed Commons
-photographs in the public draft repository on 2026-10-07. The files are bundled as
+photographs in the repository on 2026-10-07. The files are bundled as
 Commons-sized previews with original framing, source/author/licence/resize notices
 and integrity hashes recorded under `content/territory/`. All six were visually
 inspected; RU/EN explanations describe visible differences rather than invented

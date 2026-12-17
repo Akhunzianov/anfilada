@@ -3,7 +3,7 @@
 
 The course requires all six members to contribute roughly equally. An imbalance found in
 week 4 can be fixed by redistributing work; the same imbalance found in week 13 cannot.
-Run this weekly in the clean repo.
+Run this weekly.
 
 Usage:
     python3 tools/commit_balance.py [--since 2026-09-01] [--max-ratio 2.0]

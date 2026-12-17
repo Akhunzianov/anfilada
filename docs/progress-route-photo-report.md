@@ -36,7 +36,7 @@
 - Репозиторий не содержит миграционной инфраструктуры. Локальный `run_local.py` создаёт новую таблицу через `create_all`; для существующей production-базы необходима проверенная миграция.
 - Демо-прогресс не переносится автоматически в настоящий аккаунт. Для продолжения между устройствами нужно войти в один аккаунт и нажать синхронизацию после офлайн-работы.
 
-## Suggested upstreaming order
+## Suggested merge order
 
 1. Backend table, production migration, service, route and tests.
 2. Durable client journal, HTTP integration and account isolation tests.

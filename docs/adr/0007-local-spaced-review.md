@@ -1,6 +1,6 @@
 # 0007 — Local spaced review
 
-Status: accepted for the draft application, 2026-10-05. The user approved adding
+Status: accepted, 2026-10-05. The user approved adding
 Drift and SQLite dependencies before implementation.
 
 ## Context

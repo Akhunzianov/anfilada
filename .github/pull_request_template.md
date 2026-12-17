@@ -18,8 +18,7 @@ Slice:
 ## Reviewer, please check
 
 <!--
-This repo is the draft. Code that ends up in the graded repo has to be explainable by a
-human to a supervisor. Do not approve anything you could not defend if asked "why this
+Every change has to be explainable by its author to a supervisor. Do not approve anything you could not defend if asked "why this
 line?".
 -->
 

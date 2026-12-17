@@ -40,7 +40,7 @@ application. The [site conditions](https://hermitagemuseum.org/about/about_the_s
 also contain broader restrictions. This educational-use decision is not a grant
 of an open redistribution licence, a museum partnership or a legal determination
 that every subsequent use is permitted. Review rights before making the repo or
-a compiled build public, upstreaming images to a public repo, or commercial use.
+a compiled build public, publishing images in a public repo, or commercial use.
 
 Copyright remains with the State Hermitage Museum and is displayed in the app.
 Metadata in `content/panoramas/hermitage.json` records official node IDs, room
