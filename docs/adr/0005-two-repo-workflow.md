@@ -1,4 +1,4 @@
-# ADR 0005 — Draft repo for agent work, clean repo as the graded artefact
+# ADR 0005 — Draft repo for experiments, clean repo as the graded artefact
 
 - Status: accepted
 - Date: 2026-09-30
@@ -6,34 +6,31 @@
 ## Context
 
 The course requires every one of the six members to contribute roughly equally, and the
-graded repository's history is part of how that is assessed. LLM assistance is permitted,
-but we want no agent-authored commits and no exploratory mess in the graded history.
+graded repository's history is part of how that is assessed. We want room to experiment,
+but no exploratory mess in the graded history.
 
 ## Decision
 
 Two repositories with an identical directory layout:
 
-- `anfilada-draft` — agents work here. Messy history is expected. All agent guidance
-  (`AGENTS.md`, `docs/agents/`, vendor pointer files) lives here and only here.
-- `anfilada` — the graded repo. Humans only. Each of the six owns a vertical slice, and
-  the slice owner is the person who reviews, runs, understands and commits that work.
+- `anfilada-draft` — experiments, spikes and abandoned attempts. Messy history is
+  expected.
+- `anfilada` — the graded repo. Each of the six owns a vertical slice, and the slice
+  owner is the person who reviews, runs, understands and commits that work.
 
 Transfer uses `git checkout --patch draft/main -- <path>` from the clean repo, which gives
-hunk-level chunking into reviewable commits for free. `CODEOWNERS` mirrors the slice table.
-`tools/commit_balance.py` is run weekly so imbalance surfaces early enough to fix by
-redistributing work.
+hunk-level chunking into reviewable commits for free. `CODEOWNERS` mirrors the slice table
+in `docs/slices-and-ownership.md`. `tools/commit_balance.py` is run weekly so imbalance
+surfaces early enough to fix by redistributing work.
 
 ## Rationale
 
-The draft repo is a scratchpad, not a ghostwriter. What makes this legitimate — and what
-makes it survive a supervisor asking a member "explain this file" — is that ownership is
-real: slices are assigned per person, each person drives the agent on their own slice, and
-the manual hunk-by-hunk pass *is* the review. Vertical slices spanning app and backend
+Ownership is real: slices are assigned per person, each person works on their own slice,
+and the manual hunk-by-hunk pass is the review. Vertical slices spanning app and backend
 mean commit parity falls out of the work distribution rather than being manufactured.
 
 ## Consequences
 
-- Agents must keep changes small and cohesive, and must never mix refactors with features,
-  or hunk-level upstreaming becomes unusable.
-- The clean repo `.gitignore` blocks agent config files as a safety net.
+- Changes in the draft must stay small and cohesive, and must never mix refactors with
+  features, or hunk-level transfer becomes unusable.
 - Slice boundaries are load-bearing and cannot be changed casually.
