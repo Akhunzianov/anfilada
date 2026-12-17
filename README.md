@@ -1,10 +1,7 @@
-# Anfilada — draft repository
+# Anfilada
 
 Gamified museum visiting in Saint Petersburg: somewhere between an RPG and Duolingo.
 The first module is the State Hermitage Museum.
-
-> **This is the draft repository.** History is allowed to be messy here. The graded
-> repository is `anfilada`. See `docs/adr/0005-two-repo-workflow.md`.
 
 ## Layout
 

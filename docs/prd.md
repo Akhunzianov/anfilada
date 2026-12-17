@@ -426,9 +426,9 @@ it. *Mitigation:* no new play-at-home mode until a verified course ships.
 
 **Content provenance is a live liability.** Panorama assets are Hermitage copyright, marked
 "private educational project, public redistribution requires a separate rights review."
-This is fine while the repository is private. It is not fine if the graded repository is
-made public, and nobody has done the rights review. *Mitigation:* decide before the clean
-repo goes anywhere near public.
+This is fine while the repository is private. It is not fine if the repository is made
+public, and nobody has done the rights review. *Mitigation:* decide before the repository
+goes anywhere near public.
 
 **Knowledge-proof questions rot.** Rooms get rehung, objects move, a countable thing stops
 being countable. 3–5 alternatives per hall mitigates but does not solve it. *Mitigation:*
@@ -460,7 +460,7 @@ exists.
 6. **School groups.** A teacher with 25 children is a much larger opportunity than a parent
    with one, and the Hermitage already runs school excursions. We have designed nothing for
    it. Worth a sprint, or out of scope for the semester?
-7. Does the clean repository go public? If yes, the panorama assets must come out.
+7. Does the repository go public? If yes, the panorama assets must come out.
 8. Cold-start and memory budget on an old mid-range Android device — unprofiled.
 9. Is Yandex ID still the right login for Sprint 3, given email/password already works —
    and does it even permit accounts for minors?
@@ -494,7 +494,6 @@ decision** (§10.2). All three are decisions somebody has to own, and none is ow
 | 0002 | Offline-first |
 | 0003 | Append-only ledger |
 | 0004 | Knowledge-proof check-in; virtual visiting |
-| 0005 | Two-repo workflow |
 | 0006 | Kids' quests and battles |
 | 0007 | Local spaced review |
 | 0008–0012 | Missions, studio, territory battles, panoramas, art recall and photo hunts |

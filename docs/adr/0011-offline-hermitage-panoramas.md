@@ -1,6 +1,6 @@
 # ADR 0011 — Offline 360° Hermitage practice
 
-Status: accepted for the private educational draft, 2026-10-07.
+Status: accepted for the private educational project, 2026-10-07.
 
 ## Context
 

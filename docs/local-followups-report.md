@@ -61,7 +61,7 @@ web bearer credentials. Insecure HTTP LAN demos keep credentials in memory only.
   prove platform-keystore behavior on a physical device.
 - Existing museum fact verification and panorama memory work remain outside this change.
 
-# Suggested upstreaming order
+# Suggested merge order
 
 1. Server account/session schema, routes and tests.
 2. Redis dependency, ranking, authentication limits and readiness.

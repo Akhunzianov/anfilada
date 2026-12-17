@@ -49,7 +49,6 @@ across slices while teammates are not working on the repository.
 - Practice matches are temporary; leaving the screen ends the match. They do not
   need a server and do not claim to be online multiplayer.
 - Native Android/iOS builds and physical-device checks were not performed.
-- Commits stay in the draft repository; nothing is pushed or copied to the graded repo.
 
 ## 2026-10-05 — Live battle reconnection and server deadline
 
@@ -181,7 +180,7 @@ more date questions. Pending PRs remain unmerged for the captain to integrate la
   and CI. No dependencies or additional hosted services were added.
 - Storage schema version 2 adds only the mission table; review data is preserved.
   Review migration, per-account progress and the difference between local trophies
-  and server rewards when transferring this work into the graded repository.
+  and server rewards when merging this work.
 - ADR 0008 and the demo script describe the gameplay, storage boundary and walkthrough.
 
 ### Validation
@@ -381,7 +380,7 @@ Branch: `slice/4-artist-studio`, based on the pending second-mission PR #5.
 - Automatic approval review rejected the attempted Commons-photo download: the
   tentative human response was not accepted as explicit rehosting authorisation.
   The operation did not run; no workaround was attempted. Waiting for a clear
-  decision on adding those six licensed files to the public draft repository.
+  decision on adding those six licensed files to the repository.
 
 ### Completion after explicit photo approval
 

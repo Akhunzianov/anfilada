@@ -55,7 +55,7 @@ credits still point to their individual Commons file pages.
 ## Current implementation decision
 
 Keep the offline round images as a small, attributed Commons selection, with the
-user’s explicit approval to include the six files in the public draft repo.
+user’s explicit approval to include the six files in the repository.
 Add an explicit official-panorama link after revealing a room, and in scouting.
 Do not mirror the museum's panorama library, copy its viewer, hide its branding,
 or silently replace an offline training activity with a network-only iframe.

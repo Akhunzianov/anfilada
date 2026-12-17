@@ -51,5 +51,5 @@ per stroke keep documents bounded; gallery storage has no artificial item cap.
 Shared integration edits are limited to home/router registration, the content
 bundle reader/exporter/validator/CI, RU/EN strings and the local database migration.
 The branch is based on the pending second-mission PR; captain-owned merges remain
-untouched. Upstream the content/model, database migration, controller/tests and
+untouched. Merge the content/model, database migration, controller/tests and
 screens together so new routes cannot open against a missing schema or bundle.

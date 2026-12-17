@@ -77,7 +77,7 @@ app/lib/l10n/**
 
 These are touched by many slices and are where merge pain comes from. If your task
 requires a change here, make the change **minimal and additive**, and say so explicitly
-in your report so the human upstreaming it knows to look:
+in your report so the reviewer knows to look:
 
 ```
 backend/src/anfilada/main.py          (router registration)
@@ -101,5 +101,5 @@ app/lib/l10n/*.arb                    (add keys; never reword another slice's ke
 4. **Translation keys are namespaced by slice** to avoid collisions: `visit.*`,
    `activity.*`, `duel.*`, `profile.*`, `auth.*`, `shop.*`, `common.*`. Only slice 1
    may add `common.*`.
-5. The `CODEOWNERS` file in the clean repo mirrors this table. Keep them consistent; if
+5. A `CODEOWNERS` file, if added, mirrors this table. Keep them consistent; if
    you change one, flag the other.
