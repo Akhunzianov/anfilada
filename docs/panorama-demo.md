@@ -1,8 +1,8 @@
 # Hermitage 360° — private educational demo
 
-Branch: `slice/5-panorama-geoguessr`, stacked on PR #8
-(`slice/5-museum-geoguessr`). Merge the territory feature first; this PR does not
-merge either branch automatically.
+This page describes the original six-room activity. The current source tree includes
+23 atlases. The repository is now public. See the [current media scope](defense/access.md#media)
+before sharing any build or capture.
 
 ## Run and demonstrate
 

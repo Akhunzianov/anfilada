@@ -3,6 +3,8 @@
 The Mini App is the ordinary web build opened inside Telegram. See ADR 0024 for what
 the app does differently there and what it deliberately does not do.
 
+[Recorded local check, 2026-12-19](defense/README.md#telegram-mini-app) · [Bridge event log](defense/telegram.jpg). A physical Telegram client remains unverified.
+
 ## 0. Look at it locally first
 
 ```bash

@@ -1,7 +1,132 @@
-# Anfilada
+# Анфилада · команда №14
 
-Gamified museum visiting in Saint Petersburg: somewhere between an RPG and Duolingo.
-The first module is the State Hermitage Museum.
+Школьник или дошкольник со взрослым приходит в Эрмитаж. С чего начать и что рассмотреть вместе? Кот Василий предлагает короткое расследование, указывает зал и просит найти деталь на настоящей картине. Семья получает подсказку при ошибке, собирает улики и может продолжить экскурсию после перерыва. **«Я дома»** открывает отдельные одиночные задания. Оба режима доступны гостю на русском и английском.
+
+**[Скачать Android Preview](https://github.com/Akhunzianov/anfilada/releases) · [Проверить за 3 минуты](docs/defense/preview.md) · [Пять схем](docs/defense/diagrams/Anfilada.pdf) · [Восстановление сервера](docs/defense/recovery.md)**
+
+Версия Preview 0.1.1 для самостоятельной проверки работает без регистрации и сети. Выберите «Я в музее» → «Открытка без подписи» → цифра 1 на карте. После первого задания и перезапуска игры проверьте, что доступен уровень 2. Панорамы, фотографии залов и план музея остаются в учебном показе.
+
+**Демо от 19.12.2026** · [клиент 0.1.0+1, 25d1ed2](https://github.com/Akhunzianov/anfilada/tree/25d1ed2f3afd316c411dd8c4d329849bb9fc6d55)
+
+**На защите** откройте «Анфиладу» в [записи проверки Android](docs/defense/airplane.mp4) или [посмотрите ключевые кадры](docs/defense/README.md#android). Гость выбирает маршрут, отключает сеть, отвечает и возвращается после полной остановки приложения. На карте остались первая улика, 50 опыта и 10 монет. Открывается второй уровень.
+
+**Поиграть на Android.** В материалах команды откройте файл `Anfilada-25d1ed2.apk`, выберите «Установить» → «Открыть» → «Я в музее». Для домашней панорамы выберите «Я дома» → «Вернуться к предыдущему приключению» → «Тайник Василия» → уровень 1. Пользуйтесь стрелками под панорамой. Интернет, сервер и регистрация для этих заданий не нужны. [Собрать из исходников](#запуск-музейного-демо) · [Проверки](docs/defense/README.md) · [Данные и права](docs/defense/access.md)
+
+Полный ролик `Anfilada-demo.mp4` с панорамами и APK предназначены для учебного показа и передаются отдельно. В Git лежат демонстрация музейной задачи без репродукций и инструкции. Нативный клиент собран из указанной версии с обновлением Android Gradle Plugin до 9.1.1. Исправление доступа к дуэлям проверено отдельно на сервере.
+
+## Быстрый запуск и обновления
+
+| Задача | Действие |
+| --- | --- |
+| Посмотреть демо | В материалах команды откройте `Anfilada-demo.mp4` (1:14). 00:03 · В музее, 00:27 · Домашняя панорама, 00:47 · Гардероб, 00:54 · Авиарежим. Маршруты записали на эмуляторе Android 15. Гардероб показан на тестовом профиле. |
+| Запустить API, PostgreSQL и Redis | `./tools/server.sh up` на Linux с Docker Compose. Проверить [готовность](http://127.0.0.1:8000/ready). |
+| Обновить API после слияния в main | `git pull --ff-only origin main && ./tools/server.sh update` из чистой ветки main. Перед миграциями скрипт сохраняет копию БД. |
+| Выпустить APK | Увеличить версию и номер сборки, отправить тег. GitHub Actions подготовит черновик Releases после настройки подписи. |
+
+[Настройка сервера, обновления, восстановление и выпуск Android](docs/deployment.md)
+
+## Дело «Открытка без подписи»
+
+Три GIF собраны из последовательных снимков экрана одного прогона. Верхняя полоса стенда показывает начало SHA-256 файла приложения и результат запроса к локальному серверу. Это проверка в браузере с окном 412 × 900. Это отдельный опыт с остановкой локального HTTP-сервера. Авиарежим проверен в эмуляторе Android 15.
+
+| 1 · Найти зал | 2 · Рассмотреть портрет | 3 · Продолжить после закрытия |
+| --- | --- | --- |
+| [![Выбор дела и путь в зал 249](docs/defense/route.gif)](docs/defense/route.gif) | [![После остановки сервера неверная версия даёт подсказку, верная приносит улику](docs/defense/answer.gif)](docs/defense/answer.gif) | [![До и после закрытия вкладки доступен второй уровень](docs/defense/resume.gif)](docs/defense/resume.gif) |
+| Гость выбирает музей и начинает с портрета. До старта 0 улик. | Сервер остановлен. Ответ «Рядом со шляпой» даёт подсказку. Верный ответ приносит 50 опыта и 10 монет. | В новой вкладке гость выбирает музей. Сохранены 1 из 4 улик и награда. Открывается «Кто-то встал из-за стола?». |
+
+## Путь семьи
+
+[Пять схем одним PDF](docs/defense/diagrams/Anfilada.pdf) · [Интерактивная версия со справочником таблиц](docs/defense/diagrams/index.html) (скачайте HTML и откройте в браузере без сети).
+
+![Василий ведёт по основному приключению. Если хочется других заданий, можно выбрать дополнительный маршрут.](docs/defense/diagrams/journey.png)
+
+## Где хранится результат
+
+![Уровень 1 пройден. После перезапуска на том же устройстве доступен уровень 2.](docs/defense/diagrams/offline.png)
+
+[В авиарежиме](docs/defense/README.md#android) проверяли гостя. Синхронизация через профиль доступна игроку с аккаунтом и подключённым сервером.
+
+### Как устроено приложение
+
+![Flutter использует встроенные материалы и локальные хранилища. FastAPI проверяет сессию и ответы, записывает начисления в PostgreSQL и получает рейтинг через Redis.](docs/defense/diagrams/architecture.png)
+
+<details>
+<summary>Как связаны таблицы и откуда берутся баланс, наряды и достижения?</summary>
+
+![Один игрок связан с посещениями, событиями, начислениями и участием в дуэлях.](docs/defense/diagrams/database.png)
+
+У игрока может быть много записей в журнале. [Баланс](backend/src/anfilada/services/ledger.py) получается суммированием по валюте. [Магазин](backend/src/anfilada/services/shop.py) определяет владельца наряда по записи о покупке. Выбранный предмет хранится в `user.equipped_skin`. [Достижения](app/lib/features/expeditions/game_controller.dart) игра вычисляет по истории задач. В [справочнике](docs/defense/diagrams/index.html) на вкладке «Таблицы» можно перейти по связям всех 19 серверных таблиц и посмотреть их поля.
+
+</details>
+
+<details>
+<summary>Почему потеря ответа сервера не приводит к двойной награде?</summary>
+
+![Повтор запроса после обрыва связи. Сервер уже принял событие, поэтому при повторе возвращает тот же баланс.](docs/defense/diagrams/sync.png)
+
+В режиме с аккаунтом после восстановления сети откройте профиль. Приложение отправит до 100 событий за запрос. Если подтверждение не пришло, запись остаётся в очереди. При повторе у неё тот же идентификатор. Сервер проверяет событие и отдельно проверяет, не выдавалась ли награда за эту задачу или период. Если ответ отклонён, клиент сохраняет его отдельно и снимает с отправки.
+
+[Проверка очереди Flutter](app/test/expedition_persistence_test.dart) · [Повторная отправка через API](backend/tests/test_adventure_game.py) · [Ограничения уникальности](backend/src/anfilada/models/ledger.py)
+
+</details>
+
+[Выбор маршрута](app/lib/features/expeditions/expedition_plan.dart) → [сохранение шага](app/lib/features/story/application/story_progress.dart) и [запись события](app/lib/features/expeditions/game_controller.dart) → [серверная проверка](backend/src/anfilada/services/adventure_game.py). Локальный шаг позволяет продолжить игру без ожидания сети. При смене устройства он не восстанавливается из одного лишь баланса. [Как устроен обмен и что происходит при сбое](docs/defense/access.md)
+
+## Запуск музейного демо
+
+### Android
+
+На Android 7.0 и новее откройте APK через приложение «Файлы». Если система просит разрешение на установку из этого источника, дайте его только для доверенного файла и отзовите после установки. На устройстве с другой подписью того же пакета используйте отдельное тестовое устройство, чтобы сохранить старые данные. SHA-256 в [журнале](docs/defense/checks.txt). Подпись тестовая. На защите проверяли Android 15 x86_64 в эмуляторе.
+
+### Веб-версия и подготовка исходников
+
+Нужны Git, Python 3.12, Flutter 3.50.0 с Dart 3.14.0 и браузер с Service Worker. Для первой сборки нужны сеть и пакеты Flutter. Для этого сценария не нужны Docker, ключи, аккаунт и FastAPI. Из корня репозитория с этим README выполните команды ниже. Они извлекают записанную версию клиента в отдельную папку, сохраняя текущие файлы.
+
+```bash
+set -e
+demo=$(mktemp -d)
+git archive 25d1ed2f3afd316c411dd8c4d329849bb9fc6d55 app | tar -xf - -C "$demo"
+(
+  cd "$demo/app"
+  flutter pub get --enforce-lockfile
+  flutter gen-l10n
+  dart run build_runner build
+  flutter build web --release --no-pub --no-web-resources-cdn --no-wasm-dry-run
+)
+python3 tools/offline_demo.py --root "$demo/app/build/web" --port 8126
+```
+
+Откройте [локальную страницу](http://127.0.0.1:8126/) в обычном окне. Дождитесь «Из кэша» и двух вариантов игры. Откройте задание в зале 249 по схеме выше. **Остановите сервер через Ctrl+C**, решите задание, нажмите «Следующее задание» и закройте вкладку. Откройте тот же адрес в том же профиле браузера. Выберите музей и проверьте уровень 2. [Точные ответы и восстановление при ошибках](docs/defense/README.md)
+
+Стенд загружает весь каталог, включая изображения, план и 23 панорамы. Первый запуск требует места под кэш. В отдельных Android WebView декодер может отклонить широкую текстуру. Для просмотра на Android используйте нативный APK. Для других сценариев используйте [обычную локальную сборку](#local-web-preview). Не выкладывайте полную сборку без проверки прав. **В публичном репозитории уже есть панорамы с ограничением на распространение.** [Перечень материалов и границы показа](docs/defense/access.md#media)
+
+### Собрать APK самостоятельно
+
+Используйте тот же терминал после остановки веб-стенда. Для сборки нужны JDK 17, Android SDK с платформами 35 и 36, Build Tools 36.0.0, NDK 28.2.13676358, CMake 3.22.1 и доступ к репозиториям Gradle. Для Flutter 3.50.0 в этом снимке поднимаем Android Gradle Plugin с 9.1.0 до 9.1.1. В рабочем дереве правка уже внесена.
+
+```bash
+(
+  cd "$demo/app"
+  sed -i 's/version "9.1.0"/version "9.1.1"/' android/settings.gradle.kts
+  flutter build apk --release --no-pub
+  sha256sum build/app/outputs/flutter-apk/app-release.apk
+)
+```
+
+[Сценарий проверки после установки](docs/defense/README.md#android). Другой локальный ключ подписи меняет хеш APK.
+
+## Материалы для проверки
+
+| Критерий | Что проверить | Подтверждение |
+| --- | --- | --- |
+| Пользовательский сценарий | Ошибка ведёт к подсказке, правильный ответ открывает следующий шаг | [Ответ в зале](docs/defense/answer.gif) · [Обход закрытого зала](app/test/guided_museum_test.dart) |
+| Архитектура | Разделение маршрута, события и начисления | [Схема](#где-хранится-результат) · [Решение и компромиссы](docs/adr/0014-field-expeditions-and-rewards.md) |
+| Корректность | Без сервера прогресс сохраняется. Повтор синхронизации не удваивает награду | [Перезапуск](docs/defense/resume.gif) · [Тест очереди](app/test/expedition_persistence_test.dart) |
+| Проверяемость | Команды, версии и результаты по слоям | [Протокол](docs/defense/README.md) · [CI контента](https://github.com/Akhunzianov/anfilada/actions/runs/49998401207) |
+| Сборка и запуск | Установка APK и запуск из исходников | [Запуск](#запуск-музейного-демо) · [Android](docs/defense/README.md#android) · [Стенд Telegram](docs/defense/telegram.jpg) |
+| Доступ и данные | Чужая дуэль закрыта для чтения. Что видят игроки при обрыве | [Границы доступа и источники](docs/defense/access.md) · [Регрессионный тест](backend/tests/test_battles.py) |
+
+## Developer guide
 
 ## Layout
 
@@ -33,11 +158,11 @@ story to reach the profile, wardrobe and optional standalone activities. See
 
 ### One-time: prerequisites
 
-You need **uv** (Python), **Docker**, and the **Flutter SDK**. Flutter is not in apt in a
+For the full development stack use **uv** (Python), **Docker**, and the **Flutter SDK**. Flutter is not in apt in a
 usable version — clone it and put it on your PATH:
 
 ```bash
-git clone https://github.com/flutter/flutter.git -b stable --depth 1 ~/development/flutter
+git clone https://github.com/flutter/flutter.git -b 3.50.0 --depth 1 ~/development/flutter
 echo 'export PATH="$HOME/development/flutter/bin:$PATH"' >> ~/.zshrc   # or ~/.bashrc
 exec $SHELL
 flutter --version        # CI uses 3.50.0; use 3.50.x or newer locally
@@ -123,8 +248,7 @@ blocked and everybody has code they can defend. The table is in
 - **XP is server-authoritative and append-only.** The client sends events, never amounts.
 - **All content is bilingual.** A missing translation fails CI.
 - **Never invent a fact about the Hermitage.** Cite a source or leave it empty.
-- **The current content is placeholder** and marked `verified: false`. Do not demo it as
-  real material.
+- **Museum content still needs human review** where marked `verified: false`. Keep the warning visible.
 
 ## Sprint demos
 

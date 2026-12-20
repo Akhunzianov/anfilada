@@ -1,0 +1,100 @@
+2026-12-19 · Android 15 API 35 · AVD Anfilada · ru.spbu.anfilada
+$ adb shell getprop ro.product.model
+Android SDK built for x86_64
+$ adb install --no-incremental android.apk
+Performing Streamed Install
+Success
+$ adb shell dumpsys package ru.spbu.anfilada
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=0.1.0
+
+Test runner output. Times in seconds, reset at screenrecord start.
+Tap coordinates on a 360 × 768 preview, multiplied by 2.5 for adb input.
+Each connectivity sample shows airplane_mode_on, default network, then PID if running.
+0.05 cmd connectivity airplane-mode disable
+2.08 settings put system show_touches 1
+2.16 pm clear ru.spbu.anfilada Success
+2.2 am start -n ru.spbu.anfilada/.MainActivity Starting: Intent { cmp=ru.spbu.anfilada/.MainActivity }
+9.25 settings get global airplane_mode_on; dumpsys connectivity | grep -i 'Active default network'; pidof ru.spbu.anfilada || true 0
+Active default network: 107
+17861
+2.2 tap 162 185
+4.63 tap 157 309
+7.29 tap 169 621
+11.15 tap 136 517
+14.3 drag 206 550 205 273
+16.95 cmd statusbar expand-settings
+18.47 cmd connectivity airplane-mode enable
+21.68 settings get global airplane_mode_on; dumpsys connectivity | grep -i 'Active default network'; pidof ru.spbu.anfilada || true 1
+Active default network: none
+17861
+22.67 cmd statusbar collapse
+23.88 tap 159 430
+27.1 tap 119 313
+31.46 tap 122 365
+35.95 tap 150 620
+38.49 tap 60 682
+42.08 settings get global airplane_mode_on; dumpsys connectivity | grep -i 'Active default network'; pidof ru.spbu.anfilada || true 1
+Active default network: none
+17861
+42.12 am force-stop ru.spbu.anfilada
+43.97 settings get global airplane_mode_on; dumpsys connectivity | grep -i 'Active default network'; pidof ru.spbu.anfilada || true 1
+Active default network: none
+44.12 am start -n ru.spbu.anfilada/.MainActivity Starting: Intent { cmp=ru.spbu.anfilada/.MainActivity }
+49.12 tap 164 175
+53.68 settings get global airplane_mode_on; dumpsys connectivity | grep -i 'Active default network'; pidof ru.spbu.anfilada || true 1
+Active default network: none
+20856
+53.68 tap 139 623
+57.24 stop
+
+Home · same guest, network still off
+0.05 settings get global airplane_mode_on; dumpsys connectivity | grep -i 'Active default network'; pidof ru.spbu.anfilada || true 1
+Active default network: none
+20856
+0.05 tap 171 682
+1.08 tap 170 438
+2.81 tap 140 615
+4.25 tap 156 515
+1.8 drag 164 612 168 447
+4.41 tap 150 239
+6.14 tap 270 518
+7.87 tap 130 364
+12.49 stop
+12.82 tap 60 685
+13.84 tap 114 509
+15.64 tap 146 618
+2.2 tap 155 616
+5.19 tap 206 417
+5.53 tap 206 417
+5.84 tap 206 417
+6.17 tap 206 417
+6.52 tap 206 417
+6.85 tap 206 417
+7.15 tap 206 417
+7.51 tap 206 417
+7.82 tap 206 417
+8.14 tap 206 417
+8.43 tap 206 417
+8.75 tap 206 417
+9.08 tap 206 417
+9.38 tap 206 417
+9.71 tap 206 417
+10.02 tap 206 417
+10.33 tap 103 417
+13.72 stop
+14.14 settings get global airplane_mode_on; dumpsys connectivity | grep -i 'Active default network'; pidof ru.spbu.anfilada || true 1
+Active default network: none
+20856
+
+$ adb shell getprop ro.build.version.release
+15
+$ adb shell wm size
+Physical size: 900x1920
+$ adb shell wm density
+Physical density: 360
+$ adb shell cmd connectivity airplane-mode disable
+$ adb shell settings get global airplane_mode_on
+0
+$ adb shell dumpsys connectivity | grep -i 'Active default network'
+Active default network: 108

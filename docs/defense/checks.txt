@@ -1,0 +1,38 @@
+2026-12-19 · Ubuntu 24.04.5 x86_64 · Flutter 3.50.0 · Dart 3.14.0 · Python 3.12.3
+Selected command output. Paths to temporary directories shortened.
+Flutter client and content: git archive 25d1ed2f3afd316c411dd8c4d329849bb9fc6d55
+$ sha256sum app/build/web/main.dart.js
+48eb529d5e1cc010100e53dc4f4bede47f2d2702616e8e8b5789f29279ab247b  app/build/web/main.dart.js
+$ flutter test --no-pub --reporter expanded
+01:17 +359: All tests passed!
+$ python ../tools/validate_content.py
+warning: content/courses/hermitage/dutch-golden-age/course.yaml: hall hermitage.hall.248 is not verified
+warning: content/courses/hermitage/dutch-golden-age/course.yaml: hall hermitage.hall.248 has 2 check-in question(s); 3+ is strongly preferred so one stale question cannot block the hall
+...
+1 course(s), 6 hall(s), 0 error(s), 104 warning(s)
+Backend: same base + membership check and parameterized test
+eca392ed56f54792e63abd020543e2907df35d2ea2acf0ce7efd6caede02e7c6  backend/src/anfilada/services/battle.py
+fd4972823798aa44a9924cc81b8680386fc8b4dda1e0eba487124e2c248c586b  backend/tests/test_battles.py
+SQLite · pytest -q
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 63.62s (0:01:03)
+PostgreSQL 16 · pytest -q
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 80.91s (0:01:20)
+Content · pytest -q ../tools/test_*_content.py
+...................................                                      [100%]
+35 passed in 1.31s
+
+Redis 7 · pytest -q tests/integration_redis.py · 3 passed
+python ../tools/check_backend_architecture.py · OK
+pytest -q ../tools/test_backend_architecture.py · 6 passed
+Android · git archive 25d1ed2 + com.android.application 9.1.0 → 9.1.1
+$ ./gradlew --max-workers=4 --console=plain assembleRelease
+BUILD SUCCESSFUL in 3m 14s
+231 actionable tasks: 227 executed, 4 up-to-date
+SHA-256
+759a435dfa4bb7a04ae12481ad4f1a8b55cd495a98d89dfd8d0ecaa08f11d3f0  Anfilada-25d1ed2.apk
+a4b5e2c0a9b1b28eb08854e97706146542c7d950b77dd1290d0cc9d26f4369b8  app/android/settings.gradle.kts
+e7a1d0e269b198012e33db048d2659901338c84a575c3e79cf4ffecafea9ad7e  docs/defense/airplane.mp4
