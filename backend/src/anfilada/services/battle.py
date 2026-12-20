@@ -364,6 +364,7 @@ def round_state(battle: Battle, rnd: BattleRound) -> RoundState:
 
 
 def battle_state(session: Session, battle: Battle, viewer_id: UUID) -> BattleState:
+    find_player(battle, viewer_id)
     winner = winner_user_id(battle)
     result: Literal["won", "lost", "draw"] | None = None
     if battle.status is BattleStatus.FINISHED:

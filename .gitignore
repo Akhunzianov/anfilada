@@ -36,3 +36,4 @@ backups/
 .idea/
 .vscode/
 .DS_Store
+backend/.server.lock

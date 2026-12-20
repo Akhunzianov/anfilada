@@ -380,3 +380,27 @@ def test_only_a_player_can_cancel(
 ) -> None:
     code = _create(client, auth_headers)["code"]
     assert client.post(f"/battles/{code}/cancel", headers=rival_headers).status_code == 403
+
+
+@pytest.mark.parametrize("mode", ["async", "live"])
+def test_only_members_can_read_battle_state(
+    client: TestClient,
+    session: Session,
+    auth_headers: dict[str, str],
+    rival_headers: dict[str, str],
+    battle_course: Course,
+    mode: str,
+) -> None:
+    code = _create(client, auth_headers, mode)["code"]
+    path = f"/battles/{code}"
+    outsider = headers_for(add_user(session, "Visitor"))
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers=auth_headers).is_success
+    assert client.get(path, headers=rival_headers).status_code == 403
+    assert client.post(f"{path}/join", headers=rival_headers).is_success
+    assert client.get(path, headers=rival_headers).is_success
+    assert client.get("/battles", headers=outsider).json() == []
+    denied = client.get(path, headers=outsider)
+    assert denied.status_code == 403
+    assert denied.json()["code"] == "battle_not_player"
+    assert not {"rounds", "players", "winner_user_id"} & denied.json().keys()

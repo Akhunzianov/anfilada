@@ -1,0 +1,7 @@
+# Overlay for a standalone API. Staging continues to serve /api via its own nginx.
+services:
+  api:
+    ports: ["127.0.0.1:${ANFILADA_API_PORT:-8000}:8000"]
+    command: [".venv/bin/uvicorn", "anfilada.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers"]
+  web:
+    profiles: ["with-web"]

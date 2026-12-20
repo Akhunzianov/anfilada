@@ -12,3 +12,7 @@ app/build
 **/*.env
 .env
 backups
+**/*.jks
+**/*.keystore
+app/android/local.properties
+app/android/.gradle
