@@ -1,3 +1,10 @@
 *.sh text eol=lf
 
 *.pdf binary
+
+# Classroom media stays available in a clone, outside exported release archives.
+app/assets/panoramas/*.jpg export-ignore
+app/assets/maps/*.jpg export-ignore
+app/assets/pictures/geo-*.jpg export-ignore
+content/places/hermitage/plan-2.jpg export-ignore
+content/territory/pictures/geo-*.jpg export-ignore
