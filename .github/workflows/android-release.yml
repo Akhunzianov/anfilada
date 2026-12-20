@@ -1,0 +1,63 @@
+name: Android draft release
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.ref }}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    environment: android-release
+    timeout-minutes: 40
+    env:
+      ANFILADA_SERVER: ${{ vars.ANFILADA_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: tools/release_android.sh "$GITHUB_REF_NAME" --check
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+      - run: sdkmanager "platforms;android-35" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+      - name: Prepare and test
+        working-directory: app
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          dart run build_runner build
+          flutter analyze
+          flutter test
+      - name: Sign release
+        env:
+          STORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANFILADA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANFILADA_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANFILADA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          umask 077
+          export ANFILADA_KEYSTORE="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$ANFILADA_KEYSTORE"' EXIT
+          printf '%s' "$STORE_B64" | base64 --decode > "$ANFILADA_KEYSTORE"
+          unset STORE_B64
+          tools/release_android.sh "$GITHUB_REF_NAME"
+      - name: Create a draft for review
+        working-directory: app/build/distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --title "Анфилада $GITHUB_REF_NAME · Android" \
+            --notes-file BUILD.txt "Anfilada-$GITHUB_REF_NAME.apk" BUILD.txt SHA256SUMS

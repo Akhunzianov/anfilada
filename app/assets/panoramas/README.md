@@ -1,4 +1,6 @@
-These six derivative cube atlases are included only in the private educational
-repository with explicit human approval on 2026-10-07. Copyright: The State
-Hermitage Museum. This is not an open licence. Public redistribution requires a
-separate rights review. See docs/panorama-demo.md and local-provenance.json.
+The educational demo initially included six atlases. The tree now contains
+23 derivative cube atlases. Copyright belongs to the State Hermitage Museum.
+The team's original decision assumed a private repository. The repository is
+now public and redistribution clearance is unresolved. Keep these files in the local classroom demo only. Exclude them
+from public releases. See [the media review](../../../docs/defense/access.md#media)
+and [provenance](local-provenance.json).

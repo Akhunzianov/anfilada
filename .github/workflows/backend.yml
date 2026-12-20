@@ -1,6 +1,7 @@
 name: backend
 
 on:
+  workflow_dispatch:
   push:
     paths: ["backend/**", "tools/check_backend_architecture.py", "tools/test_backend_architecture.py", ".github/workflows/backend.yml"]
   pull_request:

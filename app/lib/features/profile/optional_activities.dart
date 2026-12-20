@@ -33,12 +33,13 @@ class OptionalActivities extends StatelessWidget {
         '/battles',
         Icons.sports_kabaddi
       ),
-      (
-        l10n.territoryPanoramaTitle,
-        l10n.storyOptionalPanorama,
-        '/battles/territory/panorama',
-        Icons.panorama_outlined
-      ),
+      if (!const bool.fromEnvironment('ANFILADA_PREVIEW'))
+        (
+          l10n.territoryPanoramaTitle,
+          l10n.storyOptionalPanorama,
+          '/battles/territory/panorama',
+          Icons.panorama_outlined
+        ),
       (
         l10n.leaderboardTitle,
         l10n.leaderboardInfo,

@@ -1255,5 +1255,9 @@
   "profileEmptyArt": "No paintings available in this catalogue.",
   "profileCat1": "Just the place for a palace cat!",
   "profileCat2": "Which painting should I guard today?",
-  "profileCat3": "I shall inspect every frame!"
+  "profileCat3": "I shall inspect every frame!",
+  "homeRestart": "Restart Home adventure",
+  "homeRestartInfo": "Return this Home adventure to its first task? Museum progress, discoveries and earned rewards stay saved. Replayed tasks do not grant rewards again.",
+  "homeRestartDone": "Home adventure restarted",
+  "homeRestartUndo": "Undo restart"
 }

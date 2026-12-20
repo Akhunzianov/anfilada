@@ -1,6 +1,7 @@
 name: content
 
 on:
+  workflow_dispatch:
   push:
     paths: ["content/**", "tools/validate_content.py", "tools/export_app_content.py", "tools/test_mission_content.py", "tools/test_studio_content.py", "tools/test_territory_content.py", "tools/test_panorama_content.py", "tools/test_story_content.py", "tools/test_expedition_content.py", "app/assets/content.json", "app/assets/panoramas/**", ".github/workflows/content.yml"]
   pull_request:

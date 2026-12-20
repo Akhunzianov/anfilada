@@ -56,6 +56,10 @@ GoRouter buildRouter({
     overridePlatformDefaultLocation: true,
     refreshListenable: authChanges,
     redirect: (context, state) {
+      if (const bool.fromEnvironment('ANFILADA_PREVIEW') &&
+          state.matchedLocation.startsWith('/battles/territory')) {
+        return '/battles';
+      }
       final atLogin = state.matchedLocation == '/login';
       return atLogin && !needsSignIn() ? '/rest' : null;
     },

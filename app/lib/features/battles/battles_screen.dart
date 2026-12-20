@@ -93,7 +93,8 @@ class BattlesScreen extends ConsumerWidget {
             onTap: () => context.push('/battles/new?mode=async'),
           ),
           const SizedBox(height: AppSpacing.sm + AppSpacing.xs),
-          const TerritoryEntry(),
+          if (!const bool.fromEnvironment('ANFILADA_PREVIEW'))
+            const TerritoryEntry(),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.battleJoinTitle, style: text.titleLarge),
           const SizedBox(height: AppSpacing.sm),

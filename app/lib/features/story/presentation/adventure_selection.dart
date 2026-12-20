@@ -29,8 +29,62 @@ class AdventureSelectionScreen extends ConsumerStatefulWidget {
 
 class _AdventureMapState extends ConsumerState<AdventureSelectionScreen> {
   bool busy = false;
+  int restartCount = 0;
   final GlobalKey focusAnchor = GlobalKey(debugLabel: 'current-map-level');
   String? focusedCheckpoint;
+  Future<void> restartHome() async {
+    if (busy || widget.location != StoryLocation.home) return;
+    final l10n = AppL10n.of(context);
+    final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+              title: Text(l10n.homeRestart),
+              content: Text(l10n.homeRestartInfo),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(l10n.storyStay)),
+                FilledButton(
+                    key: const ValueKey('home-restart-confirm'),
+                    onPressed: () => Navigator.pop(context, true),
+                    child: Text(l10n.homeRestart)),
+              ],
+            ));
+    if (!mounted || confirmed != true) return;
+    final store = ref.read(storyProgressStoreProvider);
+    final previous = ref.read(storyProgressProvider(StoryLocation.home));
+    setState(() => busy = true);
+    final saved = await ref
+        .read(storyProgressProvider(StoryLocation.home).notifier)
+        .write(const StoryCheckpoint());
+    if (!mounted) return;
+    setState(() {
+      busy = false;
+      if (saved) {
+        restartCount++;
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(saved ? l10n.homeRestartDone : l10n.storySaveError),
+      action: !saved
+          ? null
+          : SnackBarAction(
+              label: l10n.homeRestartUndo,
+              onPressed: () async {
+                if (!mounted || store != ref.read(storyProgressStoreProvider)) {
+                  return;
+                }
+                final restored = await ref
+                    .read(storyProgressProvider(StoryLocation.home).notifier)
+                    .write(previous);
+                if (!restored && mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.storySaveError)));
+                }
+              }),
+    ));
+  }
+
   Future<void> open(StoryAdventure story, StoryLevel? level) async {
     if (busy) return;
     if (level?.status == StoryLevelStatus.locked) return;
@@ -127,6 +181,7 @@ class _AdventureMapState extends ConsumerState<AdventureSelectionScreen> {
       }
     }
     return StoryFrame(
+      scrollKey: ValueKey('map-restart-$restartCount'),
       leading: Text(l10n.storyYourAdventure,
           style: Theme.of(context).textTheme.titleLarge),
       trailing: IconButton(
@@ -158,6 +213,13 @@ class _AdventureMapState extends ConsumerState<AdventureSelectionScreen> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (widget.location == StoryLocation.home &&
+                            (checkpoint.step > 0 || checkpoint.solved))
+                          TextButton.icon(
+                              key: const ValueKey('home-restart'),
+                              onPressed: busy ? null : restartHome,
+                              icon: const Icon(Icons.restart_alt),
+                              label: Text(l10n.homeRestart)),
                         if (widget.location == StoryLocation.home)
                           Padding(
                               padding:
