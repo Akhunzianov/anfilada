@@ -1,8 +1,33 @@
 # Проверка Android Preview 0.1.1
 
-[Сборки Android](https://github.com/Akhunzianov/anfilada/releases) · [Результаты CI](https://github.com/Akhunzianov/anfilada/actions) · [Вернуться к материалам](../../README.md)
+[Скачать APK](https://github.com/Akhunzianov/anfilada/releases/download/preview-0.1.1/Anfilada-0.1.1-preview.apk) · [Запись экрана](https://github.com/Akhunzianov/anfilada/releases/download/preview-0.1.1/airplane-preview.mp4) · [Журнал ADB](https://github.com/Akhunzianov/anfilada/releases/download/preview-0.1.1/android-preview.txt) · [Параметры сборки](https://github.com/Akhunzianov/anfilada/releases/download/preview-0.1.1/BUILD.txt) · [К схемам](../../README.md#путь-семьи)
 
 Это автономная версия для проверки маршрута. Имя пакета `ru.spbu.anfilada.preview` позволяет установить её рядом с полной учебной сборкой, не трогая старое сохранение. У каждой версии свои данные. Авторизация и игровой сервер для проверки не нужны.
+
+## Результат 20 декабря 2026 года
+
+По [отчёту команды в релизе](https://github.com/Akhunzianov/anfilada/releases/tag/preview-0.1.1), после перезапуска без сети сохранились **1 улика из 4, 50 опыта и 10 монет**. После выбора «Я в музее» можно продолжить с уровня 2.
+
+Проверяли на эмуляторе Android 15 (API 35, x86_64, 900 × 1920, ru-RU). Режим гостевой, Flutter 3.50.0 release, Java 17, `ANFILADA_PREVIEW=true`, версия 0.1.1+2. [Коммит 241d44c898c98bbe5573cb785b11478afb426f51](https://github.com/Akhunzianov/anfilada/tree/241d44c898c98bbe5573cb785b11478afb426f51) · [Сборка Android в CI](https://github.com/Akhunzianov/anfilada/actions/runs/50634750655).
+
+| Время записи | Что видно в журнале устройства |
+| --- | --- |
+| 00:21–00:25 | Включён авиарежим. Сеть по умолчанию отсутствует, процесс 1893 работает. |
+| 00:26–00:43 | Игрок отвечает и переходит дальше. Перед остановкой сеть всё ещё отключена. |
+| 00:43–00:46 | После `am force-stop` у приложения нет процесса. Запуск через `am start` без очистки данных. |
+| 00:51–00:59 | Повторный выбор музея и переход к следующему заданию. Новый процесс 4596, сеть отсутствует. |
+
+После записи авиарежим выключили. В Preview нет разрешения `android.permission.INTERNET`. [Повторную отправку события в API](recovery.md) проверяли отдельно.
+
+## Как сверить скачанный APK
+
+Из корня текущего проекта с Python 3.12 выполните команду ниже, заменив имя файла путём к загрузке. [Контрольные суммы релиза](https://github.com/Akhunzianov/anfilada/releases/download/preview-0.1.1/SHA256SUMS) относятся к опубликованным файлам. Локальная пересборка с другой подписью даст другой хеш.
+
+```bash
+python3 tools/android_preview.py --verify Anfilada-0.1.1-preview.apk --sha256 2a61d250becb0ad01a127c19fe2b51914be2b3e9a84d16758ee57c2d147e3bab
+```
+
+Для опубликованного APK SHA-256 совпал. Android SDK Build Tools 36.0.0 (`apksigner verify --print-certs`) подтвердил подпись с отпечатком из BUILD.txt. Проверка ассетов сверила 17 файлов с исходниками, авторов и ссылки в CREDITS.txt с каталогом. В каталогах изображений APK нет панорам, фотографий залов и плана. Это проверка содержимого файла. Условия показа описаны [отдельно](access.md#media).
 
 ## Самостоятельная проверка
 

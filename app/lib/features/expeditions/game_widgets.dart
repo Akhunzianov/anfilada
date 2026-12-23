@@ -48,6 +48,11 @@ class AdventureGamePanel extends ConsumerWidget {
       ]),
       const SizedBox(height: AppSpacing.sm),
       LinearProgressIndicator(value: xp % 100 / 100),
+      if (useProfile && (kUseStubApi || ref.watch(sessionProvider) == null))
+        Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: Text(l10n.expGuestProgress,
+                style: Theme.of(context).textTheme.bodySmall)),
       if (game.pending.isNotEmpty)
         Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),

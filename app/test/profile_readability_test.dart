@@ -79,6 +79,7 @@ void main() {
   testWidgets('profile starts with the wallet and keeps settings reachable',
       (tester) async {
     await _open(tester, child: const ProfileScreen());
+    expect(find.textContaining('Guest progress stays'), findsOneWidget);
     final goal = find.byKey(const ValueKey('daily-goal-summary'));
     final name = find.byTooltip('Change name');
     expect(tester.getTopLeft(goal).dy, lessThan(tester.getTopLeft(name).dy));

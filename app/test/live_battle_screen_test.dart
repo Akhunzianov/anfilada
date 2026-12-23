@@ -67,10 +67,13 @@ void main() {
         .widget<FilledButton>(find.widgetWithText(FilledButton, 'Flowers'));
     await tester.ensureVisible(find.text('Flowers'));
     expect(answerButton().onPressed, isNull);
+    final warning = find.textContaining('The round timer keeps running');
+    expect(warning, findsOneWidget);
     await tester.ensureVisible(find.text('Try again'));
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(connections, 2);
+    expect(warning, findsNothing);
     expect(find.text('Try again'), findsNothing);
     await tester.ensureVisible(find.text('Flowers'));
     expect(answerButton().onPressed, isNotNull);
