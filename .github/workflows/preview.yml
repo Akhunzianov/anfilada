@@ -1,6 +1,11 @@
 name: Android preview
 on:
   workflow_dispatch:
+    inputs:
+      usb_recipient:
+        description: "For classroom builds only, enter the age public recipient. Leave empty for Preview."
+        required: false
+        type: string
   push:
     branches: [main]
     paths: ['app/**', 'tools/android_preview.py', 'tools/test_android_preview.py', '.github/workflows/preview.yml']
@@ -8,6 +13,7 @@ permissions:
   contents: read
 jobs:
   preview:
+    name: ${{ inputs.usb_recipient && 'Encrypted USB classroom' || 'Offline Preview' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -26,10 +32,29 @@ jobs:
           cache: true
       - run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
-      - run: python3 tools/android_preview.py
-      - uses: actions/upload-artifact@v4
+      - if: inputs.usb_recipient == ''
+        run: python3 tools/android_preview.py
+      - if: inputs.usb_recipient == ''
+        uses: actions/upload-artifact@v4
         with:
           name: android-preview
           path: app/build/preview/
           if-no-files-found: error
           retention-days: 7
+      - name: Build and encrypt the full USB demo
+        if: inputs.usb_recipient != ''
+        env:
+          RECIPIENT: ${{ inputs.usb_recipient }}
+        run: |
+          [[ "$RECIPIENT" =~ ^age1[a-z0-9]{58}$ ]]
+          sudo apt-get update -qq
+          sudo apt-get install -y age
+          python3 tools/android_classroom.py
+          age -r "$RECIPIENT" -o "$RUNNER_TEMP/usb.apk.age" app/build/classroom/Anfilada-usb.apk
+      - if: inputs.usb_recipient != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: classroom-encrypted
+          path: ${{ runner.temp }}/usb.apk.age
+          if-no-files-found: error
+          retention-days: 1

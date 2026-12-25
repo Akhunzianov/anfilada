@@ -8,6 +8,32 @@ import zipfile
 from pathlib import Path
 
 import android_preview as preview
+import android_classroom as classroom
+
+
+class ClassroomTest(unittest.TestCase):
+    def test_isolated_app_and_loopback_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp)
+            main = app / "android/app/src/main"
+            (main / "res/xml").mkdir(parents=True)
+            for name in (
+                "android/app/build.gradle.kts",
+                "android/app/src/main/AndroidManifest.xml",
+            ):
+                shutil.copyfile(preview.ROOT / "app" / name, app / name)
+            classroom.prepare(app)
+            self.assertIn(
+                "ru.spbu.anfilada.classroom",
+                (app / "android/app/build.gradle.kts").read_text(),
+            )
+            manifest = (main / "AndroidManifest.xml").read_text()
+            self.assertIn("android.permission.INTERNET", manifest)
+            self.assertIn("@xml/usb_network", manifest)
+            policy = (main / "res/xml/usb_network.xml").read_text()
+            self.assertIn('base-config cleartextTrafficPermitted="false"', policy)
+            self.assertIn(">127.0.0.1</domain>", policy)
+            self.assertEqual(classroom.SERVER, "http://127.0.0.1:8128")
 
 
 class PreviewTest(unittest.TestCase):
@@ -31,7 +57,9 @@ class PreviewTest(unittest.TestCase):
     def bundle(self, extra=None):
         apk = self.app / "fixture.apk"
         with zipfile.ZipFile(apk, "w") as archive:
-            archive.writestr(preview.ASSETS + "assets/content.json", json.dumps(self.data))
+            archive.writestr(
+                preview.ASSETS + "assets/content.json", json.dumps(self.data)
+            )
             archive.writestr(preview.ASSETS + "assets/CREDITS.txt", self.credits)
             for name in preview.art_sources(self.data):
                 archive.write(preview.ROOT / "app" / name, preview.ASSETS + name)
@@ -59,7 +87,10 @@ class PreviewTest(unittest.TestCase):
 
     def test_classroom_assets(self):
         for name in ("pictures/geo-room.jpg", "maps/plan.jpg", "panoramas/pano-1.jpg"):
-            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "asset set"):
+            with (
+                self.subTest(name=name),
+                self.assertRaisesRegex(ValueError, "asset set"),
+            ):
                 preview.verify(self.bundle("assets/" + name))
 
     def test_panorama_catalogue(self):

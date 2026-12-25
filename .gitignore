@@ -37,3 +37,10 @@ backups/
 .vscode/
 .DS_Store
 backend/.server.lock
+
+# Local Android signing and classroom transfer
+*.p12
+*.agekey
+*.apk
+*.apk.idsig
+storepass
