@@ -1,4 +1,3 @@
-import random
 import secrets
 from datetime import UTC, datetime
 from typing import Any, Literal
@@ -79,6 +78,7 @@ def _localised(ru: str, en: str) -> dict[str, str]:
 
 def _draw_rounds(session: Session, course_slug: str, variant: BattleVariant) -> list[BattleRound]:
     # Freeze the draw (including the distractors) once, for both players and reconnects.
+    rng = secrets.SystemRandom()
     pool: list[tuple[RoundKind, dict[str, Any], int]] = []
     exercises = list(
         session.scalars(
@@ -88,8 +88,8 @@ def _draw_rounds(session: Session, course_slug: str, variant: BattleVariant) -> 
     if variant == "restore":
         for picture in sorted({e.picture_file for e in exercises if e.picture_file}):
             # One hole and three pieces from the same painting, frozen for both players.
-            tiles = random.sample(range(9), 3)
-            answer = random.randrange(3)
+            tiles = rng.sample(range(9), 3)
+            answer = rng.randrange(3)
             pool.append(
                 (
                     RoundKind.CHOICE,
@@ -109,8 +109,8 @@ def _draw_rounds(session: Session, course_slug: str, variant: BattleVariant) -> 
         pictures = sorted({e.picture_file for e in exercises if e.picture_file})
         if len(pictures) >= 3:
             for picture in pictures:
-                choices = [picture, *random.sample([f for f in pictures if f != picture], 2)]
-                random.shuffle(choices)
+                choices = [picture, *rng.sample([f for f in pictures if f != picture], 2)]
+                rng.shuffle(choices)
                 pool.append(
                     (
                         RoundKind.CHOICE,
@@ -134,7 +134,7 @@ def _draw_rounds(session: Session, course_slug: str, variant: BattleVariant) -> 
         for exercise in exercises:
             if not exercise.picture_file:
                 continue
-            pivot = exercise.answer_year + random.choice((-1, 1)) * random.randint(6, 24)
+            pivot = exercise.answer_year + rng.choice((-1, 1)) * rng.randint(6, 24)
             pool.append(
                 (
                     RoundKind.CHOICE,
@@ -175,7 +175,7 @@ def _draw_rounds(session: Session, course_slug: str, variant: BattleVariant) -> 
 
     if not pool:
         raise NoBattleQuestionsError(f"Course {course_slug} has nothing to battle over yet")
-    drawn = random.sample(pool, k=min(ROUND_COUNT, len(pool)))
+    drawn = rng.sample(pool, k=min(ROUND_COUNT, len(pool)))
     return [
         BattleRound(
             index=index, kind=kind, question={**question, "variant": variant}, answer=answer
