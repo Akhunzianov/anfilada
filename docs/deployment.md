@@ -1,5 +1,7 @@
 # Сервер и обновления Android
 
+[Выпуск Android Preview и закрытой версии USB](android-preview-release.md) · Сборкам 0.2.0 соответствуют отдельные пакеты и ключи. Для будущей версии с внешним HTTPS API предусмотрен отдельный процесс через теги `vX.Y.Z`.
+
 [Гостевая Android Preview](defense/preview.md) · [Прогон восстановления API](defense/recovery.md)
 
 ## Что запускать
@@ -9,7 +11,7 @@
 | Показать маршрут с телефона | Открыть APK с защиты. Он работает локально, адрес сервера в него не встроен. |
 | Поднять API, PostgreSQL и Redis | Из корня репозитория запустить `./tools/server.sh up`. Flutter на сервере не нужен. |
 | Поднять браузерную версию и API на одном домене | Использовать [полный стенд](local-followups.md#prepared-staging-stack--run-only-after-choosing-a-host) и `sh tools/deploy_staging.sh`. |
-| Выпустить Android-клиент | Настроить ключ один раз, затем обновить версию и отправить тег. [Сборка](../.github/workflows/android-release.yml) создаёт черновик в GitHub Releases. |
+| Выпустить клиент для внешнего API | Настроить ключ один раз, затем обновить версию и отправить тег. [Сборка](../.github/workflows/android-release.yml) создаёт черновик в GitHub Releases. |
 
 Два варианта сервера используют разные проекты Compose и разные базы. Выберите один для постоянной работы.
 
