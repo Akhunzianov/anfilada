@@ -1,4 +1,7 @@
 import 'dart:math';
+import 'dart:io';
+import 'package:anfilada/core/models.dart';
+import 'package:anfilada/core/bundled_content.dart';
 
 import 'package:anfilada/features/battles/practice_battle.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +9,58 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fixtures.dart';
 
 void main() {
+  for (final locale in ['ru', 'en']) {
+    test('all focused games use playable bundled artwork in $locale', () {
+      final content = BundledContent.fromJsonString(
+          File(BundledContent.bundlePath).readAsStringSync());
+      final slug = content.courseSlugs.first;
+      final cards = {
+        for (final card in content.exercises(slug, locale)) card.id: card
+      };
+      for (final format in [
+        BattleFormat.detail,
+        BattleFormat.restore,
+        BattleFormat.flash,
+        BattleFormat.dates,
+        BattleFormat.compare
+      ]) {
+        final questions = practiceQuestions(content, slug, locale,
+            format: format, random: Random(42));
+        expect(questions, hasLength(5));
+        expect(questions.map((q) => q.id).toSet(), hasLength(5));
+        for (final q in questions) {
+          expect(q.round.isYear, format == BattleFormat.dates);
+          expect(q.round.format, format);
+          if (format == BattleFormat.restore) {
+            expect(q.round.tiles.toSet(), hasLength(3));
+            expect(q.round.tiles[q.answer], q.round.gap);
+            expect(q.round.tiles.every((i) => i >= 0 && i < 9), isTrue);
+          } else if (format == BattleFormat.detail ||
+              format == BattleFormat.flash) {
+            expect(q.round.pictureChoices.toSet(), hasLength(3));
+            expect(q.round.pictureChoices[q.answer],
+                q.picture!.asset.split('/').last);
+            for (final file in q.round.pictureChoices) {
+              expect(
+                  File(content.pictureByFile(file, locale)!.asset).existsSync(),
+                  isTrue);
+            }
+          } else if (format == BattleFormat.compare) {
+            final year = cards[q.id]!.answerYear;
+            expect(q.round.prompt, cards[q.id]!.prompt);
+            expect(q.story, '$year');
+            final pivot = int.parse(
+                RegExp(r'[0-9]+').firstMatch(q.round.options.first)!.group(0)!);
+            expect(year, isNot(pivot));
+            expect(q.answer, year < pivot ? 0 : 1);
+          } else {
+            expect(q.answer, cards[q.id]!.answerYear);
+          }
+        }
+      }
+    });
+  }
+
   test('practice draws distinct questions and excludes hall-only quests', () {
     final questions = practiceQuestions(fixtureContent(), 'demo.course', 'en',
         random: Random(1));

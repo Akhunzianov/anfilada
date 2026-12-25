@@ -50,6 +50,8 @@ class Battle(Base, TimestampMixin):
         DateTime(timezone=True), default=utcnow, onupdate=utcnow
     )
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    rematch_by: Mapped[UUID | None] = mapped_column(Uuid, default=None)
+    rematch_code: Mapped[str | None] = mapped_column(String(6), default=None)
 
     players: Mapped[list["BattlePlayer"]] = relationship(
         order_by="BattlePlayer.joined_at", cascade="all, delete-orphan"

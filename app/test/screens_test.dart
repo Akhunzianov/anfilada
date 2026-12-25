@@ -43,9 +43,7 @@ void main() {
     await _pump(tester, const BattlesScreen());
     expect(find.text('Live battle'), findsOneWidget);
     expect(find.text('Take turns'), findsOneWidget);
-    expect(
-        find.text('Battles need the game server running on the local network.'),
-        findsOneWidget);
+    expect(find.textContaining('Play against Vasily offline.'), findsOneWidget);
   });
 
   testWidgets('a new battle picks the museum, then the theme', (tester) async {

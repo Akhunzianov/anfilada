@@ -6,7 +6,10 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'battle_providers.dart';
+import '../../design/theme_switch.dart';
+import 'arena_art.dart';
 import 'battle_widgets.dart';
+import 'rematch.dart';
 import 'territory/territory_screen.dart';
 
 /// One battle. Turn-based battles are played round by round over HTTP; live ones
@@ -21,7 +24,14 @@ class BattleScreen extends ConsumerWidget {
     final l10n = AppL10n.of(context);
     final battle = ref.watch(battleProvider(code));
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.battlesTitle)),
+      appBar: AppBar(
+          actions: const [AppThemeSwitch()],
+          title: Text(battle.valueOrNull == null
+              ? l10n.battlesTitle
+              : battle.valueOrNull!.variant == 'territory'
+                  ? l10n.territoryTitle
+                  : BattleFormat.parse(battle.valueOrNull!.variant)
+                      .title(l10n))),
       body: battle.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => AppEmptyState(
@@ -31,16 +41,20 @@ class BattleScreen extends ConsumerWidget {
         ),
         data: (state) => state.variant == 'territory'
             ? TerritoryLiveBody(initial: state)
-            : switch (state.status) {
-                BattleStatus.finished => _BattleOver(battle: state),
-                BattleStatus.cancelled => const Padding(
-                    padding: EdgeInsets.all(AppSpacing.md),
-                    child: BattleCancelledCard(),
-                  ),
-                _ => state.mode == BattleMode.live
-                    ? _LiveBattle(code: code)
-                    : _TurnBasedBattle(battle: state),
-              },
+            : Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 680),
+                    child: switch (state.status) {
+                      BattleStatus.finished => _BattleOver(battle: state),
+                      BattleStatus.cancelled => const Padding(
+                          padding: EdgeInsets.all(AppSpacing.md),
+                          child: BattleCancelledCard(),
+                        ),
+                      _ => state.mode == BattleMode.live
+                          ? _LiveBattle(code: code)
+                          : _TurnBasedBattle(battle: state),
+                    })),
       ),
     );
   }
@@ -54,17 +68,26 @@ class _BattleOver extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final last = battle.rounds.lastOrNull;
+    final l = AppL10n.of(context);
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
         BattleResultCard(battle: battle),
         const SizedBox(height: AppSpacing.md),
         Scoreboard(
-          me: battle.myPlayer?.displayName ?? '',
           opponent: battle.opponent?.displayName,
           myScore: battle.myPlayer?.score ?? 0,
           opponentScore: battle.opponent?.score ?? 0,
         ),
+        const SizedBox(height: AppSpacing.lg),
+        if (last != null && last.answer != null) ...[
+          Text(
+              '${l.battleRound(last.index + 1)} · ${l.battleRightAnswer}: ${last.isYear ? last.answer : last.options[last.answer!]}',
+              textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        RematchControls(key: ValueKey(battle.code), battle: battle),
         const SizedBox(height: AppSpacing.lg),
         BattleReview(battle: battle),
       ],
@@ -95,7 +118,6 @@ class _TurnBasedBattle extends ConsumerWidget {
           ),
         const SizedBox(height: AppSpacing.md),
         Scoreboard(
-          me: battle.myPlayer?.displayName ?? '',
           opponent: battle.opponent?.displayName,
           myScore: battle.myPlayer?.score ?? 0,
           opponentScore: battle.opponent?.score ?? 0,
@@ -174,6 +196,9 @@ class _LiveBattle extends ConsumerWidget {
     final battle = view.state;
     final me = battle?.me;
     final opponent = battle?.opponent;
+    if (view.phase == LivePhase.finished && battle != null) {
+      return _BattleOver(battle: battle);
+    }
 
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -188,9 +213,7 @@ class _LiveBattle extends ConsumerWidget {
         ],
         if (view.phase == LivePhase.cancelled)
           const BattleCancelledCard()
-        else if (view.phase == LivePhase.finished && battle != null)
-          BattleResultCard(battle: battle)
-        else if (opponent == null)
+        else if (opponent == null && view.phase != LivePhase.connecting)
           BattleCodeCard(
             code: code,
             onCancel: () => confirmCancelBattle(context, ref, code),
@@ -198,7 +221,6 @@ class _LiveBattle extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         if (battle != null && view.phase != LivePhase.cancelled)
           Scoreboard(
-            me: battle.myPlayer?.displayName ?? '',
             opponent: opponent?.displayName,
             myScore: view.totals[me] ?? battle.myPlayer?.score ?? 0,
             opponentScore:
@@ -250,8 +272,6 @@ class _LiveBattle extends ConsumerWidget {
               ],
             ),
           LivePhase.roundResult => _LiveRoundResult(view: view),
-          LivePhase.finished when battle != null =>
-            BattleReview(battle: battle),
           LivePhase.finished || LivePhase.cancelled => const SizedBox.shrink(),
         },
       ],
@@ -313,9 +333,10 @@ class _LiveRoundResult extends StatelessWidget {
           Text(l10n.battleRightAnswer, style: text.labelLarge),
           const SizedBox(height: AppSpacing.xs),
           Text(shown, textAlign: TextAlign.center, style: text.titleLarge),
+          BattleReveal(round, explanation: result.explanation),
           const SizedBox(height: AppSpacing.md),
           Text(
-            '${battle?.myPlayer?.displayName ?? ''} +${points(battle?.me)}   ·   '
+            '${l10n.battlePracticeYou} +${points(battle?.me)}   ·   '
             '${battle?.opponent?.displayName ?? ''} +${points(battle?.opponent?.userId)}',
             textAlign: TextAlign.center,
           ),

@@ -115,9 +115,7 @@ class ProgressJournal {
       });
 }
 
-final progressOwnerProvider = Provider((ref) =>
-    ref.watch(sessionProvider.select((session) => session?.userId)) ??
-    (kUseStubApi ? 'demo' : 'guest'));
+final progressOwnerProvider = Provider((ref) => ref.watch(localOwnerProvider));
 final progressJournalProvider = Provider((ref) => ProgressJournal(
     preferences: ref.watch(preferencesProvider),
     owner: ref.watch(progressOwnerProvider)));

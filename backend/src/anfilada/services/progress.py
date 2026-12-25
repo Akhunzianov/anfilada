@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from typing import cast, get_args
 from uuid import UUID
 
 import yaml
@@ -57,14 +58,17 @@ def sync(session: Session, user_id: UUID, events: list[ProgressInput]) -> list[P
 
 
 def entries(session: Session, user_id: UUID) -> list[ProgressEntry]:
+    # Adventure completions share the table but have their own dated history
+    # at /adventures/state. Only practice activities have best scores.
     rows = session.execute(
         select(ProgressEvent.kind, ProgressEvent.target, func.max(ProgressEvent.score))
-        .where(ProgressEvent.user_id == user_id)
+        .where(
+            ProgressEvent.user_id == user_id,
+            ProgressEvent.kind.in_(get_args(ProgressKind)),
+        )
         .group_by(ProgressEvent.kind, ProgressEvent.target)
         .order_by(ProgressEvent.kind, ProgressEvent.target)
     )
-    from typing import cast
-
     return [
         ProgressEntry(kind=cast(ProgressKind, kind), target=target, score=score)
         for kind, target, score in rows

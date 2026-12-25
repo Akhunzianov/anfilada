@@ -180,7 +180,7 @@ confirm within 15 seconds. The fastest correct player captures it. In rounds
 Inspect the reveal and route recap, then start another expedition.
 
 Training works with bundled, credited photographs and no backend. Duel a friend
-uses the existing live server and room codes, with two signed-in accounts.
+uses the live server and room codes. Two separate guest sessions work.
 The optional official panorama link appears outside the timed guessing round.
 This is a six-photo game; an embedded 360-degree tour is a separate follow-up.
 See territory-demo.md for the full script and ADR 0010 for review boundaries.

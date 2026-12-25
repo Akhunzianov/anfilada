@@ -14,7 +14,7 @@ class User(Base, TimestampMixin):
     email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
     display_name: Mapped[str] = mapped_column(String(64))
 
-    # Null for accounts created purely through Yandex ID.
+    # Guests and accounts using only Yandex ID have no password.
     password_hash: Mapped[str | None] = mapped_column(String(128), default=None)
     yandex_id: Mapped[str | None] = mapped_column(String(64), unique=True, default=None)
 

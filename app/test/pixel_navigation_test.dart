@@ -1,4 +1,6 @@
 import 'package:anfilada/design/pixel_navigation.dart';
+import 'package:anfilada/core/providers.dart';
+import 'package:anfilada/features/battles/practice_providers.dart';
 import 'package:anfilada/features/story/presentation/story_road.dart';
 import 'package:anfilada/features/story/application/story_progress.dart';
 import 'package:anfilada/features/story/domain/story.dart';
@@ -7,6 +9,69 @@ import 'package:flutter_test/flutter_test.dart';
 import 'story_flow_test.dart' show openStoryApp, press;
 
 void main() {
+  for (final locale in ['ru', 'en']) {
+    for (final kind in ['detail', 'restore', 'flash']) {
+      testWidgets(
+          'small phone can answer a $kind battle with larger type in $locale',
+          (tester) async {
+        tester.view.physicalSize = const Size(320, 680);
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final container = await openStoryApp(tester);
+        addTearDown(container.dispose);
+        container.read(localeProvider.notifier).state = locale;
+        await tester.pumpAndSettle();
+        await press(tester, find.byKey(const ValueKey('story-location-home')));
+        await press(tester, find.byKey(const ValueKey('footer-3')));
+        for (final format in ['compare', 'dates', kind]) {
+          await press(tester, find.byKey(ValueKey('arena-$format')));
+        }
+        await press(tester, find.byKey(const ValueKey('battle-solo')));
+        final start = find
+            .text(locale == 'ru' ? 'Бросить вызов коту' : 'Challenge the cat');
+        await tester.ensureVisible(start);
+        await tester.pumpAndSettle();
+        await tester.tap(start);
+        await tester.pumpAndSettle();
+        if (kind == 'flash') {
+          await tester.pump(const Duration(milliseconds: 3100));
+          await tester.pumpAndSettle();
+        }
+        final correct = container.read(practiceProvider).match!.current.answer;
+        final option = find.byKey(ValueKey('picture-choice-$correct'));
+        await tester.ensureVisible(option);
+        await tester.pumpAndSettle();
+        await tester.tap(option);
+        await tester.pumpAndSettle();
+        expect(container.read(practiceProvider).match!.lastResult!.correct,
+            isTrue);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      });
+    }
+  }
+
+  testWidgets('Battles has its own persistent footer tab and format picker',
+      (tester) async {
+    final container = await openStoryApp(tester);
+    addTearDown(container.dispose);
+    await press(tester, find.byKey(const ValueKey('story-location-home')));
+    await press(tester, find.byKey(const ValueKey('footer-3')));
+    await press(tester, find.byKey(const ValueKey('arena-detail')));
+    expect(find.textContaining('Match a tiny detail'), findsOneWidget);
+    await press(tester, find.byKey(const ValueKey('battle-solo')));
+    expect(find.text('Art detective'), findsOneWidget);
+    await press(tester, find.byKey(const ValueKey('footer-2')));
+    expect(find.byType(PixelNavigation), findsOneWidget);
+    await press(tester, find.byKey(const ValueKey('footer-3')));
+    expect(find.textContaining('Match a tiny detail'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('play location replaces Pause and activities live in Profile',
       (tester) async {
     final container = await openStoryApp(tester);

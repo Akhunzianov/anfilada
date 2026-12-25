@@ -1,4 +1,8 @@
 import '../../design/game_symbols.dart';
+import '../../design/theme_switch.dart';
+import '../../core/models.dart';
+import 'arena_art.dart';
+import '../pixel_trial/pixel_art.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,7 +15,8 @@ import 'practice_battle.dart';
 import 'practice_providers.dart';
 
 class PracticeScreen extends ConsumerWidget {
-  const PracticeScreen({super.key});
+  const PracticeScreen({this.format = BattleFormat.classic, super.key});
+  final BattleFormat format;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,55 +24,62 @@ class PracticeScreen extends ConsumerWidget {
     final view = ref.watch(practiceProvider);
     final match = view.match;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.battlePractice)),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          if (match == null)
-            const _ChooseTheme()
-          else ...[
-            Scoreboard(
-                me: l10n.battlePracticeYou,
-                opponent: l10n.battlePracticeVasily,
-                myScore: match.myScore,
-                opponentScore: match.rivalScore),
-            const SizedBox(height: AppSpacing.md),
-            if (match.finished)
-              _Finished(match: match)
-            else if (match.lastResult case final result?)
-              _RoundFeedback(
-                  result: result,
-                  onNext: () => ref.read(practiceProvider.notifier).next())
-            else
-              _Playing(view: view, match: match),
-          ],
-        ],
-      ),
+      appBar: AppBar(
+          actions: const [AppThemeSwitch()], title: Text(format.title(l10n))),
+      body: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: ListView(
+                key: ValueKey((match?.index, match?.lastResult != null)),
+                padding: const EdgeInsets.all(AppSpacing.md),
+                children: [
+                  if (match == null)
+                    _ChooseTheme(format: format)
+                  else ...[
+                    Scoreboard(
+                        opponent: l10n.battlePracticeVasily,
+                        myScore: match.myScore,
+                        opponentScore: match.rivalScore),
+                    const SizedBox(height: AppSpacing.md),
+                    if (match.finished)
+                      _Finished(match: match)
+                    else if (match.lastResult case final result?)
+                      _RoundFeedback(
+                          result: result,
+                          onNext: () =>
+                              ref.read(practiceProvider.notifier).next())
+                    else
+                      _Playing(view: view, match: match),
+                  ],
+                ],
+              ))),
     );
   }
 }
 
 class _ChooseTheme extends ConsumerWidget {
-  const _ChooseTheme();
+  const _ChooseTheme({required this.format});
+  final BattleFormat format;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final content = ref.watch(bundledContentProvider);
     final locale = ref.watch(localeProvider);
+    final narrow = MediaQuery.sizeOf(context).width < 360 ||
+        MediaQuery.textScalerOf(context).scale(16) > 18;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      GradientHeader(
-          child: Column(children: [
-        const VasilyAvatar(skin: 'vasily.crown', size: 64),
-        const SizedBox(height: AppSpacing.md),
-        Text(l10n.battlePracticeChallenge,
-            textAlign: TextAlign.center,
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
-                ?.copyWith(color: AppColors.card)),
-      ])),
-      const SizedBox(height: AppSpacing.md),
+      if (!narrow)
+        Row(children: [
+          Expanded(
+              child: Text(format.hint(l10n),
+                  style: Theme.of(context).textTheme.titleLarge)),
+          PixelVasily(
+              size: 96,
+              skin: ref.watch(cachedVasilySkinProvider),
+              motion: VasilyMotion.presenting)
+        ]),
       Text(l10n.battlePracticeRules),
       const SizedBox(height: AppSpacing.lg),
       Text(l10n.battlePracticeChooseTheme,
@@ -81,18 +93,26 @@ class _ChooseTheme extends ConsumerWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                if (course.cover case final cover?) ...[
-                  PictureBanner(picture: cover, borderRadius: AppRadius.button),
+                if (!narrow && course.cover != null) ...[
+                  PictureBanner(
+                      picture: course.cover!,
+                      height: 96,
+                      showCaption: false,
+                      borderRadius: AppRadius.button),
                   const SizedBox(height: AppSpacing.md),
                 ],
                 Text(course.title,
                     style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: AppSpacing.sm),
                 FilledButton.icon(
-                  onPressed: practiceQuestions(content, slug, locale).isEmpty
-                      ? null
-                      : () => ref.read(practiceProvider.notifier).start(slug),
-                  icon: const Icon(Icons.sports_kabaddi),
+                  onPressed:
+                      practiceQuestions(content, slug, locale, format: format)
+                              .isEmpty
+                          ? null
+                          : () => ref
+                              .read(practiceProvider.notifier)
+                              .start(slug, format: format),
+                  icon: ArenaSprite(format.icon, size: 26),
                   label: Text(l10n.battlePracticeStart),
                 ),
               ])),
@@ -113,31 +133,27 @@ class _Playing extends ConsumerWidget {
     final l10n = AppL10n.of(context);
     final question = match.current;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(
-          l10n.battlePracticeProgress(match.index + 1, match.questions.length)),
-      const SizedBox(height: AppSpacing.sm),
+      Wrap(alignment: WrapAlignment.spaceBetween, spacing: 4, children: [
+        Text(l10n.battlePracticeProgress(
+            match.index + 1, match.questions.length)),
+        Text(l10n.battlePracticeTime(view.secondsLeft)),
+      ]),
+      const SizedBox(height: 6),
       ExcludeSemantics(
           child: LinearProgressIndicator(
               value: view.secondsLeft / practiceRoundSeconds,
               color:
                   view.secondsLeft > 5 ? AppColors.success : AppColors.danger)),
-      const SizedBox(height: AppSpacing.sm),
-      Text(l10n.battlePracticeTime(view.secondsLeft),
-          textAlign: TextAlign.center),
-      const SizedBox(height: AppSpacing.md),
-      UnverifiedContentBanner(message: l10n.commonUnverifiedContent),
-      const SizedBox(height: AppSpacing.md),
-      if (question.picture case final picture?) ...[
-        PictureBanner(
-            picture: picture, showCaption: false, borderRadius: AppRadius.all),
-        const SizedBox(height: AppSpacing.md),
-      ],
+      const SizedBox(height: 10),
       RoundCard(
           key: ValueKey(question.id),
           code: 'practice-${question.id}',
           round: question.round,
+          localPicture: question.picture,
           onAnswer: (value) =>
               ref.read(practiceProvider.notifier).answer(value)),
+      const SizedBox(height: 12),
+      UnverifiedContentBanner(message: l10n.commonUnverifiedContent),
     ]);
   }
 }
@@ -155,6 +171,11 @@ class _RoundFeedback extends StatelessWidget {
     return AppCard(
         child:
             Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (result.question.picture != null &&
+          (result.question.round.pictureChoices.isNotEmpty ||
+              result.question.round.format == BattleFormat.restore))
+        Image.asset(result.question.picture!.asset,
+            height: 140, fit: BoxFit.contain),
       Icon(result.correct ? Icons.check_circle : Icons.lightbulb_outline,
           color: result.correct ? AppColors.success : AppColors.palaceGold,
           size: AppSpacing.xl),
@@ -173,7 +194,11 @@ class _RoundFeedback extends StatelessWidget {
           result.question.shownAnswer(result.rivalValue), result.rivalPoints)),
       if (result.question.story case final story?) ...[
         const SizedBox(height: AppSpacing.md),
-        Text(l10n.questStoryTitle, style: text.titleMedium),
+        Text(
+            result.question.round.pictureChoices.isEmpty
+                ? result.question.round.prompt
+                : l10n.questStoryTitle,
+            style: text.titleMedium),
         Text(story),
       ],
       if (onNext != null) ...[
@@ -214,7 +239,11 @@ class _Finished extends ConsumerWidget {
       const SizedBox(height: AppSpacing.md),
       Text(l10n.battlePracticeNoRewards, textAlign: TextAlign.center),
       const SizedBox(height: AppSpacing.md),
-      FilledButton(
+      FilledButton.icon(
+          onPressed: () => ref.read(practiceProvider.notifier).rematch(),
+          icon: const Icon(Icons.replay),
+          label: Text(l10n.rematchAsk)),
+      TextButton(
           onPressed: () => ref.read(practiceProvider.notifier).reset(),
           child: Text(l10n.battlePlayAgain)),
       const SizedBox(height: AppSpacing.lg),

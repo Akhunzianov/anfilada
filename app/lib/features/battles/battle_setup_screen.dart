@@ -8,24 +8,31 @@ import '../../core/providers.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
-import '../quests/quest_providers.dart';
+import 'arena_art.dart';
+import '../../design/theme_switch.dart';
+import 'practice_battle.dart';
 import 'battle_providers.dart';
 
+final _creatingProvider = StateProvider.autoDispose<bool>((ref) => false);
 final _placeProvider = StateProvider.autoDispose<String?>((ref) => null);
 final _courseProvider = StateProvider.autoDispose<String?>((ref) => null);
 
 /// Before a battle: pick the museum, then the theme (a course of that museum).
 class BattleSetupScreen extends ConsumerWidget {
-  const BattleSetupScreen({required this.mode, super.key});
+  const BattleSetupScreen(
+      {required this.mode, this.format = BattleFormat.classic, super.key});
 
   final BattleMode mode;
+  final BattleFormat format;
 
   Future<void> _start(
       BuildContext context, WidgetRef ref, String course) async {
     final l10n = AppL10n.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    if (ref.read(_creatingProvider)) return;
+    ref.read(_creatingProvider.notifier).state = true;
     try {
-      final code = await ref.read(createBattleProvider)(course, mode);
+      final code = await ref.read(createBattleProvider)(course, mode, format);
       if (context.mounted) context.pushReplacement('/battle/$code');
     } on ApiException catch (e) {
       final message = switch (e.code) {
@@ -36,6 +43,8 @@ class BattleSetupScreen extends ConsumerWidget {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(message)));
+    } finally {
+      if (context.mounted) ref.read(_creatingProvider.notifier).state = false;
     }
   }
 
@@ -56,55 +65,63 @@ class BattleSetupScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        actions: const [AppThemeSwitch()],
         title: Text(
             mode == BattleMode.live ? l10n.battleLive : l10n.battleTurnBased),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          Text(l10n.battleChooseMuseum, style: text.titleLarge),
-          const SizedBox(height: AppSpacing.sm),
-          for (final p in places) ...[
-            _Choice(
-              selected: p == place,
-              leading: const IconBadge(icon: Icons.account_balance),
-              title: p == 'hermitage' ? l10n.homeHermitage : p,
-              onTap: () {
-                ref.read(_placeProvider.notifier).state = p;
-                ref.read(_courseProvider.notifier).state = null;
-              },
-            ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-          _Choice(
-            selected: false,
-            leading: const IconBadge(
-                icon: Icons.lock_outline, color: AppColors.muted),
-            title: l10n.homeMorePlacesSoon,
-          ),
-          if (place != null) ...[
-            const SizedBox(height: AppSpacing.lg),
-            Text(l10n.battleChooseTheme, style: text.titleLarge),
-            const SizedBox(height: AppSpacing.sm),
-            for (final theme in themes) ...[
-              _ThemeChoice(
-                course: theme,
-                selected: theme.slug == course,
-                onTap: () =>
-                    ref.read(_courseProvider.notifier).state = theme.slug,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-            ],
-          ],
-          const SizedBox(height: AppSpacing.lg),
-          FilledButton.icon(
-            onPressed:
-                course == null ? null : () => _start(context, ref, course),
-            icon: const Text('⚔️'),
-            label: Text(l10n.battleStart),
-          ),
-        ],
-      ),
+      body: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: ListView(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                children: [
+                  Row(children: [
+                    ArenaSprite(format.icon, size: 26),
+                    const SizedBox(width: 12),
+                    Expanded(
+                        child: Text(format.title(l10n), style: text.titleLarge))
+                  ]),
+                  const SizedBox(height: 12),
+                  Text(l10n.battleChooseMuseum, style: text.titleLarge),
+                  const SizedBox(height: AppSpacing.sm),
+                  for (final p in places) ...[
+                    _Choice(
+                      selected: p == place,
+                      leading: const IconBadge(icon: Icons.account_balance),
+                      title: p == 'hermitage' ? l10n.homeHermitage : p,
+                      onTap: () {
+                        ref.read(_placeProvider.notifier).state = p;
+                        ref.read(_courseProvider.notifier).state = null;
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                  ],
+                  if (place != null) ...[
+                    const SizedBox(height: AppSpacing.lg),
+                    Text(l10n.battleChooseTheme, style: text.titleLarge),
+                    const SizedBox(height: AppSpacing.sm),
+                    for (final theme in themes) ...[
+                      _ThemeChoice(
+                        course: theme,
+                        format: format,
+                        selected: theme.slug == course,
+                        onTap: () => ref.read(_courseProvider.notifier).state =
+                            theme.slug,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                  ],
+                  const SizedBox(height: AppSpacing.lg),
+                  FilledButton.icon(
+                    onPressed: ref.watch(_creatingProvider) || course == null
+                        ? null
+                        : () => _start(context, ref, course),
+                    icon: const ArenaSprite(ArenaIcon.swords, size: 26),
+                    label: Text(l10n.battleStart),
+                  ),
+                ],
+              ))),
     );
   }
 }
@@ -125,7 +142,9 @@ class _Choice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.goldLight : AppColors.card,
+      color: selected
+          ? Theme.of(context).colorScheme.primaryContainer
+          : Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.all,
         side: BorderSide(
@@ -145,14 +164,15 @@ class _Choice extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(color: onTap == null ? AppColors.muted : null),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: selected
+                          ? Theme.of(context).colorScheme.onPrimaryContainer
+                          : null),
                 ),
               ),
               if (selected)
-                const Icon(Icons.check_circle, color: AppColors.palaceGreen),
+                Icon(Icons.check_circle,
+                    color: Theme.of(context).colorScheme.onPrimaryContainer),
             ],
           ),
         ),
@@ -165,11 +185,13 @@ class _Choice extends StatelessWidget {
 class _ThemeChoice extends ConsumerWidget {
   const _ThemeChoice({
     required this.course,
+    required this.format,
     required this.selected,
     required this.onTap,
   });
 
   final Course course;
+  final BattleFormat format;
   final bool selected;
   final VoidCallback onTap;
 
@@ -178,11 +200,8 @@ class _ThemeChoice extends ConsumerWidget {
     final l10n = AppL10n.of(context);
     final content = ref.watch(bundledContentProvider);
     final locale = ref.watch(localeProvider);
-    final questions = content.exercises(course.slug, locale).length +
-        ref
-            .watch(questsProvider(course.slug))
-            .where((q) => q.mode == QuestMode.anywhere)
-            .length;
+    final questions =
+        practiceQuestions(content, course.slug, locale, format: format).length;
     final cover = course.cover;
     return _Choice(
       selected: selected,

@@ -25,3 +25,11 @@ class PasswordReset(Base):
     user_id: Mapped[UUID] = mapped_column(ForeignKey("user.id"), index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+
+
+class GuestIdentity(Base):
+    __tablename__ = "guest_identity"
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("user.id"), primary_key=True)
+    secret_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    retired: Mapped[bool] = mapped_column(default=False)

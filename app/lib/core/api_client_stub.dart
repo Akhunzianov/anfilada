@@ -37,6 +37,8 @@ class StubApiClient implements ApiClient, AdventureGameApi {
     _adventureKeys.addAll(
         (data['adventure_keys'] as Map<String, Object?>? ?? {})
             .cast<String, String>());
+    _visitProofs.addAll((data['visit_proofs'] as List<Object?>? ?? [])
+        .cast<Map<String, Object?>>());
     _displayName = data['name'] as String;
     _xp = data['xp'] as int;
     _coins = data['coins'] as int;
@@ -58,6 +60,7 @@ class StubApiClient implements ApiClient, AdventureGameApi {
   Future<void> _save() {
     final snapshot = jsonEncode({
       'adventure_events': _adventureEvents,
+      'visit_proofs': _visitProofs,
       'active_day_rewards': _activeDayRewards.toList(),
       'adventure_keys': _adventureKeys,
       'name': _displayName,
@@ -73,6 +76,16 @@ class StubApiClient implements ApiClient, AdventureGameApi {
     final store = preferences;
     return _writes = _writes.catchError((Object _) {}).then((_) async {
       if (store != null && !await store.setString(storageKey, snapshot)) {
+        throw const ApiException('storage_failed');
+      }
+      // Returning to local play after switching accounts can add new proofs.
+      // The next guest connection must include these too.
+      if (store == null || !storageKey.startsWith('anfilada.guest')) return;
+      final slot = storageKey.substring('anfilada.'.length);
+      final bound = store.getString('anfilada.slotPlayer.$slot');
+      if (bound != null &&
+          store.containsKey('anfilada.replayed.$bound') &&
+          !await store.remove('anfilada.replayed.$bound')) {
         throw const ApiException('storage_failed');
       }
     });
@@ -123,10 +136,7 @@ class StubApiClient implements ApiClient, AdventureGameApi {
             gameTotals(catalogue, _adventureEvents, includeMilestones: false);
         if (!_adventureEvents
             .any((old) => activityKey(old) == activityKey(event))) {
-          _adventureEvents.add({
-            'task_id': event['task_id'],
-            'occurred_at': event['occurred_at']
-          });
+          _adventureEvents.add({...event});
         }
         final after =
             gameTotals(catalogue, _adventureEvents, includeMilestones: false);
@@ -160,6 +170,7 @@ class StubApiClient implements ApiClient, AdventureGameApi {
   int _xp = 0;
   int _coins = 0;
 
+  final List<Map<String, Object?>> _visitProofs = [];
   final Set<String> _solvedQuests = {};
 
   // Mirrors QUEST_SOLVED in backend/src/anfilada/services/ledger.py.
@@ -246,7 +257,14 @@ class StubApiClient implements ApiClient, AdventureGameApi {
     if (_isOffline()) throw const ApiException('offline');
     final results = <String, bool>{};
     for (final e in events) {
-      results[e.idempotencyKey] = _processed[e.idempotencyKey] ??= _apply(e);
+      if (!_processed.containsKey(e.idempotencyKey)) {
+        final accepted = _apply(e);
+        _processed[e.idempotencyKey] = accepted;
+        if (accepted && storageKey != 'anfilada.demo') {
+          _visitProofs.add(e.toJson());
+        }
+      }
+      results[e.idempotencyKey] = _processed[e.idempotencyKey]!;
     }
     await _save();
     return _delayed(results);

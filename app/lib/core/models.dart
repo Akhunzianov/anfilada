@@ -402,6 +402,18 @@ class BattleAnswer {
   final int points;
 }
 
+enum BattleFormat {
+  classic,
+  detail,
+  restore,
+  flash,
+  compare,
+  dates;
+
+  static BattleFormat parse(String? value) => values
+      .firstWhere((format) => format.name == value, orElse: () => classic);
+}
+
 /// One round of a battle. The right answer and both players' answers are only known
 /// once the round is resolved; until then the server keeps them back.
 class BattleRound {
@@ -416,6 +428,11 @@ class BattleRound {
     this.rangeStart,
     this.rangeEnd,
     this.pictureFile,
+    this.pictureChoices = const [],
+    this.format = BattleFormat.classic,
+    this.previewMs = 3000,
+    this.gap,
+    this.tiles = const [],
     this.answer,
     this.explanation,
     this.captureOwner,
@@ -435,6 +452,12 @@ class BattleRound {
       rangeStart: json['range_start'] as int?,
       rangeEnd: json['range_end'] as int?,
       pictureFile: json['picture'] as String?,
+      pictureChoices: (json['picture_choices'] as List<Object?>? ?? const [])
+          .cast<String>(),
+      format: BattleFormat.parse(json['variant'] as String?),
+      previewMs: json['preview_ms'] as int? ?? 3000,
+      gap: json['gap'] as int?,
+      tiles: (json['tiles'] as List<Object?>? ?? const []).cast<int>(),
       resolved: json['resolved'] as bool? ?? false,
       answer: json['answer'] as int?,
       explanation:
@@ -460,6 +483,11 @@ class BattleRound {
   final int? rangeStart;
   final int? rangeEnd;
   final String? pictureFile;
+  final List<String> pictureChoices;
+  final BattleFormat format;
+  final int previewMs;
+  final int? gap;
+  final List<int> tiles;
   final bool resolved;
   final int? answer;
   final String? explanation;
@@ -489,6 +517,15 @@ class BattlePlayer {
   final bool finished;
 }
 
+class Rematch {
+  const Rematch({this.requestedBy, this.code});
+  factory Rematch.fromJson(Map<String, Object?> data) => Rematch(
+      requestedBy: data['requested_by'] as String?,
+      code: data['code'] as String?);
+  final String? requestedBy;
+  final String? code;
+}
+
 class BattleState {
   const BattleState({
     required this.code,
@@ -501,6 +538,7 @@ class BattleState {
     this.winnerUserId,
     this.result,
     this.variant = 'classic',
+    this.rematch = const Rematch(),
     this.territoryOwners = const {},
   });
 
@@ -527,6 +565,8 @@ class BattleState {
         winnerUserId: json['winner_user_id'] as String?,
         result: json['result'] as String?,
         variant: json['variant'] as String? ?? 'classic',
+        rematch: Rematch.fromJson(
+            json['rematch'] as Map<String, Object?>? ?? const {}),
         territoryOwners:
             (json['territory_owners'] as Map<String, Object?>? ?? const {})
                 .map((key, value) => MapEntry(key, value! as String)),
@@ -546,6 +586,7 @@ class BattleState {
   /// "won", "lost" or "draw" once finished.
   final String? result;
   final String variant;
+  final Rematch rematch;
   final Map<String, String> territoryOwners;
 
   BattlePlayer? get myPlayer {

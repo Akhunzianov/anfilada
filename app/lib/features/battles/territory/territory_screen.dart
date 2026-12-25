@@ -9,10 +9,13 @@ import '../../../core/api_client.dart';
 import '../../../core/models.dart';
 import '../../../core/providers.dart';
 import '../../../design/tokens.dart';
+import '../../../design/theme_switch.dart';
+import '../arena_art.dart';
 import '../../../design/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../battle_providers.dart';
 import '../battle_widgets.dart';
+import '../rematch.dart';
 import 'territory_catalogue.dart';
 import 'territory_providers.dart';
 import 'territory_widgets.dart';
@@ -57,8 +60,11 @@ class _TerritoryScreenState extends ConsumerState<TerritoryScreen> {
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final catalogue = ref.watch(territoryCatalogueProvider);
+
     return Scaffold(
-        appBar: AppBar(title: Text(l10n.territoryTitle)),
+        appBar: AppBar(
+            actions: const [AppThemeSwitch()],
+            title: Text(l10n.territoryTitle)),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.md), children: [
           GradientHeader(
               child: Column(
@@ -90,11 +96,12 @@ class _TerritoryScreenState extends ConsumerState<TerritoryScreen> {
           Text(l10n.territoryTrainingHint, textAlign: TextAlign.center),
           const SizedBox(height: AppSpacing.lg),
           OutlinedButton.icon(
-              icon: const Icon(Icons.people),
-              onPressed: _creating ? null : _create,
+              icon: const ArenaSprite(ArenaIcon.flag, size: 26),
+              onPressed: _creating || kUseStubApi ? null : _create,
               label: Text(l10n.territoryOnline)),
           const SizedBox(height: AppSpacing.sm),
-          Text(l10n.territoryOnlineHint, textAlign: TextAlign.center),
+          Text(kUseStubApi ? l10n.arenaOffline : l10n.territoryOnlineHint,
+              textAlign: TextAlign.center),
           const SizedBox(height: AppSpacing.xl),
           Text(l10n.territoryExplore,
               style: Theme.of(context).textTheme.headlineSmall),
@@ -129,7 +136,9 @@ class TerritoryPracticeScreen extends ConsumerWidget {
     final game = view.game;
     final plan = ref.watch(placeMapProvider(catalogue.place));
     return Scaffold(
-        appBar: AppBar(title: Text(l10n.territoryTitle)),
+        appBar: AppBar(
+            actions: const [AppThemeSwitch()],
+            title: Text(l10n.territoryTitle)),
         body: game == null
             ? Center(
                 child: FilledButton.icon(
@@ -297,6 +306,10 @@ class _TerritoryLiveBodyState extends ConsumerState<TerritoryLiveBody> {
           rivalScore: rivalScore,
           rivalName: battle.opponent?.displayName ?? l10n.territoryRival),
       const SizedBox(height: AppSpacing.md),
+      if (finished) ...[
+        RematchControls(key: ValueKey(code), battle: battle),
+        const SizedBox(height: AppSpacing.md)
+      ],
       if (!finished &&
           round != null &&
           picture != null &&

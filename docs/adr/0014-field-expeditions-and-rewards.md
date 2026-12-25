@@ -66,8 +66,10 @@ The server validates outcomes, dates and idempotency, then writes the existing
 append-only ledger. Stable task/period keys prevent repeated bonuses; account row
 locking serializes PostgreSQL awards. Existing migrations need no new tables.
 
-Museum task/map code only saves an owner-scoped local journal. Profile or an explicit
-retry synchronizes real-server events; pending estimates cannot be spent. The built-in
+Museum tasks save to an owner-scoped local journal. In server builds, automatic
+sync runs on startup, after changes, on resume and when connectivity returns.
+Both guests and registered players use the same authenticated endpoints.
+Pending estimates cannot be spent. The built-in
 demo client applies the same rules locally and persists them. A failed network request
 keeps pending activity across restarts. Account/generation checks prevent in-flight
 responses from overwriting another account. Outcomes more than 31 days old require

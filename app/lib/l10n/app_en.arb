@@ -739,7 +739,7 @@
   "activitySaveFailed": "Could not save the answer on this device. Try again.",
   "territoryPanoramaSaveFailed": "Could not save expedition progress. Your current result remains on screen; try again.",
   "progressSync": "Sync with account",
-  "progressSyncHint": "Results are saved on this device. Sync them to continue on another device.",
+  "progressSyncHint": "Results are saved here and sync automatically when connected.",
   "progressSynced": "Results synced with your account.",
   "progressOffline": "Could not sync. Local results are saved; try again later.",
   "progressRejected": "The server rejected some results. They remain on this device.",
@@ -910,7 +910,7 @@
   "storyOptionalStudio": "Draw and arrange still lifes. Save your work to your gallery on this device.",
   "storyOptionalBattles": "Play Vasily offline. Playing a friend needs a shared server and an invitation code. Practice points don’t add profile XP.",
   "storyOptionalPanorama": "Explore panoramas and guess rooms on the floor plan. Play solo offline. This is virtual exploration.",
-  "storyGuestInfo": "You’re playing on this device. Sign in for multiplayer and supported achievement sync. Story checkpoints stay here.",
+  "storyGuestInfo": "Play with friends as a guest. Create an account to keep access to your battles and rewards. Routes and drawings stay on this device.",
   "storyArtworkInfo": "Artwork and source",
   "storyReplay": "Play the story again",
   "storyReplayBody": "Start this story again? Its checkpoint and drawing will be cleared. Your other story and profile will stay.",
@@ -1260,5 +1260,47 @@
   "homeRestart": "Restart Home adventure",
   "homeRestartInfo": "Return this Home adventure to its first task? Museum progress, discoveries and earned rewards stay saved. Replayed tasks do not grant rewards again.",
   "homeRestartDone": "Home adventure restarted",
-  "homeRestartUndo": "Undo restart"
+  "homeRestartUndo": "Undo restart",
+  "arenaClassic": "Medley",
+  "arenaDetail": "Art detective",
+  "arenaCompare": "Time split",
+  "arenaDates": "Year hunt",
+  "arenaClassicHint": "Mix quick questions about art with guesses on a timeline.",
+  "arenaDetailHint": "Match a tiny detail to one of three paintings.",
+  "arenaCompareHint": "Did it happen before or after the given year?",
+  "arenaDatesHint": "Slide to the year. Closer guesses score more points.",
+  "arenaFriend": "With a friend",
+  "arenaSolo": "Play offline",
+  "arenaFormat": "Choose a game",
+  "arenaOffline": "Play against Vasily offline. For two players, open the server version.",
+  "arenaMissing": "This picture is unavailable. Try a different course.",
+  "arenaFragment": "Which painting is this detail from?",
+  "arenaBefore": "Before {year}",
+  "arenaAfter": "After {year}",
+  "@arenaBefore": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "@arenaAfter": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "arenaFlash": "Flash",
+  "arenaRestore": "Restore",
+  "arenaFlashHint": "Memorize a painting in 3 seconds, then pick the detail you saw.",
+  "arenaRestoreHint": "Find the missing piece of the painting among three tiles.",
+  "arenaRestorePrompt": "Fit the missing piece",
+  "arenaFlashPrompt": "Which detail did you see?",
+  "arenaMemorize": "Remember the painting",
+  "rematchWaiting": "Waiting for opponent…",
+  "rematchAccept": "Accept rematch",
+  "rematchAsk": "Rematch",
+  "rematchOpen": "Open rematch",
+  "rematchCancel": "Withdraw challenge"
 }

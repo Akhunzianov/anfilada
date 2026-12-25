@@ -130,6 +130,18 @@ def test_live_battle_plays_every_round_and_rewards_the_faster_correct_player(
     assert ledger.balances(session, user.id)[Currency.XP] == played + won
     assert ledger.balances(session, rival.id)[Currency.XP] == played
 
+    invitation = f"/battles/{code}/rematch"
+    assert live_client.post(invitation, headers=headers_for(user)).json()["code"] is None
+    rematch = live_client.post(invitation, headers=headers_for(rival)).json()["code"]
+    assert rematch and rematch != code
+    assert live_client.get(invitation, headers=headers_for(user)).json()["code"] == rematch
+    with live_client.websocket_connect(_url(rematch, user)) as reconnected:
+        game = reconnected.receive_json()
+        assert game["mode"] == "live"
+        assert game["status"] == "active"
+        assert len(game["players"]) == 2
+        assert all(player["score"] == 0 for player in game["players"])
+
 
 def test_territory_live_capture_reconnect_and_rewards(
     live_client: TestClient, session: Session, user: User, rival: User
@@ -354,3 +366,44 @@ def test_live_answer_at_or_after_deadline_cannot_score_before_runner_resolves(
 
     assert battle.answers == []
     assert all(player.score == 0 for player in battle.players)
+
+
+def test_flash_reconnect_preserves_preview_and_blocks_early_guesses(
+    live_client: TestClient,
+    session: Session,
+    user: User,
+    rival: User,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(get_settings(), "battle_round_seconds", 15)
+    code = live_client.post(
+        "/battles",
+        json={"course_slug": "hermitage.dutch-golden-age", "mode": "live", "variant": "flash"},
+        headers=headers_for(user),
+    ).json()["code"]
+    assert live_client.post(f"/battles/{code}/join", headers=headers_for(rival)).is_success
+    battle = battles.find_battle(session, code)
+    start = utcnow()
+    rnd = battle.rounds[0]
+    rnd.started_at = start
+    session.commit()
+    monkeypatch.setattr(battle_live, "utcnow", lambda: start + timedelta(seconds=2))
+    with live_client.websocket_connect(_url(code, user)) as socket:
+        assert socket.receive_json()["type"] == "state"
+        assert socket.receive_json()["preview_ms"] == 1000
+
+    def guess(elapsed: float) -> None:
+        battles.record_answer(
+            session,
+            battle,
+            user_id=user.id,
+            round_index=0,
+            value=rnd.answer,
+            idempotency_key=None,
+            now=start + timedelta(seconds=elapsed),
+        )
+
+    with pytest.raises(BattleRoundNotOpenError):
+        guess(2.999)
+    guess(3)
+    assert len(battle.answers) == 1

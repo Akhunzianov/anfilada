@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from anfilada.core.config import get_settings
@@ -16,6 +16,7 @@ from anfilada.core.errors import (
     BattleRoundAlreadyAnsweredError,
     BattleRoundNotOpenError,
     BattleWrongModeError,
+    ConflictError,
     DomainError,
     NoBattleQuestionsError,
     NotBattlePlayerError,
@@ -34,7 +35,14 @@ from anfilada.models.content import Course, GuessYearExercise
 from anfilada.models.ledger import EventKind
 from anfilada.models.quest import Quest, QuestMode
 from anfilada.models.user import User
-from anfilada.schemas.battle import BattleState, PlayerState, RoundAnswer, RoundState
+from anfilada.schemas.battle import (
+    BattleState,
+    BattleVariant,
+    PlayerState,
+    RematchState,
+    RoundAnswer,
+    RoundState,
+)
 from anfilada.schemas.common import LocalisedText
 from anfilada.services import ledger, territory
 
@@ -69,33 +77,109 @@ def _localised(ru: str, en: str) -> dict[str, str]:
     return {"ru": ru, "en": en}
 
 
-def _draw_rounds(session: Session, course_slug: str) -> list[BattleRound]:
+def _draw_rounds(session: Session, course_slug: str, variant: BattleVariant) -> list[BattleRound]:
+    # Freeze the draw (including the distractors) once, for both players and reconnects.
     pool: list[tuple[RoundKind, dict[str, Any], int]] = []
-    for exercise in session.scalars(
-        select(GuessYearExercise).where(GuessYearExercise.course_slug == course_slug)
-    ):
-        question = {
-            "prompt": _localised(exercise.prompt_ru, exercise.prompt_en),
-            "range_start": exercise.range_start,
-            "range_end": exercise.range_end,
-            "picture": exercise.picture_file,
-        }
-        pool.append((RoundKind.YEAR, question, exercise.answer_year))
-    for quest in session.scalars(
-        select(Quest).where(Quest.course_slug == course_slug, Quest.mode == QuestMode.ANYWHERE)
-    ):
-        question = {
-            "prompt": _localised(quest.prompt_ru, quest.prompt_en),
-            "options": quest.options,
-            "picture": quest.picture_file,
-        }
-        pool.append((RoundKind.CHOICE, question, quest.answer_index))
+    exercises = list(
+        session.scalars(
+            select(GuessYearExercise).where(GuessYearExercise.course_slug == course_slug)
+        )
+    )
+    if variant == "restore":
+        for picture in sorted({e.picture_file for e in exercises if e.picture_file}):
+            # One hole and three pieces from the same painting, frozen for both players.
+            tiles = random.sample(range(9), 3)
+            answer = random.randrange(3)
+            pool.append(
+                (
+                    RoundKind.CHOICE,
+                    {
+                        "picture": picture,
+                        "prompt": _localised(
+                            "Верни недостающий фрагмент", "Replace the missing piece"
+                        ),
+                        "options": [_localised(c, c) for c in "ABC"],
+                        "gap": tiles[answer],
+                        "tiles": tiles,
+                    },
+                    answer,
+                )
+            )
+    elif variant in {"detail", "flash"}:
+        pictures = sorted({e.picture_file for e in exercises if e.picture_file})
+        if len(pictures) >= 3:
+            for picture in pictures:
+                choices = [picture, *random.sample([f for f in pictures if f != picture], 2)]
+                random.shuffle(choices)
+                pool.append(
+                    (
+                        RoundKind.CHOICE,
+                        {
+                            "picture": picture,
+                            "prompt": _localised(
+                                "Какой фрагмент был на картине?", "Which detail did you just see?"
+                            )
+                            if variant == "flash"
+                            else _localised(
+                                "Узнай картину по фрагменту",
+                                "Which painting is this detail from?",
+                            ),
+                            "options": [_localised(c, c) for c in "ABC"],
+                            "picture_choices": choices,
+                        },
+                        choices.index(picture),
+                    )
+                )
+    elif variant == "compare":
+        for exercise in exercises:
+            if not exercise.picture_file:
+                continue
+            pivot = exercise.answer_year + random.choice((-1, 1)) * random.randint(6, 24)
+            pool.append(
+                (
+                    RoundKind.CHOICE,
+                    {
+                        "picture": exercise.picture_file,
+                        # The year may refer to an acquisition rather than the artwork's creation.
+                        "prompt": _localised(exercise.prompt_ru, exercise.prompt_en),
+                        "explanation": _localised(
+                            f"{exercise.answer_year} год", str(exercise.answer_year)
+                        ),
+                        "options": [
+                            _localised(f"До {pivot} года", f"Before {pivot}"),
+                            _localised(f"После {pivot} года", f"After {pivot}"),
+                        ],
+                    },
+                    int(exercise.answer_year > pivot),
+                )
+            )
+    else:
+        for exercise in exercises:
+            question = {
+                "prompt": _localised(exercise.prompt_ru, exercise.prompt_en),
+                "range_start": exercise.range_start,
+                "range_end": exercise.range_end,
+                "picture": exercise.picture_file,
+            }
+            pool.append((RoundKind.YEAR, question, exercise.answer_year))
+    if variant == "classic":
+        for quest in session.scalars(
+            select(Quest).where(Quest.course_slug == course_slug, Quest.mode == QuestMode.ANYWHERE)
+        ):
+            question = {
+                "prompt": _localised(quest.prompt_ru, quest.prompt_en),
+                "options": quest.options,
+                "picture": quest.picture_file,
+            }
+            pool.append((RoundKind.CHOICE, question, quest.answer_index))
 
     if not pool:
         raise NoBattleQuestionsError(f"Course {course_slug} has nothing to battle over yet")
     drawn = random.sample(pool, k=min(ROUND_COUNT, len(pool)))
     return [
-        BattleRound(index=index, kind=kind, question=question, answer=answer)
+        BattleRound(
+            index=index, kind=kind, question={**question, "variant": variant}, answer=answer
+        )
         for index, (kind, question, answer) in enumerate(drawn)
     ]
 
@@ -113,7 +197,7 @@ def create_battle(
     user_id: UUID,
     course_slug: str,
     mode: BattleMode,
-    variant: Literal["classic", "territory"] = "classic",
+    variant: BattleVariant = "classic",
 ) -> Battle:
     if session.get(Course, course_slug) is None:
         raise NotFoundError(f"Unknown course: {course_slug}")
@@ -130,7 +214,7 @@ def create_battle(
         created_by=user_id,
         rounds=territory.draw_rounds()
         if variant == "territory"
-        else _draw_rounds(session, course_slug),
+        else _draw_rounds(session, course_slug, variant),
         players=[BattlePlayer(user_id=user_id)],
     )
     session.add(battle)
@@ -157,6 +241,48 @@ def join_battle(session: Session, *, user_id: UUID, code: str) -> Battle:
     battle.status = BattleStatus.ACTIVE
     session.flush()
     return battle
+
+
+def rematch_state(battle: Battle) -> RematchState:
+    return RematchState(requested_by=battle.rematch_by, code=battle.rematch_code)
+
+
+def rematch(
+    session: Session, code: str, user_id: UUID, action: Literal["read", "play", "cancel"]
+) -> RematchState:
+    prior = find_battle(session, code)
+    find_player(prior, user_id)
+    if prior.status is not BattleStatus.FINISHED:
+        raise ConflictError("Finish the battle before requesting a rematch")
+    if action == "read" or prior.rematch_code:
+        return rematch_state(prior)
+
+    # The conditional update serializes simultaneous taps, including on SQLite.
+    # Retrying the first player's request never counts as the second player's vote.
+    change = update(Battle).where(Battle.id == prior.id, Battle.rematch_code.is_(None))
+    if action == "cancel":
+        session.execute(change.where(Battle.rematch_by == user_id).values(rematch_by=None))
+    else:
+        session.execute(change.where(Battle.rematch_by.is_(None)).values(rematch_by=user_id))
+    session.refresh(prior, with_for_update=True)
+    if (
+        action == "play"
+        and prior.rematch_by
+        and prior.rematch_by != user_id
+        and not prior.rematch_code
+    ):
+        fresh = create_battle(
+            session,
+            user_id=prior.rematch_by,
+            course_slug=prior.course_slug,
+            mode=prior.mode,
+            variant=prior.rounds[0].question.get("variant", "classic"),
+        )
+        fresh.players.append(BattlePlayer(user_id=user_id))
+        fresh.status = BattleStatus.ACTIVE
+        prior.rematch_code = fresh.code
+        session.flush()
+    return rematch_state(prior)
 
 
 def cancel_battle(session: Session, *, user_id: UUID, code: str) -> Battle:
@@ -224,6 +350,8 @@ def record_answer(
         if rnd.started_at is None or rnd.resolved_at is not None:
             raise BattleRoundNotOpenError("This round is not being played right now")
         elapsed = (now - as_utc(rnd.started_at)).total_seconds()
+        if rnd.question.get("variant") == "flash" and elapsed < 3:
+            raise BattleRoundNotOpenError("The painting is still visible")
         if elapsed >= get_settings().battle_round_seconds:
             raise BattleRoundNotOpenError("The round deadline has passed")
         if points > 0:
@@ -342,12 +470,16 @@ def round_state(battle: Battle, rnd: BattleRound) -> RoundState:
     options = rnd.question.get("options")
     return RoundState(
         index=rnd.index,
+        variant=rnd.question.get("variant", "classic"),
+        gap=rnd.question.get("gap"),
+        tiles=rnd.question.get("tiles"),
         kind=rnd.kind,
         prompt=LocalisedText.model_validate(rnd.question["prompt"]),
         options=[LocalisedText.model_validate(o) for o in options] if options else None,
         range_start=rnd.question.get("range_start"),
         range_end=rnd.question.get("range_end"),
         picture=rnd.question.get("picture"),
+        picture_choices=rnd.question.get("picture_choices"),
         resolved=resolved,
         answer=rnd.answer if resolved else None,
         answers=[RoundAnswer(user_id=a.user_id, value=a.value, points=a.points) for a in answers]
@@ -355,7 +487,7 @@ def round_state(battle: Battle, rnd: BattleRound) -> RoundState:
         else None,
         answered_by=[a.user_id for a in answers],
         explanation=LocalisedText.model_validate(rnd.question["explanation"])
-        if resolved and territory.is_territory(battle)
+        if resolved and "explanation" in rnd.question
         else None,
         capture_owner=territory.capture_owner(battle, rnd)
         if resolved and territory.is_territory(battle)
@@ -383,7 +515,8 @@ def battle_state(session: Session, battle: Battle, viewer_id: UUID) -> BattleSta
         for p in battle.players
     ]
     return BattleState(
-        variant="territory" if territory.is_territory(battle) else "classic",
+        rematch=rematch_state(battle),
+        variant=battle.rounds[0].question.get("variant", "classic") if battle.rounds else "classic",
         territory_locations=battle.rounds[0].question["territory_locations"]
         if territory.is_territory(battle)
         else [],

@@ -9,20 +9,20 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Whether the form is signing in or creating an account.
-final _signingUpProvider = StateProvider.autoDispose<bool>((ref) => false);
 final _busyProvider = StateProvider.autoDispose<bool>((ref) => false);
 final _errorProvider = StateProvider.autoDispose<String?>((ref) => null);
 
 /// Sign in or sign up with email and password. Shown only on server builds.
 class AuthScreen extends ConsumerStatefulWidget {
-  const AuthScreen({super.key});
+  const AuthScreen({this.create = false, super.key});
+  final bool create;
 
   @override
   ConsumerState<AuthScreen> createState() => _AuthScreenState();
 }
 
 class _AuthScreenState extends ConsumerState<AuthScreen> {
+  late bool signingUp = widget.create;
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _name = TextEditingController();
@@ -45,7 +45,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
   Future<void> _submit() async {
     final l10n = AppL10n.of(context);
-    final signingUp = ref.read(_signingUpProvider);
+    if (ref.read(_busyProvider)) return;
     ref.read(_errorProvider.notifier).state = null;
     ref.read(_busyProvider.notifier).state = true;
     try {
@@ -56,6 +56,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       }
     } on ApiException catch (e) {
       if (mounted) ref.read(_errorProvider.notifier).state = _message(l10n, e);
+    } catch (_) {
+      if (mounted) {
+        ref.read(_errorProvider.notifier).state = l10n.accountActionFailed;
+      }
     } finally {
       if (mounted) ref.read(_busyProvider.notifier).state = false;
     }
@@ -65,7 +69,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final text = Theme.of(context).textTheme;
-    final signingUp = ref.watch(_signingUpProvider);
+
     final busy = ref.watch(_busyProvider);
     final error = ref.watch(_errorProvider);
 
@@ -112,8 +116,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               ],
               selected: {signingUp},
               showSelectedIcon: false,
-              onSelectionChanged: (s) =>
-                  ref.read(_signingUpProvider.notifier).state = s.first,
+              onSelectionChanged:
+                  busy ? null : (s) => setState(() => signingUp = s.first),
             ),
             const SizedBox(height: AppSpacing.lg),
             TextButton(

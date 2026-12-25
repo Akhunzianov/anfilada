@@ -14,8 +14,8 @@ final studioCatalogProvider = Provider<StudioCatalog>((ref) => StudioCatalog(
     ref.watch(bundledContentProvider).studioDocument,
     ref.watch(localeProvider)));
 
-final studioOwnerProvider = Provider<String>((ref) =>
-    ref.watch(sessionProvider)?.userId ?? (kUseStubApi ? 'demo' : 'guest'));
+final studioOwnerProvider =
+    Provider<String>((ref) => ref.watch(localOwnerProvider));
 final studioStoreProvider = Provider<StudioStore>((ref) => StudioStore(
     ref.watch(localDatabaseProvider), ref.watch(studioOwnerProvider)));
 final studioGalleryProvider = FutureProvider<List<StudioArtwork>>(

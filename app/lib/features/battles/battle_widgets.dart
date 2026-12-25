@@ -9,6 +9,10 @@ import '../../design/tokens.dart';
 import '../../design/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'battle_providers.dart';
+import 'arena_art.dart';
+import 'visual_round.dart';
+import '../../design/story_widgets.dart';
+import '../pixel_trial/pixel_art.dart';
 
 /// The battle's code in big letters, to read out to a friend.
 class BattleCodeCard extends StatelessWidget {
@@ -37,7 +41,9 @@ class BattleCodeCard extends StatelessWidget {
                 code,
                 style: text.displaySmall?.copyWith(
                   color: AppColors.goldLight,
-                  letterSpacing: 6,
+                  fontFamily: AppFonts.body,
+                  fontSize: MediaQuery.sizeOf(context).width < 400 ? 24 : 32,
+                  letterSpacing: 3,
                 ),
               ),
               IconButton(
@@ -160,11 +166,13 @@ class _ReviewRound extends StatelessWidget {
           Text(l10n.battleRound(round.index + 1),
               style: text.labelLarge?.copyWith(color: AppColors.muted)),
           Text(round.prompt, maxLines: 3, style: text.bodyMedium),
+          if (round.answer != null) BattleReveal(round),
           const SizedBox(height: AppSpacing.sm),
           Text('${l10n.battleRightAnswer}: ${_shown(round.answer)}',
-              style: text.titleMedium?.copyWith(color: AppColors.palaceGreen)),
+              style: text.titleMedium
+                  ?.copyWith(color: Theme.of(context).colorScheme.primary)),
           const SizedBox(height: AppSpacing.xs),
-          line(battle.myPlayer?.displayName ?? '', mine),
+          line(l10n.battlePracticeYou, mine),
           if (battle.opponent case final opponent?)
             line(opponent.displayName, theirs),
         ],
@@ -183,7 +191,7 @@ class BattleCancelledCard extends StatelessWidget {
     return AppCard(
       child: Column(
         children: [
-          const Text('🚫', style: TextStyle(fontSize: 48)),
+          const PixelVasily(size: 80, motion: VasilyMotion.sheepish),
           const SizedBox(height: AppSpacing.sm),
           Text(l10n.battleCancelled, textAlign: TextAlign.center),
           const SizedBox(height: AppSpacing.md),
@@ -200,14 +208,12 @@ class BattleCancelledCard extends StatelessWidget {
 /// Me against the opponent, with scores.
 class Scoreboard extends StatelessWidget {
   const Scoreboard({
-    required this.me,
     required this.opponent,
     required this.myScore,
     required this.opponentScore,
     super.key,
   });
 
-  final String me;
   final String? opponent;
   final int myScore;
   final int opponentScore;
@@ -224,17 +230,20 @@ class Scoreboard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: text.titleMedium),
               Text('$score',
-                  style: text.headlineMedium?.copyWith(color: color)),
+                  style: text.headlineMedium
+                      ?.copyWith(fontFamily: AppFonts.body, color: color)),
             ],
           ),
         );
     return AppCard(
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
       child: Row(
         children: [
-          side(me, myScore, AppColors.palaceGreen),
-          Text('⚔️', style: text.headlineSmall),
+          side(l10n.battlePracticeYou, myScore,
+              Theme.of(context).colorScheme.primary),
+          const ArenaSprite(ArenaIcon.swords),
           side(opponent ?? l10n.battleWaitingForOpponentShort, opponentScore,
-              AppColors.questOptions[1]),
+              Theme.of(context).colorScheme.onSurface),
         ],
       ),
     );
@@ -248,6 +257,7 @@ class RoundCard extends ConsumerWidget {
     required this.round,
     required this.onAnswer,
     this.enabled = true,
+    this.localPicture,
     super.key,
   });
 
@@ -255,6 +265,7 @@ class RoundCard extends ConsumerWidget {
   final BattleRound round;
   final void Function(int value) onAnswer;
   final bool enabled;
+  final Picture? localPicture;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -262,28 +273,59 @@ class RoundCard extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final file = round.pictureFile;
     final picture = file == null
-        ? null
+        ? localPicture
         : ref
             .watch(bundledContentProvider)
             .pictureByFile(file, ref.watch(localeProvider));
+    if (picture != null &&
+        (round.format == BattleFormat.flash ||
+            round.format == BattleFormat.restore)) {
+      return VisualRound(
+          round: round,
+          picture: picture,
+          practice: localPicture != null,
+          onAnswer: enabled ? onAnswer : null);
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (picture != null)
-            PictureBanner(picture: picture, height: 200, showCaption: false),
+            Container(
+                height: MediaQuery.sizeOf(context).height < 740 ? 108 : 166,
+                color: StoryLayout.night,
+                child: round.pictureChoices.isEmpty
+                    ? Image.asset(picture.asset,
+                        fit: BoxFit.contain, excludeFromSemantics: true)
+                    : Center(
+                        child: AspectRatio(
+                            aspectRatio: 1.55,
+                            child: ClipRect(
+                                child: Transform.scale(
+                                    scale: 2.6,
+                                    child: Image.asset(picture.asset,
+                                        fit: BoxFit.cover,
+                                        excludeFromSemantics: true)))))),
+          if (picture == null && file != null) Text(l10n.arenaMissing),
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l10n.battleRound(round.index + 1),
-                    style: text.labelLarge?.copyWith(color: AppColors.muted)),
-                const SizedBox(height: AppSpacing.xs),
+                if (localPicture == null) ...[
+                  Text(l10n.battleRound(round.index + 1),
+                      style: text.labelLarge?.copyWith(
+                          color:
+                              Theme.of(context).colorScheme.onSurfaceVariant)),
+                  const SizedBox(height: AppSpacing.xs)
+                ],
                 Text(round.prompt, style: text.titleMedium),
                 const SizedBox(height: AppSpacing.md),
-                if (round.isYear)
+                if (round.pictureChoices.isNotEmpty)
+                  _PictureAnswers(
+                      round: round, onAnswer: enabled ? onAnswer : null)
+                else if (round.isYear)
                   _YearAnswer(
                     code: code,
                     round: round,
@@ -294,8 +336,11 @@ class RoundCard extends ConsumerWidget {
                   for (final (i, option) in round.options.indexed) ...[
                     FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors
-                            .questOptions[i % AppColors.questOptions.length],
+                        foregroundColor: Colors.white,
+                        backgroundColor: Color.alphaBlend(
+                            const Color(0x38000000),
+                            AppColors.questOptions[
+                                i % AppColors.questOptions.length]),
                         minimumSize: const Size.fromHeight(52),
                       ),
                       onPressed: enabled ? () => onAnswer(i) : null,
@@ -309,6 +354,83 @@ class RoundCard extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+/// Titles and dates are shown only after a round has been scored.
+class BattleReveal extends ConsumerWidget {
+  const BattleReveal(this.round, {this.explanation, super.key});
+  final String? explanation;
+  final BattleRound round;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final file = round.pictureFile;
+    if (file == null) return const SizedBox.shrink();
+    final picture = ref
+        .watch(bundledContentProvider)
+        .pictureByFile(file, ref.watch(localeProvider));
+    if (picture == null) return const SizedBox.shrink();
+    return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(children: [
+          if (round.format == BattleFormat.restore ||
+              round.format == BattleFormat.flash)
+            SizedBox.square(
+                dimension: 80,
+                child: PaintingTile(asset: picture.asset, cell: round.gap ?? 4))
+          else
+            Image.asset(picture.asset,
+                width: 80, height: 80, fit: BoxFit.contain),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Text(explanation ?? round.explanation ?? picture.caption,
+                  style: Theme.of(context).textTheme.bodyMedium))
+        ]));
+  }
+}
+
+/// Keep the same crop and option order on both devices, even on wide screens.
+class _PictureAnswers extends ConsumerWidget {
+  const _PictureAnswers({required this.round, required this.onAnswer});
+  final BattleRound round;
+  final ValueChanged<int>? onAnswer;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final content = ref.watch(bundledContentProvider);
+    final locale = ref.watch(localeProvider);
+    final colors = Theme.of(context).colorScheme;
+    final pictures = [
+      for (final file in round.pictureChoices)
+        content.pictureByFile(file, locale)
+    ];
+    if (pictures.contains(null)) return Text(AppL10n.of(context).arenaMissing);
+    return Row(children: [
+      for (final (i, picture) in pictures.indexed) ...[
+        if (i > 0) const SizedBox(width: 8),
+        Expanded(
+            child: Material(
+                color: colors.primaryContainer,
+                child: InkWell(
+                    key: ValueKey('picture-choice-$i'),
+                    onTap: onAnswer == null ? null : () => onAnswer!(i),
+                    child: Column(children: [
+                      Container(
+                          height: MediaQuery.sizeOf(context).height < 740
+                              ? 80
+                              : 116,
+                          width: double.infinity,
+                          color: StoryLayout.night,
+                          child: Image.asset(picture!.asset,
+                              fit: BoxFit.contain, excludeFromSemantics: true)),
+                      Text(round.options[i],
+                          style: TextStyle(
+                              fontSize: 20,
+                              fontFamily: AppFonts.display,
+                              fontWeight: FontWeight.w700,
+                              color: colors.onPrimaryContainer))
+                    ]))))
+      ]
+    ]);
   }
 }
 
@@ -337,8 +459,11 @@ class _YearAnswer extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Center(
-          child:
-              Text('$guess', style: Theme.of(context).textTheme.headlineMedium),
+          child: Text('$guess',
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineMedium
+                  ?.copyWith(fontFamily: AppFonts.body)),
         ),
         Slider(
           value: guess.toDouble(),
@@ -359,7 +484,7 @@ class _YearAnswer extends ConsumerWidget {
   }
 }
 
-/// Who won, with a rematch button.
+/// The final outcome, shown as soon as both scores are available.
 class BattleResultCard extends StatelessWidget {
   const BattleResultCard({required this.battle, super.key});
 
@@ -369,34 +494,30 @@ class BattleResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final text = Theme.of(context).textTheme;
-    final (emoji, title) = switch (battle.result) {
-      'won' => ('🏆', l10n.battleWon),
-      'draw' => ('🤝', l10n.battleDraw),
-      _ => ('🐈', l10n.battleLost),
+    final title = switch (battle.result) {
+      'won' => l10n.battleWon,
+      'draw' => l10n.battleDraw,
+      _ => l10n.battleLost
     };
     return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0.6, end: 1),
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.elasticOut,
+      tween: Tween(begin: 0.93, end: 1),
+      duration: const Duration(milliseconds: 210),
+      curve: Curves.easeOut,
       builder: (context, scale, child) =>
           Transform.scale(scale: scale, child: child),
       child: GradientHeader(
         child: Column(
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 64)),
+            PixelVasily(
+                size: 80,
+                skin: 'vasily.crown',
+                motion: battle.result == 'won'
+                    ? VasilyMotion.celebration
+                    : VasilyMotion.presenting),
             const SizedBox(height: AppSpacing.sm),
             Text(title,
                 textAlign: TextAlign.center,
                 style: text.headlineSmall?.copyWith(color: AppColors.card)),
-            const SizedBox(height: AppSpacing.md),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.palaceGold,
-                foregroundColor: AppColors.ink,
-              ),
-              onPressed: () => context.go('/battles'),
-              child: Text(l10n.battlePlayAgain),
-            ),
           ],
         ),
       ),

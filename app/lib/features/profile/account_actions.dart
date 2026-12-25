@@ -37,38 +37,43 @@ class AccountActions extends ConsumerWidget {
       TextButton(
           onPressed: () => run(context, ref.read(signOutAllProvider)),
           child: Text(l10n.accountLogoutAll)),
-      TextButton(
-          onPressed: () => run(context, () async {
-                final confirmed = await showDialog<bool>(
-                    context: context,
-                    builder: (context) => AlertDialog(
-                            title: Text(l10n.accountImportGuest),
-                            content: Text(l10n.accountImportInfo),
-                            actions: [
-                              TextButton(
-                                  onPressed: () =>
-                                      Navigator.pop(context, false),
-                                  child: Text(l10n.storyCancel)),
-                              FilledButton(
-                                  onPressed: () => Navigator.pop(context, true),
-                                  child: Text(l10n.accountImportGuest)),
-                            ]));
-                if (confirmed != true) return;
-                final prefs = ref.read(preferencesProvider);
-                final owner = ref.read(sessionProvider)?.userId;
-                if (prefs == null || owner == null) return;
-                await transferGuestProgress(prefs, owner);
-                ref.invalidate(progressJournalProvider);
-                ref.invalidate(storyProgressStoreProvider);
-                ref.invalidate(storyProgressProvider);
-                ref.invalidate(adventureGameProvider);
-                ref.invalidate(outboxProvider);
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.accountImported)));
-                }
-              }),
-          child: Text(l10n.accountImportGuest)),
+      if (!(ref
+              .watch(preferencesProvider)
+              ?.containsKey('anfilada.slotPlayer.guest') ??
+          false))
+        TextButton(
+            onPressed: () => run(context, () async {
+                  final confirmed = await showDialog<bool>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                              title: Text(l10n.accountImportGuest),
+                              content: Text(l10n.accountImportInfo),
+                              actions: [
+                                TextButton(
+                                    onPressed: () =>
+                                        Navigator.pop(context, false),
+                                    child: Text(l10n.storyCancel)),
+                                FilledButton(
+                                    onPressed: () =>
+                                        Navigator.pop(context, true),
+                                    child: Text(l10n.accountImportGuest)),
+                              ]));
+                  if (confirmed != true) return;
+                  final prefs = ref.read(preferencesProvider);
+                  final owner = ref.read(sessionProvider)?.userId;
+                  if (prefs == null || owner == null) return;
+                  await transferGuestProgress(prefs, owner);
+                  ref.invalidate(progressJournalProvider);
+                  ref.invalidate(storyProgressStoreProvider);
+                  ref.invalidate(storyProgressProvider);
+                  ref.invalidate(adventureGameProvider);
+                  ref.invalidate(outboxProvider);
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(l10n.accountImported)));
+                  }
+                }),
+            child: Text(l10n.accountImportGuest)),
     ]);
   }
 }
@@ -84,6 +89,7 @@ class SyncIssuesCard extends ConsumerWidget {
     final events = [
       ...ref.watch(progressJournalProvider).rejected,
       for (final key in [
+        'anfilada.guest.unsynced.$owner',
         'anfilada.outbox.$owner.rejected',
         'anfilada.adventure.rejected.$owner'
       ])

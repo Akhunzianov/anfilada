@@ -10,10 +10,16 @@ class AuthClient {
 
   final Dio _dio;
 
-  Future<AuthSession> _tokens(String path, Map<String, Object?> body) async {
+  Future<AuthSession> _tokens(String path, Map<String, Object?> body,
+      {String? bearer, bool guest = false}) async {
     try {
-      final r = await _dio.post<Map<String, Object?>>(path, data: body);
+      final r = await _dio.post<Map<String, Object?>>(path,
+          data: body,
+          options: bearer == null
+              ? null
+              : Options(headers: {'Authorization': 'Bearer $bearer'}));
       return AuthSession(
+        isGuest: guest,
         accessToken: r.data!['access_token']! as String,
         refreshToken: r.data!['refresh_token']! as String,
       );
@@ -21,6 +27,21 @@ class AuthClient {
       throw apiExceptionFrom(e);
     }
   }
+
+  Future<AuthSession> guest(String secret, {String? displayName}) => _tokens(
+      '/auth/guest',
+      {
+        'secret': secret,
+        if (displayName != null && displayName.trim().isNotEmpty)
+          'display_name': displayName.trim(),
+      },
+      guest: true);
+
+  Future<AuthSession> upgrade(
+          AuthSession session, String email, String password, String name) =>
+      _tokens('/auth/upgrade',
+          {'email': email, 'password': password, 'display_name': name},
+          bearer: session.accessToken);
 
   Future<AuthSession> login(String email, String password) =>
       _tokens('/auth/login', {'email': email, 'password': password});

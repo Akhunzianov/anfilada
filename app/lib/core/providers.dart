@@ -11,6 +11,7 @@ import 'auth_client.dart';
 import 'outbox.dart';
 import 'server_config.dart';
 import 'session.dart';
+import 'guest_play.dart';
 
 /// True when the app was built without a server: it then runs on the built-in demo
 /// client and needs no sign-in, so a demo never depends on a live server.
@@ -61,6 +62,14 @@ final sessionStoreProvider = Provider<SessionStore>((ref) => SessionStore());
 /// out. Always null in demo mode.
 final sessionProvider = StateProvider<AuthSession?>((ref) => null);
 
+final localOwnerProvider = Provider<String>((ref) => playerSlot(
+    ref.watch(preferencesProvider),
+    ref.watch(sessionProvider.select((s) => s?.userId)),
+    demo: ref.watch(serverDioProvider) == null));
+
+final isRegisteredProvider = Provider<bool>(
+    (ref) => ref.watch(sessionProvider.select((s) => s != null && !s.isGuest)));
+
 /// Bumped when a different user signs in or out. The API client, and with it the
 /// outbox and every cached screen, is rebuilt on that — but not on a token refresh,
 /// which must keep the outbox and its unsynced check-ins.
@@ -74,29 +83,43 @@ Dio _dio(String baseUrl) => Dio(
       ),
     );
 
+final serverDioProvider = Provider<Dio?>((ref) {
+  final url = serverBaseUrl();
+  if (url == null) return null;
+  final dio = _dio(url);
+  ref.onDispose(() => dio.close(force: true));
+  return dio;
+});
+
 final authClientProvider = Provider<AuthClient>(
-  (ref) => AuthClient(_dio(serverBaseUrl() ?? '')),
+  (ref) => AuthClient(ref.watch(serverDioProvider) ?? _dio('')),
 );
 
 final apiClientProvider = Provider<ApiClient>((ref) {
   ref.watch(signedInUserEpochProvider);
   final session =
       ref.watch(sessionProvider.select((session) => session?.userId));
-  if (kUseStubApi || session == null) {
+  final dio = ref.watch(serverDioProvider);
+  if (dio == null || session == null) {
     return StubApiClient(
       content: ref.watch(bundledContentProvider),
       locale: () => ref.read(localeProvider),
       isOffline: () => ref.read(demoOfflineProvider),
       preferences: ref.watch(preferencesProvider),
-      storageKey: kUseStubApi ? 'anfilada.demo' : 'anfilada.guest',
+      storageKey: 'anfilada.${ref.watch(localOwnerProvider)}',
     );
   }
+  // An old batch must never retry using the next player's credentials.
+  final sessions = ref.read(sessionProvider.notifier);
+  final refresh = ref.read(refreshSessionProvider);
+  AuthSession? current() =>
+      sessions.state?.userId == session ? sessions.state : null;
   return HttpApiClient(
-    dio: _dio(serverBaseUrl()!),
+    dio: dio,
     locale: () => ref.read(localeProvider),
     content: ref.watch(bundledContentProvider),
-    session: () => ref.read(sessionProvider),
-    refreshSession: () => ref.read(refreshSessionProvider)(),
+    session: current,
+    refreshSession: () async => current() == null ? null : await refresh(),
     preferences: ref.watch(preferencesProvider),
   );
 });
@@ -108,8 +131,22 @@ final refreshSessionProvider = Provider<Future<AuthSession?> Function()>((ref) {
     final current = ref.read(sessionProvider);
     if (current == null) return null;
     try {
-      final fresh =
-          await ref.read(authClientProvider).refresh(current.refreshToken);
+      final auth = ref.read(authClientProvider);
+      AuthSession fresh;
+      try {
+        final tokens = await auth.refresh(current.refreshToken);
+        fresh = AuthSession(
+            accessToken: tokens.accessToken,
+            refreshToken: tokens.refreshToken,
+            isGuest: current.isGuest);
+      } on ApiException catch (e) {
+        if (!current.isGuest || e.code != 'auth_failed') rethrow;
+        fresh = await auth
+            .guest(await ref.read(sessionStoreProvider).guestSecret());
+        if (current.userId != fresh.userId) {
+          throw const ApiException('guest_mismatch');
+        }
+      }
       if (!identical(ref.read(sessionProvider), current)) return null;
       await ref.read(sessionStoreProvider).save(fresh);
       if (!identical(ref.read(sessionProvider), current)) return null;
@@ -130,31 +167,111 @@ final refreshSessionProvider = Provider<Future<AuthSession?> Function()>((ref) {
 
 Future<void> _startSession(Ref ref, AuthSession? session) async {
   final store = ref.read(sessionStoreProvider);
-  ref.read(sessionProvider.notifier).state = null;
-  ref.read(pendingVisitsProvider.notifier).state = const [];
-  ref.read(signedInUserEpochProvider.notifier).state++;
   if (session == null) {
     await store.clear();
   } else {
     await store.save(session);
   }
+  ref.read(pendingVisitsProvider.notifier).state = const [];
   ref.read(sessionProvider.notifier).state = session;
+  ref.read(signedInUserEpochProvider.notifier).state++;
+}
+
+/// Startup, reconnect, sign-up and multiplayer share one in-flight request.
+/// Local play continues while the guest profile is being provisioned.
+final ensurePlayerProvider = Provider<Future<void> Function()>((ref) {
+  Future<void>? pending;
+  Future<void> connect() async {
+    if (ref.read(sessionProvider) != null) return;
+    final dio = ref.read(serverDioProvider);
+    if (dio == null) throw const ApiException('server_required');
+    final epoch = ref.read(signedInUserEpochProvider);
+    bool changed() =>
+        ref.read(sessionProvider) != null ||
+        ref.read(signedInUserEpochProvider) != epoch;
+    final prefs = ref.read(preferencesProvider)!;
+    final slot = guestSlot(prefs);
+    final store = ref.read(sessionStoreProvider);
+    final profile = await ref.read(apiClientProvider).getProfile();
+    final guest = await ref
+        .read(authClientProvider)
+        .guest(await store.guestSecret(), displayName: profile.displayName);
+    final id = guest.userId;
+    if (id == null || changed()) {
+      throw const ApiException('guest_mismatch');
+    }
+    await bindGuestSlot(prefs, slot, id, temporary: !SessionStore.canPersist);
+    final api = HttpApiClient(
+        dio: dio,
+        locale: () => ref.read(localeProvider),
+        content: ref.read(bundledContentProvider),
+        session: () => guest,
+        refreshSession: () async => null);
+    if (!prefs.containsKey('anfilada.replayed.$id')) {
+      // The player can finish another level while the previous batch uploads.
+      // Already confirmed actions are safe to replay with their original keys.
+      String? snapshot;
+      do {
+        snapshot = prefs.getString('anfilada.$slot');
+        await replayGuest(prefs, slot, api);
+        if (changed()) throw const ApiException('guest_mismatch');
+      } while (prefs.getString('anfilada.$slot') != snapshot);
+      if (!await prefs.setBool('anfilada.replayed.$id', true)) {
+        throw const ApiException('storage_failed');
+      }
+    }
+    if (changed()) {
+      throw const ApiException('guest_mismatch');
+    }
+    await _startSession(ref, guest);
+  }
+
+  return () => pending ??= connect().whenComplete(() => pending = null);
+});
+
+// A successful email login also completes a registration whose response was
+// lost. Never claim a different guest's slot just because someone logged in.
+Future<void> _startAccount(Ref ref, AuthSession account) async {
+  final prefs = ref.read(preferencesProvider);
+  final id = account.userId;
+  if (prefs != null && id != null && await finishGuestSlot(prefs, id)) {
+    await ref.read(sessionStoreProvider).retireGuest();
+  }
+  await _startSession(ref, account);
 }
 
 final signInProvider = Provider<Future<void> Function(String, String)>(
-  (ref) => (email, password) async => _startSession(
+  (ref) => (email, password) async => _startAccount(
         ref,
         await ref.read(authClientProvider).login(email.trim(), password),
       ),
 );
 
 final signUpProvider = Provider<Future<void> Function(String, String, String)>(
-  (ref) => (email, password, name) async => _startSession(
-        ref,
-        await ref
-            .read(authClientProvider)
-            .register(email.trim(), password, name.trim()),
-      ),
+  (ref) => (email, password, name) async {
+    await ref.read(ensurePlayerProvider)();
+    final guest = ref.read(sessionProvider);
+    if (guest == null || !guest.isGuest) {
+      throw const ApiException('auth_failed');
+    }
+    final auth = ref.read(authClientProvider);
+    AuthSession account;
+    try {
+      account = await auth.upgrade(guest, email.trim(), password, name.trim());
+    } on ApiException catch (e) {
+      if (e.statusCode != 401) rethrow;
+      final fresh = await ref.read(refreshSessionProvider)();
+      if (fresh == null || !fresh.isGuest || guest.userId != fresh.userId) {
+        rethrow;
+      }
+      account = await auth.upgrade(fresh, email.trim(), password, name.trim());
+    }
+    if (account.userId != guest.userId ||
+        ref.read(sessionProvider)?.userId != guest.userId) {
+      throw const ApiException('guest_mismatch');
+    }
+    await _startAccount(ref, account);
+  },
 );
 
 final signOutProvider = Provider<Future<void> Function()>(
@@ -178,8 +295,7 @@ final signOutAllProvider = Provider<Future<void> Function()>((ref) => () async {
 final outboxProvider = Provider<Outbox>((ref) => Outbox(
       ref.watch(apiClientProvider),
       preferences: ref.watch(preferencesProvider),
-      owner: ref.watch(sessionProvider.select((session) => session?.userId)) ??
-          (kUseStubApi ? 'demo' : 'guest'),
+      owner: ref.watch(localOwnerProvider),
     ));
 
 final coursesProvider = FutureProvider<List<Course>>(
@@ -286,6 +402,7 @@ final syncOutboxProvider = Provider<Future<FlushResult> Function()>(
   (ref) => () async {
     final outbox = ref.read(outboxProvider);
     final result = await outbox.flush();
+    if (outbox != ref.read(outboxProvider)) return result;
     ref.read(pendingVisitsProvider.notifier).state = outbox.pending;
     if (result.accepted > 0 || result.rejected.isNotEmpty) {
       ref.invalidate(coursesProvider);

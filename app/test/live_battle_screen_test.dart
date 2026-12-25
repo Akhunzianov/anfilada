@@ -36,9 +36,15 @@ void main() {
         rounds: [round],
         players: [
           BattlePlayer(
-              userId: 'me', displayName: 'Me', score: 0, finished: false),
+              userId: 'me',
+              displayName: 'Guest 001',
+              score: 0,
+              finished: false),
           BattlePlayer(
-              userId: 'rival', displayName: 'Friend', score: 0, finished: false)
+              userId: 'rival',
+              displayName: 'Guest 002',
+              score: 0,
+              finished: false)
         ],
         me: 'me');
     var connections = 0;
@@ -63,6 +69,9 @@ void main() {
             supportedLocales: AppL10n.supportedLocales,
             home: BattleScreen(code: 'ABC234'))));
     await tester.pumpAndSettle();
+    expect(find.text('You'), findsOneWidget);
+    expect(find.text('Guest 001'), findsNothing);
+    expect(find.text('Guest 002'), findsOneWidget);
     FilledButton answerButton() => tester
         .widget<FilledButton>(find.widgetWithText(FilledButton, 'Flowers'));
     await tester.ensureVisible(find.text('Flowers'));

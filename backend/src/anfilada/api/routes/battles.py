@@ -13,6 +13,7 @@ from anfilada.schemas.battle import (
     BattleState,
     CreateBattleRequest,
     LiveAnswerMessage,
+    RematchState,
 )
 from anfilada.services import battle
 from anfilada.services.battle_live import authorise, live_battles
@@ -40,6 +41,21 @@ def my_battles(user: CurrentUser, session: SessionDep) -> list[BattleState]:
 @router.get("/{code}", response_model=BattleState)
 def get_battle(code: str, user: CurrentUser, session: SessionDep) -> BattleState:
     return battle.battle_state(session, battle.find_battle(session, code), user.id)
+
+
+@router.get("/{code}/rematch")
+def rematch_status(code: str, user: CurrentUser, session: SessionDep) -> RematchState:
+    return battle.rematch(session, code, user.id, "read")
+
+
+@router.post("/{code}/rematch")
+def request_rematch(code: str, user: CurrentUser, session: SessionDep) -> RematchState:
+    return battle.rematch(session, code, user.id, "play")
+
+
+@router.delete("/{code}/rematch")
+def withdraw_rematch(code: str, user: CurrentUser, session: SessionDep) -> RematchState:
+    return battle.rematch(session, code, user.id, "cancel")
 
 
 @router.post("/{code}/join", response_model=BattleState)

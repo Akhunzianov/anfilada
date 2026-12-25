@@ -21,6 +21,7 @@ final territoryClockProvider = Provider<int Function()>((ref) {
 
 final createTerritoryProvider =
     Provider<Future<String> Function()>((ref) => () async {
+          await ref.read(ensurePlayerProvider)();
           final match = await ref.read(apiClientProvider).createBattle(
               ref.read(territoryCatalogueProvider).courseSlug, BattleMode.live,
               variant: 'territory');

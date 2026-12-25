@@ -84,9 +84,7 @@ class PanoramaExpeditionNotifier
   @override
   PanoramaExpedition? build() {
     final preferences = ref.watch(preferencesProvider);
-    final owner =
-        ref.watch(sessionProvider.select((session) => session?.userId)) ??
-            (kUseStubApi ? 'demo' : 'guest');
+    final owner = ref.watch(localOwnerProvider);
     final saved = preferences?.getString('anfilada.expedition.$owner');
     if (saved == null) return null;
     final count =
@@ -101,8 +99,7 @@ class PanoramaExpeditionNotifier
     final preferences = ref.read(preferencesProvider);
     final game = state;
     if (preferences == null || game == null) return;
-    final owner =
-        ref.read(sessionProvider)?.userId ?? (kUseStubApi ? 'demo' : 'guest');
+    final owner = ref.read(localOwnerProvider);
     final snapshot = jsonEncode(game.toJson());
     final link = ref.keepAlive();
     try {

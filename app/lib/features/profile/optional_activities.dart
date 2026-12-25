@@ -27,12 +27,6 @@ class OptionalActivities extends StatelessWidget {
         '/studio',
         Icons.palette_outlined
       ),
-      (
-        l10n.battlesTitle,
-        l10n.storyOptionalBattles,
-        '/battles',
-        Icons.sports_kabaddi
-      ),
       if (!const bool.fromEnvironment('ANFILADA_PREVIEW'))
         (
           l10n.territoryPanoramaTitle,

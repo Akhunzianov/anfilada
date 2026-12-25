@@ -10,34 +10,44 @@ class PixelNavigation extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final path = GoRouterState.of(context).uri.path;
+    final uri = GoRouterState.of(context).uri;
+    final path = uri.path;
     final lastLocation = ref.watch(lastStoryLocationProvider).name;
     final segments = path.split('/');
     final location =
         segments.length > 2 && ['museum', 'home'].contains(segments[2])
             ? segments[2]
             : lastLocation;
-    final selected = path.startsWith('/profile') ||
-            path.startsWith('/leaderboard') ||
-            path.startsWith('/recover') ||
-            path.startsWith('/room') ||
-            path.startsWith('/shop') ||
-            path.startsWith('/notebook')
-        ? 2
-        : path == '/rest'
-            ? 1
-            : path.startsWith('/museum-plan') ||
-                    path.startsWith('/adventures') ||
-                    path.startsWith('/story') ||
-                    path.startsWith('/solutions')
-                ? 0
-                : -1;
+    final selected = path.startsWith('/battles') || path.startsWith('/battle/')
+        ? 3
+        : path.startsWith('/profile') ||
+                path == '/login' ||
+                path.startsWith('/leaderboard') ||
+                path.startsWith('/recover') ||
+                path.startsWith('/room') ||
+                path.startsWith('/shop') ||
+                path.startsWith('/notebook')
+            ? 2
+            : path == '/rest'
+                ? 1
+                : path.startsWith('/museum-plan') ||
+                        path.startsWith('/adventures') ||
+                        path.startsWith('/story') ||
+                        path.startsWith('/solutions')
+                    ? 0
+                    : -1;
     final labels = [
       l10n.pixelNavAdventure,
       l10n.pixelNavLocation,
-      l10n.navProfile
+      l10n.navProfile,
+      l10n.battlesTitle
     ];
-    final destinations = ['/adventures/$location', '/rest', '/profile'];
+    final destinations = [
+      '/adventures/$location',
+      '/rest',
+      '/profile',
+      '/battles'
+    ];
     final colors = Theme.of(context).colorScheme;
     return Material(
         color: colors.surfaceContainerLow,
@@ -58,7 +68,7 @@ class PixelNavigation extends ConsumerWidget {
                             child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  for (var index = 0; index < 3; index++)
+                                  for (final index in const [0, 1, 3, 2])
                                     Expanded(
                                         child: Semantics(
                                             selected: selected == index,
@@ -78,8 +88,7 @@ class PixelNavigation extends ConsumerWidget {
                                                         ? colors
                                                             .primaryContainer
                                                         : Colors.transparent,
-                                                    foregroundColor: selected ==
-                                                            index
+                                                    foregroundColor: selected == index
                                                         ? colors
                                                             .onPrimaryContainer
                                                         : colors.onSurface,
@@ -103,9 +112,13 @@ class PixelNavigation extends ConsumerWidget {
                                                                   colors
                                                                       .primary)),
                                                       const SizedBox(height: 4),
-                                                      Text(labels[index],
-                                                          textAlign:
-                                                              TextAlign.center),
+                                                      FittedBox(
+                                                          fit: BoxFit.scaleDown,
+                                                          child: Text(
+                                                              labels[index],
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center)),
                                                     ])))),
                                 ])))))));
   }
@@ -137,6 +150,16 @@ class _NavigationSprite extends CustomPainter {
           '00011000',
           '00011000',
           '00000000'
+        ],
+      3 => [
+          '11000011',
+          '11100111',
+          '01111110',
+          '00111100',
+          '10111101',
+          '01100110',
+          '11011011',
+          '10000001',
         ],
       _ => [
           '00111100',

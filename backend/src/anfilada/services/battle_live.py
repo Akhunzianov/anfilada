@@ -103,6 +103,9 @@ class LiveBattles:
                 resumed = {
                     "type": "round",
                     **question,
+                    "preview_ms": max(0, 3000 - int(elapsed * 1000))
+                    if question["variant"] == "flash"
+                    else 0,
                     "deadline_ms": int(remaining * 1000),
                     "answered": any(
                         answer.user_id == user_id and answer.round_index == current.index
@@ -189,7 +192,13 @@ class LiveBattles:
                 mode="json", exclude=_ROUND_FIELDS_HIDDEN_WHILE_PLAYING
             )
         await self._broadcast(
-            room, {"type": "round", **question, "deadline_ms": int(round_seconds * 1000)}
+            room,
+            {
+                "type": "round",
+                **question,
+                "deadline_ms": int(round_seconds * 1000),
+                "preview_ms": 3000 if question["variant"] == "flash" else 0,
+            },
         )
 
         with contextlib.suppress(TimeoutError):
@@ -213,7 +222,10 @@ class LiveBattles:
                 "explanation": revealed.explanation.model_dump() if revealed.explanation else None,
             }
         await self._broadcast(room, result)
-        await asyncio.sleep(get_settings().battle_result_seconds)
+        # The final score is already committed and includes the last answer.
+        # Only pause between rounds, never before the results screen.
+        if battle.status is not BattleStatus.FINISHED:
+            await asyncio.sleep(get_settings().battle_result_seconds)
 
     async def cancelled(self, code: str) -> None:
         """Tells anyone waiting in a cancelled battle, and closes their sockets."""

@@ -12,9 +12,8 @@ import 'review_store.dart';
 final reviewClockProvider =
     Provider<DateTime Function()>((ref) => DateTime.now);
 
-final reviewOwnerProvider = Provider<String>((ref) =>
-    ref.watch(sessionProvider.select((session) => session?.userId)) ??
-    (kUseStubApi ? 'demo' : 'guest'));
+final reviewOwnerProvider =
+    Provider<String>((ref) => ref.watch(localOwnerProvider));
 
 final reviewStoreProvider = Provider<ReviewStore>((ref) => ReviewStore(
     ref.watch(localDatabaseProvider), ref.watch(reviewOwnerProvider)));

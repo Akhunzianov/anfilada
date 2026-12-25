@@ -80,10 +80,16 @@ abstract interface class ApiClient {
   Uri? liveBattleUri(String code);
 }
 
+enum RematchAction { read, play, cancel }
+
+abstract interface class RematchApi {
+  Future<Rematch> rematch(String code, RematchAction action);
+}
+
 /// Talks to the real server. Course content comes from the app's bundle, as in the
 /// museum it must work offline; the server supplies what is personal — which halls
 /// were visited, quests solved, balances — and decides every reward.
-class HttpApiClient implements ApiClient, AdventureGameApi {
+class HttpApiClient implements ApiClient, AdventureGameApi, RematchApi {
   HttpApiClient({
     required Dio dio,
     required String Function() locale,
@@ -236,10 +242,14 @@ class HttpApiClient implements ApiClient, AdventureGameApi {
 
   @override
   Future<Map<String, bool>> syncVisits(List<OutboxEvent> events) =>
+      syncVisitPayloads(events.map((e) => e.toJson()).toList());
+
+  Future<Map<String, bool>> syncVisitPayloads(
+          List<Map<String, Object?>> events) =>
       _guard(() async {
         final r = await _dio.post<Map<String, Object?>>(
           '/visits/sync',
-          data: {'events': events.map((e) => e.toJson()).toList()},
+          data: {'events': events},
           options: _options,
         );
         final results = r.data!['results']! as List<Object?>;
@@ -276,6 +286,20 @@ class HttpApiClient implements ApiClient, AdventureGameApi {
             '/battles/${code.toUpperCase()}/join',
             options: _options);
         return _battle(r.data);
+      });
+
+  @override
+  Future<Rematch> rematch(String code, RematchAction action) =>
+      _guard(() async {
+        final method = switch (action) {
+          RematchAction.read => 'GET',
+          RematchAction.play => 'POST',
+          RematchAction.cancel => 'DELETE',
+        };
+        final response = await _dio.request<Map<String, Object?>>(
+            '/battles/$code/rematch',
+            options: _options.copyWith(method: method));
+        return Rematch.fromJson(response.data!);
       });
 
   @override

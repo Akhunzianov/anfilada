@@ -68,8 +68,8 @@ final missionsProvider = Provider<List<Mission>>((ref) {
   return missions;
 });
 
-final missionOwnerProvider = Provider<String>((ref) =>
-    ref.watch(sessionProvider)?.userId ?? (kUseStubApi ? 'demo' : 'guest'));
+final missionOwnerProvider =
+    Provider<String>((ref) => ref.watch(localOwnerProvider));
 final missionStoreProvider = Provider<MissionStore>((ref) => MissionStore(
     ref.watch(localDatabaseProvider), ref.watch(missionOwnerProvider)));
 final missionTrophiesProvider =

@@ -215,7 +215,7 @@ final recordStoryQuestProvider =
           ref.read(pendingVisitsProvider.notifier).state = outbox.pending;
         });
 
-// Rewards can sync in the resting/profile area, never while a museum task is open.
+// The profile can also request a flush independently of automatic sync.
 final storyRestSyncProvider = FutureProvider.autoDispose((ref) async {
   ref.watch(signedInUserEpochProvider);
   return ref.read(syncOutboxProvider)();

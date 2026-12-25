@@ -184,10 +184,12 @@ class AdventureGameController extends Notifier<AdventureGameState> {
     });
   }
 
-  Future<void> sync() async {
-    if (syncBusy || !alive) return;
+  // A rejected answer is a completed exchange. Only an interrupted exchange
+  // needs a connectivity retry.
+  Future<bool> sync() async {
+    if (syncBusy || !alive) return false;
     final api = ref.read(apiClientProvider);
-    if (api is! AdventureGameApi) return;
+    if (api is! AdventureGameApi) return false;
     final gameApi = api as AdventureGameApi;
     syncBusy = true;
     final account = owner, epoch = generation, previous = state;
@@ -207,9 +209,11 @@ class AdventureGameController extends Notifier<AdventureGameState> {
                     .sublist(i, min(i + 100, previous.pending.length))
             ];
       for (final batch in batches) {
-        if (!valid(account, epoch)) return;
-        final response = await gameApi.syncAdventureEvents(batch);
-        if (!valid(account, epoch)) return;
+        if (!valid(account, epoch)) return false;
+        final response = batch.isEmpty
+            ? await gameApi.getAdventureState()
+            : await gameApi.syncAdventureEvents(batch);
+        if (!valid(account, epoch)) return false;
         await (writes = writes.catchError((Object _) {}).then((_) async {
           if (!valid(account, epoch)) return;
           final results = (response['results'] as List<Object?>? ?? [])
@@ -244,7 +248,14 @@ class AdventureGameController extends Notifier<AdventureGameState> {
               .where((event) => !accepted.contains(event['idempotency_key']))
               .toList();
           final merged = <String, Map<String, Object?>>{};
+          // A guest may have played before the server's 31-day reward window.
+          // Keep the local completion even when no server reward was issued.
+          final localOnly = (jsonDecode(
+                  prefs?.getString('anfilada.guest.unsynced.$account') ??
+                      '[]') as List<Object?>)
+              .cast<Map<String, Object?>>();
           for (final event in [
+            ...localOnly.where((e) => e.containsKey('task_id')),
             ...(response['events']! as List<Object?>)
                 .cast<Map<String, Object?>>(),
             ...pending
@@ -267,6 +278,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
         }));
       }
       if (valid(account, epoch)) ref.invalidate(profileProvider);
+      return valid(account, epoch);
     } catch (_) {
       if (valid(account, epoch)) {
         state = AdventureGameState(
@@ -277,6 +289,7 @@ class AdventureGameController extends Notifier<AdventureGameState> {
             coins: state.coins,
             failed: true);
       }
+      return false;
     } finally {
       syncBusy = false;
     }

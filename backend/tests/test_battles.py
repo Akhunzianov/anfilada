@@ -404,3 +404,107 @@ def test_only_members_can_read_battle_state(
     assert denied.status_code == 403
     assert denied.json()["code"] == "battle_not_player"
     assert not {"rounds", "players", "winner_user_id"} & denied.json().keys()
+
+
+@pytest.mark.parametrize("variant", ["dates", "compare", "detail", "flash", "restore"])
+@pytest.mark.parametrize("mode", ["live", "async"])
+def test_specialist_battles(
+    client: TestClient,
+    session: Session,
+    auth_headers: dict[str, str],
+    rival_headers: dict[str, str],
+    battle_course: Course,
+    variant: str,
+    mode: str,
+) -> None:
+    created = client.post(
+        "/battles",
+        headers=auth_headers,
+        json={
+            "course_slug": battle_course.slug,
+            "mode": mode,
+            "variant": variant,
+        },
+    )
+    assert created.status_code == 201, created.text
+    state = created.json()
+    assert state["variant"] == variant
+    assert len(state["rounds"]) == 3
+    answers = _answers(session, state["code"])
+    for rnd in state["rounds"]:
+        answer = answers[rnd["index"]]
+        assert rnd.get("answer") is None
+        assert rnd["kind"] == ("year" if variant == "dates" else "choice")
+        if variant in {"detail", "flash"}:
+            assert len(set(rnd["picture_choices"])) == len(rnd["options"]) == 3
+            assert rnd["picture_choices"][answer] == rnd["picture"]
+        elif variant == "restore":
+            assert len(set(rnd["tiles"])) == 3
+            assert set(rnd["tiles"]) <= set(range(9))
+            assert rnd["tiles"][answer] == rnd["gap"]
+        elif variant == "compare":
+            assert len(rnd["options"]) == 2
+            pivot = int(rnd["options"][0]["en"].split()[-1])
+            year = 1640 + int(rnd["picture"].split("-")[1][0])
+            assert rnd["prompt"]["en"] == f"Year {year - 1640}?"
+            assert rnd.get("explanation") is None
+            assert year != pivot
+            assert answer == int(year > pivot)
+        else:
+            assert 1640 <= answer <= 1642
+    joined = client.post(f"/battles/{state['code']}/join", headers=rival_headers)
+    assert joined.status_code == 200
+    assert joined.json()["variant"] == variant
+    if mode == "async":
+        _play_all(client, auth_headers, state, answers, correct=True, key_prefix="first")
+        final = _play_all(client, rival_headers, state, answers, correct=True, key_prefix="second")
+        assert final["result"] == "draw"
+        if variant == "compare":
+            for rnd in final["rounds"]:
+                assert int(rnd["explanation"]["en"]) == 1640 + int(rnd["picture"].split("-")[1][0])
+
+
+def test_rematch_needs_both_original_players_and_is_idempotent(
+    client: TestClient,
+    session: Session,
+    auth_headers: dict[str, str],
+    rival_headers: dict[str, str],
+    battle_course: Course,
+) -> None:
+    outsider = headers_for(add_user(session, "Visitor"))
+    game = client.post(
+        "/battles",
+        headers=auth_headers,
+        json={"course_slug": battle_course.slug, "mode": "async", "variant": "restore"},
+    ).json()
+    path = f"/battles/{game['code']}"
+    url = f"{path}/rematch"
+    client.post(f"{path}/join", headers=rival_headers).raise_for_status()
+    assert client.post(url, headers=auth_headers).status_code == 409
+    answers = _answers(session, game["code"])
+    _play_all(client, auth_headers, game, answers, correct=True, key_prefix="first")
+    _play_all(client, rival_headers, game, answers, correct=True, key_prefix="other")
+    before = client.get("/profile", headers=auth_headers).json()["balances"]
+    assert client.get(url).status_code == 401
+    for method in (client.get, client.post, client.delete):
+        assert method(url, headers=outsider).status_code == 403
+    pending = client.post(url, headers=auth_headers).json()
+    assert pending == {"requested_by": game["me"], "code": None}
+    assert client.post(url, headers=auth_headers).json() == pending
+    assert client.get(url, headers=rival_headers).json() == pending
+    assert client.delete(url, headers=auth_headers).json()["requested_by"] is None
+    client.post(url, headers=rival_headers).raise_for_status()
+    ready = client.post(url, headers=auth_headers).json()
+    assert ready["code"] and ready["code"] != game["code"]
+    assert client.post(url, headers=rival_headers).json() == ready
+    assert client.delete(url, headers=rival_headers).json() == ready
+    for headers in (auth_headers, rival_headers):
+        fresh = client.get(f"/battles/{ready['code']}", headers=headers).json()
+        assert fresh["variant"] == "restore"
+        assert fresh["mode"] == "async"
+        assert fresh["status"] == "active"
+        assert len(fresh["players"]) == 2
+        assert all(player["score"] == 0 for player in fresh["players"])
+        assert all(r["answer"] is None for r in fresh["rounds"])
+        assert len(client.get("/battles", headers=headers).json()) == 2
+    assert client.get("/profile", headers=auth_headers).json()["balances"] == before

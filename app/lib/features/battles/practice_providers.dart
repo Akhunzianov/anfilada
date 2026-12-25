@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../../core/models.dart';
 import 'practice_battle.dart';
 
 final practiceClockProvider =
@@ -20,6 +21,10 @@ class PracticeNotifier extends AutoDisposeNotifier<PracticeView> {
   Timer? _timer;
   final Random _random = Random();
   DateTime? _deadline;
+  late String _course;
+  late BattleFormat _format;
+
+  void rematch() => start(_course, format: _format);
 
   @override
   PracticeView build() {
@@ -27,11 +32,13 @@ class PracticeNotifier extends AutoDisposeNotifier<PracticeView> {
     return const PracticeView();
   }
 
-  void start(String courseSlug) {
+  void start(String courseSlug, {BattleFormat format = BattleFormat.classic}) {
     _timer?.cancel();
+    _course = courseSlug;
+    _format = format;
     final questions = practiceQuestions(
         ref.read(bundledContentProvider), courseSlug, ref.read(localeProvider),
-        random: _random);
+        random: _random, format: format);
     state = PracticeView(match: PracticeMatch(questions: questions));
     if (questions.isNotEmpty) _startClock();
   }

@@ -20,7 +20,7 @@
    (10 coins + 4 = 14 after two tasks; 18 after three; scarf costs 15), or save for later level-gated outfits.
 
 For a live server build, use `docs/local-network-demo.md`. Museum task completions
-are queued locally; open Profile after reconnecting to synchronize rewards. Review
+are queued locally and sync automatically after reconnecting. Review
 screens never award again. Exhibition titles/choices are device-local.
 
 Room guidance is based on sourced room numbers and a bundled floor plan, not GPS

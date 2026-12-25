@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/providers.dart';
-import 'core/progress_sync.dart';
+import 'core/automatic_sync.dart';
 import 'core/router.dart';
 import 'design/tokens.dart';
 import 'l10n/app_localizations.dart';
@@ -27,19 +27,9 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
 
   // Built once: recreating the router on every rebuild would reset the navigation stack.
   late final GoRouter _router = buildRouter(
-    needsSignIn: () => !kUseStubApi && ref.read(sessionProvider) == null,
+    needsSignIn: () => !kUseStubApi && !ref.read(isRegisteredProvider),
     authChanges: _authChanges,
   );
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && ref.read(sessionProvider) != null) {
-        ref.read(progressSyncProvider.notifier).sync();
-      }
-    });
-  }
 
   @override
   void dispose() {
@@ -49,12 +39,9 @@ class _AnfiladaAppState extends ConsumerState<AnfiladaApp> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(signedInUserEpochProvider, (_, __) {
-      _authChanges.value++;
-      if (ref.read(sessionProvider) != null) {
-        ref.read(progressSyncProvider.notifier).sync();
-      }
-    });
+    // Registration changes permissions while preserving the player's ID.
+    ref.listen(isRegisteredProvider, (_, __) => _authChanges.value++);
+    ref.watch(automaticSyncProvider);
     final locale = ref.watch(localeProvider);
     return MaterialApp.router(
       title: 'Anfilada',

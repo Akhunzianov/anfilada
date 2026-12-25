@@ -20,17 +20,25 @@ final battleProvider =
   while (true) {
     final state = await api.getBattle(code);
     yield state;
-    if (state.status == BattleStatus.finished) return;
-    await Future<void>.delayed(const Duration(seconds: 3));
+    // Live state and results come through the socket. Polling here could
+    // replace a live results view in the middle of a rematch request.
+    if (state.mode == BattleMode.live ||
+        state.status == BattleStatus.finished ||
+        state.status == BattleStatus.cancelled) {
+      return;
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
   }
 });
 
 /// Starts a battle on a course (the theme the child picked) and returns its code.
 final createBattleProvider =
-    Provider<Future<String> Function(String, BattleMode)>(
-  (ref) => (courseSlug, mode) async {
-    final state =
-        await ref.read(apiClientProvider).createBattle(courseSlug, mode);
+    Provider<Future<String> Function(String, BattleMode, BattleFormat)>(
+  (ref) => (courseSlug, mode, format) async {
+    await ref.read(ensurePlayerProvider)();
+    final state = await ref
+        .read(apiClientProvider)
+        .createBattle(courseSlug, mode, variant: format.name);
     ref.invalidate(myBattlesProvider);
     return state.code;
   },
@@ -45,6 +53,7 @@ final cancelBattleProvider = Provider<Future<void> Function(String)>(
 
 final joinBattleProvider = Provider<Future<String> Function(String)>(
   (ref) => (code) async {
+    await ref.read(ensurePlayerProvider)();
     final state = await ref.read(apiClientProvider).joinBattle(code.trim());
     ref.invalidate(myBattlesProvider);
     return state.code;
@@ -177,6 +186,10 @@ class LiveBattleNotifier
 
   void _onMessage(Map<String, Object?> message) {
     state = applyLiveMessage(state, message, ref.read(localeProvider));
+    if (state.phase == LivePhase.finished) {
+      ref.invalidate(myBattlesProvider);
+      ref.invalidate(profileProvider);
+    }
   }
 
   void answer(int value) {

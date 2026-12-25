@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../core/session.dart';
 import '../../core/models.dart';
 import '../../core/progress_sync.dart';
 import '../../design/tokens.dart';
@@ -77,7 +78,8 @@ class ProfileScreen extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.md),
                     const _AchievementsCard(),
                     const AppCard(child: OptionalActivities()),
-                    if (!kUseStubApi) const _ProgressSyncCard(),
+                    if (!kUseStubApi && ref.watch(isRegisteredProvider))
+                      const _ProgressSyncCard(),
                   ],
                 ),
                 data: (data) => _ProfileDashboard(data: data),
@@ -125,16 +127,21 @@ class _ProfileDashboard extends ConsumerWidget {
       const SyncIssuesCard(),
       const SizedBox(height: AppSpacing.md),
       const AppCard(child: OptionalActivities()),
-      if (!kUseStubApi && ref.watch(sessionProvider) != null)
+      if (!kUseStubApi && ref.watch(isRegisteredProvider))
         const _ProgressSyncCard(),
-      if (!kUseStubApi && ref.watch(sessionProvider) == null) ...[
+      if (!kUseStubApi && !ref.watch(isRegisteredProvider)) ...[
         const SizedBox(height: AppSpacing.md),
         Text(l10n.storyGuestInfo),
+        if (!SessionStore.canPersist) Text(l10n.accountTemporarySession),
+        const SizedBox(height: AppSpacing.sm),
+        FilledButton(
+            onPressed: () => context.go('/login?from=profile&create=1'),
+            child: Text(l10n.authSignUp)),
         TextButton(
-            onPressed: () => context.push('/login'),
+            onPressed: () => context.go('/login?from=profile'),
             child: Text(l10n.authSignIn)),
       ],
-      if (!kUseStubApi && ref.watch(sessionProvider) != null)
+      if (!kUseStubApi && ref.watch(isRegisteredProvider))
         const AccountActions(),
     ]);
     return LayoutBuilder(

@@ -42,3 +42,9 @@ class ForgotPasswordRequest(ApiModel):
 class ResetPasswordRequest(ApiModel):
     token: str = Field(min_length=20, max_length=128)
     password: Password
+
+
+class GuestRequest(ApiModel):
+    # A random device credential. Neither an email address nor a caller-selected user ID.
+    secret: str = Field(pattern=r"^[a-f0-9]{64}$")
+    display_name: str | None = Field(default=None, min_length=1, max_length=64)

@@ -61,7 +61,12 @@ GoRouter buildRouter({
         return '/battles';
       }
       final atLogin = state.matchedLocation == '/login';
-      return atLogin && !needsSignIn() ? '/rest' : null;
+      if (atLogin && !needsSignIn()) {
+        return state.uri.queryParameters['from'] == 'profile'
+            ? '/profile'
+            : '/rest';
+      }
+      return null;
     },
     routes: [
       _materialRoute(
@@ -175,7 +180,8 @@ GoRouter buildRouter({
                     _fadePage(state, const DiscoveryNotebookScreen(), context)),
             _materialRoute(
                 path: '/login',
-                builder: (context, state) => const AuthScreen()),
+                builder: (context, state) => AuthScreen(
+                    create: state.uri.queryParameters['create'] == '1')),
             ShellRoute(builder: (context, state, child) => child, routes: [
               _materialRoute(
                   path: '/review/copy',
@@ -205,9 +211,10 @@ GoRouter buildRouter({
                 path: '/home',
                 builder: (context, state) => const HomeScreen(),
               ),
-              _materialRoute(
+              GoRoute(
                 path: '/battles',
-                builder: (context, state) => const BattlesScreen(),
+                pageBuilder: (context, state) =>
+                    _fadePage(state, const BattlesScreen(), context),
               ),
               _materialRoute(
                 path: '/course/:slug/quests',
@@ -235,11 +242,15 @@ GoRouter buildRouter({
               ),
               _materialRoute(
                 path: '/battles/practice',
-                builder: (context, state) => const PracticeScreen(),
+                builder: (context, state) => PracticeScreen(
+                    format: BattleFormat.parse(
+                        state.uri.queryParameters['format'])),
               ),
               _materialRoute(
                 path: '/battles/new',
                 builder: (context, state) => BattleSetupScreen(
+                  format:
+                      BattleFormat.parse(state.uri.queryParameters['format']),
                   mode: state.uri.queryParameters['mode'] == 'live'
                       ? BattleMode.live
                       : BattleMode.turnBased,
@@ -289,7 +300,13 @@ GoRouter buildRouter({
 /// Telegram's. Keep in step with those controls. Pushed pages pop instead; null means
 /// a top-level screen, where the host closes the app.
 String? parentLocation(String path) => switch (Uri(path: path).pathSegments) {
-      ['profile'] || ['museum-plan'] || ['adventures', _] => '/rest',
+      ['battle', _] || ['battles', _] => '/battles',
+      ['battles', 'territory', _] => '/battles/territory',
+      ['battles'] ||
+      ['profile'] ||
+      ['museum-plan'] ||
+      ['adventures', _] =>
+        '/rest',
       ['shop'] ||
       ['room'] ||
       ['notebook'] ||
